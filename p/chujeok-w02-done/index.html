@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[완성 확인] 추적5000년 W02 — 소나무 한 그루에 곤장 100대 (20분 본편)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#0b0f17; --panel:#131a26; --panel2:#192233; --border:#27344a; --text:#eef3fa; --muted:#94a3b8; --gold:#ffe600; --green:#10b981; --red:#ef4444; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Pretendard','Malgun Gothic',sans-serif; padding-bottom:130px; }
+  .wrap { max-width:980px; margin:0 auto; padding:20px 16px; }
+  .hero { background:var(--panel); border:1px solid var(--border); border-left:5px solid var(--red); border-radius:14px; padding:18px; margin-bottom:16px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(16,185,129,.16); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); }
+  h1 { font-size:20px; margin:10px 0 6px; line-height:1.4; }
+  .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+  .kpi .l { font-size:12px; color:var(--muted); }
+  .kpi .v { font-size:16.5px; font-weight:800; margin-top:3px; color:#fff; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 10px; font-size:16px; color:var(--gold); }
+  video, img { width:100%; border-radius:10px; display:block; background:#000; }
+  pre { white-space:pre-wrap; word-break:break-word; background:#0c121d; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:13px; color:#cbd5e1; max-height:360px; overflow:auto; font-family:inherit; line-height:1.6; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:rgba(11,15,23,.97); border-top:1px solid var(--border); padding:12px 14px; z-index:99; }
+  .bar-in { max-width:980px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .btn { border:1px solid var(--border); background:var(--panel2); color:#fff; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:800; cursor:pointer; }
+  .btn.good { border-color:rgba(16,185,129,.55); background:rgba(16,185,129,.18); color:#a7f3d0; }
+  .btn.good.active { background:#10b981; color:#052e16; }
+  .btn.fix { border-color:rgba(239,68,68,.55); background:rgba(239,68,68,.15); color:#fecaca; }
+  .btn.fix.active { background:#ef4444; color:#fff; }
+  .btn.send { background:var(--gold); color:#000; border-color:var(--gold); margin-left:auto; }
+  input.memo { flex:1; min-width:180px; background:#0a0f18; border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:10px; font-size:13px; font-family:inherit; }
+  #st { font-size:12.5px; color:#6ee7b7; font-weight:700; width:100%; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">✅ 『추적5000년』 W02 · 소나무 한 그루에 곤장 100대 (생활밀착 블루오션 2호 · 80컷 20분)</span>
+    <h1>온돌 때문에 산이 다 벗겨졌다? 겨울 땔감 구하다 온 가족이 유배 간 조선의 나무 전쟁</h1>
+    <div style="font-size:12.5px;color:var(--muted);">👍 좋아 선택 후 전송하면 <code>G:\내 드라이브\영상작업\추적5000년\대기</code>로 자동 전송됩니다. (업로더 연동 완료: Education 27 · 19:30 예약)</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">최종 러닝타임</div><div class="v">20분 34초 (80컷)</div></div>
+    <div class="kpi"><div class="l">파일 크기 / 화질</div><div class="v">868.0 MB · 1080p</div></div>
+    <div class="kpi"><div class="l">고증 · 금지어</div><div class="v">경국대전·속대전 대조 · 0건</div></div>
+  </div>
+  <div class="card"><h2>🎬 완성 본편 재생</h2><video controls playsinline preload="metadata" poster="./assets/img_01.jpg" src="../%EC%B6%9C%EB%A0%A5/%EC%B6%94%EC%A0%815000%EB%85%84/%5B%EC%B6%94%EC%A0%815000%EB%85%84%5D%20%EC%98%A8%EB%8F%8C%20%EB%95%8C%EB%AC%B8%EC%97%90%20%EC%82%B0%EC%9D%B4%20%EB%8B%A4%20%EB%B2%97%EA%B2%A8%EC%A1%8C%EB%8B%A4%20%EA%B2%A8%EC%9A%B8%20%EB%95%94%EA%B0%90%20%EA%B5%AC%ED%95%98%EB%8B%A4%20%EC%98%A8%20%EA%B0%80%EC%A1%B1%EC%9D%B4%20%EC%9C%A0%EB%B0%B0%20%EA%B0%84%20%EC%A1%B0%EC%84%A0%EC%9D%98%20%EB%82%98%EB%AC%B4%20%EC%A0%84%EC%9F%81.mp4"></video></div>
+  <div class="card"><h2>🖼️ 확정 실물 썸네일</h2><img src="./assets/img_01.jpg" alt="썸네일"></div>
+  <div class="card"><h2>📝 유튜브 메타데이터 (.txt)</h2><pre>[제목]
+온돌 때문에 산이 다 벗겨졌다? 겨울 땔감 구하다 온 가족이 유배 간 조선의 나무 전쟁
+
+[설명]
+국토의 70%가 산이던 조선에서, 왜 백성들은 한겨울마다 땔감 하나 구하지 못해 벌벌 떨었을까요? 심지어 뒷산에서 소나무 한 그루만 몰래 베어도 곤장 100대, 심하면 온 가족이 변방으로 끌려가는 '전가사변' 유배형까지 떨어졌습니다.
+
+17세기 소빙기 한파와 전국 온돌 확산이 겹치며 폭발한 난방 연료 수요 속에서, 궁궐과 거북선·판옥선을 지키기 위한 조선 조정의 『경국대전』·『속대전』 금송 정책과 한양 사산금표(백악·인왕·목멱·낙산)의 실체를 따라갑니다.
+그리고 마침내 드러나는 한양 '시탄(장작·숯) 대란'과 마포나루 경강상인의 매점매석, 얼어 죽지 않으려 야밤에 솔가지와 뿌리까지 긁어대다 구한말 충격적인 민둥산으로 변해버린 한반도의 400년 역설을 추적합니다.
+
+[타임라인]
+00:00 17세기 소빙기 한파와 '소나무 1그루 = 곤장 100대'의 충격
+03:27 조선의 전략 자원 황장목 — 궁궐 기둥과 거북선 군함의 비밀
+06:57 사산금표·봉산과 『경국대전』·『속대전』 금송 극형의 1차 반전
+10:44 한양 겨울 시탄 대란 — 마포나루 땔감 매점매석과 난방 지옥
+14:29 소나무 뿌리까지 긁어낸 백성들과 구한말 민둥산의 참상
+18:05 400년 역설의 끝 — 연탄과 치산녹화가 되살린 푸른 산
+
+[주요 사료]
+- 『경국대전』 형전 봉산금송 조항 및 1746년(영조 22) 『속대전』 금송 처벌 규정(장 100·정배·전가사변·관리 장죄)
+- 한양 성저십리 『사산금표(四山禁標)』 — 백악·인왕·목멱·낙산 벌목 금지 구역
+- 『조선왕조실록』 겨울철 한양 시탄(柴炭) 가격 폭등, 경강·마포 시선(柴船) 매점매석 및 산림 황폐화 기록
+- 구한말·대한제국기 한양·한반도 실물 민둥산 사진 자료 및 1970년대 치산녹화 산림 복원 통계
+
+[해시태그]
+#조선시대 #온돌 #소나무 #민둥산 #경국대전 #속대전 #전가사변 #사산금표 #땔감 #겨울나기 #한국사 #생활사 #마포나루 #조선역사 #역사다큐
+</pre></div>
+  <div class="card"><h2>🏛️ 실제 유적·고법전·구한말 사진·인과 보드 12컷</h2><img src="./assets/img_02.jpg" alt="실물 12컷"></div>
+</div>
+<div class="bar"><div class="bar-in">
+  <button id="bG" class="btn good active" onclick="pick('좋아')">👍 좋아 (대기 자동전송)</button>
+  <button id="bF" class="btn fix" onclick="pick('수정')">🛠️ 수정 요청</button>
+  <input id="memo" class="memo" placeholder="메모 (수정 요청 시 시간·내용 입력)">
+  <button class="btn send" onclick="go()">🚀 전송</button>
+  <div id="st"></div>
+</div></div>
+<script>
+const MP4_PATH = "C:\\Users\\pcom\\agy-work\\출력\\추적5000년\\[추적5000년] 온돌 때문에 산이 다 벗겨졌다 겨울 땔감 구하다 온 가족이 유배 간 조선의 나무 전쟁.mp4";
+const TXT_PATH = "C:\\Users\\pcom\\agy-work\\출력\\추적5000년\\[추적5000년] 온돌 때문에 산이 다 벗겨졌다 겨울 땔감 구하다 온 가족이 유배 간 조선의 나무 전쟁.txt";
+const TITLE_TXT = "온돌 때문에 산이 다 벗겨졌다? 겨울 땔감 구하다 온 가족이 유배 간 조선의 나무 전쟁";
+let choice = "좋아";
+function pick(v) {
+  choice = v;
+  document.getElementById("bG").classList.toggle("active", v === "좋아");
+  document.getElementById("bF").classList.toggle("active", v === "수정");
+}
+async function go() {
+  const memo = document.getElementById("memo").value.trim();
+  const lines = ["채널: 추적5000년", `- [W02] ${choice} | ${TITLE_TXT} | ${MP4_PATH} | ${TXT_PATH}`];
+  if (memo) lines.push("메모: " + memo);
+  const text = lines.join("\n");
+  const st = document.getElementById("st");
+  st.textContent = "전송 중...";
+  const eps = location.protocol === "file:" ? ["http://127.0.0.1:8788/send"] : ["/send", "http://127.0.0.1:8788/send"];
+  for (const ep of eps) {
+    try {
+      const r = await fetch(ep, { method:"POST", headers:{"Content-Type":"text/plain; charset=utf-8"}, body:text });
+      if (r.ok) {
+        st.textContent = choice === "좋아" ? "✅ 전송 완료! (대기폴더 자동 복사)" : "✅ 수정 요청 전송 완료!";
+        return;
+      }
+    } catch (e) {}
+  }
+  st.textContent = "⚠️ 전송 실패 — 서버 상태를 확인해 주세요";
+}
+</script>
+</body>
+</html>
