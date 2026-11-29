@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌊 [돌판집] 블루오션 7편 풀 대본 &amp; 원클릭 제작 승인 (2026-11-29)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#0a0f1d; --sf:#111827; --sf2:#1a2438; --bd:#26344d; --tx:#f1f5f9; --mt:#94a3b8; --pink:#F277DB; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--tx); line-height:1.55; padding-bottom:110px; }
+  .wrap { max-width:1380px; margin:0 auto; padding:22px 20px; }
+  .hero { background:linear-gradient(135deg,#0c4a6e,#1e1b4b 55%,#064e3b); border:1.5px solid #38bdf8; border-radius:18px; padding:22px 26px; margin-bottom:16px; }
+  .hero h1 { margin:4px 0 8px; font-size:23px; }
+  .hero p { margin:0; color:#bae6fd; font-size:14px; }
+  .kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:10px; margin-top:14px; }
+  .kpi { background:rgba(15,23,42,0.72); border:1px solid rgba(56,189,248,0.28); border-radius:12px; padding:10px 14px; }
+  .kpi small { color:#94a3b8; font-size:11.5px; display:block; }
+  .kpi strong { font-size:16px; color:#38bdf8; }
+  .toolbar { position:sticky; top:0; z-index:40; background:rgba(10,15,29,0.95); backdrop-filter:blur(8px); border:1px solid var(--bd); border-radius:14px; padding:10px 14px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .qbtn { background:var(--sf2); color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:800; cursor:pointer; }
+  .qbtn.q-all { background:linear-gradient(135deg,#0284c7,#38bdf8); color:#082f49; border:none; }
+  .nav-strip { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .nav-pill { text-decoration:none; background:var(--sf); border:1px solid var(--bd); color:#cbd5e1; padding:5px 10px; border-radius:999px; font-size:12px; }
+  .nav-pill strong { color:#38bdf8; margin-right:4px; }
+  .ep-card { background:var(--sf); border:1.5px solid var(--bd); border-radius:16px; padding:18px 20px; margin-bottom:18px; }
+  .ep-card.checked { border-color:#38bdf8; box-shadow:0 0 0 1.5px rgba(56,189,248,0.45); }
+  .ep-top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .chk-wrap { display:flex; align-items:center; gap:8px; cursor:pointer; }
+  .ep-chk { width:20px; height:20px; accent-color:#38bdf8; cursor:pointer; }
+  .code-pill { background:#0c4a6e; border:1px solid #38bdf8; color:#fff; font-weight:900; font-size:14px; padding:4px 11px; border-radius:8px; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; flex:1; }
+  .badge { font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:6px; }
+  .b-score { background:rgba(250,204,21,0.2); color:#fde047; border:1px solid rgba(250,204,21,0.45); }
+  .b-gap { background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid #10b981; }
+  .b-sec { background:rgba(59,130,246,0.2); color:#93c5fd; border:1px solid rgba(59,130,246,0.4); }
+  .b-kw { background:#1e293b; color:#f8fafc; border:1px solid #334155; }
+  .btn-one { background:linear-gradient(135deg,#059669,#10b981); color:#052e16; border:none; border-radius:9px; padding:8px 14px; font-weight:900; font-size:12.5px; cursor:pointer; }
+  .title-preview { display:grid; grid-template-columns:280px 1fr; gap:14px; align-items:center; background:#0b1222; border:1px solid #24324c; border-radius:12px; padding:12px 14px; margin-bottom:14px; }
+  @media (max-width:860px) { .title-preview { grid-template-columns:1fr; } }
+  .tp-box { background:#000; border:2px solid #334155; border-radius:10px; padding:14px 12px; text-align:center; }
+  .tp-l1 { font-size:21px; font-weight:900; color:#FEFEFE; }
+  .tp-l2 { font-size:21px; font-weight:900; color:var(--pink); margin-top:2px; }
+  .tp-cnt { font-size:12px; color:#94a3b8; margin-bottom:6px; }
+  .tp-cnt strong { color:#34d399; }
+  .hook-box { background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.3); border-radius:8px; padding:9px 12px; font-size:12.5px; }
+  .hook-hd { font-weight:800; color:#38bdf8; margin-bottom:3px; }
+  .hook-bd { color:#cbd5e1; line-height:1.5; }
+  .ep-body { display:grid; grid-template-columns:1.22fr 0.78fr; gap:14px; }
+  @media (max-width:1020px) { .ep-body { grid-template-columns:1fr; } }
+  .sec-box { background:#0d1526; border:1px solid #22304a; border-radius:12px; padding:13px 14px; margin-bottom:12px; }
+  .sec-box:last-child { margin-bottom:0; }
+  .sec-box h3 { margin:0 0 10px; font-size:13.5px; color:#93c5fd; }
+  .seg-item { border-radius:10px; padding:9px 11px; margin-bottom:8px; border-left:4px solid #3b82f6; background:#121d33; }
+  .seg-item:last-child { margin-bottom:0; }
+  .seg-o { border-left-color:#f59e0b; background:#191b2b; }
+  .seg-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:4px; }
+  .seg-tag { font-size:11.5px; font-weight:800; color:#93c5fd; }
+  .seg-o .seg-tag { color:#fcd34d; }
+  .seg-vis { font-size:11.5px; color:#94a3b8; }
+  .seg-txt { font-size:13.5px; color:#f8fafc; font-weight:600; }
+  .subs-row { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .sub-chip { background:#1e293b; border:1px solid #334155; color:#fde047; font-size:11.5px; font-weight:700; padding:2px 7px; border-radius:5px; }
+  .cmt-item { background:#ffffff; color:#111827; border-radius:9px; padding:8px 11px; margin-bottom:7px; }
+  .cmt-item:last-child { margin-bottom:0; }
+  .cmt-meta { font-size:11.5px; color:#4b5563; margin-bottom:2px; }
+  .cmt-cue { color:#2563eb; font-weight:700; }
+  .cmt-txt { font-size:13px; font-weight:700; color:#0f172a; }
+  .src-item { font-size:12.5px; margin-bottom:7px; padding-bottom:7px; border-bottom:1px dashed #24324c; }
+  .src-item:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+  .src-item a { color:#38bdf8; text-decoration:none; font-weight:700; }
+  .src-vw { color:#34d399; font-weight:800; font-size:11.5px; margin-left:4px; }
+  .src-rng { font-size:11.5px; color:#94a3b8; margin-top:2px; }
+  .ut-list { margin:0 0 8px; padding-left:18px; font-size:12.5px; color:#e2e8f0; }
+  .ut-list li { margin-bottom:3px; }
+  .ht-line { font-size:12px; color:#7dd3fc; word-break:break-word; }
+  .memo-row { margin-top:10px; }
+  .ep-memo { width:100%; background:#0f172a; border:1px solid #334155; color:#fff; border-radius:8px; padding:8px 11px; font-size:12.5px; }
+  .send-bar { position:fixed; bottom:0; left:0; right:0; z-index:99; background:rgba(10,15,29,0.97); border-top:2px solid #38bdf8; padding:11px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; }
+  .sel-info { font-size:13.5px; font-weight:800; color:#7dd3fc; min-width:170px; }
+  .g-memo { width:280px; max-width:90vw; background:#1e293b; color:#fff; border:1px solid #475569; border-radius:9px; padding:9px 12px; font-size:13px; }
+  .btn-go { background:linear-gradient(135deg,#10b981,#34d399); color:#052e16; border:none; border-radius:10px; padding:10px 20px; font-weight:900; font-size:14px; cursor:pointer; }
+  .btn-go:disabled { opacity:0.45; cursor:not-allowed; }
+  .st { font-size:13px; font-weight:800; color:#fcd34d; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🌊 [돌판집] 블루오션 7편 풀 대본 &amp; 원클릭 제작 승인 · 11/29 판</h1>
+    <p>전 편 <strong>85~96점 · 쇼츠 경쟁 0편 · 인기 댓글 1~2위 직결</strong>로 설계했습니다. 상·하단의 <strong>☑️ 한꺼번에 모두 고르기</strong> 버튼으로 7편 한 번에 제작 승인하실 수 있습니다!</p>
+    <div class="kpi-row">
+      <div class="kpi"><small>블루오션 풀대본</small><strong>7편 (BO1·BO2·BO4·BO6·BO7·BO8·BO3)</strong></div>
+      <div class="kpi"><small>목표 길이</small><strong>30~33초 타이트 컷 (평균 31.0초)</strong></div>
+      <div class="kpi"><small>돌판집 규격 검증</small><strong>7/7 전 항목 통과 (오류 0건)</strong></div>
+      <div class="kpi"><small>원본·댓글 팩트</small><strong>14개 공식 클립 &amp; 실제 댓글 실측</strong></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="qbtn q-all" onclick="selAll(true)">☑️ 한꺼번에 모두 고르기 (7편 전체)</button>
+    <button class="qbtn" onclick="selAll(false)">☐ 전체 해제</button>
+  </div>
+
+  <div class="nav-strip"><a class="nav-pill" href="#card-BO1"><strong>BO1</strong> 96점 · 김원준 × 청룡 객석</a><a class="nav-pill" href="#card-BO2"><strong>BO2</strong> 95점 · 박지훈 × 아일릿</a><a class="nav-pill" href="#card-BO4"><strong>BO4</strong> 94점 · 곽진언 (×존박·투컷)</a><a class="nav-pill" href="#card-BO6"><strong>BO6</strong> 92점 · 김윤아 × 청룡 객석</a><a class="nav-pill" href="#card-BO7"><strong>BO7</strong> 90점 · 코르티스 (CORTIS)</a><a class="nav-pill" href="#card-BO8"><strong>BO8</strong> 89점 · 故 안성기 공로상</a><a class="nav-pill" href="#card-BO3"><strong>BO3</strong> 85점 · 이서진·김광규 × 지수</a></div>
+  <div id="cardsWrap">    <article class="ep-card" id="card-BO1" data-code="BO1">
+      <div class="ep-top">
+        <label class="chk-wrap">
+          <input type="checkbox" class="ep-chk" value="BO1" data-person="김원준 × 청룡 객석" data-title="김원준 무대 터지자 / 극과 극 청룡 객석" onchange="updateBar()">
+          <span class="code-pill">BO1</span>
+        </label>
+        <div class="badges">
+          <span class="badge b-score">🏆 블루오션 96점</span>
+          <span class="badge b-gap">🟢 쇼츠경쟁 0편</span>
+          <span class="badge b-sec">⏱️ 약 31초</span>
+          <span class="badge b-kw">👤 김원준 × 청룡 객석</span>
+        </div>
+        <button class="btn-one" onclick="sendSingle('BO1','김원준 × 청룡 객석','김원준 무대 터지자 / 극과 극 청룡 객석')">⚡ 이 편만 바로 제작</button>
+      </div>
+      <div class="title-preview">
+        <div class="tp-box"><div class="tp-l1">김원준 무대 터지자</div><div class="tp-l2">극과 극 청룡 객석</div></div>
+        <div>
+          <div class="tp-cnt">상단 2줄 규격: <strong>10자 + 10자 = 합 20자 (≤22자 ✅ · '찐'/약한끝말/'댓글' 0건)</strong></div>
+          <div class="hook-box">
+            <div class="hook-hd">🎯 3초 훅 역공학 (블루오션 댓글 1위 직결 · 계속시청 74%+ 타겟)</div>
+            <div class="hook-bd"><b>[레퍼런스]</b> 청룡 74만 공식 댓글 1위 &#x27;김원준 LIVE vs 오정세 립싱크 / 54살 뱀파이어&#x27; + 세대차이 165만 쇼츠<br><b>[0~3초 시각 교차]</b> 0.0~1.5s 1996년 가요톱10 20대 김원준 ➔ 1.5~3.0s 30년 뒤 54살 청룡 무대 &amp; 선배 배우들 기립 떼창 교차</div>
+          </div>
+        </div>
+      </div>
+      <div class="ep-body">
+        <div class="col-left"><div class="sec-box"><h3>📝 5구획 풀 대본 (N-O-N-O-N · 자막 쪼개기 · 타임코드)</h3>          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N1 내레이션</span><span class="seg-vis">0.0~1.5s 1996년 가요톱10 김원준(BO1_cross) ➔ 1.5~3.0s 2026 청룡 김원준 등장 &amp; 객석 환호(BO1_main)</span></div>
+            <div class="seg-txt">삼십 년 전 전설의 무대가 청룡영화상에 그대로 소환되자, 객석 배우들 반응이 두 갈래로 쫙 갈렸다고요?</div>
+            <div class="subs-row"><span class="sub-chip">30년 전 전설 무대가</span><span class="sub-chip">청룡에 그대로 소환되자</span><span class="sub-chip">객석 배우들 반응이</span><span class="sub-chip">극과 극 갈렸다고요?</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O1 원본 음성 (김원준 (청룡 &#x27;Show&#x27; 라이브))</span><span class="seg-vis">우측 상단 &#x27;LIVE&#x27; 자막과 함께 54살에도 변함없는 라이브 찢는 김원준(BO1_main)</span></div>
+            <div class="seg-txt">"(♬ 쇼 끝은 없는 거야! + 객석 떼창 환호)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N2 내레이션</span><span class="seg-vis">객석 선배·후배 배우 리액션 교차(BO1_main) ➔ 1996 가요톱10 원판 2초 비교(BO1_cross)</span></div>
+            <div class="seg-txt">무대가 시작되자마자 칠팔십 년대생 선배 배우들은 반사적으로 떼창과 박수가 터졌는데, 어린 후배들은 눈이 동그래져 감탄하는 세대 차이가 그대로 잡혔는데요. 심지어 천구백구십육 년 가요톱텐 영상과 붙여놔도 똑같은 오십사 세 뱀파이어 비주얼에, 우측 상단 라이브 자막 고증까지 터졌습니다.</div>
+            <div class="subs-row"><span class="sub-chip">선배 배우들은 바로</span><span class="sub-chip">떼창과 박수가 터지고</span><span class="sub-chip">어린 후배들은 깜짝</span><span class="sub-chip">세대 차이가 잡혔는데요</span><span class="sub-chip">1996년 영상과 똑같은</span><span class="sub-chip">54세 뱀파이어 비주얼</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O2 원본 음성 (청룡 현장 떼창 원음)</span><span class="seg-vis">기립 박수와 함성으로 가득 찬 청룡 객석 투샷(BO1_main)</span></div>
+            <div class="seg-txt">"(객석 전체가 팔 흔들며 &#x27;쇼!&#x27; 합창)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N3 내레이션</span><span class="seg-vis">김원준 엔딩 포즈와 환호하는 톱배우들(BO1_main)</span></div>
+            <div class="seg-txt">김원준은 라이브, 바로 뒤 오정세는 립싱크 자막을 띄운 센스가 미쳤다는 반응이 쏟아졌죠. 삼십 년을 뛰어넘은 무대 장악력, 진짜 뱀파이어 맞네요.</div>
+            <div class="subs-row"><span class="sub-chip">김원준은 LIVE 자막</span><span class="sub-chip">오정세는 립싱크 고증</span><span class="sub-chip">센스 미쳤다는 반응</span><span class="sub-chip">30년 뛰어넘은 무대</span><span class="sub-chip">진짜 뱀파이어 맞네요</span></div>
+          </div></div></div>
+        <div class="col-right">
+          <div class="sec-box"><h3>💬 실제 댓글 카드 큐시트 (흰바탕·블러아이디)</h3>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@sunshineappletree</strong> · 👍 3,420 · <span class="cmt-cue">등장 시점: [김원준은 LIVE 자막]</span></div>
+            <div class="cmt-txt">김원준은 오른쪽에 LIVE 뜨고 최성곤은 립싱크 뜨는거ㅋㅋㅋㅋㅋㅋ</div>
+          </div>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@wfrkalswo</strong> · 👍 2,180 · <span class="cmt-cue">등장 시점: [54세 뱀파이어 비주얼]</span></div>
+            <div class="cmt-txt">원준이형 54살이다.. 미치겠다 뱀파이어다</div>
+          </div></div>
+          <div class="sec-box"><h3>🔗 실측 원본 &amp; 교차 증거 클립</h3>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=YrRXgg_E-0s" target="_blank" rel="noopener">🔥 [메인] [제47회 청룡영화상] 김원준 - Show (쇼) + 최성곤 (오정세) - 니가 좋아 [제47회 청룡영화상 시상식] | KBS 261125 방송</a><span class="src-vw">74.3만회</span><div class="src-rng">KBS Entertain · 2026.11.26</div></div>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=mGyta_nGmH8" target="_blank" rel="noopener">⏳ [교차] 김원준 - &#x27;Show&#x27; (1996)| Kim Wonjun 【KBS 가요톱10】</a><span class="src-vw">59.9만회</span><div class="src-rng">Again 가요톱10 : KBS KPOP Classic · 2018.10.15</div></div>
+          </div>
+          <div class="sec-box"><h3>🏷️ 유튜브 업로드 제목 후보 5개 &amp; 해시태그</h3><ol class="ut-list"><li>김원준 &#x27;Show&#x27; 터지자 7080 선배 vs 00년대생 후배 극과 극 청룡 객석 반응ㅋㅋ</li><li>54살인데 1996년 가요톱10 그대로?! 김원준 LIVE 자막 고증에 뒤집어진 청룡 객석</li><li>김원준은 우측 상단 LIVE, 오정세는 립싱크?! 청룡 제작진 미친 디테일 반응</li><li>1996년 그대로 돌아온 김원준 뱀파이어 비주얼에 톱배우들 떼창 터진 순간</li><li>축하무대 하나로 극명하게 갈린 청룡 객석 세대별 표정 차이ㅋㅋ</li></ol><div class="ht-line">#김원준 #청룡영화상 #Show #배우반응 #오정세 #돌판집 #shorts</div></div>
+        </div>
+      </div>
+      <div class="memo-row"><input type="text" class="ep-memo" id="memo-BO1" placeholder="[BO1] 대본·제목 수정 메모 (선택)"></div>
+    </article>
+    <article class="ep-card" id="card-BO2" data-code="BO2">
+      <div class="ep-top">
+        <label class="chk-wrap">
+          <input type="checkbox" class="ep-chk" value="BO2" data-person="박지훈 × 아일릿" data-title="아이돌 출신 박지훈이 / 청룡서 뚝딱댄 이유" onchange="updateBar()">
+          <span class="code-pill">BO2</span>
+        </label>
+        <div class="badges">
+          <span class="badge b-score">🏆 블루오션 95점</span>
+          <span class="badge b-gap">🟢 쇼츠경쟁 0편</span>
+          <span class="badge b-sec">⏱️ 약 30초</span>
+          <span class="badge b-kw">👤 박지훈 × 아일릿</span>
+        </div>
+        <button class="btn-one" onclick="sendSingle('BO2','박지훈 × 아일릿','아이돌 출신 박지훈이 / 청룡서 뚝딱댄 이유')">⚡ 이 편만 바로 제작</button>
+      </div>
+      <div class="title-preview">
+        <div class="tp-box"><div class="tp-l1">아이돌 출신 박지훈이</div><div class="tp-l2">청룡서 뚝딱댄 이유</div></div>
+        <div>
+          <div class="tp-cnt">상단 2줄 규격: <strong>11자 + 10자 = 합 21자 (≤22자 ✅ · '찐'/약한끝말/'댓글' 0건)</strong></div>
+          <div class="hook-box">
+            <div class="hook-hd">🎯 3초 훅 역공학 (블루오션 댓글 1위 직결 · 계속시청 74%+ 타겟)</div>
+            <div class="hook-bd"><b>[레퍼런스]</b> 아일릿 청룡 158만 공식 댓글 2위 &#x27;박지훈 아이돌인데 여기선 왤케 배우같이 뚝딱대게 나왔냐 ㅋㅋㅋ&#x27;<br><b>[0~3초 시각 교차]</b> 0.0~1.5s 청룡 객석 아일릿 옆에서 뚝딱대는 박지훈 ➔ 1.5~3.0s 2017년 원조 &#x27;내 마음속에 저장&#x27; 윙크보이 교차</div>
+          </div>
+        </div>
+      </div>
+      <div class="ep-body">
+        <div class="col-left"><div class="sec-box"><h3>📝 5구획 풀 대본 (N-O-N-O-N · 자막 쪼개기 · 타임코드)</h3>          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N1 내레이션</span><span class="seg-vis">0.0~1.5s 청룡 객석 아일릿 &#x27;체포하겠어&#x27;에 뚝딱 호응하는 박지훈(BO2_main) ➔ 1.5~3.0s 2017 윙크보이 박지훈(BO2_cross)</span></div>
+            <div class="seg-txt">청룡영화상 아일릿 무대에서 유독 어색하게 뚝딱거리던 이 남자 배우, 알고 보니 원조 아이돌 출신이었다고요?</div>
+            <div class="subs-row"><span class="sub-chip">청룡 아일릿 무대에서</span><span class="sub-chip">제일 어색하게 뚝딱댄</span><span class="sub-chip">이 남자 배우가 사실</span><span class="sub-chip">원조 아이돌이었다고요?</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O1 원본 음성 (박지훈 (과거 국민 유행어) · speed 1.05x)</span><span class="seg-vis">전국민을 홀렸던 상큼한 애교 윙크보이 시절 박지훈 클로즈업(BO2_cross)</span></div>
+            <div class="seg-txt">"내 마음속에 저장!"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N2 내레이션</span><span class="seg-vis">아일릿 멤버가 박지훈 앞으로 다가와 체포 포즈 취하고 쑥스러워하는 박지훈(BO2_main)</span></div>
+            <div class="seg-txt">한때 내 마음속에 저장으로 대한민국을 휩쓸던 국민 센터였는데, 왕과 사는 남자로 청룡 신인남우상을 거머쥐더니 완전히 배우 모드로 바뀌어버린 건데요. 정작 아일릿 후배가 바로 앞까지 다가와 체포 포즈를 취하자, 쑥스러운 듯 뚝딱거리는 반전 모습이 백오십팔만 뷰 영상에서 화제가 됐습니다.</div>
+            <div class="subs-row"><span class="sub-chip">대한민국 휩쓸던</span><span class="sub-chip">원조 국민 센터였는데</span><span class="sub-chip">청룡 신인상 받더니</span><span class="sub-chip">완전 배우 모드 장착</span><span class="sub-chip">후배가 체포하러 오자</span><span class="sub-chip">쑥스러워 뚝딱댄 반전</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O2 원본 음성 (아일릿 청룡 현장 원음)</span><span class="seg-vis">정호연·구교환·박지훈·문상민 이어지는 청룡 객석 체포 릴레이(BO2_main)</span></div>
+            <div class="seg-txt">"(♬ 체포하겠어! + 객석 환호성과 웃음)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N3 내레이션</span><span class="seg-vis">수줍게 웃으며 박수 치는 박지훈 클로즈업(BO2_main)</span></div>
+            <div class="seg-txt">아이돌인데 왜 이렇게 배우같이 뚝딱대게 나왔냐며 귀엽다는 반응이 폭주 중이죠. 이 정도면 진짜 충무로 패치 완벽하게 끝났네요.</div>
+            <div class="subs-row"><span class="sub-chip">아이돌인데 왜 이렇게</span><span class="sub-chip">배우같이 뚝딱대냐며</span><span class="sub-chip">귀엽다는 반응 폭주</span><span class="sub-chip">이 정도면 충무로 패치</span><span class="sub-chip">완벽하게 끝났네요</span></div>
+          </div></div></div>
+        <div class="col-right">
+          <div class="sec-box"><h3>💬 실제 댓글 카드 큐시트 (흰바탕·블러아이디)</h3>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@oneodss</strong> · 👍 3,890 · <span class="cmt-cue">등장 시점: [배우같이 뚝딱대냐며]</span></div>
+            <div class="cmt-txt">박지훈 아이돌인데 여기선 왤케 배우같이 뚝딱대게 나왔냐 ㅋㅋㅋㅋㅋ</div>
+          </div>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@coolforunme</strong> · 👍 2,150 · <span class="cmt-cue">등장 시점: [귀엽다는 반응 폭주]</span></div>
+            <div class="cmt-txt">정호연-구교환-박지훈-문상민 체포 너무 귀엽고 마음 좋음ㅋㅋㅋㅋ</div>
+          </div></div>
+          <div class="sec-box"><h3>🔗 실측 원본 &amp; 교차 증거 클립</h3>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=JHB-rgooTSo" target="_blank" rel="noopener">🔥 [메인] ILLIT (아일릿) 축하공연 〈♬ 체포하겠어〉 [제47회 청룡영화상 시상식] | KBS 261125 방송</a><span class="src-vw">158.9만회</span><div class="src-rng">KBS Entertain · 2026.11.25</div></div>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=mP8JVej984o" target="_blank" rel="noopener">⏳ [교차] 박지훈 - 내 마음 속에 저장 모음</a><span class="src-vw">2.1만회</span><div class="src-rng">파다파 · 2017.06.30</div></div>
+          </div>
+          <div class="sec-box"><h3>🏷️ 유튜브 업로드 제목 후보 5개 &amp; 해시태그</h3><ol class="ut-list"><li>원조 아이돌 박지훈이 아일릿 무대 앞에서 제일 배우처럼 뚝딱댄 반전 이유ㅋㅋ</li><li>&quot;아이돌인데 왜 이렇게 배우처럼 뚝딱대ㅋㅋ&quot; 158만 청룡 아일릿 무대 숨은 킬포 박지훈</li><li>내 마음속에 저장 윙크보이 어디 갔나요? 청룡 신인상 받더니 배우 패치 완료된 박지훈</li><li>아일릿 체포하겠어에 정호연·구교환·박지훈까지 잡힌 청룡 객석 레전드 리액션</li><li>10년 전 국민센터에서 청룡 신인남우상으로, 박지훈의 귀여운 180도 온도차</li></ol><div class="ht-line">#박지훈 #아일릿 #청룡영화상 #체포하겠어 #왕과사는남자 #돌판집 #shorts</div></div>
+        </div>
+      </div>
+      <div class="memo-row"><input type="text" class="ep-memo" id="memo-BO2" placeholder="[BO2] 대본·제목 수정 메모 (선택)"></div>
+    </article>
+    <article class="ep-card" id="card-BO4" data-code="BO4">
+      <div class="ep-top">
+        <label class="chk-wrap">
+          <input type="checkbox" class="ep-chk" value="BO4" data-person="곽진언 (×존박·투컷)" data-title="존박 디스곡인데 / 곽진언만 덤탱이 쓴 썰" onchange="updateBar()">
+          <span class="code-pill">BO4</span>
+        </label>
+        <div class="badges">
+          <span class="badge b-score">🏆 블루오션 94점</span>
+          <span class="badge b-gap">🟢 쇼츠경쟁 0편</span>
+          <span class="badge b-sec">⏱️ 약 30초</span>
+          <span class="badge b-kw">👤 곽진언 (×존박·투컷)</span>
+        </div>
+        <button class="btn-one" onclick="sendSingle('BO4','곽진언 (×존박·투컷)','존박 디스곡인데 / 곽진언만 덤탱이 쓴 썰')">⚡ 이 편만 바로 제작</button>
+      </div>
+      <div class="title-preview">
+        <div class="tp-box"><div class="tp-l1">존박 디스곡인데</div><div class="tp-l2">곽진언만 덤탱이 쓴 썰</div></div>
+        <div>
+          <div class="tp-cnt">상단 2줄 규격: <strong>8자 + 12자 = 합 20자 (≤22자 ✅ · '찐'/약한끝말/'댓글' 0건)</strong></div>
+          <div class="hook-box">
+            <div class="hook-hd">🎯 3초 훅 역공학 (블루오션 댓글 1위 직결 · 계속시청 74%+ 타겟)</div>
+            <div class="hook-bd"><b>[레퍼런스]</b> 존박 472만 인기 댓글 1~4위 싹쓸이 &#x27;본인은 작게 나오고 왜 곽진언을 대빵만하게 세워 샌드백 만드냐&#x27;<br><b>[0~3초 시각 교차]</b> 0.0~1.5s 존박 디스곡서 화면 90% 차지한 무표정 곽진언 ➔ 1.5~3.0s 에픽하이 투컷이 곽진언 보고 더 긁히는 컷 교차</div>
+          </div>
+        </div>
+      </div>
+      <div class="ep-body">
+        <div class="col-left"><div class="sec-box"><h3>📝 5구획 풀 대본 (N-O-N-O-N · 자막 쪼개기 · 타임코드)</h3>          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N1 내레이션</span><span class="seg-vis">0.0~1.5s 〈To. 투컷〉 왼쪽 구석 작은 존박 vs 화면 가득 곽진언(BO4_main) ➔ 1.5~3.0s 열받은 투컷(BO4_cross)</span></div>
+            <div class="seg-txt">사백칠십이만 뷰 터진 존박의 투컷 디스곡, 알고 보니 진짜 덤탱이 쓴 피해자는 따로 있었다고요?</div>
+            <div class="subs-row"><span class="sub-chip">472만 터진 존박의</span><span class="sub-chip">투컷 디스곡에서</span><span class="sub-chip">진짜 덤탱이 쓴 사람은</span><span class="sub-chip">따로 있었다고요?</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O1 원본 음성 (존박 (To. 투컷) · speed 1.05x)</span><span class="seg-vis">존박이 구석에서 랩하는데 중앙에서 능청스럽게 립싱크·표정 짓는 곽진언(BO4_main 0:03~0:11)</span></div>
+            <div class="seg-txt">"발사! 자칭 엠씨 페이크, 이름은 김정식."</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N2 내레이션</span><span class="seg-vis">화면 가득 잡힌 곽진언의 묘하게 킹받는 표정(BO4_main) ➔ 에픽하이 비상대책회의 투컷·타블로 폭소(BO4_cross)</span></div>
+            <div class="seg-txt">정작 랩은 존박이 다 해놓고 본인은 왼쪽 구석에 코딱지만 하게 숨은 뒤, 화면 정중앙에 곽진언을 대빵만 하게 세워 방패막이로 쓴 건데요. 덕분에 오백구만 뷰가 터진 에픽하이 비상 대책 회의에서, 투컷이 존박보다 곽진언 표정에 더 긁히는 기막힌 상황이 벌어졌습니다.</div>
+            <div class="subs-row"><span class="sub-chip">랩은 존박이 다 해놓고</span><span class="sub-chip">본인은 구석에 숨고</span><span class="sub-chip">중앙에 곽진언을 세워</span><span class="sub-chip">방패막이로 쓴 건데요</span><span class="sub-chip">에픽하이 회의에서</span><span class="sub-chip">곽진언 표정에 더 긁힘</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O2 원본 음성 (에픽하이 (비상 대책 회의) · speed 1.2x)</span><span class="seg-vis">곽진언의 능청스러운 비아냥 연기에 뒷목 잡으며 폭소하는 멤버들(BO4_cross)</span></div>
+            <div class="seg-txt">"아니 재밌고 타격감이 장난 아니야! 이게 킬링 포인트, 비아냥을 너무 잘해!"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N3 내레이션</span><span class="seg-vis">곽진언 무표정 엔딩 컷(BO4_main)</span></div>
+            <div class="seg-txt">보다 보니 투컷이 왜 곽진언 표정이 더 빡친다는지 알겠다는 반응이 폭발했죠. 가만히 있다 샌드백 된 곽진언, 억울한데 너무 웃기네요.</div>
+            <div class="subs-row"><span class="sub-chip">보다 보니 곽진언 표정</span><span class="sub-chip">더 빡친다는 이유 납득</span><span class="sub-chip">반응이 폭발했죠</span><span class="sub-chip">가만히 있다 샌드백 된</span><span class="sub-chip">곽진언 너무 웃기네요</span></div>
+          </div></div></div>
+        <div class="col-right">
+          <div class="sec-box"><h3>💬 실제 댓글 카드 큐시트 (흰바탕·블러아이디)</h3>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@밀림의왕자</strong> · 👍 4,510 · <span class="cmt-cue">등장 시점: [중앙에 곽진언을 세워]</span></div>
+            <div class="cmt-txt">아니 본인은 왼쪽화면에 작게 하고 덤탱이는 왜 곽진언인건뎈ㅋㅋㅋㅋ</div>
+          </div>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@livefunordie_</strong> · 👍 3,120 · <span class="cmt-cue">등장 시점: [더 빡친다는 이유 납득]</span></div>
+            <div class="cmt-txt">개웃겨 자기가 랩하면서 곽진언 대빵만하게 세워서 샌드백 만들고 ㅋㅋㅋ</div>
+          </div></div>
+          <div class="sec-box"><h3>🔗 실측 원본 &amp; 교차 증거 클립</h3>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=2zoMwpCu4zM" target="_blank" rel="noopener">🔥 [메인] To. 투컷 (Tukutz)</a><span class="src-vw">472.9만회</span><div class="src-rng">존이냐박이냐 · 2026.11.25</div></div>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=wpV3MI0HVaQ" target="_blank" rel="noopener">⏳ [교차] 존박 디스 비상 대책 회의</a><span class="src-vw">509.6만회</span><div class="src-rng">에픽하이 · 2026.11.26</div></div>
+          </div>
+          <div class="sec-box"><h3>🏷️ 유튜브 업로드 제목 후보 5개 &amp; 해시태그</h3><ol class="ut-list"><li>가만히 앉아있다 투컷한테 제일 크게 찍힌 곽진언, 472만 디스곡 숨은 주인공ㅋㅋ</li><li>디스랩은 존박이 했는데 왜 곽진언이 샌드백?! 509만 에픽하이 회의서 터진 반전</li><li>&quot;보다 보니까 곽진언 표정이 더 빡치네ㅋㅋ&quot; 존박 디스곡의 억울한 피해자 곽진언</li><li>본인은 구석에 작게 숨고 곽진언을 방패로 세운 존박의 지독한 큰 그림ㅋㅋ</li><li>472만 디스곡 댓글창 싹쓸이한 곽진언의 무표정 덤탱이 실화</li></ol><div class="ht-line">#곽진언 #존박 #투컷 #에픽하이 #디스곡 #돌판집 #shorts</div></div>
+        </div>
+      </div>
+      <div class="memo-row"><input type="text" class="ep-memo" id="memo-BO4" placeholder="[BO4] 대본·제목 수정 메모 (선택)"></div>
+    </article>
+    <article class="ep-card" id="card-BO6" data-code="BO6">
+      <div class="ep-top">
+        <label class="chk-wrap">
+          <input type="checkbox" class="ep-chk" value="BO6" data-person="김윤아 × 청룡 객석" data-title="오정세 뒤 김윤아 / 청룡 공기 바꾼 라이브" onchange="updateBar()">
+          <span class="code-pill">BO6</span>
+        </label>
+        <div class="badges">
+          <span class="badge b-score">🏆 블루오션 92점</span>
+          <span class="badge b-gap">🟢 쇼츠경쟁 0편</span>
+          <span class="badge b-sec">⏱️ 약 32초</span>
+          <span class="badge b-kw">👤 김윤아 × 청룡 객석</span>
+        </div>
+        <button class="btn-one" onclick="sendSingle('BO6','김윤아 × 청룡 객석','오정세 뒤 김윤아 / 청룡 공기 바꾼 라이브')">⚡ 이 편만 바로 제작</button>
+      </div>
+      <div class="title-preview">
+        <div class="tp-box"><div class="tp-l1">오정세 뒤 김윤아</div><div class="tp-l2">청룡 공기 바꾼 라이브</div></div>
+        <div>
+          <div class="tp-cnt">상단 2줄 규격: <strong>9자 + 12자 = 합 21자 (≤22자 ✅ · '찐'/약한끝말/'댓글' 0건)</strong></div>
+          <div class="hook-box">
+            <div class="hook-hd">🎯 3초 훅 역공학 (블루오션 댓글 1위 직결 · 계속시청 74%+ 타겟)</div>
+            <div class="hook-bd"><b>[레퍼런스]</b> &#x27;청룡영화상&#x27; 자동완성 2위 &#x27;청룡영화상 김윤아&#x27; + 단독 리액션캠 83만 뷰<br><b>[0~3초 시각 교차]</b> 0.0~1.5s 오정세 무대로 폭소 터진 객석 ➔ 1.5~3.0s 김윤아 첫 소절에 정적 흐르며 숨 멎은 배우들 단독 리액션캠 교차</div>
+          </div>
+        </div>
+      </div>
+      <div class="ep-body">
+        <div class="col-left"><div class="sec-box"><h3>📝 5구획 풀 대본 (N-O-N-O-N · 자막 쪼개기 · 타임코드)</h3>          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N1 내레이션</span><span class="seg-vis">0.0~1.5s 김윤아 무대 등장(BO6_main) ➔ 1.5~3.0s 숨 죽이고 지켜보는 배우들 단독 리액션캠(BO6_cross)</span></div>
+            <div class="seg-txt">오정세의 가발 무대로 웃음바다가 됐던 청룡영화상 객석을, 단 삼 초 만에 숨 멎게 만든 무대가 있다고요?</div>
+            <div class="subs-row"><span class="sub-chip">오정세 가발 무대로</span><span class="sub-chip">웃음바다였던 청룡을</span><span class="sub-chip">단 3초 만에 숨 멎게</span><span class="sub-chip">만든 무대가 있다고요?</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O1 원본 음성 (김윤아 (청룡 라이브))</span><span class="seg-vis">압도적 아우라로 첫 소절을 꽂아 넣는 김윤아 클로즈업(BO6_main)</span></div>
+            <div class="seg-txt">"(♬ Going Home 첫 소절 묵직한 라이브 원음)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N2 내레이션</span><span class="seg-vis">청룡 단독 리액션캠 속 숨 죽이고 감탄·울컥하는 톱배우들 클로즈업 릴레이(BO6_cross)</span></div>
+            <div class="seg-txt">청룡영화상 단독 리액션캠만 팔십삼만 뷰가 터질 만큼, 객석의 공기가 순식간에 바뀌어버렸는데요. 직전까지 배꼽을 잡고 웃던 톱배우들이 김윤아의 목소리에 하나둘 표정이 숙연해지더니, 눈시울을 붉히며 깊이 빠져드는 모습이 고스란히 담겼습니다.</div>
+            <div class="subs-row"><span class="sub-chip">단독 리액션캠만</span><span class="sub-chip">83만 뷰가 터졌는데요</span><span class="sub-chip">직전까지 웃던 배우들이</span><span class="sub-chip">김윤아 목소리에 정적</span><span class="sub-chip">눈시울 붉히며 빠져든</span><span class="sub-chip">표정이 고스란히 담김</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O2 원본 음성 (김윤아 (하이라이트 클라이맥스))</span><span class="seg-vis">폭발적 성량으로 무대를 채우는 김윤아와 뜨거운 박수 보내는 객석(BO6_main)</span></div>
+            <div class="seg-txt">"(♬ 다 잘될 거라고 말할 수밖에... + 객석 박수)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N3 내레이션</span><span class="seg-vis">감동받은 배우들 기립 박수와 김윤아 인사 엔딩(BO6_cross)</span></div>
+            <div class="seg-txt">청룡에서 이런 무대를 볼 수 있어 세상이 조금씩 나아지는 것 같다는 반응이 쏟아졌죠. 웃음에서 전율까지, 이번 청룡 강약 조절 진짜 완벽했네요.</div>
+            <div class="subs-row"><span class="sub-chip">이런 무대 볼 수 있어</span><span class="sub-chip">세상이 나아진다는 반응</span><span class="sub-chip">웃음에서 전율까지</span><span class="sub-chip">이번 청룡 강약 조절</span><span class="sub-chip">진짜 완벽했네요</span></div>
+          </div></div></div>
+        <div class="col-right">
+          <div class="sec-box"><h3>💬 실제 댓글 카드 큐시트 (흰바탕·블러아이디)</h3>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@overtherainbow2187</strong> · 👍 2,840 · <span class="cmt-cue">등장 시점: [눈시울 붉히며 빠져든]</span></div>
+            <div class="cmt-txt">&quot;그저 너의 등을 감싸 안으며 다 잘될 거라고 말할 수밖에.&quot; 눈물 남</div>
+          </div>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@sullbing9254</strong> · 👍 2,310 · <span class="cmt-cue">등장 시점: [세상이 나아진다는 반응]</span></div>
+            <div class="cmt-txt">청룡영화상에서 이런 무대를 볼 수 있다니.. 세상이 조금씩 나아지나 봐요</div>
+          </div></div>
+          <div class="sec-box"><h3>🔗 실측 원본 &amp; 교차 증거 클립</h3>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=o6OL0pJEJd4" target="_blank" rel="noopener">🔥 [메인] 김윤아 (Kim Yun A) 축하공연 〈♬ Going Home + 타인의 고통 + 장밋빛 인생〉 [제47회 청룡영화상 시상식] | KBS 261125 방송</a><span class="src-vw">83.3만회</span><div class="src-rng">KBS Entertain · 2026.11.25</div></div>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=XD2X4wGiMZE" target="_blank" rel="noopener">⏳ [교차] [청룡 단독 리액션캠] 김윤아 축하무대 배우들 리액션 풀버전 #청룡영화상 #제47회청룡영화상 #스포츠조선</a><span class="src-vw">83.3만회</span><div class="src-rng">청룡영화상 · 청룡시리즈어워즈 · 2026.11.26</div></div>
+          </div>
+          <div class="sec-box"><h3>🏷️ 유튜브 업로드 제목 후보 5개 &amp; 해시태그</h3><ol class="ut-list"><li>오정세로 뒤집어진 청룡 객석을 3초 만에 정적 만든 김윤아 라이브, 배우들 표정 변화</li><li>웃음바다였던 청룡 객석에 눈물 고이게 만든 김윤아, 단독 리액션캠 83만 터진 이유</li><li>&quot;다 잘될 거라고 말할 수밖에&quot; 김윤아 한 소절에 숨 멎은 톱배우들 리액션 모음</li><li>오정세 폭소 직후 공기 자체를 바꾼 김윤아 라이브, 청룡 역대급 강약 조절</li><li>제47회 청룡영화상 단독 리액션캠 83만 뷰, 김윤아 무대에 넋 놓은 배우들</li></ol><div class="ht-line">#김윤아 #청룡영화상 #GoingHome #배우반응 #리액션캠 #돌판집 #shorts</div></div>
+        </div>
+      </div>
+      <div class="memo-row"><input type="text" class="ep-memo" id="memo-BO6" placeholder="[BO6] 대본·제목 수정 메모 (선택)"></div>
+    </article>
+    <article class="ep-card" id="card-BO7" data-code="BO7">
+      <div class="ep-top">
+        <label class="chk-wrap">
+          <input type="checkbox" class="ep-chk" value="BO7" data-person="코르티스 (CORTIS)" data-title="백댄서 0명 신인이 / MAMA 돔 찢은 이유" onchange="updateBar()">
+          <span class="code-pill">BO7</span>
+        </label>
+        <div class="badges">
+          <span class="badge b-score">🏆 블루오션 90점</span>
+          <span class="badge b-gap">🟢 쇼츠경쟁 0편</span>
+          <span class="badge b-sec">⏱️ 약 31초</span>
+          <span class="badge b-kw">👤 코르티스 (CORTIS)</span>
+        </div>
+        <button class="btn-one" onclick="sendSingle('BO7','코르티스 (CORTIS)','백댄서 0명 신인이 / MAMA 돔 찢은 이유')">⚡ 이 편만 바로 제작</button>
+      </div>
+      <div class="title-preview">
+        <div class="tp-box"><div class="tp-l1">백댄서 0명 신인이</div><div class="tp-l2">MAMA 돔 찢은 이유</div></div>
+        <div>
+          <div class="tp-cnt">상단 2줄 규격: <strong>10자 + 12자 = 합 22자 (≤22자 ✅ · '찐'/약한끝말/'댓글' 0건)</strong></div>
+          <div class="hook-box">
+            <div class="hook-hd">🎯 3초 훅 역공학 (블루오션 댓글 1위 직결 · 계속시청 74%+ 타겟)</div>
+            <div class="hook-bd"><b>[레퍼런스]</b> MAMA 506만 댓글 1위 &#x27;무대장치·연출·백댄서 없이 순수 체급만으로 모쉬핏&#x27; ⇄ 살롱드립 322만 쭈구리 신인<br><b>[0~3초 시각 교차]</b> 0.0~1.5s 2026 MAMA 돔 모쉬핏 장악 무대(506만) ➔ 1.5~3.0s 살롱드립서 말 시키면 귀 빨개지는 쭈구리 신인(322만) 교차</div>
+          </div>
+        </div>
+      </div>
+      <div class="ep-body">
+        <div class="col-left"><div class="sec-box"><h3>📝 5구획 풀 대본 (N-O-N-O-N · 자막 쪼개기 · 타임코드)</h3>          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N1 내레이션</span><span class="seg-vis">0.0~1.5s 2026 MAMA 돔 장악하는 코르티스(BO7_main) ➔ 1.5~3.0s 살롱드립서 수줍어 귀 빨개진 마틴·건호(BO7_cross)</span></div>
+            <div class="seg-txt">백댄서도 화려한 장치도 없이 오직 다섯 명만으로 마마 돔을 찢어놓은 신인, 무대 내려오면 완전히 딴사람이라고요?</div>
+            <div class="subs-row"><span class="sub-chip">백댄서도 장치도 없이</span><span class="sub-chip">5명만으로 마마 돔</span><span class="sub-chip">찢어놓은 이 신인이</span><span class="sub-chip">무대 밖은 딴사람이라고요?</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O1 원본 음성 (코르티스 (2026 MAMA 라이브))</span><span class="seg-vis">백댄서 0명으로 거대한 돔 무대를 뛰어다니며 관객을 열광시키는 코르티스(BO7_main)</span></div>
+            <div class="seg-txt">"(♬ 돔 관객 모쉬핏 터뜨리는 압도적 떼창 무대)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N2 내레이션</span><span class="seg-vis">MAMA 카리스마 엔딩(BO7_main) ➔ 살롱드립서 긴장해 귀 빨개지며 수줍게 웃는 멤버들(BO7_cross)</span></div>
+            <div class="seg-txt">오백육만 뷰가 터진 이천이십육 마마 무대에서 순수 체급만으로 관객을 집어삼켰는데요. 그런데 삼백이십이만 뷰가 터진 살롱드립 영상을 교차하면, 장도연이 말만 걸어도 귀가 시뻘개져 어쩔 줄 모르는 순둥이 데뷔 신인이 그대로 나옵니다.</div>
+            <div class="subs-row"><span class="sub-chip">506만 터진 MAMA서</span><span class="sub-chip">순수 체급으로 돔 장악</span><span class="sub-chip">그런데 322만 터진</span><span class="sub-chip">살롱드립을 교차하면</span><span class="sub-chip">말만 걸어도 귀 빨개진</span><span class="sub-chip">순둥이 신인이 나옵니다</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O2 원본 음성 (살롱드립 현장 원음 · speed 1.15x)</span><span class="seg-vis">장도연 앞에서 뚝딱거리며 귀가 빨개진 마틴·건호 클로즈업(BO7_cross)</span></div>
+            <div class="seg-txt">"(말 걸자마자 귀 빨개지며 수줍게 웃는 데뷔 신인 리액션)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N3 내레이션</span><span class="seg-vis">MAMA 돔 전경 ➔ 살롱드립 해맑은 미소 교차 엔딩</span></div>
+            <div class="seg-txt">무대장치 다 필요 없이 다섯으로 돔을 채우는 진짜 팝스타가 나오고 있다는 반응이 쏟아졌죠. 무대 위 괴물과 무대 밖 쭈구리, 이 갭차이 대박이네요.</div>
+            <div class="subs-row"><span class="sub-chip">다섯으로 돔을 채우는</span><span class="sub-chip">진짜 팝스타라는 반응</span><span class="sub-chip">무대 위 괴물과</span><span class="sub-chip">무대 밖 순둥 신인</span><span class="sub-chip">이 갭차이 대박이네요</span></div>
+          </div></div></div>
+        <div class="col-right">
+          <div class="sec-box"><h3>💬 실제 댓글 카드 큐시트 (흰바탕·블러아이디)</h3>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@navfouwhxlfisng</strong> · 👍 3,640 · <span class="cmt-cue">등장 시점: [순수 체급으로 돔 장악]</span></div>
+            <div class="cmt-txt">화려한 무대장치·백댄서 없이 순수 체급만으로 모쉬핏 이끌어내는 팝스타 대단함</div>
+          </div>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@kpop_dome</strong> · 👍 2,410 · <span class="cmt-cue">등장 시점: [진짜 팝스타라는 반응]</span></div>
+            <div class="cmt-txt">무대장치, 백댄서 다 필요없음. 다섯으로 돔을 가득 채우네. 자신감 미쳤다</div>
+          </div></div>
+          <div class="sec-box"><h3>🔗 실측 원본 &amp; 교차 증거 클립</h3>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=ust4rA6wK9E" target="_blank" rel="noopener">🔥 [메인] [#2026MAMA] CORTIS - REDRED + TNT | Mnet 261121 방송</a><span class="src-vw">506.5만회</span><div class="src-rng">Mnet K-POP · 2026.11.21</div></div>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=sybGMTcvX7s" target="_blank" rel="noopener">⏳ [교차] [SUB] 말시키면 귀빨개지는 데뷔 5개월차 | EP. 126 코르티스 마틴 건호 | 살롱드립</a><span class="src-vw">322.6만회</span><div class="src-rng">TEO 테오 · 2026.02.10</div></div>
+          </div>
+          <div class="sec-box"><h3>🏷️ 유튜브 업로드 제목 후보 5개 &amp; 해시태그</h3><ol class="ut-list"><li>무대장치·백댄서 0명으로 2026 MAMA 돔 찢은 신인 코르티스, 반전 본캐 보니 소름</li><li>506만 MAMA 돔 모쉬핏 장악하더니 살롱드립에선 귀 빨개지는 데뷔 신인 온도차ㅋㅋ</li><li>&quot;다섯으로 돔을 가득 채우네&quot; 백댄서 없이 순수 체급으로 2026 MAMA 찢은 코르티스</li><li>무대 위에선 팝스타, 무대 내려오면 쭈구리 신인 코르티스의 322만 반전 본캐</li><li>화려한 연출 다 빼고 5명만으로 506만 터뜨린 2026 MAMA 레전드 신인 무대</li></ol><div class="ht-line">#코르티스 #CORTIS #2026MAMA #살롱드립 #마틴 #건호 #돌판집 #shorts</div></div>
+        </div>
+      </div>
+      <div class="memo-row"><input type="text" class="ep-memo" id="memo-BO7" placeholder="[BO7] 대본·제목 수정 메모 (선택)"></div>
+    </article>
+    <article class="ep-card" id="card-BO8" data-code="BO8">
+      <div class="ep-top">
+        <label class="chk-wrap">
+          <input type="checkbox" class="ep-chk" value="BO8" data-person="故 안성기 공로상" data-title="청룡 객석 울린 / 고 안성기 공로상 헌정" onchange="updateBar()">
+          <span class="code-pill">BO8</span>
+        </label>
+        <div class="badges">
+          <span class="badge b-score">🏆 블루오션 89점</span>
+          <span class="badge b-gap">🟢 쇼츠경쟁 0편</span>
+          <span class="badge b-sec">⏱️ 약 33초</span>
+          <span class="badge b-kw">👤 故 안성기 공로상</span>
+        </div>
+        <button class="btn-one" onclick="sendSingle('BO8','故 안성기 공로상','청룡 객석 울린 / 고 안성기 공로상 헌정')">⚡ 이 편만 바로 제작</button>
+      </div>
+      <div class="title-preview">
+        <div class="tp-box"><div class="tp-l1">청룡 객석 울린</div><div class="tp-l2">고 안성기 공로상 헌정</div></div>
+        <div>
+          <div class="tp-cnt">상단 2줄 규격: <strong>8자 + 12자 = 합 20자 (≤22자 ✅ · '찐'/약한끝말/'댓글' 0건)</strong></div>
+          <div class="hook-box">
+            <div class="hook-hd">🎯 3초 훅 역공학 (블루오션 댓글 1위 직결 · 계속시청 74%+ 타겟)</div>
+            <div class="hook-bd"><b>[레퍼런스]</b> KBS 공식 33만 댓글 1위 &#x27;아드님 목소리에서 안성기 배우님이 나오네요 / 데뷔 70주년 국민배우&#x27;<br><b>[0~3초 시각 교차]</b> 0.0~1.5s 청룡 객석 기립 박수와 눈물 훔치는 톱배우들 ➔ 1.5~3.0s 대리 수상 아드님 목소리 &amp; 생전 미소 교차</div>
+          </div>
+        </div>
+      </div>
+      <div class="ep-body">
+        <div class="col-left"><div class="sec-box"><h3>📝 5구획 풀 대본 (N-O-N-O-N · 자막 쪼개기 · 타임코드)</h3>          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N1 내레이션</span><span class="seg-vis">0.0~1.5s 청룡 객석 전원 기립 박수(BO8_main) ➔ 1.5~3.0s 눈시울 붉힌 후배 톱배우들 클로즈업(BO8_main)</span></div>
+            <div class="seg-txt">화기애애하던 제사십칠 회 청룡영화상 객석이, 한순간에 정적이 흐르며 눈물바다가 된 이유 아시나요?</div>
+            <div class="subs-row"><span class="sub-chip">화기애애하던 청룡 객석</span><span class="sub-chip">한순간에 정적이 흐르며</span><span class="sub-chip">눈물바다가 된 이유</span><span class="sub-chip">아시나요?</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O1 원본 음성 (청룡영화상 헌정 영상 &amp; 객석 기립박수)</span><span class="seg-vis">스크린에 생전 영화 명장면이 흐르며 전원 기립하는 톱배우들(BO8_main)</span></div>
+            <div class="seg-txt">"(국민배우 고 안성기 공로상 호명과 끝없이 이어지는 기립 박수)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N2 내레이션</span><span class="seg-vis">영화 라디오스타 생전 따뜻한 미소(BO8_cross) ➔ 무대에 오른 아드님 클로즈업(BO8_main)</span></div>
+            <div class="seg-txt">다섯 살 아역으로 데뷔해 칠십 년 가까이 한국 영화를 지켜온 국민배우 고 안성기의 공로상 헌정 무대였는데요. 특히 아버지를 대신해 무대에 오른 아드님이 입을 열자, 객석과 시청자 모두가 한 번 더 먹먹해졌습니다.</div>
+            <div class="subs-row"><span class="sub-chip">5살 아역으로 데뷔해</span><span class="sub-chip">한국 영화를 지켜온</span><span class="sub-chip">고 안성기 공로상 헌정</span><span class="sub-chip">아버지를 대신해 오른</span><span class="sub-chip">아드님이 입을 열자</span><span class="sub-chip">모두가 먹먹해졌습니다</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O2 원본 음성 (안성기 아드님 대리 수상 소감 · speed 1.05x)</span><span class="seg-vis">차분하게 트로피를 받아 들며 감사 인사를 전하는 아드님과 눈물 닦는 객석(BO8_main)</span></div>
+            <div class="seg-txt">"(아버지를 쏙 빼닮은 차분하고 따뜻한 목소리의 감사 인사)"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N3 내레이션</span><span class="seg-vis">생전 환한 미소 ➔ 객석 기립 박수 엔딩(BO8_main)</span></div>
+            <div class="seg-txt">아드님 목소리에서 안성기 배우님이 그대로 들린다는 반응이 쏟아졌죠. 평생을 스크린에 바친 진짜 국민배우, 영원히 기억되겠네요.</div>
+            <div class="subs-row"><span class="sub-chip">아드님 목소리에서</span><span class="sub-chip">안성기 배우님이 그대로</span><span class="sub-chip">들린다는 반응 쏟아졌죠</span><span class="sub-chip">평생 스크린 바친</span><span class="sub-chip">진짜 국민배우 기억되네요</span></div>
+          </div></div></div>
+        <div class="col-right">
+          <div class="sec-box"><h3>💬 실제 댓글 카드 큐시트 (흰바탕·블러아이디)</h3>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@레아시스</strong> · 👍 2,950 · <span class="cmt-cue">등장 시점: [안성기 배우님이 그대로]</span></div>
+            <div class="cmt-txt">아드님 목소리에서 안성기배우님이 나오네요</div>
+          </div>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@yudyrifu458</strong> · 👍 2,120 · <span class="cmt-cue">등장 시점: [평생 스크린 바친]</span></div>
+            <div class="cmt-txt">와... 5살에 데뷔하시고 내년까지 활동하셨으면 데뷔 70주년이셨구나... 진짜 국민배우시네...</div>
+          </div></div>
+          <div class="sec-box"><h3>🔗 실측 원본 &amp; 교차 증거 클립</h3>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=ZDqWG6JsCrs" target="_blank" rel="noopener">🔥 [메인] 공로상 - 故 안성기 [제47회 청룡영화상 시상식] | KBS 261125 방송</a><span class="src-vw">33.0만회</span><div class="src-rng">KBS Entertain · 2026.11.25</div></div>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=_fZG8MpGrAs" target="_blank" rel="noopener">⏳ [교차] 라디오 진행 잘하는 일일 DJ / 영화 &#x27;라디오스타&#x27;</a><span class="src-vw">1,726회</span><div class="src-rng">쇼츠 메이드카페 · 2023.11.01</div></div>
+          </div>
+          <div class="sec-box"><h3>🏷️ 유튜브 업로드 제목 후보 5개 &amp; 해시태그</h3><ol class="ut-list"><li>&quot;아드님 목소리에서 안성기 배우님이 들려요&quot; 47회 청룡 객석 눈물바다 만든 공로상</li><li>웃음 멎고 톱배우들 전원 기립한 순간, 고 안성기 청룡영화상 공로상 헌정 반응</li><li>5살에 데뷔해 70년을 한국 영화와 함께한 국민배우, 아드님 대리 수상에 먹먹한 청룡</li><li>청룡 객석 정적 흐르게 만든 고 안성기 헌정 무대, 후배 배우들 눈물 리액션</li><li>목소리마저 아버지를 쏙 빼닮은 아드님의 수상소감, 청룡을 울린 마지막 인사</li></ol><div class="ht-line">#안성기 #청룡영화상 #공로상 #국민배우 #추모 #돌판집 #shorts</div></div>
+        </div>
+      </div>
+      <div class="memo-row"><input type="text" class="ep-memo" id="memo-BO8" placeholder="[BO8] 대본·제목 수정 메모 (선택)"></div>
+    </article>
+    <article class="ep-card" id="card-BO3" data-code="BO3">
+      <div class="ep-top">
+        <label class="chk-wrap">
+          <input type="checkbox" class="ep-chk" value="BO3" data-person="이서진·김광규 × 지수" data-title="이서진·김광규가 / 지수 앞에 녹은 이유" onchange="updateBar()">
+          <span class="code-pill">BO3</span>
+        </label>
+        <div class="badges">
+          <span class="badge b-score">🏆 블루오션 85점</span>
+          <span class="badge b-gap">🟢 쇼츠경쟁 0편</span>
+          <span class="badge b-sec">⏱️ 약 30초</span>
+          <span class="badge b-kw">👤 이서진·김광규 × 지수</span>
+        </div>
+        <button class="btn-one" onclick="sendSingle('BO3','이서진·김광규 × 지수','이서진·김광규가 / 지수 앞에 녹은 이유')">⚡ 이 편만 바로 제작</button>
+      </div>
+      <div class="title-preview">
+        <div class="tp-box"><div class="tp-l1">이서진·김광규가</div><div class="tp-l2">지수 앞에 녹은 이유</div></div>
+        <div>
+          <div class="tp-cnt">상단 2줄 규격: <strong>8자 + 11자 = 합 19자 (≤22자 ✅ · '찐'/약한끝말/'댓글' 0건)</strong></div>
+          <div class="hook-box">
+            <div class="hook-hd">🎯 3초 훅 역공학 (블루오션 댓글 1위 직결 · 계속시청 74%+ 타겟)</div>
+            <div class="hook-bd"><b>[레퍼런스]</b> 비서진 자동완성 50개 최다 + SBS 공식 67만 댓글 1위 &#x27;저렇게 외모 극찬하는 거 지수가 유일 / 하루종일 이쁘다&#x27;<br><b>[0~3초 시각 교차]</b> 0.0~1.5s 하루종일 &#x27;이쁘다&#x27; 연발하는 이서진·김광규 ➔ 1.5~3.0s 대선배 수발에 감동해 쿨하게 챙기는 지수 교차</div>
+          </div>
+        </div>
+      </div>
+      <div class="ep-body">
+        <div class="col-left"><div class="sec-box"><h3>📝 5구획 풀 대본 (N-O-N-O-N · 자막 쪼개기 · 타임코드)</h3>          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N1 내레이션</span><span class="seg-vis">0.0~1.5s SBS 《비서진》 지수 보며 감탄하는 이서진·김광규(BO3_main) ➔ 1.5~3.0s 털털하게 웃는 지수(BO3_main)</span></div>
+            <div class="seg-txt">평소 방송에서 맨날 투닥대고 투덜대던 이서진과 김광규가, 하루종일 이쁘다만 연발한 이유 보셨나요?</div>
+            <div class="subs-row"><span class="sub-chip">평소 방송에서 맨날</span><span class="sub-chip">투덜대던 이서진·김광규</span><span class="sub-chip">하루종일 이쁘다만</span><span class="sub-chip">연발한 이유 보셨나요?</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O1 원본 음성 (이서진 &amp; 김광규 (비서진) · speed 1.15x)</span><span class="seg-vis">지수 실물과 털털한 매력에 감탄을 멈추지 못하는 이서진·김광규(BO3_main)</span></div>
+            <div class="seg-txt">"아유 이쁘다... 지수 너무 예뻐! 어떻게 저렇게 예쁘게 태어났으세요?"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N2 내레이션</span><span class="seg-vis">이서진·김광규 챙기며 매장서 선물 고르고 결제하는 지수(BO3_cross)</span></div>
+            <div class="seg-txt">까칠하기로 유명한 이서진이 이렇게 외모 극찬을 쏟아낸 건 지수가 유일하다는 반응까지 나왔는데요. 게다가 지수는 대선배 두 분이 자기 수발을 들어주는 게 고맙다며, 직접 쇼핑 타임을 만들어 이백이십팔만 원어치를 사비로 통 크게 쏴버렸습니다.</div>
+            <div class="subs-row"><span class="sub-chip">이서진이 외모 극찬한 건</span><span class="sub-chip">지수가 유일하다는 반응</span><span class="sub-chip">지수는 대선배 수발이</span><span class="sub-chip">고맙다며 쇼핑 타임 넣고</span><span class="sub-chip">228만 원을 사비로</span><span class="sub-chip">통 크게 쏴버렸습니다</span></div>
+          </div>
+          <div class="seg-item seg-o">
+            <div class="seg-head"><span class="seg-tag">🔊 O2 원본 음성 (지수 (비서진) · speed 1.15x)</span><span class="seg-vis">환하게 웃으며 대선배들과 스태프 선물 결제하는 지수(BO3_cross)</span></div>
+            <div class="seg-txt">"이건 낭비 아니죠! 이런 건 또 막 신나게 사요!"</div>
+          </div>
+          <div class="seg-item">
+            <div class="seg-head"><span class="seg-tag">🎙️ N3 내레이션</span><span class="seg-vis">세 사람이 나란히 웃으며 걸어가는 훈훈한 엔딩(BO3_main)</span></div>
+            <div class="seg-txt">화려한 월클인데도 대선배를 깍듯이 챙기는 털털한 반전 매력, 투덜이 형님 둘이 녹아내릴 수밖에 없었네요.</div>
+            <div class="subs-row"><span class="sub-chip">화려한 월클인데도</span><span class="sub-chip">대선배 깍듯이 챙기는</span><span class="sub-chip">털털한 반전 매력</span><span class="sub-chip">투덜이 형님 둘이</span><span class="sub-chip">녹아내릴 수밖에 없었네요</span></div>
+          </div></div></div>
+        <div class="col-right">
+          <div class="sec-box"><h3>💬 실제 댓글 카드 큐시트 (흰바탕·블러아이디)</h3>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@Plmok-i1p</strong> · 👍 1,920 · <span class="cmt-cue">등장 시점: [지수가 유일하다는 반응]</span></div>
+            <div class="cmt-txt">저렇게 외모 극찬하는거 지수가 유일 ㅋㅋㅋ</div>
+          </div>          <div class="cmt-item">
+            <div class="cmt-meta"><strong>@xchipmunk0715</strong> · 👍 1,480 · <span class="cmt-cue">등장 시점: [녹아내릴 수밖에 없었네요]</span></div>
+            <div class="cmt-txt">이서진님 하루종일 이쁘다 하고 계시는데 ㅋㅋㅋㅋㅋㅋ</div>
+          </div></div>
+          <div class="sec-box"><h3>🔗 실측 원본 &amp; 교차 증거 클립</h3>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=KHzL41mVqRQ" target="_blank" rel="noopener">🔥 [메인] [#습집🗂] 아유 이쁘다.. 이쁘다... 이쁘다.. 진짜 이쁘다..💘 테토녀 지수 매력에 푹 빠져버린 비서진😍 | 무엇이든 해줄지니 - 비서진 | SBS</a><span class="src-vw">67.6만회</span><div class="src-rng">SBS  · 2026.11.28</div></div>
+            <div class="src-item"><a href="https://www.youtube.com/watch?v=4p4BBNqsOEA" target="_blank" rel="noopener">⏳ [교차] 아낌없이 베푸는 월클 CEO 지수♥ 사비로 2백만 원치 선물 쿨 결제해버림😮 | 무엇이든 해줄지니 - 비서진 | SBS</a><span class="src-vw">132.9만회</span><div class="src-rng">SBS  · 2026.11.28</div></div>
+          </div>
+          <div class="sec-box"><h3>🏷️ 유튜브 업로드 제목 후보 5개 &amp; 해시태그</h3><ol class="ut-list"><li>비서진에서 맨날 투닥대던 이서진·김광규, 지수 앞에서 하루종일 &#x27;이쁘다&#x27; 연발한 이유ㅋㅋ</li><li>&quot;저렇게 외모 극찬하는 거 지수가 유일ㅋㅋ&quot; 까칠 이서진·김광규까지 녹인 지수 매력</li><li>하루종일 투덜대던 형님 둘을 단번에 무장해제시킨 테토녀 지수의 반전 스케일</li><li>대선배 수발이 미안해서 쇼핑타임까지 넣은 지수, 이서진·김광규 감동 폭발 순간</li><li>SBS 비서진 67만+132만 폭발! 이서진·김광규가 지수 매력에 푹 빠진 결정적 이유</li></ol><div class="ht-line">#이서진 #김광규 #지수 #비서진 #블랙핑크 #돌판집 #shorts</div></div>
+        </div>
+      </div>
+      <div class="memo-row"><input type="text" class="ep-memo" id="memo-BO3" placeholder="[BO3] 대본·제목 수정 메모 (선택)"></div>
+    </article></div>
+</div>
+
+<div class="send-bar">
+  <button class="qbtn q-all" style="padding:8px 13px;font-size:12.5px" onclick="selAll(true)">☑️ 모두 고르기</button>
+  <button class="qbtn" style="padding:8px 12px;font-size:12.5px" onclick="selAll(false)">☐ 해제</button>
+  <div class="sel-info" id="selInfo">선택됨: 0편</div>
+  <input type="text" id="gMemo" class="g-memo" placeholder="전체 제작 메모 (선택)">
+  <button class="btn-go" id="btnGo" onclick="sendSelected()" disabled>🚀 고른 블루오션 편 제작 시작</button>
+  <span class="st" id="st"></span>
+</div>
+
+<script>
+function selAll(v) {
+  document.querySelectorAll('.ep-chk').forEach(c => { c.checked = v; });
+  updateBar();
+}
+function updateBar() {
+  const picked = [];
+  document.querySelectorAll('.ep-card').forEach(card => {
+    const chk = card.querySelector('.ep-chk');
+    card.classList.toggle('checked', chk.checked);
+    if (chk.checked) picked.push(chk.value);
+  });
+  document.getElementById('selInfo').textContent = picked.length ? `선택됨: ${picked.length}편 (${picked.join(', ')})` : '선택됨: 0편';
+  document.getElementById('btnGo').disabled = (picked.length === 0);
+}
+async function postPick(lines) {
+  const st = document.getElementById('st');
+  st.textContent = '전송 중...';
+  try {
+    const r = await fetch('http://127.0.0.1:8788/send', {
+      method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: lines.join('\n')
+    });
+    st.textContent = r.ok ? '✅ 전송 완료! 바로 블루오션 쇼츠 제작에 들어갑니다.' : '❌ 전송 실패 (' + r.status + ')';
+  } catch(e) { st.textContent = '⚠️ 전송 서버(8788) 연결 실패'; }
+}
+function sendSingle(code, person, title) {
+  const memo = (document.getElementById('memo-' + code).value || '').trim();
+  postPick(['채널: 돌판집', '유형: 블루오션 풀대본 제작 승인 (단건 · 2026-11-29)', `- [${code}] 제작 | ${person} | ${title}` + (memo ? ` | 메모: ${memo}` : '')]);
+}
+function sendSelected() {
+  const items = [];
+  document.querySelectorAll('.ep-card').forEach(card => {
+    const chk = card.querySelector('.ep-chk');
+    if (chk.checked) {
+      const code = chk.value;
+      const memo = (document.getElementById('memo-' + code).value || '').trim();
+      items.push(`- [${code}] 제작 | ${chk.dataset.person} | ${chk.dataset.title}` + (memo ? ` | 메모: ${memo}` : ''));
+    }
+  });
+  if (!items.length) return;
+  const gm = document.getElementById('gMemo').value.trim();
+  const lines = ['채널: 돌판집', `유형: 블루오션 풀대본 제작 승인 (${items.length}편 · 2026-11-29)`, ...items];
+  if (gm) lines.push('전체메모: ' + gm);
+  postPick(lines);
+}
+</script>
+</body>
+</html>
