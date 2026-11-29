@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 클로드 완성본 — 오정세편 스타일 썸네일 3종 고르기</title>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#25334a; --text:#f1f5f9; --muted:#94a3b8; --gold:#facc15; --green:#10b981; --cyan:#38bdf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Malgun Gothic', sans-serif; padding:24px 18px 60px; line-height:1.55; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#1e1b4b,#0f172a); border:1px solid #334155; border-radius:18px; padding:22px 26px; margin-bottom:20px; }
+  h1 { font-size:23px; margin-bottom:6px; }
+  .sub { color:var(--muted); font-size:13.5px; }
+  .ref-bar { display:flex; align-items:center; gap:16px; background:#0f172a; border:1px solid #334155; border-radius:14px; padding:14px 18px; margin-bottom:20px; flex-wrap:wrap; }
+  .ref-bar img { width:260px; border-radius:10px; border:2px solid var(--gold); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { background:var(--card); border:2px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:.15s; }
+  .card.picked { border-color:var(--green); box-shadow:0 0 0 3px rgba(16,185,129,.25); }
+  .card img { width:100%; display:block; }
+  .cbody { padding:16px 18px; flex:1; display:flex; flex-direction:column; gap:8px; }
+  .tag { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(56,189,248,.16); color:#7dd3fc; width:fit-content; }
+  .tag.rec { background:rgba(250,204,21,.2); color:#fde047; }
+  .title { font-size:16px; font-weight:800; }
+  .desc { font-size:13px; color:#cbd5e1; }
+  .btn { margin-top:auto; padding:12px; border:none; border-radius:10px; font-weight:800; font-size:14px; cursor:pointer; background:#1e293b; color:#fff; border:1px solid #334155; }
+  .btn:hover { background:#334155; }
+  .btn.primary { background:linear-gradient(90deg,#10b981,#059669); border:none; color:#fff; }
+  .title-box { margin-top:20px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 22px; }
+  .title-box h3 { font-size:16px; margin-bottom:10px; color:var(--gold); }
+  .t-opt { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; background:#0f172a; margin-bottom:8px; cursor:pointer; border:1px solid #243247; font-size:14px; }
+  .t-opt input { transform:scale(1.2); }
+  .send-bar { margin-top:20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .send-btn { background:linear-gradient(90deg,#2563eb,#0284c7); color:#fff; border:none; padding:14px 26px; border-radius:12px; font-size:16px; font-weight:800; cursor:pointer; }
+  #status { font-size:14px; font-weight:700; color:#6ee7b7; }
+  @media (max-width:980px) { .grid { grid-template-columns:1fr; } }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🎨 클로드 완성본(청룡 객석 10년) — 오정세편(11.5만 뷰) 스타일 썸네일 3종</h1>
+    <p class="sub">대상 영상: <code>제작3\완성.mp4</code> (11분 45초) · 오정세 1탄 썸네일 DNA(부드러운 알파 페더링 · 상단 유튜브 실제 댓글 박스 · 좌하단 형광 라임 배지 · 흰색+시안 초대형 2줄 고딕) 100% 적용</p>
+  </div>
+
+  <div class="ref-bar">
+    <img src="./assets/img_01.jpg" alt="오정세편 원본">
+    <div>
+      <div style="font-weight:800; color:var(--gold); margin-bottom:4px;">📌 기준 레퍼런스 — 오정세 1탄 썸네일 (하루 11.5만 뷰 돌파!)</div>
+      <div class="sub">부드러운 좌우 페더링 + 상단 흰색 댓글 박스 + 좌하단 형광 라임 배지 + 흰/시안 굵은 2줄 고딕 구조를 그대로 복제해 아래 3종 시안을 제작했습니다.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card picked" id="card-A">
+      <img src="./assets/img_02.jpg" alt="시안 A">
+      <div class="cbody">
+        <span class="tag rec">★ 강력 추천 · 오프닝 20초 대비 직결</span>
+        <div class="title">시안 A · 원빈 무표정 × 이병헌·김선영·박보영 폭소</div>
+        <div class="desc">2010 원빈 철벽 무표정과 2023 이병헌·김선영·박보영 표정 붕괴를 부드럽게 대비 — 「무표정에서 표정 붕괴까지 / 배우 리액션 10년 변천사」</div>
+        <button class="btn primary" onclick="pickThumb('A')">✅ 시안 A 선택됨</button>
+      </div>
+    </div>
+
+    <div class="card" id="card-B">
+      <img src="./assets/img_03.jpg" alt="시안 B">
+      <div class="cbody">
+        <span class="tag">시리즈 통일감 · 박정민+구교환</span>
+        <div class="title">시안 B · 박정민 눈빛 × 박지현·구교환 감명 폭소</div>
+        <div class="desc">2025 화사 앞 박정민과 2026 박지현·구교환 조합 — 「상은 기억 안 나도 기억나는 / 역대 배우 표정+댓글 10년」</div>
+        <button class="btn" onclick="pickThumb('B')">시안 B 선택</button>
+      </div>
+    </div>
+
+    <div class="card" id="card-C">
+      <img src="./assets/img_04.jpg" alt="시안 C">
+      <div class="cbody">
+        <span class="tag">오프닝 0초 직결 · 최성곤+표정붕괴</span>
+        <div class="title">시안 C · 최성곤(오정세) × 이병헌·김선영·박보영</div>
+        <div class="desc">영상 0초 최성곤 등장과 바로 매칭 — 「표정 관리 끝난 청룡 객석 / 역대 배우 표정 연대기」</div>
+        <button class="btn" onclick="pickThumb('C')">시안 C 선택</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="title-box">
+    <h3>📝 업로드 제목 선택 (고른 썸네일 + 클로드 완성.mp4 동일 파일명으로 돌판집 대기폴더 배포용)</h3>
+    <label class="t-opt"><input type="radio" name="utitle" value="최성곤 나오자 객석 무너졌다! 역대 청룡 축하무대 배우 반응 10년" checked> <b>1안 (추천):</b> 최성곤 나오자 객석 무너졌다! 역대 청룡 축하무대 배우 반응 10년</label>
+    <label class="t-opt"><input type="radio" name="utitle" value="무표정에서 기립박수까지, 청룡 객석의 10년 | 청룡영화상 축하공연 배우 반응"> <b>2안 (연대기):</b> 무표정에서 기립박수까지, 청룡 객석의 10년 | 청룡영화상 축하공연 배우 반응</label>
+    <label class="t-opt"><input type="radio" name="utitle" value="상은 기억 안 나도 배우 표정은 기억난다! 역대 청룡 축하무대 리액션 10년"> <b>3안 (감성/공감):</b> 상은 기억 안 나도 배우 표정은 기억난다! 역대 청룡 축하무대 리액션 10년</label>
+  </div>
+
+  <div class="send-bar">
+    <button class="send-btn" onclick="sendPick()">🚀 고른 썸네일·제목으로 결정 보내기 (대기폴더 배포 요청)</button>
+    <span id="status"></span>
+  </div>
+</div>
+
+<script>
+let selectedThumb = 'A';
+function pickThumb(t) {
+  selectedThumb = t;
+  ['A','B','C'].forEach(k => {
+    const c = document.getElementById('card-' + k);
+    const b = c.querySelector('button');
+    if (k === t) {
+      c.classList.add('picked');
+      b.className = 'btn primary';
+      b.textContent = '✅ 시안 ' + k + ' 선택됨';
+    } else {
+      c.classList.remove('picked');
+      b.className = 'btn';
+      b.textContent = '시안 ' + k + ' 선택';
+    }
+  });
+}
+async function sendPick() {
+  const ut = document.querySelector('input[name="utitle"]:checked').value;
+  const thumbPath = `C:\\Users\\pcom\\Desktop\\볼케이노작업\\돌판집롱폼\\1126_청룡축하무대\\제작3\\_thumb_work\\thumb_ojs_style_${selectedThumb}.jpg`;
+  const msg = `채널: 돌판집\n[클로드완성본_썸네일선택] 시안 ${selectedThumb} 선택\n제목: ${ut}\n썸네일: ${thumbPath}\n영상: C:\\Users\\pcom\\Desktop\\볼케이노작업\\돌판집롱폼\\1126_청룡축하무대\\제작3\\완성.mp4\n→ 이 썸네일과 제목으로 돌판집 대기폴더로 보내 주세요!`;
+  const st = document.getElementById('status');
+  st.textContent = '전송 중...';
+  try {
+    const r = await fetch('http://127.0.0.1:8788/pick', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ text: msg })
+    });
+    if (r.ok) st.textContent = '✅ agy로 전송 완료! 곧 대기폴더로 배포합니다.';
+    else st.textContent = '❌ 전송 실패 (' + r.status + ')';
+  } catch (e) {
+    st.textContent = '❌ 전송 오류: ' + e;
+  }
+}
+</script>
+</body>
+</html>
