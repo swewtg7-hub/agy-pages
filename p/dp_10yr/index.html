@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[돌판집] 청룡 객석 표정 연대기 10년 (저작권 0건 수익화 본진) 완성 확인</title>
+<style>
+  body { margin:0; background:#0b0f19; color:#f1f5f9; font-family:'Malgun Gothic',sans-serif; line-height:1.55; padding:16px; max-width:960px; margin:0 auto; }
+  .hero-banner { background:linear-gradient(135deg,#064e3b,#065f46); border:2px solid #34d399; border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+  .hero-banner h2 { margin:0 0 8px; font-size:17px; color:#6ee7b7; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }
+  @media (max-width:640px) { .kpi-grid { grid-template-columns:repeat(2,1fr); } }
+  .kpi { background:rgba(15,23,42,.78); border:1px solid #10b981; border-radius:10px; padding:10px 12px; text-align:center; }
+  .kpi .val { font-size:20px; font-weight:800; color:#facc15; }
+  .kpi .lbl { font-size:12px; color:#cbd5e1; margin-top:2px; }
+  .badge { display:inline-block; background:#10b981; color:#052e16; padding:4px 12px; border-radius:999px; font-weight:800; font-size:13px; margin-right:6px; }
+  .badge-sub { display:inline-block; background:#1d4ed8; color:#fff; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; margin-right:6px; }
+  h1 { font-size:20px; margin:10px 0 6px; color:#facc15; }
+  .meta { font-size:14px; color:#94a3b8; margin-bottom:14px; }
+  video { width:100%; border-radius:12px; background:#000; border:1px solid #1e293b; }
+  .btn-ok { display:block; width:100%; padding:18px; margin:16px 0; border:none; border-radius:14px; background:linear-gradient(135deg,#16a34a,#22c55e); color:#fff; font-size:20px; font-weight:800; cursor:pointer; box-shadow:0 8px 24px rgba(34,197,94,.3); }
+  .btn-ok:active { transform:scale(.98); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:14px; margin-top:14px; }
+  .card img { width:100%; border-radius:8px; }
+  ul { list-style:none; padding:0; margin:8px 0 0; }
+  li { padding:6px 0; border-bottom:1px solid #1e293b; font-size:14px; }
+  .ts { color:#facc15; font-weight:700; margin-right:8px; }
+  pre { white-space:pre-wrap; background:#0f172a; padding:12px; border-radius:10px; font-size:13px; color:#cbd5e1; }
+  .toast { display:none; padding:12px; background:#14532d; color:#bbf7d0; border-radius:10px; font-weight:700; text-align:center; margin-top:8px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+  <div class="hero-banner">
+    <h2>🛡️ 저작권(Content ID) 0건 방어 설계 · 하드 검증 100% 통과 [47ZC1]</h2>
+    <div style="font-size:13.5px;color:#ecfdf5;">나레이션 구간 방송 원음 완전 음소거(0.0) + 100% 자체 파이썬 합성 저작권 프리 Lo-Fi 피아노/패드 BGM(-24dB) · 인포그래픽 카드 11종 교차 편집</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="val">5.20초</div><div class="lbl">최대 원음 길이 (한도 ≤5.5초)</div></div>
+      <div class="kpi"><div class="val">4.50초</div><div class="lbl">최대 단일 클립 (한도 ≤4.5초)</div></div>
+      <div class="kpi"><div class="val">85.5%</div><div class="lbl">혜리 나레이션 비중 (기준 ≥70%)</div></div>
+      <div class="kpi"><div class="val">100% 자체</div><div class="lbl">저작권 프리 Lo-Fi BGM</div></div>
+    </div>
+  </div>
+
+  <div>
+    <span class="badge">수익화 본진 · 저작권 0건 목표 [47ZC1]</span>
+    <span class="badge-sub">Typecast 혜리 90문장 · 195컷 · 8분 미드롤 통과</span>
+    <h1>[돌판집] 최성곤 나오자 객석 무너졌다! 역대 청룡 축하무대 배우 표정 연대기 10년</h1>
+    <div class="meta">러닝타임 8분 30초 (영상 509.71s / 오디오 509.71s · 싱크차 0.0015s) · 용량 336.7 MB · 1920x1080 29.97fps</div>
+
+    <video controls playsinline preload="metadata" poster="./assets/img_01.jpg">
+      <source src="/fs/C/Users/pcom/agy-work/%EA%B8%B0%ED%9A%8D/%EB%8F%8C%ED%8C%90%EC%A7%91_%EC%B2%AD%EB%A3%A1%EA%B0%9D%EC%84%9D10%EB%85%84_%EC%A0%80%EC%9E%91%EA%B6%8C0%EA%B1%B4/output/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%B5%9C%EC%84%B1%EA%B3%A4%20%EB%82%98%EC%98%A4%EC%9E%90%20%EA%B0%9D%EC%84%9D%20%EB%AC%B4%EB%84%88%EC%A1%8C%EB%8B%A4%21%20%EC%97%AD%EB%8C%80%20%EC%B2%AD%EB%A3%A1%20%EC%B6%95%ED%95%98%EB%AC%B4%EB%8C%80%20%EB%B0%B0%EC%9A%B0%20%ED%91%9C%EC%A0%95%20%EC%97%B0%EB%8C%80%EA%B8%B0%2010%EB%85%84.mp4?v=1795885332" type="video/mp4">
+    </video>
+
+    <button class="btn-ok" onclick="sendApprove()">👍 좋아 — 즉시 Google 드라이브 대기 폴더로 전송 [47ZC1]</button>
+    <div id="toast" class="toast">전송 완료! [47ZC1] Google 드라이브 대기로 이동 지시가 접수되었습니다.</div>
+
+    <div class="card">
+      <strong>📌 챕터 타임스탬프 (총 8분 30초 · 6블록 · 195컷 · 원음 16구간)</strong>
+      <ul><li><span class="ts">00:00</span> 오프닝 · 2026 최성곤에서 시작된 청룡 객석 10년의 반전</li>
+<li><span class="ts">00:31</span> 1장 · 표정 관리의 시대 (2016 마마무 개사 ~ 2018 트와이스 철벽 객석)</li>
+<li><span class="ts">02:02</span> 2장 · 표정 연기가 무너진 해 (2023 뉴진스 1,252만 뷰 · 박진영 × 김혜수 · 이성민·이병헌 폭로)</li>
+<li><span class="ts">04:36</span> 3장 · 무대가 작품이 된 해 (2024~2025 이찬혁 장례희망·멸종위기사랑 · 화사 × 박정민)</li>
+<li><span class="ts">06:51</span> 4장 · 배우가 아예 무대에 오른 밤 (2026 김원준 기립 환호 · 최성곤 40주 만의 1위 &amp; 전력질주)</li>
+<li><span class="ts">08:02</span> 마무리 · 9편 누적 8,382만 뷰, 상은 기억 안 나도 이 표정은 기억난다</li></ul>
+    </div>
+
+    <div class="grid">
+      <div class="card"><strong>대표 썸네일 A안 (기본 적용 · 2018 철벽 vs 2026 표정 붕괴)</strong><br><br><img src="./assets/img_01.jpg" alt="Thumb A"></div>
+      <div class="card"><strong>대체 썸네일 B안 (2025 화사×박정민 vs 2026 최성곤 1위)</strong><br><br><img src="./assets/img_02.jpg" alt="Thumb B"></div>
+    </div>
+
+    <div class="card">
+      <strong>📝 업로드 설명글 (.txt 동일 파일명)</strong>
+      <pre>[제목]
+최성곤 나오자 객석 무너졌다! 역대 청룡 축하무대 배우 표정 연대기 10년
+
+[제목 후보 3개]
+1. 최성곤 나오자 객석 무너졌다! 역대 청룡 축하무대 배우 표정 연대기 10년
+2. 2018 철벽 객석에서 2026 최성곤 폭소까지! 상은 기억 안 나도 표정은 기억나는 청룡 축하무대 10년
+3. 상은 0개인데 주인공은 박정민? 마마무·뉴진스·박진영·이찬혁·화사·오정세까지 청룡 객석 표정 연대기
+
+[설명]
+올해 청룡영화상에서 배우들을 가장 크게 웃긴 사람은 수상자가 아닌 39주 연속 2위 발라드 가수 최성곤(오정세)이었습니다.
+불과 몇 년 전까지만 해도 아이돌이 앞에서 춤을 춰도 미동 않던 엄숙한 청룡 객석이, 어떻게 따라 부르고 일어서고 아예 무대 위로 올라가는 축제가 되었을까요?
+2016년 마마무의 첫 개사 호응부터 2018년 트와이스 앞 표정 관리 시절, 2023년 뉴진스 1,252만 뷰 리액션과 박진영 파격 오프닝, 2024~2025년 이찬혁의 독백극과 화사×박정민 로맨스, 그리고 2026년 김원준·최성곤까지 — 무대보다 객석 표정이 더 화제가 된 청룡 축하무대 10년 연대기를 시청자 반응과 함께 한눈에 정리했습니다.
+
+📌 타임라인 챕터
+00:00 오프닝 · 2026 최성곤에서 시작된 청룡 객석 10년의 반전
+00:31 1장 · 표정 관리의 시대 (2016 마마무 개사 ~ 2018 트와이스 철벽 객석)
+02:02 2장 · 표정 연기가 무너진 해 (2023 뉴진스 1,252만 뷰 · 박진영 × 김혜수 · 이성민·이병헌 폭로)
+04:36 3장 · 무대가 작품이 된 해 (2024~2025 이찬혁 장례희망·멸종위기사랑 · 화사 × 박정민)
+06:51 4장 · 배우가 아예 무대에 오른 밤 (2026 김원준 기립 환호 · 최성곤 40주 만의 1위 &amp; 전력질주)
+08:02 마무리 · 9편 누적 8,382만 뷰, 상은 기억 안 나도 이 표정은 기억난다
+
+💬 여러분의 기억 속에 가장 강렬하게 남은 청룡 객석 명장면은 어느 해였나요? 의견을 남겨주세요!
+
+[해시태그]
+#청룡영화상 #청룡축하무대 #돌판집 #오정세 #최성곤 #니가좋아 #김원준 #화사 #박정민 #GoodGoodbye #이찬혁 #장례희망 #멸종위기사랑 #노윤서 #조정석 #박진영 #김혜수 #김서형 #이성민 #이병헌 #뉴진스 #비비 #고민시 #마마무 #데칼코마니 #트와이스 #배우표정연대기</pre>
+    </div>
+  </div>
+
+<script>
+function sendApprove() {
+  var payload = "채널: 돌판집\n- [47ZC1] 좋아 | [돌판집] 최성곤 나오자 객석 무너졌다! 역대 청룡 축하무대 배우 표정 연대기 10년 | C:\\Users\\pcom\\agy-work\\기획\\돌판집_청룡객석10년_저작권0건\\output\\[돌판집] 최성곤 나오자 객석 무너졌다! 역대 청룡 축하무대 배우 표정 연대기 10년.mp4 | C:\\Users\\pcom\\agy-work\\기획\\돌판집_청룡객석10년_저작권0건\\output\\[돌판집] 최성곤 나오자 객석 무너졌다! 역대 청룡 축하무대 배우 표정 연대기 10년.txt";
+  if (window.__agySendText) {
+    window.__agySendText(payload);
+  } else {
+    fetch('http://127.0.0.1:8788/send', {method:'POST', headers:{'Content-Type':'text/plain; charset=utf-8'}, body:payload})
+      .catch(function() { fetch('/send', {method:'POST', headers:{'Content-Type':'text/plain; charset=utf-8'}, body:payload}); });
+  }
+  document.getElementById('toast').style.display = 'block';
+}
+</script>
+</body>
+</html>
