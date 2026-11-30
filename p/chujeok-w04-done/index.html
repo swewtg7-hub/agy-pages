@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[완성 확인] 추적5000년 W04 — 궁궐 마당에서 밤새 떨던 사람들 (20분 본편)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#0b0f17; --panel:#131a26; --panel2:#192233; --border:#27344a; --text:#eef3fa; --muted:#94a3b8; --gold:#ffe600; --green:#10b981; --red:#ef4444; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Pretendard','Malgun Gothic',sans-serif; padding-bottom:140px; }
+  .wrap { max-width:980px; margin:0 auto; padding:20px 16px; }
+  .hero { background:var(--panel); border:1px solid var(--border); border-left:5px solid var(--red); border-radius:14px; padding:18px; margin-bottom:14px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(16,185,129,.16); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); }
+  h1 { font-size:20px; margin:10px 0 6px; line-height:1.4; }
+  .bulk-row { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+  .kpi .l { font-size:12px; color:var(--muted); }
+  .kpi .v { font-size:16.5px; font-weight:800; margin-top:3px; color:#fff; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 10px; font-size:16px; color:var(--gold); }
+  video, img { width:100%; border-radius:10px; display:block; background:#000; }
+  pre { white-space:pre-wrap; word-break:break-word; background:#0c121d; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:13px; color:#cbd5e1; max-height:360px; overflow:auto; font-family:inherit; line-height:1.6; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:rgba(11,15,23,.97); border-top:1px solid var(--border); padding:12px 14px; z-index:99; }
+  .bar-in { max-width:980px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .btn { border:1px solid var(--border); background:var(--panel2); color:#fff; padding:9px 14px; border-radius:10px; font-size:13.5px; font-weight:800; cursor:pointer; }
+  .btn.good { border-color:rgba(16,185,129,.55); background:rgba(16,185,129,.18); color:#a7f3d0; }
+  .btn.good.active { background:#10b981; color:#052e16; }
+  .btn.fix { border-color:rgba(239,68,68,.55); background:rgba(239,68,68,.15); color:#fecaca; }
+  .btn.fix.active { background:#ef4444; color:#fff; }
+  .btn.send { background:var(--gold); color:#000; border-color:var(--gold); margin-left:auto; }
+  input.memo { flex:1; min-width:180px; background:#0a0f18; border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:10px; font-size:13px; font-family:inherit; }
+  #st { font-size:12.5px; color:#6ee7b7; font-weight:700; width:100%; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">✅ 『추적5000년』 W04 · 궁궐 마당에서 밤새 떨던 사람들 (생활밀착 블루오션 4호 · Hyperframes 3컷 + 전 구간 청취 검수 완료)</span>
+    <h1>왕은 이불 속, 문밖엔 얼어 죽은 군사들? 한겨울 밤새 궁궐 밖을 지키던 궁녀와 내시의 지옥</h1>
+    <div style="font-size:12.5px;color:var(--muted);">※ 아직 <code>대기</code> 폴더에는 넣지 않았습니다. <b>👍 좋아</b> 전송 시 <code>G:\내 드라이브\영상작업\추적5000년\대기</code>로 자동 전송됩니다.</div>
+  </div>
+  <div class="bulk-row">
+    <button class="btn good" onclick="pick('좋아')">☑️ 한꺼번에 모두 고르기</button>
+    <button class="btn" onclick="pick('')">☐ 전체 해제</button>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">최종 러닝타임</div><div class="v">20분 38초 (80컷)</div></div>
+    <div class="kpi"><div class="l">파일 크기 / 화질</div><div class="v">852.7 MB · 1080p</div></div>
+    <div class="kpi"><div class="l">앞단 검수 · 그래픽</div><div class="v">6막 전 청취 + Hyperframes 3컷</div></div>
+  </div>
+  <div class="card"><h2>🎬 완성 본편 재생</h2><video controls playsinline preload="metadata" poster="./assets/img_01.jpg" src="../%EC%B6%9C%EB%A0%A5/%EC%B6%94%EC%A0%815000%EB%85%84/%5B%EC%B6%94%EC%A0%815000%EB%85%84%5D%20%EC%99%95%EC%9D%80%20%EC%9D%B4%EB%B6%88%20%EC%86%8D%20%EB%AC%B8%EB%B0%96%EC%97%94%20%EC%96%BC%EC%96%B4%20%EC%A3%BD%EC%9D%80%20%EA%B5%B0%EC%82%AC%EB%93%A4%20%ED%95%9C%EA%B2%A8%EC%9A%B8%20%EB%B0%A4%EC%83%88%20%EA%B6%81%EA%B6%90%20%EB%B0%96%EC%9D%84%20%EC%A7%80%ED%82%A4%EB%8D%98%20%EA%B6%81%EB%85%80%EC%99%80%20%EB%82%B4%EC%8B%9C%EC%9D%98%20%EC%A7%80%EC%98%A5.mp4"></video></div>
+  <div class="card"><h2>🖼️ 확정 실물 썸네일</h2><img src="./assets/img_01.jpg" alt="썸네일"></div>
+  <div class="card"><h2>📝 유튜브 메타데이터 (.txt)</h2><pre>[제목]
+왕은 이불 속, 문밖엔 얼어 죽은 군사들? 한겨울 밤새 궁궐 밖을 지키던 궁녀와 내시의 지옥
+
+[설명]
+아무리 추운 조선 시대라도 나라 최고 권력의 심장인 궁궐에서 일하던 궁녀, 내시, 호위군사는 초가집 백성보다 따뜻했을까요?
+실상은 정반대였습니다. 궁궐에서 온돌이 깔린 방은 왕과 왕비 등 극소수 침전뿐이었고, 수백 명의 궁녀와 내시가 밤새 무릎 꿇고 교대 대기하던 툇마루와 긴 회랑은 바닥 아래로 영하 20도 칼바람이 치고 올라오는 거대한 냉동고였습니다.
+
+『조선왕조실록』과 『화성성역의궤』에 남은 한겨울 궁궐 야간 근무자들의 실상부터, 눈보라 속 보초를 서기 위해 기름 먹인 우비 '유삼'까지 덧입었던 호위군사들의 혹한기, 정3품 이상 당상관 전용 털모자 '이엄'을 신분의 벽을 넘어 군사와 백성에게 파격 하사한 정조의 애민, 그리고 1553년(명종 8년) 화로·온돌 부주의로 경복궁 강녕전·사정전·흠경각이 전소된 대화재 이후 '불 피우면 엄벌, 안 피우면 동상'이라는 진퇴양난의 지옥까지 1차 사료로 낱낱이 파헤칩니다.
+
+[타임라인]
+00:00 영하 20도의 궁궐 새벽 — 왕의 침전 문밖에서 밤새 떨던 사람들
+03:19 1차 반전: 궁녀와 내시의 지옥, 바람 통하는 대청마루 밤샘 대기
+06:49 매일 밤이 혹한기 훈련 — 호위군사의 동상과 기름 우비 '유삼'
+10:38 신분법까지 깬 정조의 '금단의 털모자(이엄)' 파격 하사 실화
+14:24 2차 반전: 1553년 경복궁 화로 대화재 — 불 피우면 엄벌, 안 피우면 동상
+18:03 화려한 단청 뒤에 가려진 이름 없는 궁궐 야간 근무자들
+
+[주요 사료]
+- 『명종실록』 명종 8년(1553년 9월): 온돌·화로 부주의로 경복궁 강녕전·사정전·흠경각 전소 대화재 및 궁녀·내시 경회루 대피·의금부 국문 기록
+- 『화성성역의궤』 · 『정조실록』(1794~1796년): 정3품 이상 당상관 전용 털모자 이엄(耳掩)을 혹한기 수원 화성 축성 인부와 숙직 군사에게 파격 하사
+- 『조선왕조실록』: 한파 속 궁궐 숙직 군사(위사)의 기름 우비 유삼(油衫) 방풍·어주 하사 및 금화군(멸화군) 화기 단속 기록
+
+[해시태그]
+#조선시대 #조선궁궐 #경복궁 #궁녀 #내시 #수문장 #호위군사 #조선겨울 #조선생활사 #조선왕조실록 #명종실록 #정조실록 #화성성역의궤 #이엄 #유삼 #강녕전 #금화군 #역사다큐 #한국사
+</pre></div>
+  <div class="card"><h2>🏛️ 실제 궁궐 유적·사료 9컷 + Hyperframes 모션그래픽 3컷</h2><img src="./assets/img_02.jpg" alt="실물+모션 12컷"></div>
+</div>
+<div class="bar"><div class="bar-in">
+  <button class="btn" onclick="pick('좋아')">☑️ 모두 고르기</button>
+  <button class="btn" onclick="pick('')">☐ 해제</button>
+  <button id="bG" class="btn good active" onclick="pick('좋아')">👍 좋아 (대기 자동전송)</button>
+  <button id="bF" class="btn fix" onclick="pick('수정')">🛠️ 수정 요청</button>
+  <input id="memo" class="memo" placeholder="메모 (수정 요청 시 시간·내용 입력)">
+  <button class="btn send" onclick="go()">🚀 전송</button>
+  <div id="st"></div>
+</div></div>
+<script>
+const MP4_PATH = "C:\\Users\\pcom\\agy-work\\출력\\추적5000년\\[추적5000년] 왕은 이불 속 문밖엔 얼어 죽은 군사들 한겨울 밤새 궁궐 밖을 지키던 궁녀와 내시의 지옥.mp4";
+const TXT_PATH = "C:\\Users\\pcom\\agy-work\\출력\\추적5000년\\[추적5000년] 왕은 이불 속 문밖엔 얼어 죽은 군사들 한겨울 밤새 궁궐 밖을 지키던 궁녀와 내시의 지옥.txt";
+const TITLE_TXT = "왕은 이불 속, 문밖엔 얼어 죽은 군사들? 한겨울 밤새 궁궐 밖을 지키던 궁녀와 내시의 지옥";
+let choice = "좋아";
+function pick(v) {
+  choice = v;
+  document.getElementById("bG").classList.toggle("active", v === "좋아");
+  document.getElementById("bF").classList.toggle("active", v === "수정");
+}
+async function go() {
+  const st = document.getElementById("st");
+  if (!choice) {
+    st.textContent = "⚠️ 좋아 또는 수정 요청을 먼저 선택해 주세요.";
+    return;
+  }
+  const memo = document.getElementById("memo").value.trim();
+  const lines = ["채널: 추적5000년", `- [W04] ${choice} | ${TITLE_TXT} | ${MP4_PATH} | ${TXT_PATH}`];
+  if (memo) lines.push("메모: " + memo);
+  const text = lines.join("\n");
+  st.textContent = "전송 중...";
+  const eps = location.protocol === "file:" ? ["http://127.0.0.1:8788/send"] : ["/send", "http://127.0.0.1:8788/send"];
+  for (const ep of eps) {
+    try {
+      const r = await fetch(ep, { method:"POST", headers:{"Content-Type":"text/plain; charset=utf-8"}, body:text });
+      if (r.ok) {
+        st.textContent = choice === "좋아" ? "✅ 전송 완료! (대기폴더 자동 복사)" : "✅ 수정 요청 전송 완료!";
+        return;
+      }
+    } catch (e) {}
+  }
+  st.textContent = "⚠️ 전송 실패 — 서버 상태를 확인해 주세요";
+}
+</script>
+</body>
+</html>
