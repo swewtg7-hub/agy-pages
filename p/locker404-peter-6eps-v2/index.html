@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ 수정 완료 · soft dial. (locker404) Peter's Oldies Room 6편 최종 확인</title>
+<style>
+  :root {
+    --bg:#0d1016; --card:#161b25; --border:#2a3346; --accent:#f4b860; --green:#4ade80; --red:#fb7185; --blue:#6ec6ff; --purple:#c084fc; --text:#eef2f7; --muted:#97a5bc;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Pretendard','Malgun Gothic',sans-serif; background:radial-gradient(circle at top right,#1b2234,var(--bg) 55%); color:var(--text); padding-bottom:115px; line-height:1.5; }
+  .wrap { max-width:1360px; margin:0 auto; padding:24px 20px; }
+  .rev-banner {
+    background: linear-gradient(135deg, rgba(192,132,252,0.18), rgba(244,184,96,0.16));
+    border: 2px solid #c084fc;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 28px rgba(192,132,252,0.18);
+  }
+  .rev-banner h2 { font-size: 16.5px; color: #f3e8ff; margin-bottom: 8px; }
+  .jump-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump-chip {
+    display: inline-block; text-decoration: none; font-size: 12.5px; color: #fef3c7;
+    background: rgba(15,18,26,0.75); border: 1px solid rgba(244,184,96,0.5);
+    padding: 6px 11px; border-radius: 999px; transition: all 0.14s;
+  }
+  .jump-chip:hover { background: #f4b860; color: #161107; transform: translateY(-1px); }
+  .hero { background:linear-gradient(135deg,#1b2233,#281e16); border:1px solid #3f3429; border-radius:16px; padding:20px 24px; margin-bottom:16px; }
+  .hero h1 { font-size:24px; margin:6px 0; }
+  .hero p { color:var(--muted); font-size:13.5px; }
+  .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(244,184,96,0.16); color:var(--accent); border:1px solid rgba(244,184,96,0.4); }
+  .toolbar { position:sticky; top:8px; z-index:40; background:rgba(19,24,34,0.95); backdrop-filter:blur(10px); border:1px solid #384661; border-radius:14px; padding:11px 16px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .btn-group { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button { cursor:pointer; border:none; border-radius:10px; font-family:inherit; font-weight:800; transition:all 0.14s; }
+  .btn-all { background:var(--green); color:#072212; padding:9px 14px; font-size:13px; }
+  .btn-clear { background:#263044; color:#e2e8f0; padding:9px 14px; font-size:13px; border:1px solid #3d4b66; }
+  .cnt { font-size:13.5px; font-weight:800; color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .card { background:var(--card); border:2px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px; transition:all 0.16s; scroll-margin-top: 78px; }
+  .card.revised { border-color: rgba(192,132,252,0.55); }
+  .card.is-ok { border-color:var(--green); box-shadow:0 0 0 3px rgba(74,222,128,0.2); background:linear-gradient(180deg,#162620,#151b24); }
+  .card.is-fix { border-color:var(--red); box-shadow:0 0 0 3px rgba(251,113,133,0.2); }
+  .card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .head-left { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .code { background:#27344d; color:var(--blue); font-size:12px; font-weight:900; padding:3px 8px; border-radius:6px; }
+  .rev-badge { background:linear-gradient(135deg,#c084fc,#a855f7); color:#fff; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; }
+  .badge { background:rgba(244,184,96,0.16); color:#ffd080; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid rgba(244,184,96,0.35); }
+  .amb { background:#20293b; color:#cbd5e1; font-size:11.5px; padding:3px 9px; border-radius:999px; }
+  .stat { font-size:12px; color:var(--muted); }
+  .stat b { color:var(--accent); }
+  .ko-title { font-size:17px; font-weight:800; color:#fff; }
+  .en-title { font-size:12.5px; color:var(--accent); font-family:'Segoe UI',sans-serif; }
+  .rev-box {
+    background: rgba(192,132,252,0.14);
+    border: 1px solid rgba(192,132,252,0.5);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.8px;
+    color: #f5e9ff;
+  }
+  .rev-box b { color: #ffd080; }
+  .video-wrap video { width:100%; aspect-ratio:16/9; border-radius:10px; background:#000; display:block; border:1px solid #2b364a; }
+  .vcap { font-size:11.5px; color:var(--muted); margin-top:4px; }
+  .acc { background:#10141d; border:1px solid #252e40; border-radius:10px; padding:8px 12px; font-size:12.5px; }
+  .acc summary { cursor:pointer; font-weight:700; color:#dbe5f5; }
+  .tlist { padding-left:20px; margin-top:7px; color:#cbd5e1; }
+  .tlist li { margin-bottom:2px; }
+  .tlist code { color:var(--accent); margin-right:6px; }
+  .muted { color:var(--muted); font-size:11.5px; }
+  .actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
+  .btn-ok { background:#1d3326; color:#86efac; border:1px solid #2f5e41; padding:10px; font-size:13.5px; }
+  .card.is-ok .btn-ok { background:var(--green); color:#072212; }
+  .btn-fix { background:#2f1d25; color:#fda4af; border:1px solid #5e2f40; padding:10px; font-size:13.5px; }
+  .card.is-fix .btn-fix { background:var(--red); color:#24060d; }
+  .memo { width:100%; background:#0e1219; border:1px solid #303c52; color:var(--text); border-radius:8px; padding:8px 10px; font-size:12.5px; font-family:inherit; }
+  .bottom-bar { position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(13,17,24,0.96); backdrop-filter:blur(12px); border-top:1px solid #394661; padding:12px 20px; }
+  .bottom-inner { max-width:1360px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .btn-send { background:linear-gradient(135deg,#4ade80,#22c55e); color:#062110; padding:11px 22px; font-size:14.5px; font-weight:900; border-radius:12px; box-shadow:0 4px 16px rgba(74,222,128,0.3); }
+  .toast { position:fixed; top:18px; right:18px; z-index:999; background:#15241c; border:1px solid var(--green); color:#fff; padding:12px 18px; border-radius:12px; font-size:13.5px; font-weight:700; display:none; }
+  @media (max-width:960px) { .grid { grid-template-columns:1fr; } }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <div class="rev-banner">
+    <h2>✨ 방금 수정된 편 (6편 전체 반영 완료 · 코드 클릭 시 해당 카드로 바로 점프)</h2>
+    <div class="jump-list">
+      <a class="jump-chip" href="#card-P01">✨ <b>P01</b> · ☕ 코코아 커피잔 위 그려진 정적 김 워핑 + 선명한 S자 모…</a><a class="jump-chip" href="#card-P02">✨ <b>P02</b> · ☕ 스툴 찻잔 위 정적 김 워핑 + 선명한 S자 모락모락 연기…</a><a class="jump-chip" href="#card-P03">✨ <b>P03</b> · ☕ 열차 테이블 찻잔 위 정적 김 워핑 + 선명한 S자 모락모…</a><a class="jump-chip" href="#card-P04">✨ <b>P04</b> · ☕ 사이드테이블 얼그레이 찻잔 위 정적 김 워핑 + 선명한 S…</a><a class="jump-chip" href="#card-P05">✨ <b>P05</b> · ☕ 식탁 커피잔 연기 + 🫖 난로 위 구리 주전자 주둥이 풍성…</a><a class="jump-chip" href="#card-P06">✨ <b>P06</b> · 🎵 왼쪽 축음기 나팔에서 피어오르는 동화풍 황금 음표(♪♫) …</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="pill">📻 soft dial. (locker404) · Peter's Oldies Room 차기작 6편 수정 재확인</span>
+    <h1>P01 ~ P06 최종 완성 확인 (6편 · 총 10.14 GB)</h1>
+    <p>요청하신 <b>커피잔 연기 움직임(전편) · 주전자 연기(P05) · 축음기 음표(P06)</b>를 반영해 6편 모두 재렌더링했습니다. <b>👍 좋아</b>를 선택해 전송하시면 <b>G:\내 드라이브\영상작업\locker404\대기</b> 폴더로 자동 배치됩니다!</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button class="btn-all" onclick="setAll('좋아')">☑️ 한꺼번에 모두 고르기 (6편 👍 좋아)</button>
+      <button class="btn-clear" onclick="setAll('')">☐ 전체 해제</button>
+    </div>
+    <div class="cnt" id="topCnt">👍 좋아: 0편 · ✏️ 수정: 0편</div>
+  </div>
+
+  <div class="grid">
+    
+        <div class="card revised" id="card-P01" data-code="P01" data-title="a snowy 1950s Christmas night in England (No Mid-Roll Ads) | oldies playing in another room &amp; blizzard"
+             data-mp4="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P01\완성본\[플리] Peter&#x27;s Oldies Room - 1950s England Christmas Snowstorm in the Attic (Oldies Playing in Another Room).mp4" data-txt="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P01\완성본\[플리] Peter&#x27;s Oldies Room - 1950s England Christmas Snowstorm in the Attic (Oldies Playing in Another Room).txt">
+          <div class="card-head">
+            <div class="head-left">
+              <span class="code">P01</span>
+              <span class="rev-badge">✨ 방금 수정됨</span>
+              <span class="badge">👑 4탄 추천 · 12/1~3</span>
+              <span class="amb">🌨️ 눈보라 바람 + 잔불</span>
+            </div>
+            <div class="stat">2:45:00 · <b>1.67 GB</b> · RMS -26.6dB</div>
+          </div>
+
+          <div class="ko-title">1950년대 영국 눈보라 다락 침실</div>
+          <div class="en-title">a snowy 1950s Christmas night in England (No Mid-Roll Ads) | oldies playing in another room &amp; blizzard</div>
+          
+          <div class="rev-box">
+            <b>✨ 방금 수정된 내역:</b> ☕ 코코아 커피잔 위 그려진 정적 김 워핑 + 선명한 S자 모락모락 연기 애니메이션 추가
+          </div>
+        
+
+          <div class="video-wrap">
+            <video controls loop preload="metadata" poster="P01/완성본/[플리] Peter&#x27;s Oldies Room - 1950s England Christmas Snowstorm in the Attic (Oldies Playing in Another Room).jpg?v=1796029315">
+              <source src="P01/완성본/preview_30s_P01.mp4?v=1796029315" type="video/mp4">
+            </video>
+            <div class="vcap">▶ 30초 무결점 심리스 루프 + 실제 옆방 올디스/환경음 마스터 미리보기 (풀버전 2시간 45분 동일 반영)</div>
+          </div>
+
+          <details class="acc">
+            <summary>🎵 Suno V6 오리지널 10곡 트랙리스트 (25.88분 1사이클 심리스 루프)</summary>
+            <ol class="tlist"><li><code>00:00</code> Snowfall on Yorkshire Lane <span class='muted'>(Male Crooner)</span></li><li><code>02:29</code> Frost on the Dormer Glass <span class='muted'>(Female Jazz)</span></li><li><code>04:58</code> Twelve Miles to London <span class='muted'>(Male Crooner)</span></li><li><code>07:49</code> Candlelight at Half Past Ten <span class='muted'>(Female Jazz)</span></li><li><code>10:52</code> The Last Post Before Christmas <span class='muted'>(Male Crooner)</span></li><li><code>13:28</code> Carols Through the Half-Open Door <span class='muted'>(Female Jazz)</span></li><li><code>15:42</code> Goodnight Under the Snow <span class='muted'>(Male Crooner)</span></li><li><code>18:11</code> Snowfall on Yorkshire Lane (Midnight Reprise) <span class='muted'>(Male Crooner)</span></li><li><code>21:05</code> Twelve Miles to London (Fireside Encore) <span class='muted'>(Male Crooner)</span></li><li><code>23:33</code> The Last Post Before Christmas (Late Radio Take) <span class='muted'>(Male Crooner)</span></li></ol>
+          </details>
+
+          <details class="acc">
+            <summary>📝 유튜브 제목 후보 5종 보기</summary>
+            <ol class="tlist"><li>a snowy 1950s Christmas night in England (No Mid-Roll Ads) | oldies playing in another room &amp; blizzard</li><li>falling asleep during a 1950s Christmas snowstorm ❄️ | oldies playing in another room (cozy attic bed)</li><li>a cozy 1950s winter blizzard in Peter&#x27;s tiny attic bedroom 🕯️ distant holiday oldies &amp; howling wind</li><li>1950s Christmas oldies playing in another room 🎄 snowy English cottage attic &amp; gentle winter wind</li><li>warm tartan quilt &amp; 1950s holiday radio down the hall ❄️ deep sleep snowstorm ambience in England</li></ol>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn-ok" onclick="setStatus(this, '좋아')">👍 좋아 (대기폴더 자동 전송)</button>
+            <button type="button" class="btn-fix" onclick="setStatus(this, '수정')">✏️ 수정 요청</button>
+          </div>
+          <input type="text" class="memo" placeholder="P01 추가 수정/메모가 있으면 입력">
+        </div>
+        
+        <div class="card revised" id="card-P02" data-code="P02" data-title="a cozy 1950s rainy night curled up by the fireplace (No Mid-Roll Ads) | oldies playing in another room"
+             data-mp4="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P02\완성본\[플리] Peter&#x27;s Oldies Room - Cozy 1950s Rainy Night Curled Up by the Fireplace (Oldies Playing in Another Room).mp4" data-txt="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P02\완성본\[플리] Peter&#x27;s Oldies Room - Cozy 1950s Rainy Night Curled Up by the Fireplace (Oldies Playing in Another Room).txt">
+          <div class="card-head">
+            <div class="head-left">
+              <span class="code">P02</span>
+              <span class="rev-badge">✨ 방금 수정됨</span>
+              <span class="badge">🔥 5탄 에버그린 · 12/5~7</span>
+              <span class="amb">🌧️🔥 겨울비 + 돌벽난로</span>
+            </div>
+            <div class="stat">2:45:00 · <b>1.69 GB</b> · RMS -26.5dB</div>
+          </div>
+
+          <div class="ko-title">1950년대 비 오는 밤 벽난로 앞 (피터×강아지)</div>
+          <div class="en-title">a cozy 1950s rainy night curled up by the fireplace (No Mid-Roll Ads) | oldies playing in another room</div>
+          
+          <div class="rev-box">
+            <b>✨ 방금 수정된 내역:</b> ☕ 스툴 찻잔 위 정적 김 워핑 + 선명한 S자 모락모락 연기 애니메이션 추가
+          </div>
+        
+
+          <div class="video-wrap">
+            <video controls loop preload="metadata" poster="P02/완성본/[플리] Peter&#x27;s Oldies Room - Cozy 1950s Rainy Night Curled Up by the Fireplace (Oldies Playing in Another Room).jpg?v=1796029825">
+              <source src="P02/완성본/preview_30s_P02.mp4?v=1796029825" type="video/mp4">
+            </video>
+            <div class="vcap">▶ 30초 무결점 심리스 루프 + 실제 옆방 올디스/환경음 마스터 미리보기 (풀버전 2시간 45분 동일 반영)</div>
+          </div>
+
+          <details class="acc">
+            <summary>🎵 Suno V6 오리지널 10곡 트랙리스트 (26.76분 1사이클 심리스 루프)</summary>
+            <ol class="tlist"><li><code>00:00</code> Rain Against the Mullioned Glass <span class='muted'>(Male Crooner)</span></li><li><code>02:24</code> Warmth of the Chestnut Fire <span class='muted'>(Female Jazz)</span></li><li><code>05:10</code> Umbrellas on Baker Street <span class='muted'>(Male Crooner)</span></li><li><code>07:47</code> Two Cups Left by the Hearth <span class='muted'>(Female Jazz)</span></li><li><code>10:32</code> Midnight Drizzle Waltz <span class='muted'>(Male Crooner)</span></li><li><code>13:02</code> Radio Down the Rainy Hall <span class='muted'>(Female Jazz)</span></li><li><code>16:00</code> Sleeping Till the Rain Clears <span class='muted'>(Male Crooner)</span></li><li><code>19:00</code> Rain Against the Mullioned Glass (Midnight Reprise) <span class='muted'>(Male Crooner)</span></li><li><code>21:35</code> Umbrellas on Baker Street (Fireside Encore) <span class='muted'>(Male Crooner)</span></li><li><code>24:14</code> Midnight Drizzle Waltz (Late Radio Take) <span class='muted'>(Male Crooner)</span></li></ol>
+          </details>
+
+          <details class="acc">
+            <summary>📝 유튜브 제목 후보 5종 보기</summary>
+            <ol class="tlist"><li>a cozy 1950s rainy night curled up by the fireplace (No Mid-Roll Ads) | oldies playing in another room</li><li>rainy winter night in a 1950s English cottage 🌧️🔥 | vintage oldies playing in another room (rain &amp; hearth)</li><li>falling asleep to heavy rain &amp; fireplace in 1954 | distant 1950s oldies drifting down the hall</li><li>1950s rainy night oldies playing in another room 🌧️ sleeping rabbit &amp; puppy by the crackling stone hearth</li><li>warm hearth &amp; steady winter rain in 1950s England 🕯️ nostalgic distant crooners for deep sleep &amp; study</li></ol>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn-ok" onclick="setStatus(this, '좋아')">👍 좋아 (대기폴더 자동 전송)</button>
+            <button type="button" class="btn-fix" onclick="setStatus(this, '수정')">✏️ 수정 요청</button>
+          </div>
+          <input type="text" class="memo" placeholder="P02 추가 수정/메모가 있으면 입력">
+        </div>
+        
+        <div class="card revised" id="card-P03" data-code="P03" data-title="falling asleep on a 1954 Christmas night train (No Mid-Roll Ads) | 1950s oldies playing in the next car"
+             data-mp4="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P03\완성본\[플리] Peter&#x27;s Oldies Room - 1954 Christmas Night Sleeper Train in the Snow (Oldies Playing in the Next Car).mp4" data-txt="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P03\완성본\[플리] Peter&#x27;s Oldies Room - 1954 Christmas Night Sleeper Train in the Snow (Oldies Playing in the Next Car).txt">
+          <div class="card-head">
+            <div class="head-left">
+              <span class="code">P03</span>
+              <span class="rev-badge">✨ 방금 수정됨</span>
+              <span class="badge">🚂 6탄 CTR 승부 · 12/10~12</span>
+              <span class="amb">🚂 기차 레일 + 눈바람</span>
+            </div>
+            <div class="stat">2:45:00 · <b>1.69 GB</b> · RMS -26.6dB</div>
+          </div>
+
+          <div class="ko-title">1954 크리스마스 이브 설국 야간 침대열차</div>
+          <div class="en-title">falling asleep on a 1954 Christmas night train (No Mid-Roll Ads) | 1950s oldies playing in the next car</div>
+          
+          <div class="rev-box">
+            <b>✨ 방금 수정된 내역:</b> ☕ 열차 테이블 찻잔 위 정적 김 워핑 + 선명한 S자 모락모락 연기 애니메이션 추가
+          </div>
+        
+
+          <div class="video-wrap">
+            <video controls loop preload="metadata" poster="P03/완성본/[플리] Peter&#x27;s Oldies Room - 1954 Christmas Night Sleeper Train in the Snow (Oldies Playing in the Next Car).jpg?v=1796030250">
+              <source src="P03/완성본/preview_30s_P03.mp4?v=1796030250" type="video/mp4">
+            </video>
+            <div class="vcap">▶ 30초 무결점 심리스 루프 + 실제 옆방 올디스/환경음 마스터 미리보기 (풀버전 2시간 45분 동일 반영)</div>
+          </div>
+
+          <details class="acc">
+            <summary>🎵 Suno V6 오리지널 10곡 트랙리스트 (24.61분 1사이클 심리스 루프)</summary>
+            <ol class="tlist"><li><code>00:00</code> The 11:40 Express to Windermere <span class='muted'>(Male Crooner)</span></li><li><code>02:33</code> Snow on the Dining Car Glass <span class='muted'>(Female Jazz)</span></li><li><code>04:51</code> Ticket Stub in My Coat <span class='muted'>(Male Crooner)</span></li><li><code>07:27</code> Lanterns at the Village Crossing <span class='muted'>(Female Jazz)</span></li><li><code>10:32</code> Home Before Christmas Morning <span class='muted'>(Male Crooner)</span></li><li><code>12:46</code> Velvet Seat and Brass Lamp <span class='muted'>(Female Jazz)</span></li><li><code>15:24</code> Lullaby of the Winter Rail <span class='muted'>(Male Crooner)</span></li><li><code>18:17</code> The 11:40 Express to Windermere (Midnight Reprise) <span class='muted'>(Male Crooner)</span></li><li><code>20:38</code> Ticket Stub in My Coat (Fireside Encore) <span class='muted'>(Male Crooner)</span></li><li><code>22:50</code> Home Before Christmas Morning (Late Radio Take) <span class='muted'>(Male Crooner)</span></li></ol>
+          </details>
+
+          <details class="acc">
+            <summary>📝 유튜브 제목 후보 5종 보기</summary>
+            <ol class="tlist"><li>falling asleep on a 1954 Christmas night train (No Mid-Roll Ads) | 1950s oldies playing in the next car</li><li>snowy 1950s sleeper train on Christmas Eve 🚂❄️ | vintage holiday oldies drifting from the dining car</li><li>Peter&#x27;s late night train home for Christmas (1954) | cozy vintage radio, falling snow &amp; gentle train sounds</li><li>1950s Christmas oldies on a snowy night train 🎄🚂 | nostalgic wooden sleeper compartment ambience for sleep</li><li>midnight express through snowy 1950s England ❄️ distant holiday crooners &amp; rhythmic sleeper train asmr</li></ol>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn-ok" onclick="setStatus(this, '좋아')">👍 좋아 (대기폴더 자동 전송)</button>
+            <button type="button" class="btn-fix" onclick="setStatus(this, '수정')">✏️ 수정 요청</button>
+          </div>
+          <input type="text" class="memo" placeholder="P03 추가 수정/메모가 있으면 입력">
+        </div>
+        
+        <div class="card revised" id="card-P04" data-code="P04" data-title="a snowy 1950s bookshop in England (No Mid-Roll Ads) | oldies playing in another room &amp; fireplace"
+             data-mp4="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P04\완성본\[플리] Peter&#x27;s Oldies Room - Snowy 1950s Antique Bookshop in England (Oldies Playing in Another Room).mp4" data-txt="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P04\완성본\[플리] Peter&#x27;s Oldies Room - Snowy 1950s Antique Bookshop in England (Oldies Playing in Another Room).txt">
+          <div class="card-head">
+            <div class="head-left">
+              <span class="code">P04</span>
+              <span class="rev-badge">✨ 방금 수정됨</span>
+              <span class="badge">📚 7탄 낮 공부 · 12/14~16</span>
+              <span class="amb">🔥 벽난로 + 고서점 정적</span>
+            </div>
+            <div class="stat">2:45:00 · <b>1.70 GB</b> · RMS -26.6dB</div>
+          </div>
+
+          <div class="ko-title">눈 내리는 1950년대 영국 고서점</div>
+          <div class="en-title">a snowy 1950s bookshop in England (No Mid-Roll Ads) | oldies playing in another room &amp; fireplace</div>
+          
+          <div class="rev-box">
+            <b>✨ 방금 수정된 내역:</b> ☕ 사이드테이블 얼그레이 찻잔 위 정적 김 워핑 + 선명한 S자 모락모락 연기 애니메이션 추가
+          </div>
+        
+
+          <div class="video-wrap">
+            <video controls loop preload="metadata" poster="P04/완성본/[플리] Peter&#x27;s Oldies Room - Snowy 1950s Antique Bookshop in England (Oldies Playing in Another Room).jpg?v=1796030826">
+              <source src="P04/완성본/preview_30s_P04.mp4?v=1796030826" type="video/mp4">
+            </video>
+            <div class="vcap">▶ 30초 무결점 심리스 루프 + 실제 옆방 올디스/환경음 마스터 미리보기 (풀버전 2시간 45분 동일 반영)</div>
+          </div>
+
+          <details class="acc">
+            <summary>🎵 Suno V6 오리지널 10곡 트랙리스트 (28.31분 1사이클 심리스 루프)</summary>
+            <ol class="tlist"><li><code>00:00</code> Dust Motes in Amber Light <span class='muted'>(Instrumental)</span></li><li><code>03:09</code> Secondhand Pages on Charing Cross <span class='muted'>(Female Jazz)</span></li><li><code>05:42</code> Tea Leaves and Winter Snow <span class='muted'>(Instrumental)</span></li><li><code>08:42</code> Bookmark from 1952 <span class='muted'>(Male Crooner)</span></li><li><code>10:51</code> Closing Bell at Dusk <span class='muted'>(Instrumental)</span></li><li><code>14:05</code> Velvet Chair by the Window <span class='muted'>(Female Jazz)</span></li><li><code>17:00</code> Lanterns on the Cobblestone Lane <span class='muted'>(Male Crooner)</span></li><li><code>19:15</code> Dust Motes in Amber Light (Midnight Reprise) <span class='muted'>(Instrumental)</span></li><li><code>22:20</code> Tea Leaves and Winter Snow (Fireside Encore) <span class='muted'>(Instrumental)</span></li><li><code>24:48</code> Closing Bell at Dusk (Late Radio Take) <span class='muted'>(Instrumental)</span></li></ol>
+          </details>
+
+          <details class="acc">
+            <summary>📝 유튜브 제목 후보 5종 보기</summary>
+            <ol class="tlist"><li>a snowy 1950s bookshop in England (No Mid-Roll Ads) | oldies playing in another room &amp; fireplace</li><li>winter afternoon in a 1950s vintage bookshop ❄️📚 | muffled oldies jazz, crackling fire &amp; snowfall for study</li><li>Peter&#x27;s quiet winter bookshop in 1952 (No Mid-Roll Ads) | distant 1950s oldies &amp; cozy hearth ambience</li><li>snowy English bookshop &amp; 1950s jazz playing in the back room ☕🔥 | dark academia cozy study playlist</li><li>falling asleep in a 1950s antique bookshop ❄️ warm brick hearth, Earl Grey tea &amp; muffled vintage radio</li></ol>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn-ok" onclick="setStatus(this, '좋아')">👍 좋아 (대기폴더 자동 전송)</button>
+            <button type="button" class="btn-fix" onclick="setStatus(this, '수정')">✏️ 수정 요청</button>
+          </div>
+          <input type="text" class="memo" placeholder="P04 추가 수정/메모가 있으면 입력">
+        </div>
+        
+        <div class="card revised" id="card-P05" data-code="P05" data-title="a quiet 1953 Christmas morning in Peter&#x27;s cottage (No Mid-Roll Ads) | 1950s oldies playing in another room"
+             data-mp4="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P05\완성본\[플리] Peter&#x27;s Oldies Room - Quiet 1953 Christmas Morning in the Cottage Kitchen (Oldies Playing in Another Room).mp4" data-txt="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P05\완성본\[플리] Peter&#x27;s Oldies Room - Quiet 1953 Christmas Morning in the Cottage Kitchen (Oldies Playing in Another Room).txt">
+          <div class="card-head">
+            <div class="head-left">
+              <span class="code">P05</span>
+              <span class="rev-badge">✨ 방금 수정됨</span>
+              <span class="badge">🥐 8탄 아침 반전 · 12/19~21</span>
+              <span class="amb">☕ 주철 난로 + 구리 주전자</span>
+            </div>
+            <div class="stat">2:45:00 · <b>1.70 GB</b> · RMS -26.6dB</div>
+          </div>
+
+          <div class="ko-title">1953 크리스마스 아침 코티지 부엌</div>
+          <div class="en-title">a quiet 1953 Christmas morning in Peter&#x27;s cottage (No Mid-Roll Ads) | 1950s oldies playing in another room</div>
+          
+          <div class="rev-box">
+            <b>✨ 방금 수정된 내역:</b> ☕ 식탁 커피잔 연기 + 🫖 난로 위 구리 주전자 주둥이 풍성한 김/연기 이중 애니메이션 추가
+          </div>
+        
+
+          <div class="video-wrap">
+            <video controls loop preload="metadata" poster="P05/완성본/[플리] Peter&#x27;s Oldies Room - Quiet 1953 Christmas Morning in the Cottage Kitchen (Oldies Playing in Another Room).jpg?v=1796031312">
+              <source src="P05/완성본/preview_30s_P05.mp4?v=1796031312" type="video/mp4">
+            </video>
+            <div class="vcap">▶ 30초 무결점 심리스 루프 + 실제 옆방 올디스/환경음 마스터 미리보기 (풀버전 2시간 45분 동일 반영)</div>
+          </div>
+
+          <details class="acc">
+            <summary>🎵 Suno V6 오리지널 10곡 트랙리스트 (23.26분 1사이클 심리스 루프)</summary>
+            <ol class="tlist"><li><code>00:00</code> Silver Frost on the Meadow <span class='muted'>(Female Jazz)</span></li><li><code>02:03</code> Cinnamon Steam at Eight O&#x27;Clock <span class='muted'>(Male Crooner)</span></li><li><code>03:52</code> Footprints in the New Snow <span class='muted'>(Female Jazz)</span></li><li><code>06:21</code> Morning Cocoa by the Stove <span class='muted'>(Male Crooner)</span></li><li><code>08:24</code> Bells Across the Snowy Valley <span class='muted'>(Female Jazz)</span></li><li><code>11:05</code> Snoozing in the Kitchen Chair <span class='muted'>(Male Crooner)</span></li><li><code>13:45</code> Holly on the Lattice Window <span class='muted'>(Female Jazz)</span></li><li><code>16:03</code> Silver Frost on the Meadow (Midnight Reprise) <span class='muted'>(Female Jazz)</span></li><li><code>18:12</code> Footprints in the New Snow (Fireside Encore) <span class='muted'>(Female Jazz)</span></li><li><code>20:51</code> Bells Across the Snowy Valley (Late Radio Take) <span class='muted'>(Female Jazz)</span></li></ol>
+          </details>
+
+          <details class="acc">
+            <summary>📝 유튜브 제목 후보 5종 보기</summary>
+            <ol class="tlist"><li>a quiet 1953 Christmas morning in Peter&#x27;s cottage (No Mid-Roll Ads) | 1950s oldies playing in another room</li><li>snowy 1950s Christmas morning in a cozy cottage kitchen 🎄☕ | vintage holiday oldies &amp; crackling stove</li><li>waking up on Christmas morning in 1953 ❄️ | warm 1950s oldies drifting from the parlor &amp; gentle hearth</li><li>1950s Christmas morning oldies playing in another room 🥧 fresh snow, copper kettle &amp; warm wood stove</li><li>peaceful snowy morning in a 1950s English kitchen ☀️ vintage holiday jazz for relaxing, reading &amp; study</li></ol>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn-ok" onclick="setStatus(this, '좋아')">👍 좋아 (대기폴더 자동 전송)</button>
+            <button type="button" class="btn-fix" onclick="setStatus(this, '수정')">✏️ 수정 요청</button>
+          </div>
+          <input type="text" class="memo" placeholder="P05 추가 수정/메모가 있으면 입력">
+        </div>
+        
+        <div class="card revised" id="card-P06" data-code="P06" data-title="a cozy snowy New Year&#x27;s Eve in 1955 (No Mid-Roll Ads) | 1950s oldies playing in another room"
+             data-mp4="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P06\완성본\[플리] Peter&#x27;s Oldies Room - 1955 Cozy Snowy New Year&#x27;s Eve Before Midnight (Oldies Playing in Another Room).mp4" data-txt="C:\Users\pcom\agy-work\제작\플리_피터6편_20261130\P06\완성본\[플리] Peter&#x27;s Oldies Room - 1955 Cozy Snowy New Year&#x27;s Eve Before Midnight (Oldies Playing in Another Room).txt">
+          <div class="card-head">
+            <div class="head-left">
+              <span class="code">P06</span>
+              <span class="rev-badge">✨ 방금 수정됨</span>
+              <span class="badge">🎆 9탄 연말 선점 · 12/23~25</span>
+              <span class="amb">🕰️ 벽난로 + 미세 괘종시계</span>
+            </div>
+            <div class="stat">2:45:00 · <b>1.70 GB</b> · RMS -26.6dB</div>
+          </div>
+
+          <div class="ko-title">1955 눈 내리는 섣달그믐 자정 거실</div>
+          <div class="en-title">a cozy snowy New Year&#x27;s Eve in 1955 (No Mid-Roll Ads) | 1950s oldies playing in another room</div>
+          
+          <div class="rev-box">
+            <b>✨ 방금 수정된 내역:</b> 🎵 왼쪽 축음기 나팔에서 피어오르는 동화풍 황금 음표(♪♫) 추가 + ☕ 커피잔 연기 움직임 추가
+          </div>
+        
+
+          <div class="video-wrap">
+            <video controls loop preload="metadata" poster="P06/완성본/[플리] Peter&#x27;s Oldies Room - 1955 Cozy Snowy New Year&#x27;s Eve Before Midnight (Oldies Playing in Another Room).jpg?v=1796031915">
+              <source src="P06/완성본/preview_30s_P06.mp4?v=1796031915" type="video/mp4">
+            </video>
+            <div class="vcap">▶ 30초 무결점 심리스 루프 + 실제 옆방 올디스/환경음 마스터 미리보기 (풀버전 2시간 45분 동일 반영)</div>
+          </div>
+
+          <details class="acc">
+            <summary>🎵 Suno V6 오리지널 10곡 트랙리스트 (25.77분 1사이클 심리스 루프)</summary>
+            <ol class="tlist"><li><code>00:00</code> Ten Minutes to Fifty-Six <span class='muted'>(Male Crooner)</span></li><li><code>02:50</code> Last Dance Under Paper Lanterns <span class='muted'>(Female Jazz)</span></li><li><code>05:18</code> Spiced Cider by the Bay Window <span class='muted'>(Male Crooner)</span></li><li><code>07:44</code> Goodbye December Snow <span class='muted'>(Female Jazz)</span></li><li><code>10:54</code> Midnight Waltz in the Parlor <span class='muted'>(Male Crooner)</span></li><li><code>13:11</code> Toast to Quiet Days Ahead <span class='muted'>(Female Jazz)</span></li><li><code>15:44</code> Falling Asleep Before Midnight <span class='muted'>(Male Crooner)</span></li><li><code>18:03</code> Ten Minutes to Fifty-Six (Midnight Reprise) <span class='muted'>(Male Crooner)</span></li><li><code>20:43</code> Spiced Cider by the Bay Window (Fireside Encore) <span class='muted'>(Male Crooner)</span></li><li><code>23:15</code> Midnight Waltz in the Parlor (Late Radio Take) <span class='muted'>(Male Crooner)</span></li></ol>
+          </details>
+
+          <details class="acc">
+            <summary>📝 유튜브 제목 후보 5종 보기</summary>
+            <ol class="tlist"><li>a cozy snowy New Year&#x27;s Eve in 1955 (No Mid-Roll Ads) | 1950s oldies playing in another room</li><li>falling asleep before midnight on New Year&#x27;s Eve 1955 ❄️🕰️ | distant 1950s oldies &amp; crackling fireplace</li><li>a quiet winter midnight in 1955 England | nostalgic oldies playing in another room &amp; falling snow</li><li>1950s New Year&#x27;s Eve oldies playing in another room 🎆 snowy cottage hearth, grandfather clock &amp; deep sleep</li><li>ten minutes to midnight in 1955 🕯️ warm vintage slow-dance oldies, stone fireplace &amp; snowy village night</li></ol>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn-ok" onclick="setStatus(this, '좋아')">👍 좋아 (대기폴더 자동 전송)</button>
+            <button type="button" class="btn-fix" onclick="setStatus(this, '수정')">✏️ 수정 요청</button>
+          </div>
+          <input type="text" class="memo" placeholder="P06 추가 수정/메모가 있으면 입력">
+        </div>
+        
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="btn-group">
+      <button class="btn-all" onclick="setAll('좋아')">☑️ 한꺼번에 모두 고르기</button>
+      <button class="btn-clear" onclick="setAll('')">☐ 전체 해제</button>
+      <span class="cnt" id="botCnt">👍 좋아: 0편 · ✏️ 수정: 0편</span>
+    </div>
+    <button class="btn-send" onclick="sendNow()">🚀 선택한 결과 전송 (👍 좋아 → 대기폴더 자동 전송)</button>
+  </div>
+</div>
+
+<script>
+const state = {};
+function toast(msg, warn) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = warn ? '#fb7185' : '#4ade80';
+  t.style.display = 'block';
+  clearTimeout(window._t);
+  window._t = setTimeout(() => t.style.display = 'none', 4000);
+}
+function refreshCnt() {
+  let ok = 0, fix = 0;
+  Object.values(state).forEach(v => { if (v === '좋아') ok++; else if (v === '수정') fix++; });
+  const txt = `👍 좋아: ${ok}편 · ✏️ 수정: ${fix}편`;
+  document.getElementById('topCnt').textContent = txt;
+  document.getElementById('botCnt').textContent = txt;
+}
+function setStatus(btn, st) {
+  const card = btn.closest('.card');
+  const code = card.dataset.code;
+  if (state[code] === st) st = '';
+  state[code] = st;
+  card.classList.remove('is-ok', 'is-fix');
+  if (st === '좋아') card.classList.add('is-ok');
+  else if (st === '수정') card.classList.add('is-fix');
+  refreshCnt();
+}
+function setAll(st) {
+  document.querySelectorAll('.card').forEach(card => {
+    const code = card.dataset.code;
+    state[code] = st;
+    card.classList.remove('is-ok', 'is-fix');
+    if (st === '좋아') card.classList.add('is-ok');
+  });
+  refreshCnt();
+}
+async function sendNow() {
+  const lines = ['채널: locker404'];
+  let picked = 0;
+  document.querySelectorAll('.card').forEach(card => {
+    const code = card.dataset.code;
+    const st = state[code];
+    if (!st) return;
+    picked++;
+    const title = card.dataset.title;
+    const mp4 = card.dataset.mp4;
+    const txt = card.dataset.txt;
+    const memo = card.querySelector('.memo').value.trim();
+    if (st === '좋아') {
+      lines.push(`- [${code}] 좋아 | ${title} | ${mp4} | ${txt}` + (memo ? ` | 메모: ${memo}` : ''));
+    } else {
+      lines.push(`- [${code}] 수정 | ${title} | 메모: ${memo || '수정 내용 미입력'}`);
+    }
+  });
+  if (picked === 0) {
+    toast('⚠️ 먼저 1편 이상 👍 좋아 또는 ✏️ 수정을 선택해 주세요!', true);
+    return;
+  }
+  const payload = lines.join('\n') + '\n';
+  try { await navigator.clipboard.writeText(payload); } catch(e) {}
+  try {
+    const r = await fetch('http://127.0.0.1:8788/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body: payload
+    });
+    if (r.ok) {
+      toast('✅ 전송 완료! 👍 좋아 선택한 영상이 대기폴더로 자동 복사됩니다.');
+      return;
+    }
+  } catch(e) {}
+  toast('📋 클립보드에 복사되었습니다. 채팅창에 붙여넣어 주세요.', true);
+}
+</script>
+</body>
+</html>
