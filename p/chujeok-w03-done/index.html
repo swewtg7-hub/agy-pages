@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[완성 확인] 추적5000년 W03 — 과거 탈락 시험지로 만든 패딩 (20분 본편)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#0b0f17; --panel:#131a26; --panel2:#192233; --border:#27344a; --text:#eef3fa; --muted:#94a3b8; --gold:#ffe600; --green:#10b981; --red:#ef4444; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Pretendard','Malgun Gothic',sans-serif; padding-bottom:140px; }
+  .wrap { max-width:980px; margin:0 auto; padding:20px 16px; }
+  .hero { background:var(--panel); border:1px solid var(--border); border-left:5px solid var(--red); border-radius:14px; padding:18px; margin-bottom:14px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(16,185,129,.16); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); }
+  h1 { font-size:20px; margin:10px 0 6px; line-height:1.4; }
+  .bulk-row { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+  .kpi .l { font-size:12px; color:var(--muted); }
+  .kpi .v { font-size:16.5px; font-weight:800; margin-top:3px; color:#fff; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 10px; font-size:16px; color:var(--gold); }
+  video, img { width:100%; border-radius:10px; display:block; background:#000; }
+  pre { white-space:pre-wrap; word-break:break-word; background:#0c121d; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:13px; color:#cbd5e1; max-height:360px; overflow:auto; font-family:inherit; line-height:1.6; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:rgba(11,15,23,.97); border-top:1px solid var(--border); padding:12px 14px; z-index:99; }
+  .bar-in { max-width:980px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .btn { border:1px solid var(--border); background:var(--panel2); color:#fff; padding:9px 14px; border-radius:10px; font-size:13.5px; font-weight:800; cursor:pointer; }
+  .btn.good { border-color:rgba(16,185,129,.55); background:rgba(16,185,129,.18); color:#a7f3d0; }
+  .btn.good.active { background:#10b981; color:#052e16; }
+  .btn.fix { border-color:rgba(239,68,68,.55); background:rgba(239,68,68,.15); color:#fecaca; }
+  .btn.fix.active { background:#ef4444; color:#fff; }
+  .btn.send { background:var(--gold); color:#000; border-color:var(--gold); margin-left:auto; }
+  input.memo { flex:1; min-width:180px; background:#0a0f18; border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:10px; font-size:13px; font-family:inherit; }
+  #st { font-size:12.5px; color:#6ee7b7; font-weight:700; width:100%; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">✅ 『추적5000년』 W03 · 과거 탈락 시험지로 만든 패딩 (생활밀착 블루오션 3호 · 80컷 20분)</span>
+    <h1>패딩도 솜옷도 없던 조선, 과거 탈락 시험지로 영하 20도 겨울옷을 만들어 입었다?!</h1>
+    <div style="font-size:12.5px;color:var(--muted);">※ 일주일 뒤 자동업로드 계획에 맞춰 아직 <code>대기</code> 폴더에는 넣지 않았습니다. <b>👍 좋아</b> 전송 시 <code>G:\내 드라이브\영상작업\추적5000년\대기</code>로 자동 전송됩니다.</div>
+  </div>
+  <div class="bulk-row">
+    <button class="btn good" onclick="pick('좋아')">☑️ 한꺼번에 모두 고르기</button>
+    <button class="btn" onclick="pick('')">☐ 전체 해제</button>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">최종 러닝타임</div><div class="v">20분 22초 (80컷)</div></div>
+    <div class="kpi"><div class="l">파일 크기 / 화질</div><div class="v">833.0 MB · 1080p</div></div>
+    <div class="kpi"><div class="l">고증 · 금지어</div><div class="v">세종·선조·숙종실록·동의보감 · 0건</div></div>
+  </div>
+  <div class="card"><h2>🎬 완성 본편 재생</h2><video controls playsinline preload="metadata" poster="./assets/img_01.jpg" src="../%EC%B6%9C%EB%A0%A5/%EC%B6%94%EC%A0%815000%EB%85%84/%5B%EC%B6%94%EC%A0%815000%EB%85%84%5D%20%ED%8C%A8%EB%94%A9%EB%8F%84%20%EC%86%9C%EC%98%B7%EB%8F%84%20%EC%97%86%EB%8D%98%20%EC%A1%B0%EC%84%A0%20%EA%B3%BC%EA%B1%B0%20%ED%83%88%EB%9D%BD%20%EC%8B%9C%ED%97%98%EC%A7%80%EB%A1%9C%20%EC%98%81%ED%95%98%2020%EB%8F%84%20%EA%B2%A8%EC%9A%B8%EC%98%B7%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%20%EC%9E%85%EC%97%88%EB%8B%A4.mp4"></video></div>
+  <div class="card"><h2>🖼️ 확정 실물 썸네일</h2><img src="./assets/img_01.jpg" alt="썸네일"></div>
+  <div class="card"><h2>📝 유튜브 메타데이터 (.txt)</h2><pre>[제목]
+패딩도 솜옷도 없던 조선, 과거 탈락 시험지로 영하 20도 겨울옷을 만들어 입었다?!
+
+[설명]
+문익점이 목화를 들여왔는데 왜 조선 백성과 변방 병사들은 솜옷 한 벌 없이 영하 20도 한파에 떨어야 했을까요?
+당시 무명천(면포)은 시장에서 돈처럼 쓰이던 고가 화폐였습니다. 국고가 비어 있던 조선 정부가 북방 군사들을 살리기 위해 꺼내 든 국가 공식 겨울 방한복은 뜻밖에도 과거 시험 탈락 답안지(낙방지·낙폭지)로 지은 종이옷 '지의(紙衣)'와 종이갑옷 '지갑(紙甲)'이었습니다.
+
+『세종실록』(1424년), 『선조실록』(1605년), 『숙종실록』(1705년)에 생생히 기록된 국가 공식 종이옷 보급의 실상부터, 현대 다운 패딩·방풍 재킷과 원리가 일치하는 닥종이 도침·공기층 과학, 발가락 동상을 막으려 버선 속에 고춧가루를 넣던 민간 생존법과 『동의보감』 처방, 그리고 젖으면 얼어붙던 한계와 사찰 종이 공납(지역)·방한복 횡령 비리까지 1차 사료로 낱낱이 파헤칩니다.
+
+[타임라인]
+00:00 영하 20도 북방 초소 — 화폐처럼 비쌌던 솜옷과 면포의 현실
+03:19 1차 반전: 『세종·선조·숙종실록』이 증명한 과거 낙방지 '종이옷' 보급
+06:47 조선판 고어텍스의 과학 — 닥나무 도침 방풍막과 다층 공기층 원리
+10:31 짚신과 동상의 공포 — 버선 속 고춧가루와 『동의보감』 응급 처방
+14:02 2차 반전: 얼어 찢어진 종이옷, 사찰 종이 공납(지역)과 방한복 횡령 참사
+17:39 500년 방한 기술의 진화 — 누비옷과 종이옷에서 현대 패딩까지
+
+[주요 사료]
+- 『세종실록』 세종 6년(1424년): 과거 낙방 시험지 군기감 군수 물자 재활용 기록
+- 『국조오례서례』 병기도설: 한지 미늘·가죽 끈·칠을 입힌 종이갑옷(지갑) 제원 기록
+- 『선조실록』 선조 38년(1605년): 비변사 북방 군사 방한용 낙방지 2천 장·개가죽 지급 건의
+- 『숙종실록』 숙종 31년(1705년): 변방 병사 지의(종이옷) 낙폭지 제작 및 수량 부족 관리 파면
+- 허준 『동의보감』: 겨울철 동상(동창) 점진 해동 경고 및 생강·파 응급 처방
+
+[해시태그]
+#조선시대 #조선겨울 #종이옷 #지의 #지갑 #과거시험 #낙방지 #조선생활사 #조선왕조실록 #동의보감 #동상 #고춧가루버선 #한지과학 #도침 #누비옷 #문익점 #역사다큐 #한국사
+</pre></div>
+  <div class="card"><h2>🏛️ 실제 사료·유물·과학 도해·비교 보드 12컷</h2><img src="./assets/img_02.jpg" alt="실물 12컷"></div>
+</div>
+<div class="bar"><div class="bar-in">
+  <button class="btn" onclick="pick('좋아')">☑️ 모두 고르기</button>
+  <button class="btn" onclick="pick('')">☐ 해제</button>
+  <button id="bG" class="btn good active" onclick="pick('좋아')">👍 좋아 (대기 자동전송)</button>
+  <button id="bF" class="btn fix" onclick="pick('수정')">🛠️ 수정 요청</button>
+  <input id="memo" class="memo" placeholder="메모 (수정 요청 시 시간·내용 입력)">
+  <button class="btn send" onclick="go()">🚀 전송</button>
+  <div id="st"></div>
+</div></div>
+<script>
+const MP4_PATH = "C:\\Users\\pcom\\agy-work\\출력\\추적5000년\\[추적5000년] 패딩도 솜옷도 없던 조선 과거 탈락 시험지로 영하 20도 겨울옷을 만들어 입었다.mp4";
+const TXT_PATH = "C:\\Users\\pcom\\agy-work\\출력\\추적5000년\\[추적5000년] 패딩도 솜옷도 없던 조선 과거 탈락 시험지로 영하 20도 겨울옷을 만들어 입었다.txt";
+const TITLE_TXT = "패딩도 솜옷도 없던 조선, 과거 탈락 시험지로 영하 20도 겨울옷을 만들어 입었다?!";
+let choice = "좋아";
+function pick(v) {
+  choice = v;
+  document.getElementById("bG").classList.toggle("active", v === "좋아");
+  document.getElementById("bF").classList.toggle("active", v === "수정");
+}
+async function go() {
+  const st = document.getElementById("st");
+  if (!choice) {
+    st.textContent = "⚠️ 좋아 또는 수정 요청을 먼저 선택해 주세요.";
+    return;
+  }
+  const memo = document.getElementById("memo").value.trim();
+  const lines = ["채널: 추적5000년", `- [W03] ${choice} | ${TITLE_TXT} | ${MP4_PATH} | ${TXT_PATH}`];
+  if (memo) lines.push("메모: " + memo);
+  const text = lines.join("\n");
+  st.textContent = "전송 중...";
+  const eps = location.protocol === "file:" ? ["http://127.0.0.1:8788/send"] : ["/send", "http://127.0.0.1:8788/send"];
+  for (const ep of eps) {
+    try {
+      const r = await fetch(ep, { method:"POST", headers:{"Content-Type":"text/plain; charset=utf-8"}, body:text });
+      if (r.ok) {
+        st.textContent = choice === "좋아" ? "✅ 전송 완료! (대기폴더 자동 복사)" : "✅ 수정 요청 전송 완료!";
+        return;
+      }
+    } catch (e) {}
+  }
+  st.textContent = "⚠️ 전송 실패 — 서버 상태를 확인해 주세요";
+}
+</script>
+</body>
+</html>
