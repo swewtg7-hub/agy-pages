@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>돌판집 수정 6편 (v4) 완성 확인 — 2026-12-02</title>
+<style>
+  :root { --bg:#0b0e14; --panel:#131823; --line:#263044; --txt:#eef2f9; --sub:#9aa7bd; --ok:#2ee59d; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 18px 110px; background:#0b0e14; color:var(--txt); font-family:'Pretendard','Malgun Gothic',sans-serif; }
+  .wrap { max-width:1320px; margin:0 auto; }
+  .mod-banner { background:linear-gradient(135deg,rgba(46,229,157,0.22),rgba(0,184,148,0.12)); border:1.5px solid var(--ok); border-radius:14px; padding:14px 18px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  .mod-banner strong { color:var(--ok); font-size:15px; }
+  .jchip { background:#143628; border:1px solid var(--ok); color:#d8ffec; text-decoration:none; padding:4px 10px; border-radius:999px; font-size:12.5px; font-weight:800; }
+  .hero { background:#131823; border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin-bottom:14px; }
+  .hero h1 { margin:0 0 6px; font-size:21px; } .hero p { margin:0; color:var(--sub); font-size:13px; line-height:1.5; }
+  .bar { position:sticky; top:8px; z-index:40; background:rgba(15,20,30,0.95); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px; padding:11px 15px; margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+  .bg { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  button { cursor:pointer; border:1px solid var(--line); background:#1c2436; color:#fff; padding:8px 13px; border-radius:9px; font-size:12.5px; font-weight:700; }
+  .btn-all { background:#18382c; border-color:var(--ok); color:#baffdf; }
+  .btn-none { background:#2d1d24; border-color:#ff6b81; color:#ffc4ce; }
+  .btn-send { background:linear-gradient(135deg,#2ee59d,#00b894); border:none; color:#041a12; padding:9px 18px; font-size:13.5px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(400px, 1fr)); gap:16px; }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1.5px solid rgba(46,229,157,0.45); border-radius:15px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .card.is-good { border-color:var(--ok); box-shadow:0 0 0 2px rgba(46,229,157,0.25); }
+  .vwrap video { width:100%; border-radius:10px; background:#000; max-height:460px; }
+  .top-row { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .mod-badge { background:var(--ok); color:#041a12; font-weight:900; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .code { font-weight:900; font-size:13px; padding:2px 8px; border-radius:7px; background:#0b1120; border:1px solid #4b5d80; }
+  .badge { font-size:11px; padding:3px 7px; border-radius:999px; background:rgba(255,255,255,0.06); color:#d3ddf0; }
+  h3 { margin:4px 0 2px; font-size:16px; }
+  .fix-box { background:rgba(46,229,157,0.09); border:1px solid rgba(46,229,157,0.35); border-radius:9px; padding:8px 10px; font-size:12px; color:#d8ffec; }
+  .up-title { font-size:12px; color:var(--sub); }
+  .vrow { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:6px; margin:6px 0; }
+  .vbtn { padding:8px 6px; font-size:12px; }
+  .vbtn.on-good { background:#163d2d; border-color:var(--ok); color:#baffdf; }
+  .vbtn.on-fix { background:#3d2416; border-color:#ff9f43; color:#ffd7b0; }
+  .vbtn.on-hold { background:#262d3d; border-color:#9aa7bd; color:#e2e8f0; }
+  .memo { width:100%; background:#0b1018; border:1px solid var(--line); border-radius:8px; padding:7px 10px; color:#fff; font-size:12px; }
+  .bbar { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(11,14,20,0.96); border-top:1px solid var(--line); padding:11px 20px; }
+  .bbar-in { max-width:1320px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+  #toast { position:fixed; top:18px; right:18px; display:none; background:#143628; border:1px solid var(--ok); color:#d8ffec; padding:12px 18px; border-radius:12px; font-weight:700; z-index:99; }
+</style>
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head><body>
+<div id="toast"></div>
+<div class="wrap">
+  <div class="mod-banner">
+    <strong>✨ 방금 수정된 편 (6편 · v4 · 클릭 시 점프):</strong> <a class="jchip" href="#card_A02">✨ A02</a> <a class="jchip" href="#card_A03">✨ A03</a> <a class="jchip" href="#card_A05">✨ A05</a> <a class="jchip" href="#card_B01">✨ B01</a> <a class="jchip" href="#card_B02">✨ B02</a> <a class="jchip" href="#card_B04">✨ B04</a>
+  </div>
+  <div class="hero">
+    <h1>📱 돌판집 수정 6편 (v4) 모바일 확인 — 자연스러운 존댓말 복원 · 자막 안 가리는 인물 상단 안착</h1>
+    <p>① 차분한 톤(normal·0.35) 유지 + 딱딱한 '~했다/~다' 제거하고 자연스러운 '~했습니다/~거든요/~입니다' 말투 복원<br>
+       ② 우리 자막 위치(하단 64~86%) 위로 전 컷 인물 얼굴 상단 안착 + 원본 자막 0% + 아일릿 원희 실제 CF · 멜론 톱파이브/신곡 사공사 발음 · B01/B04 칼엔딩 반영 (👍 좋아 전송 시 돌판집 대기폴더 자동 배포 · 보류 A04·B03·B05 제외)</p>
+  </div>
+  <div class="bar">
+    <div class="bg">
+      <button class="btn-all" onclick="allVote('좋아')">☑️ 한꺼번에 모두 고르기 (👍 좋아)</button>
+      <button class="btn-none" onclick="allVote('')">☐ 전체 해제</button>
+    </div>
+    <button class="btn-send" onclick="sendAll()">🚀 선택 전송 (<span class="cnt">0</span>)</button>
+  </div>
+  <main class="grid">
+    <article class="card" id="card_A02" data-code="A02"
+             data-title="[돌판집] 1,693만 대박에 보너스 26억 쏘고 주연만 뺀 장항준의 진짜 이유"
+             data-mp4="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 1,693만 대박에 보너스 26억 쏘고 주연만 뺀 장항준의 진짜 이유.mp4"
+             data-txt="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 1,693만 대박에 보너스 26억 쏘고 주연만 뺀 장항준의 진짜 이유.txt">
+      <div class="vwrap"><video src="./v/A02.mp4" controls playsinline preload="metadata"></video></div>
+      <div class="info">
+        <div class="top-row">
+          <span class="mod-badge">✨ 방금 수정됨 (v4)</span>
+          <span class="code">A02</span>
+          <span class="badge">⏱ 22.13초</span>
+          <span class="badge">🎙️ 나레이션 68%</span>
+          <span class="badge">✂️ 9컷</span>
+          <span class="badge">📦 10.3MB</span>
+        </div>
+        <h3>26억 쏘고 주연만 뺀 / 장항준의 진짜 이유</h3>
+        <div class="fix-box"><b>✨ v4 수정 반영 내역:</b> 차분한 톤 유지 + 자연스러운 존댓말 말투 복원 + 전 컷 인물 상단 안착(자막 안 가림)</div>
+        <div class="up-title">[돌판집] 1,693만 대박에 보너스 26억 쏘고 주연만 뺀 장항준의 진짜 이유</div>
+        <div class="vrow">
+          <button class="vbtn good-btn" onclick="setVote(this,'좋아')">👍 좋아 (대기폴더)</button>
+          <button class="vbtn fix-btn" onclick="setVote(this,'수정')">✏️ 추가 수정</button>
+          <button class="vbtn hold-btn" onclick="setVote(this,'보류')">⏸️ 보류</button>
+        </div>
+        <input class="memo" type="text" placeholder="추가 의견 (선택)">
+      </div>
+    </article>
+    <article class="card" id="card_A03" data-code="A03"
+             data-title="[돌판집] 13년 만에 1억 회 역주행 터진 베스티, 정작 작곡가 수익이 0원인 반전"
+             data-mp4="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 13년 만에 1억 회 역주행 터진 베스티, 정작 작곡가 수익이 0원인 반전.mp4"
+             data-txt="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 13년 만에 1억 회 역주행 터진 베스티, 정작 작곡가 수익이 0원인 반전.txt">
+      <div class="vwrap"><video src="./v/A03.mp4" controls playsinline preload="metadata"></video></div>
+      <div class="info">
+        <div class="top-row">
+          <span class="mod-badge">✨ 방금 수정됨 (v4)</span>
+          <span class="code">A03</span>
+          <span class="badge">⏱ 23.87초</span>
+          <span class="badge">🎙️ 나레이션 64%</span>
+          <span class="badge">✂️ 7컷</span>
+          <span class="badge">📦 24.6MB</span>
+        </div>
+        <h3>1억회 역주행 터졌는데 / 작곡가 수익이 0원?</h3>
+        <div class="fix-box"><b>✨ v4 수정 반영 내역:</b> 차분한 톤 + 자연스러운 존댓말 복원 + &#x27;멜론 톱파이브&#x27; 발음 교정 + 인물 상단 안착(자막 안 가림)</div>
+        <div class="up-title">[돌판집] 13년 만에 1억 회 역주행 터진 베스티, 정작 작곡가 수익이 0원인 반전</div>
+        <div class="vrow">
+          <button class="vbtn good-btn" onclick="setVote(this,'좋아')">👍 좋아 (대기폴더)</button>
+          <button class="vbtn fix-btn" onclick="setVote(this,'수정')">✏️ 추가 수정</button>
+          <button class="vbtn hold-btn" onclick="setVote(this,'보류')">⏸️ 보류</button>
+        </div>
+        <input class="memo" type="text" placeholder="추가 의견 (선택)">
+      </div>
+    </article>
+    <article class="card" id="card_A05" data-code="A05"
+             data-title="[돌판집] 5세대 걸그룹 3대장 하츠투하츠·키키·아일릿, 소속사 돈 버는 공식이 완전히 다르다"
+             data-mp4="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 5세대 걸그룹 3대장 하츠투하츠·키키·아일릿, 소속사 돈 버는 공식이 완전히 다르다.mp4"
+             data-txt="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 5세대 걸그룹 3대장 하츠투하츠·키키·아일릿, 소속사 돈 버는 공식이 완전히 다르다.txt">
+      <div class="vwrap"><video src="./v/A05.mp4" controls playsinline preload="metadata"></video></div>
+      <div class="info">
+        <div class="top-row">
+          <span class="mod-badge">✨ 방금 수정됨 (v4)</span>
+          <span class="code">A05</span>
+          <span class="badge">⏱ 23.1초</span>
+          <span class="badge">🎙️ 나레이션 67%</span>
+          <span class="badge">✂️ 7컷</span>
+          <span class="badge">📦 21.0MB</span>
+        </div>
+        <h3>5세대 걸그룹 3대장 / 돈 버는 공식이 다르다</h3>
+        <div class="fix-box"><b>✨ v4 수정 반영 내역:</b> 차분한 톤 + 자연스러운 존댓말 복원 + &#x27;신곡 사공사&#x27; 발음 + 아일릿 원희 실제 아비브 CF 클로즈업 교체</div>
+        <div class="up-title">[돌판집] 5세대 걸그룹 3대장 하츠투하츠·키키·아일릿, 소속사 돈 버는 공식이 완전히 다르다</div>
+        <div class="vrow">
+          <button class="vbtn good-btn" onclick="setVote(this,'좋아')">👍 좋아 (대기폴더)</button>
+          <button class="vbtn fix-btn" onclick="setVote(this,'수정')">✏️ 추가 수정</button>
+          <button class="vbtn hold-btn" onclick="setVote(this,'보류')">⏸️ 보류</button>
+        </div>
+        <input class="memo" type="text" placeholder="추가 의견 (선택)">
+      </div>
+    </article>
+    <article class="card" id="card_B01" data-code="B01"
+             data-title="[돌판집] 유튜브각 잡으려 면허 딴 정재형에게 포르쉐 맡긴 강민경의 최후ㅋㅋ"
+             data-mp4="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 유튜브각 잡으려 면허 딴 정재형에게 포르쉐 맡긴 강민경의 최후ㅋㅋ.mp4"
+             data-txt="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 유튜브각 잡으려 면허 딴 정재형에게 포르쉐 맡긴 강민경의 최후ㅋㅋ.txt">
+      <div class="vwrap"><video src="./v/B01.mp4" controls playsinline preload="metadata"></video></div>
+      <div class="info">
+        <div class="top-row">
+          <span class="mod-badge">✨ 방금 수정됨 (v4)</span>
+          <span class="code">B01</span>
+          <span class="badge">⏱ 21.45초</span>
+          <span class="badge">🎙️ 나레이션 52%</span>
+          <span class="badge">✂️ 7컷</span>
+          <span class="badge">📦 10.1MB</span>
+        </div>
+        <h3>면허 7일차에 포르쉐 / 맡긴 강민경 최후ㅋㅋ</h3>
+        <div class="fix-box"><b>✨ v4 수정 반영 내역:</b> 자연스러운 존댓말 복원 + 마지막 116.5s 컷 튐 제거(113.2~115.6s 단일컷) + 인물 상단 안착(자막 안 가림)</div>
+        <div class="up-title">[돌판집] 유튜브각 잡으려 면허 딴 정재형에게 포르쉐 맡긴 강민경의 최후ㅋㅋ</div>
+        <div class="vrow">
+          <button class="vbtn good-btn" onclick="setVote(this,'좋아')">👍 좋아 (대기폴더)</button>
+          <button class="vbtn fix-btn" onclick="setVote(this,'수정')">✏️ 추가 수정</button>
+          <button class="vbtn hold-btn" onclick="setVote(this,'보류')">⏸️ 보류</button>
+        </div>
+        <input class="memo" type="text" placeholder="추가 의견 (선택)">
+      </div>
+    </article>
+    <article class="card" id="card_B02" data-code="B02"
+             data-title="[돌판집] 재혼황후에선 황제한테 버림받는데, 현실 남편 김우빈이 신민아 몰래 하는 말"
+             data-mp4="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 재혼황후에선 황제한테 버림받는데, 현실 남편 김우빈이 신민아 몰래 하는 말.mp4"
+             data-txt="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 재혼황후에선 황제한테 버림받는데, 현실 남편 김우빈이 신민아 몰래 하는 말.txt">
+      <div class="vwrap"><video src="./v/B02.mp4" controls playsinline preload="metadata"></video></div>
+      <div class="info">
+        <div class="top-row">
+          <span class="mod-badge">✨ 방금 수정됨 (v4)</span>
+          <span class="code">B02</span>
+          <span class="badge">⏱ 23.57초</span>
+          <span class="badge">🎙️ 나레이션 47%</span>
+          <span class="badge">✂️ 8컷</span>
+          <span class="badge">📦 7.8MB</span>
+        </div>
+        <h3>재혼황후에선 버림받는데 / 현실남편 김우빈의 반전</h3>
+        <div class="fix-box"><b>✨ v4 수정 반영 내역:</b> y 시작점을 정수리 바로 위로 내려 김우빈 얼굴을 창 상단(15~55%)에 안착 → 우리 자막에 얼굴 안 가림 + 원본 자막 0%!</div>
+        <div class="up-title">[돌판집] 재혼황후에선 황제한테 버림받는데, 현실 남편 김우빈이 신민아 몰래 하는 말</div>
+        <div class="vrow">
+          <button class="vbtn good-btn" onclick="setVote(this,'좋아')">👍 좋아 (대기폴더)</button>
+          <button class="vbtn fix-btn" onclick="setVote(this,'수정')">✏️ 추가 수정</button>
+          <button class="vbtn hold-btn" onclick="setVote(this,'보류')">⏸️ 보류</button>
+        </div>
+        <input class="memo" type="text" placeholder="추가 의견 (선택)">
+      </div>
+    </article>
+    <article class="card" id="card_B04" data-code="B04"
+             data-title="[돌판집] 부담감에 거절했던 이종석이 막상 OK하자 자기 형(이준혁) 직접 섭외한 결과"
+             data-mp4="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 부담감에 거절했던 이종석이 막상 OK하자 자기 형(이준혁) 직접 섭외한 결과.mp4"
+             data-txt="C:\Users\pcom\agy-work\기획\돌판집_2트랙_9편일괄_1202\output_v4\[돌판집] 부담감에 거절했던 이종석이 막상 OK하자 자기 형(이준혁) 직접 섭외한 결과.txt">
+      <div class="vwrap"><video src="./v/B04.mp4" controls playsinline preload="metadata"></video></div>
+      <div class="info">
+        <div class="top-row">
+          <span class="mod-badge">✨ 방금 수정됨 (v4)</span>
+          <span class="code">B04</span>
+          <span class="badge">⏱ 26.0초</span>
+          <span class="badge">🎙️ 나레이션 31%</span>
+          <span class="badge">✂️ 5컷</span>
+          <span class="badge">📦 12.2MB</span>
+        </div>
+        <h3>부담돼 거절한 이종석 / 자기 형 직접 뽑아왔다</h3>
+        <div class="fix-box"><b>✨ v4 수정 반영 내역:</b> 자연스러운 존댓말 복원 + 이준혁 없는 전환 컷 삭제(72.2s 칼엔딩) + 인물 상단 안착(자막 안 가림)</div>
+        <div class="up-title">[돌판집] 부담감에 거절했던 이종석이 막상 OK하자 자기 형(이준혁) 직접 섭외한 결과</div>
+        <div class="vrow">
+          <button class="vbtn good-btn" onclick="setVote(this,'좋아')">👍 좋아 (대기폴더)</button>
+          <button class="vbtn fix-btn" onclick="setVote(this,'수정')">✏️ 추가 수정</button>
+          <button class="vbtn hold-btn" onclick="setVote(this,'보류')">⏸️ 보류</button>
+        </div>
+        <input class="memo" type="text" placeholder="추가 의견 (선택)">
+      </div>
+    </article></main>
+</div>
+<div class="bbar"><div class="bbar-in">
+  <div style="font-weight:700;color:var(--ok);">선택됨: <span class="cnt">0</span>편</div>
+  <div class="bg">
+    <button class="btn-all" onclick="allVote('좋아')">☑️ 한꺼번에 모두 고르기 (👍 좋아)</button>
+    <button class="btn-none" onclick="allVote('')">☐ 전체 해제</button>
+    <button class="btn-send" onclick="sendAll()">🚀 선택한 편 돌판집 대기폴더로 전송 (<span class="cnt">0</span>)</button>
+  </div>
+</div></div>
+<script>
+const cards = () => Array.from(document.querySelectorAll('.card'));
+function sync() { const n = cards().filter(c => c.dataset.vote).length; document.querySelectorAll('.cnt').forEach(e => e.textContent = n); }
+function setVote(btn, v) {
+  const c = btn.closest('.card');
+  c.dataset.vote = (c.dataset.vote === v) ? '' : v;
+  const cur = c.dataset.vote;
+  c.className = 'card' + (cur==='좋아'?' is-good':'');
+  c.querySelector('.good-btn').className = 'vbtn good-btn' + (cur==='좋아'?' on-good':'');
+  c.querySelector('.fix-btn').className = 'vbtn fix-btn' + (cur==='수정'?' on-fix':'');
+  c.querySelector('.hold-btn').className = 'vbtn hold-btn' + (cur==='보류'?' on-hold':'');
+  sync();
+}
+function allVote(v) {
+  cards().forEach(c => {
+    c.dataset.vote = v;
+    c.className = 'card' + (v==='좋아'?' is-good':'');
+    c.querySelector('.good-btn').className = 'vbtn good-btn' + (v==='좋아'?' on-good':'');
+    c.querySelector('.fix-btn').className = 'vbtn fix-btn' + (v==='수정'?' on-fix':'');
+    c.querySelector('.hold-btn').className = 'vbtn hold-btn' + (v==='보류'?' on-hold':'');
+  });
+  sync();
+}
+function toast(m) { const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',4500); }
+async function sendAll() {
+  const picked = cards().filter(c => c.dataset.vote);
+  if (!picked.length) { alert('먼저 1편 이상 선택해 주세요!'); return; }
+  const lines = ['채널: 돌판집'];
+  picked.forEach(c => {
+    const m = c.querySelector('.memo').value.trim();
+    lines.push(`- [${c.dataset.code}] ${c.dataset.vote} | ${c.dataset.title} | ${c.dataset.mp4} | ${c.dataset.txt}${m?' | 메모: '+m:''}`);
+  });
+  const payload = lines.join('\n');
+  try {
+    const r = await fetch('/pick', { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:payload });
+    if (!r.ok) throw 1;
+    toast(`✅ ${picked.length}편 전송 완료! 👍 좋아 편은 돌판집 대기폴더로 자동 배포됩니다.`);
+  } catch(e) {
+    try { await navigator.clipboard.writeText(payload); } catch(_) {}
+    toast('⚠️ 전송 서버 연결 실패 — 클립보드 복사됨');
+  }
+}
+</script></body></html>
