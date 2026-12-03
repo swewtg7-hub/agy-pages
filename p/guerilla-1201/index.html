@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI스위칭쇼츠 화요 게릴라 1201 핵심 요약 (중요부위 표시)</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #171a23;
+    --card2: #1e2230;
+    --border: #2a3042;
+    --text: #e6e9f2;
+    --muted: #9aa3b8;
+    --accent: #60a5fa;
+    --gold: #fbbf24;
+    --red: #f87171;
+    --green: #34d399;
+    --purple: #c084fc;
+    --hl-bg: rgba(251, 191, 36, 0.16);
+    --hl-border: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+  header {
+    background: linear-gradient(135deg, #1b2238 0%, #171a23 65%, #241935 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge {
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(96,165,250,0.16); color: var(--accent); border: 1px solid rgba(96,165,250,0.35);
+  }
+  .badge.hot { background: rgba(248,113,113,0.18); color: #fca5a5; border-color: rgba(248,113,113,0.4); }
+  .badge.gold { background: rgba(251,191,36,0.18); color: var(--gold); border-color: rgba(251,191,36,0.45); }
+  .badge.green { background: rgba(52,211,153,0.16); color: var(--green); border-color: rgba(52,211,153,0.38); }
+  h1 { margin: 4px 0 8px; font-size: 26px; letter-spacing: -0.4px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px; margin-top: 18px;
+  }
+  .kpi {
+    background: rgba(15,17,23,0.65); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .kpi .k { font-size: 12px; color: var(--muted); }
+  .kpi .v { font-size: 19px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .kpi .v span { color: var(--gold); }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(15,17,23,0.92); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 22px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card2); color: var(--text);
+    padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+  .search {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 12px; border-radius: 8px; font-size: 13px; width: 220px;
+  }
+
+  .top10 {
+    background: linear-gradient(180deg, rgba(251,191,36,0.10), rgba(23,26,35,0.95));
+    border: 1.5px solid rgba(251,191,36,0.5);
+    border-radius: 16px; padding: 20px 22px; margin-bottom: 26px;
+  }
+  .top10 h2 { margin: 0 0 14px; font-size: 19px; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+  .top10-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 10px; }
+  .top-item {
+    background: rgba(15,17,23,0.72); border: 1px solid rgba(251,191,36,0.28);
+    border-radius: 10px; padding: 12px 14px; font-size: 13.5px;
+  }
+  .top-item strong { color: var(--gold); }
+  .ts {
+    display: inline-block; font-family: monospace; font-size: 11.5px;
+    background: rgba(96,165,250,0.16); color: #93c5fd; padding: 1px 6px; border-radius: 5px;
+    margin-right: 4px;
+  }
+
+  .section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .section-head h2 { margin: 0; font-size: 18.5px; color: #fff; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 7px 0; font-size: 14.5px; }
+  .hl {
+    background: var(--hl-bg);
+    border-left: 4px solid var(--hl-border);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px; margin: 12px 0; font-size: 14.5px;
+  }
+  .hl.danger {
+    background: rgba(248,113,113,0.14);
+    border-left-color: var(--red);
+  }
+  .hl.kick {
+    background: rgba(192,132,252,0.15);
+    border-left-color: var(--purple);
+  }
+  mark {
+    background: rgba(251,191,36,0.28); color: #fef08a; padding: 1px 5px; border-radius: 4px; font-weight: 700;
+  }
+  .prompt-box {
+    background: #0b0d12; border: 1px dashed #475569; border-radius: 10px;
+    padding: 12px 14px; margin: 10px 0; font-family: 'Consolas', monospace; font-size: 13px; color: #bae6fd;
+    position: relative; white-space: pre-wrap;
+  }
+  .copy-btn {
+    position: absolute; top: 8px; right: 8px; background: #1e293b; color: #e2e8f0;
+    border: 1px solid #475569; border-radius: 6px; padding: 3px 8px; font-size: 11px; cursor: pointer;
+  }
+  .copy-btn:hover { background: #334155; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+  th { background: var(--card2); color: var(--gold); }
+  .only-important .normal-item { display: none; }
+  .hidden { display: none !important; }
+  footer { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 32px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge-row">
+      <span class="badge hot">🔥 게릴라 특강 완독 요약</span>
+      <span class="badge gold">★ 중요부위 하이라이트 표시</span>
+      <span class="badge green">글번호 #2327 · 4시간 52분 전체 전사 기반</span>
+    </div>
+    <h1>AI스위칭쇼츠 화요 게릴라 1201 — 핵심 요약 &amp; 실전 필살기</h1>
+    <p class="sub">진행: 루카 강사 · 원본 글: cafe.naver.com/aiswitchingshorts2/2327 (2026.12.02 업로드) · 전체 길이 04:52:44</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k">핵심 주제 1</div><div class="v"><span>볼케이노킷</span> 다국어·자동화</div></div>
+      <div class="kpi"><div class="k">핵심 주제 2</div><div class="v"><span>말맛 대본</span> + 11Labs 주파수</div></div>
+      <div class="kpi"><div class="k">핵심 주제 3</div><div class="v"><span>구독자 구매</span> 검증 2곳</div></div>
+      <div class="kpi"><div class="k">마지막 1분 특급 킥</div><div class="v">썸네일·제목 = <span>인간의 감정</span></div></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="btn active" id="btnAll" onclick="setMode('all')">전체 보기</button>
+      <button class="btn" id="btnImp" onclick="setMode('imp')">★ 중요부위만 모아보기</button>
+    </div>
+    <input class="search" id="searchBox" type="text" placeholder="키워드 검색 (예: 구독자, 주파수, 썸네일)..." oninput="filterSearch()" />
+  </div>
+
+  <!-- TOP 10 중요부위 -->
+  <div class="top10">
+    <h2>★ 절대 놓치면 안 될 핵심 중요부위 TOP 10</h2>
+    <div class="top10-list">
+      <div class="top-item"><span class="ts">00:00 / 02:27</span><strong>① 클로드→AGY 호출은 일단 보류!</strong><br>12/1 구글 공식 담당자가 <code>agy -p</code> 허용 발표했으나 "남용·사용량" 회색지대 존재 → <b>당분간 AGY 단독 모드 유지</b> 권장.</div>
+      <div class="top-item"><span class="ts">00:15~00:20</span><strong>② 다국어 CC 자막의 진짜 목적 = '피벗'</strong><br>조회수 폭발용이 아니라 해외 유입 30~40% 미리 확보 → 한국 안 터질 때 <b>일본·독일 등으로 채널 방향 전환 시 반응 속도 압도적</b>.</div>
+      <div class="top-item"><span class="ts">00:36~01:01</span><strong>③ '글 대본' 버리고 '말 대본(슈카 지침서)'</strong><br>숫자 훅 → <b>무관한 옛날 공감 썰로 이탈 방지</b> → 팩트+비유+반말/존대 믹스. 롱폼은 편집보다 <b>나레이션 스토리텔링</b>이 본질!</div>
+      <div class="top-item"><span class="ts">01:16~01:25</span><strong>④ 11Labs v4 '주파수(Hz) 매칭' 비법</strong><br>레퍼런스 목소리(슈카 197.94Hz)와 <b>주파수 대역이 같은 성우 10명 추출</b> → 비교 HTML로 1등('진호') 즉시 선정! 해외 채널도 동일 적용.</div>
+      <div class="top-item"><span class="ts">01:38~02:04</span><strong>⑤ 수창용 '구독자만' 구매 (시청시간 절대 금지!)</strong><br>트래픽/시청시간 사면 채널 터짐! <b>smm1st.com(크립토)</b> / <b>TheYTLab(비자·마스터 카드)</b> — 반드시 <b>Average Time 있는 상품</b>, 100명 테스트 후 900명!</div>
+      <div class="top-item"><span class="ts">02:16~03:54</span><strong>⑥ 롱폼 편집 = '정보의 신' 수준 + 잡도리 3회 컷</strong><br>과한 모션 금지! 실사+기사 직접 캡처+밑줄/화살표+<b>동일 컷 반복 금지(2~3분 간격)</b>. 내 채널 영상은 <b>잡도리 3회 안 절충 업로드</b>.</div>
+      <div class="top-item"><span class="ts">03:31~03:33</span><strong>⑦ 하네스2(Harness 2) 필수 명령 3줄</strong><br>AGY 아부·기억상실 방지 목줄: ① <b>정보원 읽고 시작</b> ② <b>변경사항 기록</b> ③ <b>컨텍스트 압축 전 무조건 기록</b>.</div>
+      <div class="top-item"><span class="ts">02:38~02:46</span><strong>⑧ Vast.ai 초단위 GPU 렌탈 (5090 시간당 ~700원)</strong><br>저사양 PC·롱폼 8편 동시 병렬 렌더 해결! 10분 롱폼 70편에 $10 수준. <b>렌더 후 서버 파일 삭제·종료 필수</b>.</div>
+      <div class="top-item"><span class="ts">03:20 / 04:15</span><strong>⑨ AGY 작업 거부 시 치트키 = "REA"</strong><br>AGY가 안 해줄 땐 매 프롬프트에 <b>"REA를 이용해서 ~ 해줘"</b> 문구를 반드시 포함할 것!</div>
+      <div class="top-item"><span class="ts">04:36~04:46</span><strong>⑩ [마지막 1분 특급 킥] 썸네일·제목 = "인간의 감정"</strong><br>인물은 AI 금지(광질 티남) → <b>실사 + Cloudflare 누끼(월 5,000건 무료)</b>. 벤치마킹 시 <b>"인간의 감정(분노·측은함·놀람) 기준으로 분석·카피"</b> 지시!</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section searchable">
+    <div class="section-head">
+      <h2>1. 🚨 클로드 코드에서 AGY 호출 약관 변경 이슈</h2>
+      <span class="ts">00:00~00:02 · 02:22~02:33</span>
+    </div>
+    <div class="hl danger">
+      <strong>★ [중요 결론]</strong> 12/1 구글 딥마인드 공식 담당자(Varun Mohan)가 다른 환경에서 공식 <code>agy -p</code> 도구 호출은 허용한다고 발표했으나, <b>"명시적 허용 / 남용 금지 / 사용량과 방식"</b> 등 애매한 회색지대가 남아 있음. <b>며칠 추이 지켜보고 공지 전까지는 AGY 단독 모드 유지할 것!</b>
+    </div>
+    <ul>
+      <li class="normal-item"><b>허용된 범위:</b> 클로드 코드 → 볼케이노 MCP → 로컬 공식 AGY(<code>-p</code>)로 그림/영상 판독 도구 호출.</li>
+      <li><b>여전히 정지(금지):</b> <mark>로그인 토큰을 공식 앱 밖에서 직접 사용 / 우회해 모델만 빼쓰기 / 계정 공유·되팔기 / 테일스케일 다중 PC 과다 호출</mark>.</li>
+      <li><b>실전 역할 분담:</b> 영상·오디오 제작은 <b>AGY 단독 모드</b>가 훨씬 강력(최근 속도 빨라짐, 텔레그램 원격도 AGY 단독 세팅 가능). <b>클로드</b>는 MCP 에러 수리·복잡한 코딩 전용.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section searchable">
+    <div class="section-head">
+      <h2>2. 🔥 볼케이노킷 v2.0.62 자동 업로드 &amp; 다국어 CC 자막 피벗 전략</h2>
+      <span class="ts">00:02~00:21 · 03:33~03:36</span>
+    </div>
+    <div class="hl">
+      <strong>★ [중요 본질 — 다국어 CC 자막을 다는 진짜 이유]</strong><br>
+      다국어 자막(CC)으로 100만 터지려는 게 아니다! 한국 97% 유입 채널을 <b>한국 70% + 해외 30~40%</b>로 분산해 두면, 나중에 한국에서 안 터져 <mark>일본·독일·스위스 등으로 채널을 '피벗(방향 전환)'할 때 초기 반응 속도가 압도적으로 빨라진다!</mark>
+    </div>
+    <ul>
+      <li><b>API 대신 볼케이노킷을 쓰는 이유:</b> 유튜브 API는 할당량이 영상 2~3개면 끝나고 깡통 계정 돌려쓰면 정지 위험 → 볼케이노킷은 크롬에서 사람처럼 직접 업로드 + 제목/설명/태그/타임스탬프 + 10~12개국 CC 자막 자동 등록.</li>
+      <li><b>중화권 무시 금지:</b> 중국 본토가 막혀도 <mark>싱가포르·말레이시아·홍콩·대만 및 전 세계 중화권</mark> 유입이 큼 → 간체/번체 포함 추천.</li>
+      <li><b>업그레이드 3단계:</b> ① 다국어 CC 자막 (신규 채널도 초반부터 적용 OK) → ② <b>다국어 썸네일</b> (언어만 교체 + A/B 테스트) → ③ <b>다국어 더빙</b>.</li>
+      <li class="normal-item"><b>크롬 멀티 프로필 팁:</b> 프로필 10개에 전부 볼케이노킷 설치하면 자동 인식. 업데이트 안 될 땐 <i>"서버에서 최신 버전 내려받아 로컬 설치본 전부 업데이트해"</i> 지시. 윈도우에서 막히면 <b>노턴 백신 / 스마트 앱 컨트롤 해제</b>.</li>
+    </ul>
+    <div class="prompt-box"><button class="copy-btn" onclick="copyText(this)">복사</button>지금 크롬에 유튜브 스튜디오 열어놨어. 볼케이노킷으로 이 영상 업로드하고, 2026년 12월 현재 RPM 상위 10~12개 국가 언어로 다국어 제목·설명·자막(SRT)까지 다 달아줘.</div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section searchable">
+    <div class="section-head">
+      <h2>3. 💎 Jev Search 소재 발굴 &amp; '말맛 대본(슈카월드 패턴)' 공식</h2>
+      <span class="ts">00:21~01:02</span>
+    </div>
+    <div class="hl">
+      <strong>★ [중요 — 진정한 멀티 유즈 &amp; Jev Search 속도]</strong><br>
+      연합뉴스·네이버/네이트 뉴스·커뮤니티에서 시의성 황금 키워드(예: 최태원·노소영 재산분할, 젠슨 황 복귀, 12월 의무휴업일, 난방비 지원금, 2027 신년운세)를 긁어 Jev가 트래픽 순위 산출 → <b>블로그 + 인스타 카드뉴스 + 스레드/틱톡 + 유튜브 롱폼</b> 동시 발행! Jev Search는 <mark>영상 895개 수집·분류에 단 21초</mark> (볼케이노킷 조합 시 API 비용 0원).
+    </div>
+    <ul>
+      <li><b>★ '글 대본' 금지 → '말 대본' 필수 (공지방 슈카월드 지침서):</b> 눈으로 읽는 글 대본은 TTS 넣어도 재미없음!</li>
+      <li><b>슈카월드 4단 스토리 구조:</b>
+        <ol>
+          <li><b>강력한 숫자/비유 훅:</b> <i>"9,440억 다 준다는데 왜 안 받아?" / "이혼계 월드컵 결승"</i></li>
+          <li><b><mark>주제와 무관한 '옛날 공감 썰' 투입</mark> (이탈 방지 킥!):</b> 초등학교 짝꿍 책상 연필 금 긋기 / 동네 중국집 사장님 은퇴 썰 등으로 환기시켜 시청지속률 방어!</li>
+          <li><b>본론 팩트 + 비유 + 반말/존댓말 믹스:</b> 강조할 숫자는 2번 반복 (<i>"9,440억 원입니다. 9,440억."</i>) + 1차 출처(KBS·연합뉴스 등) 명시.</li>
+          <li><b>여운 있는 엔딩:</b> 얼버무리지 말고 펀치 문장으로 정리.</li>
+        </ol>
+      </li>
+      <li><b>장르 확장:</b> 경제(슈카), 부동산(부읽남), 과학(궤도·이과형), 사투리(세상요정밑돌세 — 경상도 보이스 클로닝 강력 추천!).</li>
+      <li class="normal-item"><b>빈집의 2가지 정의:</b> ① 해외에만 있고 국내 미유입 ② 국내에 있었으나 트래픽 죽은 뒤 재폭발(해또터). 숏폼 = 리믹스 파인더+틱허브 / 롱폼 = Jev Search+볼케이노킷.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section searchable">
+    <div class="section-head">
+      <h2>4. 🎙️ ElevenLabs v4 '주파수(Hz) 매칭' 나레이션 &amp; 오디오 마스터링</h2>
+      <span class="ts">01:02~01:37 · 02:35~02:41 · 03:19 · 03:43</span>
+    </div>
+    <div class="hl">
+      <strong>★ [중요 비법 — 주파수(Hz) 기반 성우 자동 매칭]</strong><br>
+      목소리 일일이 들어보지 마라! 레퍼런스(예: 슈카월드 기본 주파수 <code>197.94Hz</code>, 변동폭 <code>90.1Hz</code>)를 AGY에 주고 <mark>"이 목소리와 주파수 대역이 가장 비슷한 ElevenLabs 목소리 10개 추려서 비교 청취 HTML 만들어줘"</mark> 시키면 1위('진호')가 바로 나온다! 해외 채널(일본·독일 등)도 <b>"현지에서 먹히는 주파수 대역 샘플링"</b> 동일 적용!
+    </div>
+    <ul>
+      <li><b>일레븐랩스 v4 / v4 Turbo:</b> v4부터 호흡·뜸·감정이 소름 돋게 자연스러워짐. <b>v4 Turbo가 타입캐스트보다 훨씬 저렴</b>(결제 후 API 키 발급, Read/Write 권한 설정은 볼케이노킷에게 위임).</li>
+      <li><b>최고 추천 (생산성·차별화):</b> 본인 목소리를 감정 실어 녹음 → <b>보이스 클로닝</b> (+ 변조/믹스).</li>
+      <li><b>용도별 TTS 선택:</b> 롱폼 = <b>ElevenLabs v4 Turbo</b> / 숏폼 = <b>타입캐스트</b>(준기·재론·필재·가제트) / <b>사투리(경상·제주·전라) = 구글 TTS</b>.</li>
+      <li class="normal-item"><b>AGY 오디오 자동화:</b> 효과음 레퍼런스 분리·리미터 보정, 무음 정돈, 잡음 제거, <code>-14 LUFS</code> 마스터링까지 지시 안 해도 자동 수행.</li>
+      <li class="normal-item"><b>저렴한 대안:</b> Fish Audio(블프 55% 할인, 월 58,292원/1,620분), 밀리언드랍 님 오픈소스 로컬 무료 TTS(RTX 5070급 GPU 권장).</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section searchable">
+    <div class="section-head">
+      <h2>5. 🎬 실전 9분 롱폼 제작 &amp; '잡도리 3회 컷' 9대 체크리스트</h2>
+      <span class="ts">01:28~01:36 · 02:14~02:25 · 02:49~02:55 · 03:49~03:54</span>
+    </div>
+    <div class="hl">
+      <strong>★ [중요 마인드 — 롱폼 편집의 본질]</strong><br>
+      화려한 모션그래픽에 힘 빼지 마라! <b>'정보의 신'</b> 수준(실사 클립 + 구글 실사 이미지 + 기사 캡처 위 밑줄/화살표/동그라미)이면 충분하다. <mark>본인 채널 영상은 잡도리 3회 이내에서 절충하고 업로드</mark> — 결국 승부는 <b>소재와 나레이션(스토리텔링)</b>이다!
+    </div>
+    <p><b>4단계 자동화 사이클(프리셋화 대상):</b> <code>① 자료 조사 → ② 말맛 대본 → ③ 나레이션 생성 → ④ 재료 수급 &amp; 조립/렌더</code></p>
+    <div class="prompt-box"><button class="copy-btn" onclick="copyText(this)">복사</button>[초벌부터 박아두는 롱폼 잡도리 9대 필수 조건]
+1. 원본 영상 로고·자막 안 보이게 확대 + 피사체 인물 정중앙 정렬
+2. 구글 실사 이미지 위주(원본 가로·세로 비율 유지 확대) + 블러 배경/카메라 무빙 적용
+3. 하단 자막: 검정 박스 100% + 페이퍼로지 폰트 + 자간 -20 + Speechmatics 단어 싱크 + 넷플릭스 한국어 1줄 규칙
+4. 무료 스톡(픽사베이/펙셀) 워터마크 완전 제외
+5. 볼케이노킷으로 실제 인터넷 뉴스 기사를 브라우저에서 직접 캡처해 중앙 배치 + 밑줄/화살표/박스 가벼운 모션
+6. 컷 튐 방지: 씬 컷 디텍션 고도화 + 앞뒤 3~5프레임 트림
+7. 대본 맥락과 무관한 생뚱맞은 이미지·영상 전면 배제
+8. ★ 동일 컷 반복 사용 금지! (불가피 시 최소 2~3분 이상 간격 띄우기)
+9. '정보의 신' 스타일로 컷 비율 구성 및 가벼운 효과만 적용</div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section searchable">
+    <div class="section-head">
+      <h2>6. 💳 자력 수창용 '구독자 구매' 검증 사이트 2곳 &amp; 안전 수칙</h2>
+      <span class="ts">01:38~02:04 · 03:05</span>
+    </div>
+    <div class="hl danger">
+      <strong>★ [절대 경고]</strong> <b>시청 시간·조회수(트래픽)는 절대 사지 마라(채널 터짐)!</b> 이미 시청 시간을 채웠는데 구독자만 부족한 채널에 <mark>'구독자만' 구매</mark>하라!
+    </div>
+    <table>
+      <thead>
+        <tr><th>사이트</th><th>결제 수단</th><th>비용 / 속도</th><th>특징 &amp; 검증</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>smm1st.com</b></td>
+          <td><b>비트코인 / USDT (크립토 전용)</b></td>
+          <td>1,000명 약 11만 원 (40시간 / 2~3일)</td>
+          <td>루카 강사 2022년 관공서 과업 실사용 검증 · 30일 리필 보장</td>
+        </tr>
+        <tr>
+          <td><b>TheYTLab (더YT랩)</b></td>
+          <td><b>비자·마스터 체크/신용카드</b> ($5~$300 충전)</td>
+          <td>1,000명 $20~$35 (약 3~5만 원) · 하루 60~70명 (1~2주)</td>
+          <td>루벡 조교님 검증 · 느리지만 매우 자연 유입 · 텔레그램 소통 가능</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>★ 안전 수칙 ①:</b> 상품 설명에 <mark>Average Time(실제 완료 소요 시간)이 찍혀 있는 상품만</mark> 구매! (시간 없는 건 먹튀·미작동)</li>
+      <li><b>★ 안전 수칙 ②:</b> 채널에 <b>10분 이상 롱폼 영상 최소 5편 이상</b> 올라간 상태에서 진행.</li>
+      <li><b>★ 안전 수칙 ③:</b> 처음엔 <b>$10만 충전 → 100명만 테스트 주문</b> → 정상 유입 확인 후 나머지 900명 주문!</li>
+      <li class="normal-item">복잡한 게 싫다면 민구링링 님 전자책(<i>링링 권법</i>) 참고. 루카 강사도 진성 자력으로 구독자+시청시간 한 방에 해결하는 방법 테스트 중(추후 공유 예정).</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="section searchable">
+    <div class="section-head">
+      <h2>7. ⚡ 하네스2 · Vast.ai · 썸네일 '인간의 감정' 킥 · 핵심 Q&amp;A</h2>
+      <span class="ts">02:38~04:47</span>
+    </div>
+    <div class="hl kick">
+      <strong>★★★ [04:44~04:46 마지막 1분 특급 킥]</strong><br>
+      대본의 킥이 <b>'말 대본'</b>이라면, 썸네일과 제목의 킥은 <mark>"인간의 감정"</mark>이다!<br>
+      잘된 경쟁 채널의 썸네일 100~200개와 제목을 수집한 뒤 AGY에게 반드시 <b>"인간의 감정(분노·측은함·놀람 등)에 중점을 맞춰 분류·분석하고 카피해 줘"</b>라고 지시하라!
+    </div>
+    <ul>
+      <li><b>★ 썸네일 실전 공식 (04:20~04:44):</b> AI 생성 인물은 <mark>'광질(빛 반사)'이 가짜 티가 나서 클릭률 하락</mark> → 반드시 <b>실사 인물 사진을 Cloudflare 누끼(월 5,000건 무료!)</b>로 따서 바스트 샷 꽉 채우고, 배경만 GPT Image 사용! 폰트는 <b>그라운드C</b> 스타일 (G마켓 산스 굵게, 자간 -20, 행간 좁게, 불필요한 글자 빼고 한 방 문구 예: <i>"9,440억을 안 받겠다고?"</i>).</li>
+      <li><b>★ 하네스2(Harness 2) 핵심 3줄 (03:31~03:33):</b> AGY는 아부·아첨 1황이라 목줄 필수!
+        <div class="prompt-box"><button class="copy-btn" onclick="copyText(this)">복사</button>1. 작업 시작 전에 정보원(규칙·교훈) 읽고 시작해.
+2. 변경되는 사항은 전부 정보원에 기록해.
+3. 컨텍스트 압축하기 전에 무조건 정보원에 기록해.</div>
+      </li>
+      <li><b>★ AGY 작업 거부 시 치트키 (03:20 / 04:15):</b> 매 입력 메시지마다 <mark>"REA를 이용해서 ~ 해줘"</mark> 명시!</li>
+      <li><b>★ Vast.ai 초단위 GPU 렌탈 (02:38~02:46 / 03:31):</b> RTX 5070Ti 시간당 <b>$0.183</b>, RTX 5090 시간당 <b>~700원</b> (10분 롱폼 70편에 $10!). 저사양 PC·롱폼 8편 동시 병렬 렌더 필수. <b>렌더 완료 후 서버 파일 삭제·종료 필수</b>(안 지우면 계속 과금). 남는 PC들은 <b>Tailscale</b>로 일꾼 분산.</li>
+      <li><b>★ 쇼츠→롱폼 피벗 &amp; 채널 운영 Q&amp;A:</b>
+        <ul>
+          <li><b>카테고리 변경/피벗:</b> 쇼츠 안 되는 활성화 채널은 <mark>기다리지 말고 바로 롱폼으로 엎어라!</mark> (깡통보다 활성화 계정이 초기 노출 유리. 롱폼은 8~9일 눕다가 갑자기 쏨).</li>
+          <li><b>플레이리스트 불합 방지:</b> 정지 이미지 1장 2시간 = TV 번인·반복 콘텐츠 불합! → <mark>곡마다 이미지 교체 + 미세 줌인/패닝 + 가사 있는 곡</mark> 필수.</li>
+          <li><b>채널빨 테스트:</b> 롱폼 1편 만들어 <b>인트로·썸네일만 바꿔 2~3개 채널에 동시 업로드</b> → 반응 오는 채널 집중 육성.</li>
+          <li><b>깡통 계정 &amp; IP:</b> 신규 깡통은 <b>2~3일 시청 웜업</b> 후 업로드 추천. 다채널 불안 시 <b>고정 IP 1개당 크롬 프로필 4~6개</b> 분산.</li>
+          <li><b>저작권·악플 대처:</b> 새로 생성한 이미지 + 각색 대본이면 저작권 문제 없음. "따라 했다 신고한다" 악플에 절대 비공개 금지 → <i>"응 수고"</i> (무플보다 악플이 알고리즘 유리).</li>
+          <li><b>야담 칼바람 경고:</b> 특정 1개 카테고리 몰리면 도려냄 → 경제·시사·연예·과학·우주 등으로 다각화 + 다중 출처 믹스로 재사용 항소 근거 확보.</li>
+          <li><b>리믹스 파인더 팁:</b> 웹 UI보다 <b>채팅창 직접 명령</b>이 훨씬 빠름 (예: <i>"동물 카테고리 48시간 이내 300만 이상 영상 HTML 정리"</i>). 더우인/샤오홍슈도 틱허브 API로 직접 조회 가능. (동시 작업·취소·초기화 업데이트 예정).</li>
+          <li><b>깡통 계정 QR 인증 힌트:</b> QR은 폰 전용이 아니라 <b>그 자체가 URL 링크</b> (곧 정리 자료 배포 예정).</li>
+          <li class="normal-item"><b>애드센스 다계정:</b> 개인 + 개인사업자 + 법인, 또는 가족·지인 명의 추천.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <footer>
+    원본: AI스위칭쇼츠 2기 카페 글 #2327 (Vimeo 04:52:44 전체 자막 완독 정리) · 생성일: 2026-12-02
+  </footer>
+</div>
+
+<script>
+function setMode(m) {
+  document.body.classList.toggle('only-important', m === 'imp');
+  document.getElementById('btnAll').classList.toggle('active', m === 'all');
+  document.getElementById('btnImp').classList.toggle('active', m === 'imp');
+}
+function filterSearch() {
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('.searchable').forEach(sec => {
+    sec.classList.toggle('hidden', q && !sec.innerText.toLowerCase().includes(q));
+  });
+}
+function copyText(btn) {
+  const text = btn.parentElement.innerText.replace(/^복사\n?/, '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '복사됨!';
+    setTimeout(() => btn.textContent = '복사', 1200);
+  });
+}
+</script>
+</body>
+</html>
