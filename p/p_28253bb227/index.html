@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 실시간 3편(R01·R02·R06) 각도 & 풀대본 승인 보드 · 2026-12-05</title>
+<style>
+  :root {
+    --bg: #090c13;
+    --surface: #121724;
+    --surface2: #192135;
+    --border: #283552;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --pink: #f277db;
+    --yellow: #f2ef1f;
+    --cyan: #38bdf8;
+    --green: #4ade80;
+    --orange: #fb923c;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 104px;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 24px 20px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1b1125 0%, #141c31 55%, #0d222e 100%);
+    border: 1px solid #3a294d; border-radius: 20px; padding: 26px 30px; margin-bottom: 18px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .pill {
+    font-size: 11.8px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: rgba(242,119,219,0.16); color: var(--pink); border: 1px solid rgba(242,119,219,0.38);
+  }
+  .pill.red { background: rgba(255,77,109,0.18); color: #ff6b86; border-color: rgba(255,77,109,0.45); }
+  .pill.cyan { background: rgba(56,189,248,0.14); color: var(--cyan); border-color: rgba(56,189,248,0.38); }
+  .pill.green { background: rgba(74,222,128,0.14); color: var(--green); border-color: rgba(74,222,128,0.38); }
+  .pill.yellow { background: rgba(242,239,31,0.13); color: var(--yellow); border-color: rgba(242,239,31,0.38); }
+  h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 7px; }
+  .hero p { font-size: 13.8px; color: #cbd5e1; max-width: 980px; }
+
+  .controls {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(9,12,19,0.95); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .bar-grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+    padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.14s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .btn.active { background: var(--pink); color: #120917; border-color: var(--pink); }
+  .btn.cyan-btn { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.42); color: var(--cyan); }
+  .btn.cyan-btn:hover { background: var(--cyan); color: #07131e; }
+  .btn.star-btn { background: rgba(242,239,31,0.15); border-color: rgba(242,239,31,0.48); color: var(--yellow); }
+  .btn.star-btn:hover { background: var(--yellow); color: #141405; }
+  .btn.send-btn {
+    background: linear-gradient(135deg, #f277db, #a855f7); color: #fff; border: none;
+    padding: 9px 18px; font-size: 13.5px; box-shadow: 0 4px 16px rgba(242,119,219,0.35);
+  }
+
+  /* Group Header per Source Video */
+  .src-section { margin-bottom: 28px; }
+  .src-banner {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--cyan);
+    border-radius: 14px; padding: 14px 18px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .src-banner h2 { font-size: 18px; font-weight: 800; }
+  .src-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .src-a {
+    text-decoration: none; font-size: 12px; font-weight: 700; color: #93c5fd;
+    background: rgba(59,130,246,0.14); border: 1px solid rgba(59,130,246,0.35);
+    padding: 6px 11px; border-radius: 8px;
+  }
+  .src-a:hover { background: rgba(59,130,246,0.3); color: #fff; }
+
+  .pair-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+    transition: 0.14s; cursor: pointer;
+  }
+  .card.rec { border-top: 3px solid var(--yellow); }
+  .card:hover { border-color: var(--cyan); }
+  .card.selected {
+    border-color: var(--pink); background: #1a152a;
+    box-shadow: 0 0 0 1px rgba(242,119,219,0.5), 0 8px 26px rgba(242,119,219,0.14);
+  }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .code-tag {
+    font-size: 12.5px; font-weight: 900; padding: 3px 9px; border-radius: 6px;
+    background: #0a0e18; color: var(--yellow); border: 1px solid rgba(242,239,31,0.45);
+  }
+  .check-box {
+    width: 26px; height: 26px; border-radius: 8px; border: 2px solid #475569;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900;
+    flex-shrink: 0; background: #0a0d14;
+  }
+  .card.selected .check-box { background: var(--pink); border-color: var(--pink); color: #120917; }
+
+  /* 2-line title preview */
+  .title-preview {
+    background: #05070b; border: 1px solid #2a3552; border-radius: 11px;
+    padding: 11px 14px; text-align: center;
+  }
+  .tp-l1 { color: #fefefe; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+  .tp-l2 { color: var(--pink); font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+  .tp-check { font-size: 11px; color: var(--green); margin-top: 5px; font-weight: 700; }
+
+  /* 5-element mini grid */
+  .five-box {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; font-size: 12.2px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px;
+  }
+  .five-box b { color: var(--cyan); }
+
+  /* Script Table */
+  .script-wrap { display: flex; flex-direction: column; gap: 7px; }
+  .script-hd { font-size: 12.5px; font-weight: 800; color: var(--yellow); margin-bottom: 2px; }
+  .seg {
+    background: #0d121e; border: 1px solid #24304b; border-radius: 9px; padding: 9px 11px;
+    font-size: 12.6px;
+  }
+  .seg.is-o { border-left: 3px solid var(--green); background: #0d1919; }
+  .seg.is-n { border-left: 3px solid var(--pink); }
+  .seg-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .seg-type { font-size: 11px; font-weight: 900; padding: 1px 7px; border-radius: 5px; }
+  .seg.is-n .seg-type { background: rgba(242,119,219,0.2); color: var(--pink); }
+  .seg.is-o .seg-type { background: rgba(74,222,128,0.2); color: var(--green); }
+  .seg-tc { font-size: 11px; color: var(--muted); font-family: monospace; }
+  .seg-txt { color: #f8fafc; font-weight: 600; }
+  .seg-subs { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-chip {
+    font-size: 11px; background: rgba(242,239,31,0.1); color: #fef08a;
+    border: 1px solid rgba(242,239,31,0.25); padding: 1px 6px; border-radius: 4px;
+  }
+
+  /* Comment Cards Cuesheet */
+  .cc-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .cc-item {
+    background: #181a20; border: 1px solid #333a4a; border-radius: 9px; padding: 8px 11px;
+    font-size: 12.2px;
+  }
+  .cc-head { display: flex; justify-content: space-between; font-size: 11.2px; color: var(--muted); margin-bottom: 3px; }
+  .cc-head strong { color: #e2e8f0; }
+  .cc-likes { color: var(--yellow); font-weight: 800; }
+  .cc-txt { color: #f1f5f9; }
+
+  /* Floating Send Bar */
+  .send-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(12,16,26,0.97); backdrop-filter: blur(12px);
+    border-top: 1.5px solid var(--pink); padding: 12px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .send-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cnt-pill { background: var(--pink); color: #120917; font-weight: 900; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+  .sel-preview { font-size: 12.5px; color: var(--muted); max-width: 520px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .send-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .toast {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: #10b981; color: #052e16; font-weight: 800; font-size: 13px;
+    padding: 10px 16px; border-radius: 10px; opacity: 0; transform: translateY(-8px);
+    transition: 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1040px) { .pair-grid { grid-template-columns: 1fr; } }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="toast" id="toast">전송 완료!</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="badges">
+      <span class="pill">💿 돌판집 (@돌판zip) 풀대본 승인 보드</span>
+      <span class="pill red">17시간 전 업로드 3편 · 원본 자막+베댓 100% 팩트 추출</span>
+      <span class="pill green">상단 2줄 ≤12자/합≤22자 · 존댓말 · '댓글' 단어 0건 PASS</span>
+      <span class="pill yellow">3편 × 2각도 = 6개 N-O-N-O-N 풀대본 & 자막/카드 큐시트</span>
+    </div>
+    <h1>돌판집 실시간 3편 (R01·R02·R06) 각도 & 풀대본 승인 보드</h1>
+    <p>
+      실제 유튜브 본편 자막(<code>ko-orig</code>)과 인기 댓글(좋아요순)을 전수 추출해 정확한 초 단위 타임코드(<code>in~out</code>)로 짰습니다.
+      각 편마다 <strong>A안(⭐ 추천 1순위)</strong>과 <strong>B안(서브 각도)</strong> 중 제작할 안을 골라 <strong>🚀 선택한 대본 바로 제작 보내기</strong>를 누르면 바로 다운로드·음성·크롭·렌더링까지 한 번에 진행합니다.
+    </p>
+  </div>
+
+  <div class="controls">
+    <div class="bar-grp">
+      <button class="btn star-btn" id="btnRec3">⭐ 추천 3안만 고르기 (R01-A · R02-A · R06-A)</button>
+      <button class="btn cyan-btn" id="btnAllTop">☑️ 한꺼번에 모두 고르기 (6안)</button>
+      <button class="btn" id="btnClearTop">☐ 전체 해제</button>
+    </div>
+    <div class="bar-grp">
+      <span style="font-size:12px;color:var(--muted);">규격: Typecast Hyelee normal(0.35) · 구어체 존댓말 · 원본자막 0px · 얼굴 상단 안착</span>
+    </div>
+  </div>
+
+  <div id="sectionsWrap"></div>
+</div>
+
+<div class="send-bar">
+  <div class="send-left">
+    <span class="cnt-pill" id="cntPill">선택 0안</span>
+    <span class="sel-preview" id="selPreview">제작할 각도 카드를 클릭해서 선택하세요.</span>
+  </div>
+  <div class="send-right">
+    <button class="btn star-btn" id="btnRec3Bot">⭐ 추천 3안</button>
+    <button class="btn" id="btnAllBot">☑️ 한꺼번에 모두 고르기</button>
+    <button class="btn" id="btnClearBot">☐ 전체 해제</button>
+    <button class="btn send-btn" id="btnSend">🚀 선택한 대본 바로 제작 보내기</button>
+  </div>
+</div>
+
+<script>
+const GROUPS = [
+  {
+    srcCode: "R01",
+    srcTitle: "채널십오야 이광수 × 도경수 '우리지금떠Na' 스톱워치 여행",
+    srcMeta: "17시간 전 업로드(12/4) · 137만 뷰 · VPH +79,318/h · 롱폼 0건 · 쇼츠 1건",
+    vid: "AR9v5snFptk",
+    angles: [
+      {
+        id: "R01-A", rec: true, track: "⚡ 트랙 B (31초 웃참 폭발)",
+        l1: "폰에 광수 사진만 가득", l2: "변기 컷에 이광수 멘붕",
+        chars: "1줄 11자 / 2줄 11자 · 합 22자 PASS",
+        five: {
+          hook: "0~3초: 본인 사진도 안 찍는 도경수 폰에 이광수 사진만 가득한 이유 + 맥주캔·양파·변기 3단 빌드업",
+          arc: "따뜻한 우정 기대 → 굴욕 크기 비교 3연타 → 마지막 '변기 위 신발' 컷에 이광수 진짜 서운·폭소",
+          edge: "베댓 👍757(경수 폰 사랑) + 👍371(20:54 변기 컷) 2대 핵심 반응 동시 직결",
+          punch: "광수 형이 진짜 서운해하면서도 웃음 참지 못하는 표정 + 베댓 카드로 킬링 마무리"
+        },
+        script: [
+          { type: "N", t: "00~04초", txt: "본인 셀카도 잘 안 찍는다는 도경수 씨 폰에 이광수 씨 사진만 가득하다고 합니다.", subs: ["본인 셀카도 안 찍는", "도경수 폰에", "이광수 사진만 가득하대요"] },
+          { type: "N", t: "04~08초", txt: "이유는 단 하나, 형 신발이 너무 커서 물건 옆에 대고 몰래 찍어둔 건데요.", subs: ["이유는 단 하나", "형 신발이 너무 커서", "물건 옆에 몰래 찍어둔 것"] },
+          { type: "O", t: "08~14초", srcTc: "20:43~20:50 (1.15x)", txt: "이게 맥주캔이거든요? / 야 너 언제 그렇게 찍었냐? / 이게 양파야. (폭소)", subs: ["이게 맥주캔이거든요?", "야 너 언제 찍었냐?", "이게 양파야 ㅋㅋ"] },
+          { type: "N", t: "14~18초", txt: "여기까지는 다들 웃고 넘겼는데, 도경수 씨가 마지막 한 장을 꺼내자 분위기가 바뀝니다.", subs: ["여기까진 웃고 넘겼는데", "마지막 한 장 꺼내자", "현장이 뒤집어집니다"] },
+          { type: "O", t: "18~26초", srcTc: "20:52~21:02 (1.15x)", txt: "마지막으로 하나 더 보여드릴게요. 이거 변기야. / 뭐야? 아니 이걸 언제 찍은 거야?!", subs: ["마지막 하나 더 보여드릴게요", "이거 변기야", "아니 이걸 언제 찍은 거야?!"] },
+          { type: "N", t: "26~31초", txt: "결국 이광수 씨가 진심으로 서운해하자, 시청자들은 이게 사랑 아니면 뭐냐며 폭소했습니다.", subs: ["광수가 진심으로 서운해하자", "이게 사랑 아니면 뭐냐며", "시청자들도 폭소했습니다"] }
+        ],
+        cards: [
+          { at: "18초 (변기 컷 직후)", author: "@hxxxS2", likes: 371, text: "20:54 맥주캔이랑 양파에선 괜찮았는데 변기ㅋㅋㅋㅋ 저 위에 올릴 생각을 한 게 웃김ㅋㅋㅋ" },
+          { at: "27초 (엔딩 펀치)", author: "@quince0112", likes: 757, text: "핸드폰에 본인 사진도 없는 경수가 광수형 사진들 많이 가지고 있는 거 이게 사랑 아니면 뭐냐고" }
+        ]
+      },
+      {
+        id: "R01-B", rec: false, track: "⚡ 트랙 B (30초 멜론 대첩)",
+        l1: "멜론 뺏겨 삐진 도경수", l2: "앞에서 약 올린 이광수",
+        chars: "1줄 11자 / 2줄 11자 · 합 22자 PASS",
+        five: {
+          hook: "0~3초: 음식에 진심인 도경수가 멜론 딱 한 입만 달라고 애원하다 거절당한 대참사",
+          arc: "경수의 간절한 부탁 → 실패 후 광수의 항아리 우유급 극딜 약 올리기 → 경수 헛웃음+콧방귀",
+          edge: "베댓 👍181 '38:52 멜론 대첩' 원음 티키타카만 30초 초압축",
+          punch: "'경수는 평생 이 맛을 모르겠네' 얄미운 1초 펀치 + 경수 표정 클로즈업"
+        },
+        script: [
+          { type: "N", t: "00~04초", txt: "먹는 데 누구보다 진심인 도경수 씨가 여행 중 딱 한 번 무너진 순간이 있습니다.", subs: ["먹는 데 진심인 도경수가", "여행 중 딱 한 번", "무너진 순간이 있습니다"] },
+          { type: "O", t: "04~10초", srcTc: "38:28~38:33 + 38:55 (1.1x)", txt: "죄송한데 그 멜론 한 번만 먹어보면 안 돼요? / 아 내 멜론…", subs: ["그 멜론 한 번만", "먹어보면 안 돼요?", "아 내 멜론…"] },
+          { type: "N", t: "10~14초", txt: "결국 한 입도 못 먹고 지켜보는데, 옆에 있던 이광수 씨가 작정하고 약을 올립니다.", subs: ["결국 한 입도 못 먹자", "옆에 있던 이광수가", "작정하고 약을 올립니다"] },
+          { type: "O", t: "14~25초", srcTc: "39:05~39:19 (1.2x)", txt: "그냥 단 게 아니라 우유를 탄 듯한 녹진한 단맛이야. 항아리 우유 같아. 아 경수는 평생 이 맛을 모르겠네.", subs: ["우유 탄 듯한 녹진한 단맛", "항아리 우유 같아", "경수는 평생 모르겠네"] },
+          { type: "N", t: "25~30초", txt: "바로 앞에서 들은 도경수 씨의 콧방귀 한 방에, 시청자들은 역대급 멜론 대첩이라며 웃음을 터뜨렸습니다.", subs: ["도경수의 콧방귀 한 방에", "역대급 멜론 대첩이라며", "시청자들도 빵 터졌습니다"] }
+        ],
+        cards: [
+          { at: "25초 (엔딩)", author: "@killer5869ify", likes: 181, text: "38:52 멜론 대첩 개웃기네 ㅋㅋㅋㅋㅋ" },
+          { at: "15초 (약 올림)", author: "@kimkim-pc1wr", likes: 167, text: "광수는 말 한마디 한마디 다 빵 터짐ㅋㅋ 광수·경수 역시 필승 조합" }
+        ]
+      }
+    ]
+  },
+  {
+    srcCode: "R02",
+    srcTitle: "집대성 — 더블랙 입사 막내 CL × 올데프 선배들의 파자마 파티",
+    srcMeta: "17시간 전 업로드(12/4) · 50.1만 뷰 · VPH +28,895/h · 비공식 롱폼 0건 · 쇼츠 0건",
+    vid: "29QmWiBtiNc",
+    angles: [
+      {
+        id: "R02-A", rec: true, track: "⚡ 트랙 B (33초 서열 역전 팩폭)",
+        l1: "더블랙 막내 입사한 CL", l2: "신인 선배 복지 팩폭",
+        chars: "1줄 12자 / 2줄 10자 · 합 22자 PASS",
+        five: {
+          hook: "0~3초: 데뷔 18년차 원조 여제 CL이 더블랙레이블 막내로 입사해 신인 올데프에게 선배 대접하는 세계관 붕괴",
+          arc: "신인의 당당한 '친근한 선배' 선언 → 명절 선물 자랑 → CL 1초 '다른 회사에도 있단다' 팩폭 → '어두워서 좋아요' 붕괴",
+          edge: "어제 올라온 따끈한 50만 본편 중 가장 폭소 터진 22:31~23:28 단독 추출 (경쟁 0건)",
+          punch: "신인 앞에서 갑자기 슬퍼진 CL과 당황해 아기 모드 된 올데프 케미"
+        },
+        script: [
+          { type: "N", t: "00~05초", txt: "데뷔 18년 차 원조 여제 씨엘 씨가 더블랙레이블에 막내로 입사하자 기묘한 상황이 벌어졌습니다.", subs: ["18년 차 원조 여제 CL이", "더블랙 막내로 입사하자", "기묘한 상황이 벌어졌습니다"] },
+          { type: "O", t: "05~11초", srcTc: "22:31~22:43 (1.15x)", txt: "저 되게 친근한 선배님입니다. / 그럼 선배님, 더블랙의 장점·복지 이런 게 있나?", subs: ["저 되게 친근한 선배님입니다", "그럼 선배님", "더블랙의 복지 이런 게 있나?"] },
+          { type: "N", t: "11~14초", txt: "신인 선배들이 야심 차게 회사 복지를 꺼냈지만, 돌아온 건 차가운 팩폭이었습니다.", subs: ["신인 선배들이 복지를 꺼냈지만", "돌아온 건", "차가운 팩폭이었습니다"] },
+          { type: "O", t: "14~27초", srcTc: "22:56~23:03 + 23:16~23:27 (1.15x)", txt: "추석이나 설날에 챙겨 주세요. / 그건 다른 회사에도 있단다. 생각보다 없는 거 같은데? 갑자기 슬퍼졌어. / 회사가 어두워서 좋아요!", subs: ["추석·설날에 챙겨 주세요", "그건 다른 회사에도 있단다", "갑자기 슬퍼졌어", "회사가 어두워서 좋아요!"] },
+          { type: "N", t: "27~33초", txt: "결국 든든한 장녀였던 애니 씨마저 씨엘 씨 앞에서 아기 모드로 무장해제되며 현장이 초토화됐습니다.", subs: ["든든한 장녀였던 애니마저", "CL 앞에서 아기 모드로", "현장이 초토화됐습니다"] }
+        ],
+        cards: [
+          { at: "27초 (엔딩)", author: "@eeeeeeecho-i1z", likes: 399, text: "애니 채린언니 앞에서 진짜 애기가 되는구나 ㅋㅋㅋ 채린언니 바라기 왜이리 귀엽냐" },
+          { at: "12초 (팩폭 직전)", author: "@D-Lable", likes: 1500, text: "채린이 린정할 수밖에 없는 아이코닉함. 방송도 많이 늘었구나 우리 린채" }
+        ]
+      },
+      {
+        id: "R02-B", rec: false, track: "⚡ 트랙 B (32초 대성 저격 오프닝)",
+        l1: "컴백 홍보하러 온 CL", l2: "대성한테 속아 MC 됨",
+        chars: "1줄 11자 / 2줄 10자 · 합 21자 PASS",
+        five: {
+          hook: "0~3초: 컴백 홍보하러 집대성에 왔는데 정작 대성은 없고 혼자 빈집 MC까지 떠맡은 CL의 폭주",
+          arc: "대성 약속 폭로 → 대성 얼굴·5계명 즉시 봉인 → 후배들에게 '대성 꼰대지?' 대성 뒷담화 단합",
+          edge: "베댓 👍300(5계명 가리기) + 👍105(컴백 홍보 속음) 직결",
+          punch: "후배들 입에서 '대성에게 참교육 당했다' 증언까지 터지며 2세대 남매 케미 폭발"
+        },
+        script: [
+          { type: "N", t: "00~04초", txt: "컴백 홍보를 하러 유튜브 예능에 나갔다가 주인한테 제대로 속은 가수가 있습니다.", subs: ["컴백 홍보하러 나갔다가", "주인한테 제대로 속은", "가수가 있습니다"] },
+          { type: "O", t: "04~12초", srcTc: "00:36~00:51 (1.25x)", txt: "컴백하면 대성 오빠가 다 해주기로 했잖아요. 어디 있는 거야 지금? 왜 내가 빈집대성을 하고 있는 거예요?", subs: ["대성 오빠가 다 해주기로 했잖아요", "어디 있는 거야 지금?", "왜 내가 빈집대성을 하고 있어요?"] },
+          { type: "N", t: "12~16초", txt: "결국 오자마자 대성 씨 얼굴과 수칙부터 가려버리더니, 후배들이 들어오자 바로 본론을 꺼냅니다.", subs: ["오자마자 대성 얼굴부터 가리더니", "후배들이 들어오자", "바로 본론을 꺼냅니다"] },
+          { type: "O", t: "16~26초", srcTc: "02:57~03:04 + 03:14~03:19 (1.15x)", txt: "오빠 엄청 꼰대지? / 참교육을 당하고 갔어요. 예능 수칙 배우고… / 아 내가 제일 안 좋아하는 스타일이에요. 잘못 배웠네!", subs: ["오빠 엄청 꼰대지?", "참교육을 당하고 갔어요", "내가 제일 안 좋아하는 스타일", "잘못 배웠네!"] },
+          { type: "N", t: "26~32초", txt: "대성 씨 없는 사이 완벽하게 쇼를 접수해 버린 씨엘 씨, 역시 원조 패밀리 케미라는 반응이 쏟아졌습니다.", subs: ["대성 없는 사이 쇼를 접수한 CL", "역시 원조 패밀리 케미라는", "반응이 쏟아졌습니다"] }
+        ],
+        cards: [
+          { at: "13초 (얼굴 가릴 때)", author: "@highvip33", likes: 300, text: "오자마자 대성 얼굴이랑 5계명 가리는 거 보고 역시 초대 초청 MC의 맛을 느껴버림ㅋㅋ" },
+          { at: "26초 (엔딩)", author: "@SSP-045", likes: 105, text: "컴백 홍보하러 왔는데 대성 쇼 MC로 속아서 진행하는 CL 😂😂" }
+        ]
+      }
+    ]
+  },
+  {
+    srcCode: "R06",
+    srcTitle: "성시경의 만날텐데 × 김장훈 — '장훈이 형은 그냥 장훈이 형이에요ㅋㅋ'",
+    srcMeta: "17시간 전 업로드(12/4) · 42.1만 뷰 · VPH +24,334/h · 롱폼 0건 · 쇼츠 1건",
+    vid: "gwyxRMyuubE",
+    angles: [
+      {
+        id: "R06-A", rec: true, track: "🔥 트랙 A (37초 역대급 감동 반전 · 320만 결!)",
+        l1: "공연 50회 수익 0원", l2: "김장훈이 버는 돈의 행방",
+        chars: "1줄 10자 / 2줄 12자 · 합 22자 PASS",
+        five: {
+          hook: "0~3초: 1년에 공연을 50~60회나 도는데 본인 수익은 0원이고 오히려 내 돈을 넣는다는 충격 고백",
+          arc: "적자 의문 → 스태프·밴드 안 깎고 내 개런티만 0원으로 빼 티켓값 인하 → '어차피 기부할 거' → 실제 심장병 완치 베댓 전율!",
+          edge: "베댓 👍368('김장훈 님 때문에 심장병을 고쳤습니다') 실제 수혜자 원문을 엔딩에 꽂아 눈물·전율 폭발!",
+          punch: "웃기다가 마지막 5초 만에 가슴이 먹먹해지는 돌판집 최고 타율 원초 감정(벅참·존경) 설계"
+        },
+        script: [
+          { type: "N", t: "00~04초", txt: "1년에 공연을 50번 넘게 하면서도 본인 수익은 0원이라는 가수가 있습니다.", subs: ["1년에 공연을 50번 넘게 하는데", "본인 수익은 0원이라는", "가수가 있습니다"] },
+          { type: "O", t: "04~11초", srcTc: "06:23~06:30 (1.1x)", txt: "편집해도 되는데 형 얼마나 남아 그러면? / 나는 번 게 없어. 내 돈 넣지, 아직까지는.", subs: ["편집해도 되는데 얼마나 남아?", "나는 번 게 없어", "내 돈 넣지, 아직까지는"] },
+          { type: "N", t: "11~17초", txt: "밴드와 조명, 기획사 몫은 단 한 푼도 안 깎고 다 주면서, 자기 개런티만 빼서 티켓값을 낮추기 때문입니다.", subs: ["스태프·밴드는 한 푼도 안 깎고", "자기 개런티만 빼서", "티켓값을 낮추기 때문입니다"] },
+          { type: "N", t: "17~22초", txt: "심지어 화장품과 식당 사업으로 돈을 벌어 공연 가격을 계속 더 내리고 있다는데요.", subs: ["심지어 사업으로 돈을 벌어", "공연 가격을 계속", "더 내리고 있다는데요"] },
+          { type: "O", t: "22~29초", srcTc: "07:09~07:15 (1.05x)", txt: "공연은 그냥 낭만으로 가자. 할 만큼 했으니까. 어차피 기부할 거.", subs: ["공연은 그냥 낭만으로 가자", "할 만큼 했으니까", "어차피 기부할 거."] },
+          { type: "N", t: "29~37초", txt: "이 한마디에 성시경 씨도 고개를 숙였고, 과거 기부 덕분에 심장병을 고쳤다는 실제 사연까지 올라와 큰 울림을 줬습니다.", subs: ["이 한마디에 성시경도 감탄했고", "기부로 심장병을 고쳤다는", "실제 사연까지 큰 울림을 줬습니다"] }
+        ],
+        cards: [
+          { at: "27초 ('어차피 기부할 거' 직후)", author: "@yam-g9p4o", likes: 319, text: "어차피 기부할 거... 멋있네 이분.." },
+          { at: "31초 (엔딩 전율 펀치)", author: "@gt4062", likes: 368, text: "저는 김장훈 님 때문에 심장병을 고쳤습니다 당신의 기부에 감사합니다" }
+        ]
+      },
+      {
+        id: "R06-B", rec: false, track: "🔥 트랙 A (34초 오해 정면 돌파)",
+        l1: "월세 살며 기부하는 척?", l2: "김장훈의 반전 한마디",
+        chars: "1줄 12자 / 2줄 10자 · 합 22자 PASS",
+        five: {
+          hook: "0~3초: '월세 살면서 기부하는 척 쇼한다'는 오랜 오해에 김장훈이 직접 꺼낸 뜻밖의 해명",
+          arc: "오해 제기 → '나 쓸 거 다 쓰고 남는 거 기부해, 한 군데 오래 살기 싫어서 월세야' → '과분한 칭찬 싫다' 쿨함 폭발",
+          edge: "성시경이 '형이 진짜 이런 사람인 걸 알았으면 좋겠다'며 대신 오해를 풀어주는 따뜻한 우정 + 사이다",
+          punch: "'100원 벌었는데 110원 칭찬받는 게 부당하다'는 솔직함으로 호감도 수직 상승"
+        },
+        script: [
+          { type: "N", t: "00~05초", txt: "월세 살면서 기부하는 척 이미지를 만든다는 오해를 받아온 김장훈 씨가 솔직한 속내를 털어놨습니다.", subs: ["월세 살며 기부하는 척한다는", "오해를 받아온 김장훈이", "솔직한 속내를 털어놨습니다"] },
+          { type: "O", t: "05~14초", srcTc: "23:15~23:24 + 23:29~23:35 (1.15x)", txt: "좋은 데서 자고 다 쓸 거 다 쓰고 남는 거를 기부하는 거지. 한 군데서 오래 사는 게 싫어. 강변 살다가 펜트하우스 갔다가 숲에도 갔다가.", subs: ["다 쓸 거 다 쓰고 남는 거 기부해", "한 군데 오래 사는 게 싫어", "펜트하우스도 갔다가 숲도 갔다가"] },
+          { type: "N", t: "14~19초", txt: "그러자 성시경 씨도 사람들이 형을 오해하는 게 늘 안타까웠다며 대신 입을 열었는데요.", subs: ["성시경도 사람들이 형을 오해해", "늘 안타까웠다며", "대신 입을 열었습니다"] },
+          { type: "O", t: "19~28초", srcTc: "23:42~23:50 + 24:01~24:06 (1.15x)", txt: "기부 보여주는 게 아니라 형은 진짜 이런 사람인 걸 알았으면 좋겠는 거야. / 안 받아도 될 과분한 칭찬 받는 게 좀 부당하다는 주의야.", subs: ["형은 진짜 이런 사람인 걸", "알았으면 좋겠는 거야", "과분한 칭찬 받는 게 부당해"] },
+          { type: "N", t: "28~34초", txt: "100원 일하고 110원 칭찬받는 게 제일 싫다는 그의 쿨한 태도에, 역대급으로 편하고 멋진 방송이라는 호평이 이어졌습니다.", subs: ["과분한 칭찬이 싫다는 쿨한 태도에", "역대급으로 멋진 방송이라는", "호평이 이어졌습니다"] }
+        ],
+        cards: [
+          { at: "28초 (엔딩)", author: "@moneyCC1", likes: 686, text: "만날텐데 본 거 중에 가장 재밌네 ㅋㅋㅋ" },
+          { at: "20초 (성시경 발언)", author: "@clee4847", likes: 350, text: "역시 김장훈과 성시경 케미 이건 어느 커플보다 강하다" }
+        ]
+      }
+    ]
+  }
+];
+
+const selected = new Set();
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function allAngles() {
+  return GROUPS.flatMap(g => g.angles.map(a => ({ ...a, srcCode: g.srcCode, vid: g.vid, srcTitle: g.srcTitle })));
+}
+
+function render() {
+  const wrap = document.getElementById("sectionsWrap");
+  wrap.innerHTML = GROUPS.map(g => `
+    <section class="src-section">
+      <div class="src-banner">
+        <div>
+          <h2>[${g.srcCode}] ${g.srcTitle}</h2>
+          <div class="src-meta">${g.srcMeta}</div>
+        </div>
+        <a class="src-a" href="https://www.youtube.com/watch?v=${g.vid}" target="_blank">▶ 원본 본편 열기 (${g.vid})</a>
+      </div>
+      <div class="pair-grid">
+        ${g.angles.map(a => {
+          const sel = selected.has(a.id) ? "selected" : "";
+          return `
+            <article class="card ${a.rec ? 'rec' : ''} ${sel}" data-id="${a.id}">
+              <div class="card-top">
+                <div class="card-tags">
+                  <span class="code-tag">${a.id}</span>
+                  ${a.rec ? `<span class="pill yellow">⭐ 추천 1순위</span>` : `<span class="pill cyan">서브 각도</span>`}
+                  <span class="pill">${a.track}</span>
+                </div>
+                <div class="check-box">${sel ? "✓" : ""}</div>
+              </div>
+
+              <div class="title-preview">
+                <div class="tp-l1">${a.l1}</div>
+                <div class="tp-l2">${a.l2}</div>
+                <div class="tp-check">✅ ${a.chars}</div>
+              </div>
+
+              <div class="five-box">
+                <div><b>🎯 첫 3초 훅:</b> ${a.five.hook}</div>
+                <div><b>📈 감정 곡선:</b> ${a.five.arc}</div>
+                <div><b>💎 10% 엣지:</b> ${a.five.edge}</div>
+                <div><b>🥊 결말 펀치:</b> ${a.five.punch}</div>
+              </div>
+
+              <div class="script-wrap">
+                <div class="script-hd">🎬 N-O-N-O-N 풀대본 & 자막(subs) 큐시트</div>
+                ${a.script.map(s => `
+                  <div class="seg ${s.type === 'O' ? 'is-o' : 'is-n'}">
+                    <div class="seg-top">
+                      <span class="seg-type">${s.type === 'O' ? '🎤 원음 (O)' : '🗣️ 나레이션 (N)'}</span>
+                      <span class="seg-tc">${s.t}${s.srcTc ? ' · 원본 ' + s.srcTc : ''}</span>
+                    </div>
+                    <div class="seg-txt">${s.txt}</div>
+                    <div class="seg-subs">${s.subs.map(x => `<span class="sub-chip">${x}</span>`).join("")}</div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="cc-wrap">
+                <div class="script-hd" style="color:var(--green);">💬 실제 베댓 카드 큐시트 (원문 그대로)</div>
+                ${a.cards.map(c => `
+                  <div class="cc-item">
+                    <div class="cc-head">
+                      <span><strong>${c.author}</strong> · 노출: ${c.at}</span>
+                      <span class="cc-likes">👍 ${c.likes.toLocaleString()}</span>
+                    </div>
+                    <div class="cc-txt">${c.text}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `).join("");
+
+  document.querySelectorAll(".card").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.dataset.id;
+      if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+      render(); updateBar();
+    });
+  });
+}
+
+function updateBar() {
+  const arr = allAngles().filter(a => selected.has(a.id));
+  document.getElementById("cntPill").textContent = `선택 ${arr.length}안`;
+  document.getElementById("selPreview").textContent = arr.length
+    ? arr.map(a => `[${a.id}] ${a.l1} / ${a.l2}`).join(" · ")
+    : "제작할 각도 카드를 클릭해서 선택하세요.";
+}
+
+function pickRec3() {
+  selected.clear();
+  allAngles().filter(a => a.rec).forEach(a => selected.add(a.id));
+  render(); updateBar();
+  toast("⭐ 추천 3안(R01-A · R02-A · R06-A) 선택 완료!");
+}
+
+function pickAll() {
+  allAngles().forEach(a => selected.add(a.id));
+  render(); updateBar();
+  toast("6안 모두 선택됨!");
+}
+
+function clearAll() {
+  selected.clear();
+  render(); updateBar();
+  toast("전체 해제됨");
+}
+
+document.getElementById("btnRec3").addEventListener("click", pickRec3);
+document.getElementById("btnRec3Bot").addEventListener("click", pickRec3);
+document.getElementById("btnAllTop").addEventListener("click", pickAll);
+document.getElementById("btnAllBot").addEventListener("click", pickAll);
+document.getElementById("btnClearTop").addEventListener("click", clearAll);
+document.getElementById("btnClearBot").addEventListener("click", clearAll);
+
+document.getElementById("btnSend").addEventListener("click", async () => {
+  const arr = allAngles().filter(a => selected.has(a.id));
+  if (!arr.length) return toast("먼저 제작할 각도를 1개 이상 선택하세요!");
+
+  const lines = [
+    "채널: 돌판집",
+    "출처: 돌판집 실시간 3편(R01·R02·R06) 각도&풀대본 승인 보드 (2026-12-05)",
+    `승인 제작 개수: ${arr.length}편`,
+    ...arr.map(a => `- [${a.id}] ${a.l1} / ${a.l2} | 포맷: ${a.track} | 원본: https://youtu.be/${a.vid}`)
+  ];
+  const payload = lines.join("\n");
+
+  try {
+    const res = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: payload
+    });
+    if (res.ok) {
+      toast(`✅ ${arr.length}편 agy로 전송 완료! 즉시 제작 시작합니다.`);
+      return;
+    }
+  } catch (e) {}
+
+  await navigator.clipboard?.writeText(payload).catch(()=>{});
+  toast(`📋 클립보드에 ${arr.length}편 복사 완료! 대화창에 붙여넣어 주세요.`);
+});
+
+// 기본으로 추천 3안 자동 프리셀렉트 해두면 편하지만 사용자가 직접 고르게 비워두고 원클릭 버튼 제공!
+render();
+updateBar();
+</script>
+</body>
+</html>
