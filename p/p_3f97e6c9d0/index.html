@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>돌판집 레퍼런스 편집법 정밀 해부 — @duckducklog × @bestpickss (2026-12-05)</title>
+<style>
+  :root {
+    --bg: #0b0d13; --panel: #141926; --line: #273046;
+    --txt: #f1f5f9; --muted: #98a4be; --purple: #e07aff;
+    --lime: #6dff57; --pink: #ffb5db; --ok: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 14px 120px;
+    background: var(--bg); color: var(--txt);
+    font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, #251332, #11241c);
+    border: 1px solid #3c345c; border-radius: 18px; padding: 20px 22px; margin-bottom: 18px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.55; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .kpi .val { font-size: 18px; font-weight: 900; }
+
+  .sec {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; margin-bottom: 18px;
+  }
+  .sec h2 { margin: 0 0 12px; font-size: 18px; color: #f8fafc; }
+  .sec-sub { color: var(--muted); font-size: 13.5px; margin: -6px 0 14px; line-height: 1.5; }
+
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.cmp th, table.cmp td { border-bottom: 1px solid #242d42; padding: 10px 10px; text-align: left; vertical-align: top; line-height: 1.5; }
+  table.cmp th { color: var(--muted); font-size: 12.5px; background: #0f131f; }
+  .c-dd { color: var(--purple); font-weight: 800; }
+  .c-bp { color: var(--lime); font-weight: 800; }
+  .c-dp { color: var(--pink); font-weight: 800; }
+
+  .strip-card {
+    background: #0e121c; border: 1px solid #252e44; border-radius: 14px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .strip-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .pill { font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 6px; }
+  .pill-dd { background: #3b194d; color: #f0abfc; }
+  .pill-bp { background: #14361d; color: #86efac; }
+  .pill-low { background: #3b1d1d; color: #fca5a5; }
+  .strip-title { font-weight: 800; font-size: 15px; }
+  .strip-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .strip-img { width: 100%; border-radius: 10px; display: block; border: 1px solid #2b344d; }
+
+  .vs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .vs-grid { grid-template-columns: 1fr; } }
+  .vs-box { background: #0e131e; border: 1px solid #252f46; border-radius: 13px; padding: 14px; font-size: 13.5px; line-height: 1.55; }
+  .vs-box h3 { margin: 0 0 8px; font-size: 15.5px; }
+  .hit { color: #4ade80; font-weight: 800; }
+  .flop { color: #f87171; font-weight: 800; }
+
+  .opt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 840px) { .opt-grid { grid-template-columns: 1fr; } }
+  .opt {
+    background: #0f1420; border: 2px solid #2a344e; border-radius: 15px;
+    padding: 15px; cursor: pointer; transition: border-color .15s;
+  }
+  .opt.picked { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(34,197,94,.22); }
+  .opt-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .opt-code { background: var(--pink); color: #111; font-weight: 900; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; }
+  .opt h3 { margin: 0 0 8px; font-size: 15.5px; line-height: 1.35; }
+  .opt ul { margin: 0; padding-left: 17px; color: #cbd5e1; font-size: 13px; line-height: 1.55; }
+  .opt input { width: 18px; height: 18px; accent-color: #22c55e; }
+
+  .sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+    background: rgba(11,13,19,.96); border-top: 1px solid #2c354c;
+    padding: 11px 16px; backdrop-filter: blur(8px);
+  }
+  .sticky-in { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-b {
+    border: 1px solid #3c4661; background: #1e2536; color: var(--txt);
+    padding: 8px 13px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13px;
+  }
+  .btn-b.all { background: #163624; border-color: #2f7a50; color: #86efac; }
+  .btn-send {
+    margin-left: auto; background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: #fff; border: none; border-radius: 12px; padding: 11px 20px;
+    font-size: 14.5px; font-weight: 900; cursor: pointer;
+  }
+  #toast {
+    position: fixed; top: 16px; right: 16px; z-index: 9999;
+    background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 12px;
+    font-weight: 800; display: none; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div id="toast"></div>
+<div class="wrap">
+  <section class="hero">
+    <h1>🔬 돌판집 레퍼런스 편집법 정밀 해부 — @duckducklog × @bestpickss</h1>
+    <p>
+      디스코드로 보내주신 2개 채널(<strong>@duckducklog 덕덕로그</strong> · <strong>@bestpickss 이걸로 픽</strong>)의 실제 영상 프레임, 오디오 원음/나레이션 비중, 컷 리듬, 그리고 <strong>같은 채널 내부 대박작 vs 실패작 100배 격차 원인</strong>까지 실측 해부했습니다.
+    </p>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">@duckducklog (구독 1.57만)</div><div class="val" style="color:#e07aff;">최고 567만뷰 · 무나레</div></div>
+    <div class="kpi"><div class="lbl">@bestpickss (구독 2.14만)</div><div class="val" style="color:#6dff57;">최고 98만뷰 · 1.55초/컷</div></div>
+    <div class="kpi"><div class="lbl">두 채널 공통 시각 본질</div><div class="val" style="color:#fde047;">노박스 외곽선 + 얼굴 상단</div></div>
+    <div class="kpi"><div class="lbl">돌판집 수익안전 핵심</div><div class="val" style="color:#38bdf8;">@bestpickss 원음+나레 브릿지</div></div>
+  </div>
+
+  <!-- 1. 1:1 편집 스펙 정밀 비교표 -->
+  <section class="sec">
+    <h2>1. 3파전 1:1 편집법 스펙 비교 (@duckducklog vs @bestpickss vs 현재 돌판집 v4)</h2>
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th style="width:14%;">항목</th>
+          <th style="width:29%;">@duckducklog (덕덕로그)</th>
+          <th style="width:29%;">@bestpickss (이걸로 픽)</th>
+          <th style="width:28%;">현재 돌판집 COPY-02 v4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>오디오 / 수익안전</strong></td>
+          <td><span class="c-dd">무나레이션 100%</span> (무대·예능 원음 + BGM만)<br><span style="color:#fca5a5;">⚠️ 신규 채널은 재사용 콘텐츠 주의 필요</span></td>
+          <td><span class="c-bp">원음 85% + 핵심 전환 1문장 나레이션 15%</span><br>예: <i>"PD님은 부담스러워 할 거냐는 질문에"</i> 딱 1.8초 꽂고 원음 복귀 → 피로감 0% + 수익안전!</td>
+          <td><span class="c-dp">나레이션 55~65% + 원음 30~40%</span><br>Hyelee 차분한 해요체 — 수익창출 안전성 최고, 단 토크형은 원음 비중 더 늘려도 자연스러움</td>
+        </tr>
+        <tr>
+          <td><strong>상단 제목 스타일</strong></td>
+          <td><strong>박스 없음!</strong> 상단 작은 흰 출처 + <span class="c-dd">1줄 형광 보라/핑크</span> + <strong>2줄 순백색</strong> 볼드</td>
+          <td><strong>박스 없음!</strong> <span class="c-bp">1줄 형광 라임그린</span> + <strong>2줄 순백색 + 얇은 흰 밑줄</strong> / 하단 블랙바 중앙 <code>[출처] 채널십오야</code></td>
+          <td>상단 회색 출처 + <span class="c-dp">1줄 핑크 사각박스(검정글씨)</span> + 2줄 연핑크 볼드</td>
+        </tr>
+        <tr>
+          <td><strong>자막 위치 · 디자인</strong></td>
+          <td><strong>박스 없는 두꺼운 검정 외곽선</strong> + <span class="c-bp">연두색 1줄(6~10자)</span> 현장 중계체 (`y≈60%`)<br>웃음 포인트에만 <strong>흰색 댓글 말풍선</strong> 톡 띄움</td>
+          <td><strong>박스 없는 두꺼운 검정 외곽선</strong> + <strong>초단문 3~5자 리듬 자막</strong> (`y≈60%`)<br>화자·펀치별 컬러 코딩 (흰 / <span style="color:#f87171;font-weight:800;">빨강</span> / <span style="color:#38bdf8;font-weight:800;">하늘</span> / <span style="color:#fde047;font-weight:800;">노랑</span>)</td>
+          <td>하단 <code>y≈72~84%</code> 고정 2단 스택 (흰 댓글박스 + 검정 반투명 자막 바)</td>
+        </tr>
+        <tr>
+          <td><strong>화면 비율 · 얼굴</strong></td>
+          <td>세로 66% (`y=21~87%`), 얼굴 상단 배치 + 우측 은은한 반투명 채널 워터마크</td>
+          <td>세로 60% (`y=24~84%`), <strong>인물 얼굴 100% 상단</strong> + 자막은 가슴/목 아래만 얹어 <strong>가림 0%</strong></td>
+          <td>세로 70% (`y=22~92%`, `WIN_H=1350`) 통일 템플릿</td>
+        </tr>
+        <tr>
+          <td><strong>컷 리듬 · 인서트</strong></td>
+          <td>평균 3.0~4.3초/컷 — <strong>0.5초 미세 디테일 확대</strong> (`손 떨림` 등) 집중</td>
+          <td><strong>평균 1.55초/컷(23초에 14컷!)</strong> — 토크 중 언급된 인물(신민아 드라마 컷)을 <strong>1.2초 인서트</strong>로 즉각 투입!</td>
+          <td>평균 1.5~2.3초/컷 단일 카메라 샷 + 미세 줌인</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 2. 실제 영상 6컷 프레임 육안 대조 -->
+  <section class="sec">
+    <h2>2. 실제 영상 6컷 프레임 스트립 육안 비교 (대박작 vs 부진작 포함)</h2>
+
+    <div class="strip-card">
+      <div class="strip-head">
+        <span class="pill pill-dd">@duckducklog 대박 #1 · 조회 567만회</span>
+        <span class="strip-title">긴장한 거 티 안내고 열심히 하는 아일릿 원희 MMA</span>
+      </div>
+      <div class="strip-meta">34.3초 · 7컷(평균 4.3초) · 무나레이션 · 보라/흰 2줄 제목(박스 X) + 연두색 1줄 현장 중계 자막("자세히 보면 손 떨고 있는..ㅠ")</div>
+      <img class="strip-img" src="./assets/img_01.jpg" alt="duckducklog 1" />
+    </div>
+
+    <div class="strip-card">
+      <div class="strip-head">
+        <span class="pill pill-dd">@duckducklog 대박 #2 · 조회 235만회</span>
+        <span class="strip-title">에스파가 수영장에서 따로 논 이유 (외국인 vs 한국인 추구미)</span>
+      </div>
+      <div class="strip-meta">20.9초 · 6컷(평균 3.0초) · 무나레이션 · 웃음 클라이맥스(t=15~19초)에만 흰색 댓글 말풍선 2방 톡 띄움!</div>
+      <img class="strip-img" src="./assets/img_02.jpg" alt="duckducklog 2" />
+    </div>
+
+    <div class="strip-card">
+      <div class="strip-head">
+        <span class="pill pill-bp">@bestpickss 대박 #1 · 조회 98만회 🔥</span>
+        <span class="strip-title">아내 신민아의 드라마가 잘나가면 배우 김우빈이 하는 생각</span>
+      </div>
+      <div class="strip-meta">23.3초 · <strong>14컷(평균 1.55초!)</strong> · 원음 85% + 전환 1문장 나레 15% · t=4.2초 신민아 드라마 인서트 + 빨강 펀치 자막("지면 안되는데")</div>
+      <img class="strip-img" src="./assets/img_03.jpg" alt="bestpickss 1" />
+    </div>
+
+    <div class="strip-card">
+      <div class="strip-head">
+        <span class="pill pill-low">@bestpickss 내부 반증 부진작 · 조회 1만회 (1/98 토막!)</span>
+        <span class="strip-title">배우 김우빈의 한번 팬은 영원한 팬인 이유</span>
+      </div>
+      <div class="strip-meta">20.9초 · 5컷(평균 3.5초) · <strong>똑같은 김우빈 + 똑같은 라임그린 템플릿인데 98만 vs 1만!</strong> → 편집법이 아니라 '비팬도 궁금한 질문(배우자 질투 심리)' 유무가 98배를 가름!</div>
+      <img class="strip-img" src="./assets/img_04.jpg" alt="bestpickss 2" />
+    </div>
+  </section>
+
+  <!-- 3. 내부 실패작 반증 & 본질 결론 -->
+  <section class="sec">
+    <h2>3. 내부 실패작 반증 검증 — "편집법"보다 더 크게 작동한 진짜 흥행 본질</h2>
+    <div class="vs-grid">
+      <div class="vs-box">
+        <h3>🔍 @bestpickss 김우빈 1:1 반증 (98만 vs 1만)</h3>
+        <p><span class="hit">✅ 98만회 (`아내 신민아가 잘나갈때`)</span>: 비팬 대중 누구나 궁금한 원초적 심리 질문("배우자가 더 잘나가면 질투 안 나나?") + 나영석 PD의 속물적 본심("지면 안되는데") vs 김우빈의 스윗한 정반대 대비 + <strong>1.55초 빠른 컷 & 신민아 인서트!</strong></p>
+        <p><span class="flop">❌ 1만회 (`한번 팬은 영원한 팬인 이유`)</span>: 편집법·자막·폰트는 100% 똑같은데, 원래 김우빈 팬만 감동하는 사인 미담 + 3.5초 느린 컷 → <strong>비관심자 클릭 회로 부재로 1/98 토막!</strong></p>
+      </div>
+      <div class="vs-box">
+        <h3>🔍 @duckducklog 아이돌 1:1 반증 (567만 vs 1.2만)</h3>
+        <p><span class="hit">✅ 567만회(원희 손떨림) · 235만회(에스파 수영장)</span>: 스쳐 지나가면 못 보는 <strong>0.5초 미세 디테일 줌인 포착</strong> 또는 1초 만에 웃기는 <strong>외국인 vs 한국인 극단적 대비</strong> + 박스 없는 가벼운 연두색 1줄 현장 중계!</p>
+        <p><span class="flop">❌ 1.2만회(빅뱅 방구 장난) · 2.1만회(뷔 절약)</span>: 뻔한 예능 장난·교훈 소재 + 디테일 반전 없음 → 똑같은 편집법으로도 1/470 토막!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 돌판집 이식 옵션 선택 -->
+  <section class="sec">
+    <h2>4. 돌판집 차기 편집 스타일 선택 (고르고 보내면 바로 표준 엔진으로 적용!)</h2>
+    <p class="sec-sub">두 레퍼런스의 장점을 돌판집 수익창출 안전 구조에 맞게 3가지 실전 모드로 정리했습니다. 마음에 드는 방식을 골라 보내 주시면 다음 편(또는 O03 리센느)부터 바로 적용해 제작해 드립니다!</p>
+    <div class="opt-grid">
+      <label class="opt" id="opt-M1">
+        <div class="opt-top"><span class="opt-code">M1 · 강추</span><input type="checkbox" class="mode-chk" value="M1" onchange="sync()" /></div>
+        <h3>@bestpickss × 돌판집 하이브리드 (v5)</h3>
+        <ul>
+          <li><strong>박스 없는 상단 2줄</strong>(라임그린/핑크 + 흰색 밑줄) + 하단 <code>[출처]</code> 깔끔 표기</li>
+          <li><strong>박스 없는 외곽선 초단문 3~5자 컬러 자막</strong>(흰/빨/노/하늘) — 가슴 아래 배치해 얼굴 가림 0%</li>
+          <li><strong>원음 60% 살리고 전환 틈에만 돌판집 해요체 나레 40%</strong> + 언급 인물 1.5초 인서트 컷 적극 투입!</li>
+        </ul>
+      </label>
+      <label class="opt" id="opt-M2">
+        <div class="opt-top"><span class="opt-code">M2 · 디테일형</span><input type="checkbox" class="mode-chk" value="M2" onchange="sync()" /></div>
+        <h3>@duckducklog × 돌판집 하이브리드</h3>
+        <ul>
+          <li>상단 <strong>보라/핑크 + 흰 2줄(박스 X)</strong> + 우측 반투명 <code>돌판집</code> 워터마크</li>
+          <li><strong>연두색 노박스 현장 중계 1줄 자막</strong> + 반전/웃음 순간에만 <strong>흰색 댓글 말풍선 톡</strong> 띄우기</li>
+          <li>수익안전용 돌판집 해요체 나레이션 50% 결합(무대·인스타 미세 디테일 소재에 최적)</li>
+        </ul>
+      </label>
+      <label class="opt" id="opt-M3">
+        <div class="opt-top"><span class="opt-code">M3 · 듀얼 운영</span><input type="checkbox" class="mode-chk" value="M3" onchange="sync()" /></div>
+        <h3>소재별 2트랙 병행 (COPY-02 v4 + M1)</h3>
+        <ul>
+          <li><strong>정보·사이다·차트형</strong>(O03 리센느, TOP10) → 승인된 <strong>COPY-02 v4</strong>(핑크박스 + 2단 댓글/자막)</li>
+          <li><strong>예능·배우 토크 명장면</strong>(십오야, 살롱드립 등) → <strong>M1 (@bestpickss 결)</strong> 적용해 원음 말맛 극대화!</li>
+        </ul>
+      </label>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <button type="button" class="btn-b all" onclick="pickAll()">☑️ 모두 고르기</button>
+    <button type="button" class="btn-b" onclick="clearAll()">☐ 전체 해제</button>
+    <span id="stat" style="color:#98a4be;font-size:13px;font-weight:700;">선택 없음</span>
+    <button type="button" class="btn-send" onclick="sendMode()">🚀 선택한 편집 스타일 돌판집 창으로 보내기</button>
+  </div>
+</div>
+
+<script>
+const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+const NAMES = {
+  M1: "M1: @bestpickss × 돌판집 하이브리드 v5 (노박스 네온+밑줄 / 초단문 컬러자막 / 원음+전환나레+인서트)",
+  M2: "M2: @duckducklog × 돌판집 하이브리드 (보라+흰 / 연두 중계자막 + 포인트 댓글말풍선)",
+  M3: "M3: 소재별 2트랙 병행 (정보·사이다=COPY-02 v4 / 예능·토크=M1 @bestpickss 결)"
+};
+function sync() {
+  let n = 0;
+  document.querySelectorAll('.mode-chk').forEach(c => {
+    const el = document.getElementById('opt-' + c.value);
+    if (c.checked) { el.classList.add('picked'); n++; } else { el.classList.remove('picked'); }
+  });
+  document.getElementById('stat').textContent = n ? `${n}개 선택됨` : '선택 없음';
+}
+function pickAll() { document.querySelectorAll('.mode-chk').forEach(c => c.checked = true); sync(); }
+function clearAll() { document.querySelectorAll('.mode-chk').forEach(c => c.checked = false); sync(); }
+function showToast(m, e) {
+  const t = document.getElementById('toast'); t.textContent = m;
+  t.style.background = e ? '#dc2626' : '#16a34a'; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 4000);
+}
+async function sendMode() {
+  const picked = [...document.querySelectorAll('.mode-chk:checked')].map(c => '- ' + NAMES[c.value]);
+  if (!picked.length) { showToast('편집 스타일을 1개 이상 선택해 주세요!', true); return; }
+  const body = ['채널: 돌판집', '출처: @duckducklog × @bestpickss 편집법 분석 리포트', '요청: 선택한 편집 스타일로 돌판집 테스트/적용해 줘', ...picked].join('\n');
+  try {
+    const c1 = new AbortController(); setTimeout(() => c1.abort(), 1800);
+    const r = await fetch('http://127.0.0.1:8788/send', { method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body, signal: c1.signal });
+    if (r.ok) { showToast('✅ PC(agy 돌판집 창)로 전송 완료!'); return; }
+  } catch (e) {}
+  try {
+    const c2 = new AbortController(); setTimeout(() => c2.abort(), 5000);
+    const r2 = await fetch(NTFY_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body, signal: c2.signal });
+    if (r2.ok) { showToast('📲 모바일 ➔ PC(agy 돌판집 창) 원격 전송 완료!'); return; }
+  } catch (e) {}
+  showToast('❌ 전송 실패 — 디스코드 #돌판집에 M1/M2/M3으로 알려주세요!', true);
+}
+</script>
+</body>
+</html>
