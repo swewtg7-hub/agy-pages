@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 K04(김우빈 꾸밈지수론·신민아 결혼) 10만+ 전수 실측 리포트 · 2026-12-05</title>
+<style>
+  :root {
+    --bg: #090c13; --surface: #121725; --surface2: #192136; --border: #273452;
+    --text: #f1f5f9; --muted: #94a3b8; --pink: #f277db; --yellow: #f2ef1f;
+    --cyan: #38bdf8; --green: #4ade80; --orange: #fb923c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 60px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 18px; }
+  .hero { background: linear-gradient(135deg, #161f33 0%, #241332 60%, #10242c 100%); border: 1px solid #3c2e56; border-radius: 20px; padding: 24px 28px; margin-bottom: 18px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .pill { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(242,119,219,0.16); color: var(--pink); border: 1px solid rgba(242,119,219,0.38); }
+  .pill.green { background: rgba(74,222,128,0.14); color: var(--green); border-color: rgba(74,222,128,0.38); }
+  .pill.cyan { background: rgba(56,189,248,0.14); color: var(--cyan); border-color: rgba(56,189,248,0.38); }
+  .pill.yellow { background: rgba(242,239,31,0.13); color: var(--yellow); border-color: rgba(242,239,31,0.38); }
+  h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .hero p { font-size: 13.8px; color: #cbd5e1; }
+
+  .sec { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 18px; }
+  .sec h2 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+  .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+  .k04-img { width: 100%; max-width: 780px; border-radius: 12px; border: 1px solid var(--border); display: block; margin: 10px 0; }
+  .callout { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.38); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #dcfce7; margin-top: 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+  th { background: var(--surface2); color: var(--cyan); font-weight: 800; }
+  td.num { text-align: right; font-weight: 800; white-space: nowrap; }
+  td.views { color: var(--yellow); }
+  td.ratio { color: var(--green); }
+  a.lnk { color: #93c5fd; text-decoration: none; font-weight: 700; }
+  a.lnk:hover { text-decoration: underline; color: #fff; }
+  .badge-mini { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--surface2); border: 1px solid var(--border); }
+  .b-s { color: var(--pink); border-color: rgba(242,119,219,0.4); }
+  .b-l { color: var(--cyan); border-color: rgba(56,189,248,0.4); }
+  @media (max-width: 820px) { table { font-size: 11.8px; } th, td { padding: 6px; } }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badges">
+      <span class="pill">🔎 K04 동일 소재 10만+ 전수 실측</span>
+      <span class="pill green">원본 방송 특정: 12/2 채널십오야 예절남 김우빈 라이브 (50.5만)</span>
+      <span class="pill yellow">12/2 '김우빈 꾸밈지수론' 10만+ 파생 = K04 딱 1편 (초빈집!)</span>
+    </div>
+    <h1>K04 (김우빈 꾸밈지수론 · 신민아×김우빈) 조회수 10만+ 전수 조사</h1>
+    <p>
+      <code>K04</code>(<code>spGZAk4dFKQ</code> · 148.5만 뷰) 영상을 직접 육안 확인한 결과, 단순 결혼 썰이 아니라 <strong>딱 3일 전(12/2) 채널십오야 라이브 「예절남 김우빈에게 배워보는 예절 특집」</strong> 속 <strong>「김우빈 꾸밈지수론(우빈의 휴가 파티룩)」</strong> 장면이었습니다.
+      ① 정확히 같은 '김우빈 꾸밈지수/예절' 10만+ 영상과 ② '신민아×김우빈 결혼·배려' 10만+ 영상을 전부 분리해 실측했습니다.
+    </p>
+  </div>
+
+  <section class="sec">
+    <h2>1️⃣ K04 원본 육안 확인 & 초빈집 검증</h2>
+    <img class="k04-img" src="./assets/img_01.jpg" alt="K04 실제 프레임 캡처">
+    <div class="callout">
+      <strong>🔥 핵심 발견 (10% 먹기 초빈집 적중!):</strong><br>
+      • 원본 방송: <code>channel fullmoon</code> 2026-12-02 <b>[라이브] 예절남 김우빈에게 배워보는 예절 특집</b> (505,131뷰 · <a class="lnk" href="https://youtu.be/_5Ho_7qdbq8" target="_blank">_5Ho_7qdbq8</a>)<br>
+      • <b>12/2 라이브 '김우빈 꾸밈지수론'으로 10만+ 터진 비공식 쇼츠/롱폼은 <code>시력상승</code>(148.5만) 딱 1편뿐!</b> (나머지 경쟁자 0명!)<br>
+      • 같은 '김우빈 예절·공항 꾸밈' 결의 과거 공식 클립들도 <b>154만 · 95만 · 93만 · 68만 · 54만</b>으로 초대형 수요 검증 완료!
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>2️⃣ [직결 소재] '김우빈 꾸밈지수론 · 예절 패션' 조회수 10만+ 영상 (7편)</h2>
+    <p class="sub">K04와 완전히 같은 '김우빈 꾸밈/예절/패션' 테마로 10만 회 이상 터진 영상 전수 목록</p>
+    <table>
+      <thead>
+        <tr><th>포맷</th><th>제목 (클릭 시 이동)</th><th>채널 (구독자)</th><th>조회수</th><th>V/S</th><th>업로드</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-mini b-s">쇼츠 13s</span></td>
+          <td><a class="lnk" href="https://youtube.com/shorts/spGZAk4dFKQ" target="_blank">★ [K04 원본] 신민아가 김우빈과 결혼한 이유 (김우빈 꾸밈지수론)</a></td>
+          <td>시력상승 (5,480명)</td>
+          <td class="num views">1,485,176</td>
+          <td class="num ratio">271.0x</td>
+          <td>2026-12-03</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">원본 2h</span></td>
+          <td><a class="lnk" href="https://youtu.be/_5Ho_7qdbq8" target="_blank">★ [원본 방송] [라이브] 예절남 김우빈에게 배워보는 예절 특집</a></td>
+          <td>채널십오야 (761만)</td>
+          <td class="num views">505,131</td>
+          <td class="num">0.1x</td>
+          <td>2026-12-02</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 20m</span></td>
+          <td><a class="lnk" href="https://youtu.be/LDiyEHcKuqo" target="_blank">이광수×김우빈×도경수의 소란스러운 공항 패션 (#콩콩팡팡)</a></td>
+          <td>tvN Joy (453만)</td>
+          <td class="num views">1,547,615</td>
+          <td class="num">0.3x</td>
+          <td>2025-10-17</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 18m</span></td>
+          <td><a class="lnk" href="https://youtu.be/HQEOUgbI4gY" target="_blank">[#콩콩팡팡] 꾸밈 정도 통일 부탁드려요🙏 예의 한껏 차린 김우빈 VS…</a></td>
+          <td>tvN D ENT (538만)</td>
+          <td class="num views">959,448</td>
+          <td class="num">0.2x</td>
+          <td>2025-10-20</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 19m</span></td>
+          <td><a class="lnk" href="https://youtu.be/0Z23k6u2uyI" target="_blank">예의를 갖춰야지. 공항 가는데 한껏 예의 차리고 온 김우빈 🤣</a></td>
+          <td>디글 클래식 (345만)</td>
+          <td class="num views">932,079</td>
+          <td class="num">0.3x</td>
+          <td>2026-05-03</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 13m</span></td>
+          <td><a class="lnk" href="https://youtu.be/ZRxUpTwLuYE" target="_blank">시청자들에 대한 예의 깍듯이 지키는 김우빈×도경수 ㅋㅋㅋㅋ</a></td>
+          <td>tvN Joy (453만)</td>
+          <td class="num views">680,985</td>
+          <td class="num">0.2x</td>
+          <td>2023-11-11</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 10m</span></td>
+          <td><a class="lnk" href="https://youtu.be/U2g8i4xYlik" target="_blank">"얘 왜 이러는 거야" 모두를 놀라게 한 김우빈 공항룩ㅋㅋㅋ</a></td>
+          <td>tvN Joy (453만)</td>
+          <td class="num views">543,841</td>
+          <td class="num">0.1x</td>
+          <td>2025-10-17</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2>3️⃣ [확장 소재] '신민아×김우빈 결혼·배려·다정함' 조회수 10만+ 영상 (11편)</h2>
+    <p class="sub">특히 개인 채널 <b>오늘도 사람으로(구독 243명 → 13.5만 · 556배!)</b>처럼 최근(11/25)에도 폭발 중</p>
+    <table>
+      <thead>
+        <tr><th>포맷</th><th>제목 (클릭 시 이동)</th><th>채널 (구독자)</th><th>조회수</th><th>V/S</th><th>업로드</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-mini b-s">쇼츠 76s</span></td>
+          <td><a class="lnk" href="https://youtu.be/Sv-FALnmczs" target="_blank">“누나 덕분에 광고 찍게 돼”… 김우빈, 트렁크서 꺼낸 사비 선물</a></td>
+          <td>TJB NEWS (22.1만)</td>
+          <td class="num views">3,653,040</td>
+          <td class="num ratio">16.5x</td>
+          <td>2026-10-08</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 11m</span></td>
+          <td><a class="lnk" href="https://youtu.be/BGB9dcW5214" target="_blank">결혼 축하해요💗 재혼황후 신민아 미모 공식 알려줄까?</a></td>
+          <td>엘르 코리아 (123만)</td>
+          <td class="num views">1,229,285</td>
+          <td class="num">1.0x</td>
+          <td>2025-10-16</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 14m</span></td>
+          <td><a class="lnk" href="https://youtu.be/cfVeqB43KEE" target="_blank">[#유퀴즈] 투병 이후 매일 '이것' 지킨다는 김우빈💧</a></td>
+          <td>디글 (432만)</td>
+          <td class="num views">1,228,362</td>
+          <td class="num">0.3x</td>
+          <td>2025-09-16</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 13m</span></td>
+          <td><a class="lnk" href="https://youtu.be/vGWaPxk9iUw" target="_blank">[#핸썸가이즈] 차태현은 좋겠다… 김우빈 결혼식 갈 수 있어서</a></td>
+          <td>tvN D ENT (538만)</td>
+          <td class="num views">725,059</td>
+          <td class="num">0.1x</td>
+          <td>2025-11-21</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 19m</span></td>
+          <td><a class="lnk" href="https://youtu.be/G1aIEwIjkxg" target="_blank">청룡에서도 숨길 수 없었던 사랑꾼 눈빛😻 김우빈❤신민아 부부</a></td>
+          <td>디글 클래식 (345만)</td>
+          <td class="num views">685,967</td>
+          <td class="num">0.2x</td>
+          <td>2026-08-04</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 3.6m</span></td>
+          <td><a class="lnk" href="https://youtu.be/j0qXwUQa9bY" target="_blank">이광수·도경수·뷔·김태리 외 김우빈♥️신민아 결혼식 하객 입장</a></td>
+          <td>iMBC연예 (90.7만)</td>
+          <td class="num views">654,517</td>
+          <td class="num">0.7x</td>
+          <td>2025-12-20</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱쇼츠 2m</span></td>
+          <td><a class="lnk" href="https://youtu.be/oGeV5dALmZg" target="_blank">김우빈 투병 때 신민아가 한 일… 법륜스님 주례사로 공개</a></td>
+          <td>KBS News (375만)</td>
+          <td class="num views">583,506</td>
+          <td class="num">0.2x</td>
+          <td>2025-12-23</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 4m</span></td>
+          <td><a class="lnk" href="https://youtu.be/LKoejaVFlco" target="_blank">신민아♥김우빈, 결혼 후 첫 공식 특급 내조 '눈빛에 사랑이 가득'</a></td>
+          <td>생생스타 (5.49만)</td>
+          <td class="num views">157,479</td>
+          <td class="num ratio">2.9x</td>
+          <td>2026-06-15</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 8m</span></td>
+          <td><a class="lnk" href="https://youtu.be/Dank-R-LRc8" target="_blank">🔥 신민아·김우빈, 10년 동안 숨겨 온 50억… 결혼식 날 밝혀진 진짜 이야기</a></td>
+          <td>오늘도 사람으로 (243명)</td>
+          <td class="num views">135,128</td>
+          <td class="num ratio">556.1x!</td>
+          <td>2026-11-25</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-s">쇼츠 92s</span></td>
+          <td><a class="lnk" href="https://youtu.be/0mbFjGqHOpM" target="_blank">(10만 목전!) '기프트'로 돌아온 김우빈, '재혼황후' 신민아 흥행 언급에 꿀 대답</a></td>
+          <td>MTN STAR (27.7만)</td>
+          <td class="num views">94,476</td>
+          <td class="num">0.3x</td>
+          <td>2026-12-02</td>
+        </tr>
+        <tr>
+          <td><span class="badge-mini b-l">롱폼 19m</span></td>
+          <td><a class="lnk" href="https://youtu.be/xuwEV8U9DZs" target="_blank">(10만 목전!) "짧으면 6개월" 들었던 김우빈, 결혼식 날 밝혀진 신민아의 기도</a></td>
+          <td>인생명장면 (3,530명)</td>
+          <td class="num views">87,000</td>
+          <td class="num ratio">24.6x</td>
+          <td>2026-11-29</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>
