@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>돌판집 O03 리센느 MAMA (295.2배 아웃라이어) 신규 기획안 3편 — 2026-12-05</title>
+<style>
+  :root {
+    --bg: #0b0d13; --panel: #141824; --line: #272f44;
+    --txt: #f1f5f9; --muted: #9aa6be; --pink: #ffb5db;
+    --acc: #ec4899; --ok: #22c55e; --blue: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 14px 120px;
+    background: var(--bg); color: var(--txt);
+    font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, #27132c, #131b2e);
+    border: 1px solid #4c2655; border-radius: 18px;
+    padding: 20px; margin-bottom: 16px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.55; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 18px;
+  }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px;
+  }
+  .kpi .k-lbl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .kpi .k-val { font-size: 19px; font-weight: 900; color: var(--pink); }
+
+  .analysis-box {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; margin-bottom: 18px;
+  }
+  .analysis-box h2 { margin: 0 0 12px; font-size: 17px; color: #fbcfe8; }
+  .dna-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .dna-grid { grid-template-columns: 1fr; } }
+  .dna-item { background: #0f131f; border: 1px solid #232b40; border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.5; }
+  .dna-item strong { color: #fde047; display: block; margin-bottom: 4px; }
+
+  table.hist { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  table.hist th, table.hist td { border-bottom: 1px solid #232b40; padding: 8px 10px; text-align: left; }
+  table.hist th { color: var(--muted); font-size: 12px; }
+  table.hist tr.hl-row { background: rgba(236,72,153,.14); color: #fce7f3; }
+
+  .bulk-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 18px;
+  }
+  .btn-b {
+    border: 1px solid #3c4661; background: #1e2536; color: var(--txt);
+    padding: 9px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13.5px;
+  }
+  .btn-b.all { background: #163624; border-color: #2f7a50; color: #86efac; }
+  .stat-txt { margin-left: auto; font-size: 13.5px; color: var(--muted); font-weight: 700; }
+
+  .card {
+    background: var(--panel); border: 2px solid var(--line); border-radius: 18px;
+    padding: 18px; margin-bottom: 20px; transition: border-color .15s;
+  }
+  .card.selected { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(34,197,94,.22); }
+  .card-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .code-b { background: var(--pink); color: #111; font-weight: 900; padding: 3px 10px; border-radius: 6px; font-size: 13px; }
+  .rank-b { background: #2d1b36; color: #f9a8d4; font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 12.5px; }
+  .spec-b { background: #182538; color: #7dd3fc; padding: 3px 10px; border-radius: 6px; font-size: 12.5px; }
+  .pick-toggle {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    background: #1b2336; border: 1.5px solid #394462; padding: 7px 13px; border-radius: 10px;
+    font-weight: 800; font-size: 14px;
+  }
+  .card.selected .pick-toggle { background: #15803d; border-color: #4ade80; color: #fff; }
+  .pick-toggle input { width: 17px; height: 17px; accent-color: #22c55e; }
+
+  .card-title { margin: 0 0 10px; font-size: 19px; line-height: 1.35; }
+  .hook-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .pink-box { background: #ffb5db; color: #0a0a0e; font-weight: 900; padding: 4px 11px; font-size: 15px; }
+  .line2-box { background: #23293a; color: #fff0f8; font-weight: 800; padding: 4px 11px; font-size: 15px; }
+  .ratio-pill {
+    display: inline-block; background: #10261e; border: 1px solid #226646;
+    color: #86efac; padding: 5px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 10px;
+  }
+  .hook-note { margin: 0 0 14px; color: #cbd5e1; font-size: 13.5px; line-height: 1.5; }
+
+  .sec-h { font-size: 13.5px; font-weight: 800; color: #93c5fd; margin: 14px 0 8px; }
+  .blk-list { display: flex; flex-direction: column; gap: 8px; }
+  .blk { border-radius: 11px; padding: 11px 13px; border: 1px solid #263047; }
+  .blk-narr { background: #101522; border-left: 4px solid #ec4899; }
+  .blk-orig { background: #151b29; border-left: 4px solid #38bdf8; }
+  .blk-lbl { font-size: 12px; font-weight: 800; color: #f9a8d4; margin-bottom: 4px; }
+  .blk-orig .blk-lbl { color: #7dd3fc; }
+  .blk-txt { font-size: 14px; line-height: 1.55; margin-bottom: 7px; }
+  .sub-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sub-chip { background: #000; color: #ffee48; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; border: 1px solid #333; }
+
+  .cmt-list { display: flex; flex-direction: column; gap: 7px; }
+  .cmt-item { background: #fff; color: #111827; padding: 9px 12px; border-radius: 8px; font-size: 13px; line-height: 1.45; }
+  .cmt-who { display: inline-block; font-weight: 900; color: #be185d; margin-right: 8px; }
+
+  .src-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .src-link {
+    text-decoration: none; background: #1d263b; border: 1px solid #334366; color: #bae6fd;
+    padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+  }
+  .memo {
+    width: 100%; min-height: 54px; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid #2f3850; background: #0d111a; color: var(--txt);
+    font-family: inherit; font-size: 13px; resize: vertical;
+  }
+
+  .sticky-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+    background: rgba(11,13,19,.96); border-top: 1px solid #2c354c;
+    padding: 11px 16px; backdrop-filter: blur(8px);
+  }
+  .sticky-in { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-send {
+    margin-left: auto; background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: #fff; border: none; border-radius: 12px; padding: 12px 22px;
+    font-size: 15px; font-weight: 900; cursor: pointer;
+  }
+  #toast {
+    position: fixed; top: 16px; right: 16px; z-index: 9999;
+    background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 12px;
+    font-weight: 800; display: none; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div id="toast"></div>
+<div class="wrap">
+  <section class="hero">
+    <h1>🔥 돌판집 O03 아웃라이어(295.2배) 결 이식 · 신규 기획안 3편</h1>
+    <p>
+      원판 <a href="https://youtu.be/t_FO4s0AY8E" target="_blank" style="color:#f9a8d4;font-weight:800;">탄픽 O03 (구독 1,360명 → 조회 39.3만 · 295.2배 · 8분 55초 롱폼)</a>의 흥행 본질을 해부해,
+      <strong>쇼츠 경쟁 0건 초빈집</strong>에 <strong>수익창출 안전 구조(나레이션 60%+원음 30%)</strong> + 승인된 <strong>COPY-02 v4 통일 템플릿</strong>으로 바로 제작할 수 있는 풀 대본 3편을 설계했습니다.
+    </p>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-lbl">원판 아웃라이어 배수</div><div class="k-val">295.2배 (39.3만)</div></div>
+    <div class="kpi"><div class="k-lbl">'10년 명단 역풍' 쇼츠 경쟁</div><div class="k-val" style="color:#4ade80;">0건 (초빈집)</div></div>
+    <div class="kpi"><div class="k-lbl">오늘(12/5) 리센느 트래픽</div><div class="k-val" style="color:#38bdf8;">AAA·비하인드 피크</div></div>
+    <div class="kpi"><div class="k-lbl">수익창출 안전 비중</div><div class="k-val" style="color:#fde047;">나레 60%+원음 30%</div></div>
+  </div>
+
+  <section class="analysis-box">
+    <h2>🧬 원판 O03 295.2배 흥행 본질 해부 (5대 흥행 요소 & 10년 팩트 검증표)</h2>
+    <div class="dna-grid">
+      <div class="dna-item"><strong>1. 비관심자 클릭 심리 (억까 → 객관적 팩트 참교육)</strong>리센느 팬이 아니어도 '남을 참가상이라 깎아내리다 10년 기록표 보고 1초 만에 역풍 맞는 사이다' 구조에 원초적 감정 회로가 즉각 반응.</div>
+      <div class="dna-item"><strong>2. N1 첫 3초 훅 역공학</strong>원판이 39만 터진 핵심은 '수상 축하'가 아니라 1초 만에 던진 "의미 없는 참가상 아니냐는 비아냥 → 단 하루 만에 역풍" 대비 구도.</div>
+      <div class="dna-item"><strong>3. 쇼츠 시장 완전 빈집 + 오늘(12/5) 실시간 부스터</strong>유튜브 쇼츠 선반 전수조사 결과 MAMA 직캠·오열 영상(25~34만)만 있고 '10년 명단·5년 공석 반전' 쇼츠는 0건. 오늘 엠넷 비하인드·AAA 레드카펫(12만)으로 리센느 트래픽 재폭발 중!</div>
+      <div class="dna-item"><strong>4. 수익창출 안전(재사용 콘텐츠 0%) 설계</strong>무대 단순 짜깁기 대신 돌판집 오리지널 해요체(Hyelee) 나레이션 60%+가 10년 명단·집계 달력 팩트를 해설하고, 공식 무대/수상소감 원음 30%만 감정 결정타로 배치.</div>
+    </div>
+
+    <table class="hist">
+      <thead><tr><th>연도</th><th>MAMA 'BEST OF NEXT' 역대 수상자 (100% 팩트 검증)</th><th>의미 · 포인트</th></tr></thead>
+      <tbody><tr class=""><td><strong>2016</strong></td><td>블랙핑크 · 몬스타엑스</td><td>1회 신설 · 글로벌 스타디움 정상급으로 성장</td></tr><tr class=""><td><strong>2017</strong></td><td>워너원 · 청하</td><td>가요계 신드롬 & 독보적 여성 솔로</td></tr><tr class=""><td><strong>2018</strong></td><td>(여자)아이들</td><td>남녀 통틀어 단독 수상 → 세대 대표 걸그룹</td></tr><tr class=""><td><strong>2019</strong></td><td>공석 (수상자 없음)</td><td>기준 미달 시 억지로 채우지 않는 원칙</td></tr><tr class=""><td><strong>2020</strong></td><td>크래비티 (CRAVITY)</td><td>단독 수상</td></tr><tr class="hl-row"><td><strong>2021~2025</strong></td><td>5년 연속 공석 🔒</td><td>나눠주기 논란 속에서도 단 1팀도 안 뽑음</td></tr><tr class="hl-row"><td><strong>2026</strong></td><td>리센느 (RESCENE) 🏆</td><td>5년 만의 봉인 해제 · 일주일 7관왕 + 유튜브 TOP10 3위</td></tr></tbody>
+    </table>
+  </section>
+
+  <div class="bulk-bar">
+    <button type="button" class="btn-b all" onclick="pickAll()">☑️ 한꺼번에 모두 고르기 (3편 전부)</button>
+    <button type="button" class="btn-b" onclick="clearAll()">☐ 전체 해제</button>
+    <span class="stat-txt" id="top-stat">선택 없음 (0 / 3)</span>
+  </div>
+
+  
+    <article class="card" id="card-A1" data-code="A1">
+      <div class="card-top">
+        <div class="badges">
+          <span class="code-b">A1</span>
+          <span class="rank-b">★ 1순위 · 원판 295배 결 100% 직격</span>
+          <span class="spec-b">약 38초 · COPY-02 v4 템플릿</span>
+        </div>
+        <label class="pick-toggle">
+          <input type="checkbox" class="angle-chk" value="A1" onchange="syncUI()" />
+          <span>이 기획안 제작 선택</span>
+        </label>
+      </div>
+
+      <h2 class="card-title">의미 없는 참가상이라 조롱받던 리센느 MAMA 상, 10년 명단 까고 대역풍</h2>
+      <div class="hook-bar">
+        <span class="pink-box">참가상이라 깎아내리다</span>
+        <span class="line2-box">10년 명단 보고 역풍</span>
+      </div>
+      <div class="ratio-pill">🛡️ 수익창출 안전 비중: <strong>나레이션 64% (24.5초) · 원음 30% (11.5초) · 호흡 6%</strong></div>
+      <p class="hook-note">💡 <strong>훅 역공학 포인트:</strong> 첫 3초에 &#x27;의미 없는 참가상&#x27; 억까 프레임을 바로 던져 비팬 시청자도 1초 만에 &#x27;무슨 반전이지?&#x27; 하고 멈추게 만드는 295배 원판 N1 구조 직격 이식.</p>
+
+      <div class="sec-h">📜 N-O-N-O-N 5구획 풀 대본 & 자막 쪼개기 (돌판집 오리지널 해요체)</div>
+      <div class="blk-list">
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N1 (0~5.5초 · 나레이션)</div>
+          <div class="blk-txt">리센느가 데뷔 첫 마마 트로피를 받자, 온라인 한쪽에선 &#x27;후보에도 없던 의미 없는 참가상 아니냐&#x27;는 비아냥이 나왔어요.</div>
+          <div class="sub-chips"><span class='sub-chip'>데뷔 첫 마마 트로피를 받은 리센느</span><span class='sub-chip'>한쪽에선 &#x27;의미 없는 참가상&#x27; 비아냥이 나왔어요</span></div>
+        </div>
+        
+        <div class="blk blk-orig">
+          <div class="blk-lbl">O1 (5.5~11.0초 · 원음 5.5초)</div>
+          <div class="blk-txt">[2026 MAMA &#x27;BEST OF NEXT&#x27; 수상 호명 &amp; 감격의 눈물 원음 — m6_VBsOB_J0]</div>
+          <div class="sub-chips"><span class='sub-chip'>2026 MAMA BEST OF NEXT, 리센느!</span><span class='sub-chip'>(감격에 말 잇지 못하는 멤버들)</span></div>
+        </div>
+        
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N2 (11.0~23.0초 · 나레이션)</div>
+          <div class="blk-txt">근데 단 하루 만에 10년 역대 명단이 뜨자 분위기가 완전히 뒤집혔거든요. 1회 블랙핑크·몬스타엑스, 다음 해 워너원·청하, 그다음엔 여자아이들. 심지어 2021년부터 5년 내내 수상자 없이 비워 뒀던 상이었어요.</div>
+          <div class="sub-chips"><span class='sub-chip'>단 하루 만에 10년 명단이 뜨자 역풍이 불었어요</span><span class='sub-chip'>블랙핑크·워너원·청하·(여자)아이들</span><span class='sub-chip'>심지어 2021~2025년, 5년 내내 공석이던 상!</span></div>
+        </div>
+        
+        <div class="blk blk-orig">
+          <div class="blk-lbl">O2 (23.0~29.0초 · 원음 6.0초)</div>
+          <div class="blk-txt">[리센느 원이 진심 수상소감 원음 — &quot;꿈을 꾸세요, 저희도 이 자리에 왔습니다&quot; — m6_VBsOB_J0]</div>
+          <div class="sub-chips"><span class='sub-chip'>저희도 여기까지 왔어요, 꿈을 꾸세요</span><span class='sub-chip'>(객석 환호 · 진심 어린 소감)</span></div>
+        </div>
+        
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N3 (29.0~38.0초 · 나레이션)</div>
+          <div class="blk-txt">일주일 새 국내 7관왕을 쓰고도 집계 달력 때문에 본상 후보에만 빠졌던 리센느. 5년 만에 봉인 풀린 트로피의 진짜 무게가 뒤늦게 증명되고 있습니다.</div>
+          <div class="sub-chips"><span class='sub-chip'>일주일 7관왕 쓰고도 집계 달력 때문에 빠졌던 본상</span><span class='sub-chip'>5년 만에 열린 트로피의 무게가 증명되고 있습니다</span></div>
+        </div>
+        </div>
+
+      <div class="sec-h">💬 실제 시청자 베댓 카드 (하단 2단 흰색 말풍선 큐시트)</div>
+      <div class="cmt-list"><div class='cmt-item'><span class='cmt-who'>👍16 · @고양이에빠진고밥남</span><span class='cmt-txt'>베스트 오브 넥스트 전 수상자들 보니 어마어마하던데.. 받기 힘든 상이라고... 1회 수상자 블랙핑크</span></div><div class='cmt-item'><span class='cmt-who'>👍2,400 · @고인돌-x1j</span><span class='cmt-txt'>요즘 리센느 잘되는 거 보면 팬 아니어도 괜히 울컥하지 않나요. 아무도 안 알아주던 시간 속에서도 자기 색깔 지키며 스스로를 빛낸 팀</span></div></div>
+
+      <div class="sec-h">🎞️ 확보된 1080p 공식 소스 링크</div>
+      <div class="src-row"><a class='src-link' href='https://youtu.be/m6_VBsOB_J0' target='_blank'>🎬 리센느 2026 MAMA 수상소감 (m6_VBsOB_J0)</a><a class='src-link' href='https://youtu.be/XW0jCabK8vU' target='_blank'>🎬 Mnet 2026 MAMA 공식 무대 526만뷰 (XW0jCabK8vU)</a><a class='src-link' href='https://youtu.be/8Sd_3DlQV3A' target='_blank'>🎬 Mnet 2026 MAMA 레드카펫 (8Sd_3DlQV3A)</a></div>
+
+      <textarea class="memo" id="memo-A1" placeholder="수정하고 싶은 멘트·강조 포인트·각도 메모가 있으면 적어 주세요 (선택 사항)"></textarea>
+    </article>
+    
+    <article class="card" id="card-A2" data-code="A2">
+      <div class="card-top">
+        <div class="badges">
+          <span class="code-b">A2</span>
+          <span class="rank-b">★ 2순위 · 5년 봉인 해제 × 유튜브 TOP10 3위 최신 시의성 결합</span>
+          <span class="spec-b">약 36초 · COPY-02 v4 템플릿</span>
+        </div>
+        <label class="pick-toggle">
+          <input type="checkbox" class="angle-chk" value="A2" onchange="syncUI()" />
+          <span>이 기획안 제작 선택</span>
+        </label>
+      </div>
+
+      <h2 class="card-title">5년 내내 비워둔 MAMA 상, 리센느 앞에서만 봉인 풀린 진짜 이유</h2>
+      <div class="hook-bar">
+        <span class="pink-box">5년간 비워둔 MAMA 상</span>
+        <span class="line2-box">리센느에 열린 이유</span>
+      </div>
+      <div class="ratio-pill">🛡️ 수익창출 안전 비중: <strong>나레이션 65% (23.5초) · 원음 29% (10.5초) · 호흡 6%</strong></div>
+      <p class="hook-note">💡 <strong>훅 역공학 포인트:</strong> &#x27;5년 연속 공석&#x27;이라는 숫자 호기심으로 시작해, 방금 발표된 &#x27;2026 유튜브 한국 인기곡 TOP10 3위(LOVE ATTACK)&#x27;까지 최신 팩트로 2단 쐐기를 박는 정보+사이다 각도.</p>
+
+      <div class="sec-h">📜 N-O-N-O-N 5구획 풀 대본 & 자막 쪼개기 (돌판집 오리지널 해요체)</div>
+      <div class="blk-list">
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N1 (0~5.5초 · 나레이션)</div>
+          <div class="blk-txt">마마 시상식이 2021년부터 무려 5년 동안 단 한 팀도 안 뽑고 꽁꽁 비워 둔 상이 있어요. 바로 베스트 오브 넥스트거든요.</div>
+          <div class="sub-chips"><span class='sub-chip'>5년 내내 한 팀도 안 뽑고 비워 둔 MAMA 상</span><span class='sub-chip'>바로 &#x27;베스트 오브 넥스트&#x27;예요</span></div>
+        </div>
+        
+        <div class="blk blk-orig">
+          <div class="blk-lbl">O1 (5.5~10.5초 · 원음 5.0초)</div>
+          <div class="blk-txt">[MAMA 무대 LOVE ATTACK 라이브 환호 원음 — Nja097GTVXE]</div>
+          <div class="sub-chips"><span class='sub-chip'>(교세라 돔 꽉 채운 리센느 무대 원음)</span></div>
+        </div>
+        
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N2 (10.5~21.5초 · 나레이션)</div>
+          <div class="blk-txt">블랙핑크, 워너원, 여자아이들처럼 진짜 대세로 터질 팀만 뽑던 이 상의 봉인이 5년 만에 중소돌 리센느 앞에서 풀렸어요. 나눠 주기 상 아니냐던 말도 바로 쏙 들어갔죠.</div>
+          <div class="sub-chips"><span class='sub-chip'>블핑·워너원·(여자)아이들 계보 잇는 상</span><span class='sub-chip'>5년 만에 중소돌 리센느 앞에서 봉인이 풀렸어요</span></div>
+        </div>
+        
+        <div class="blk blk-orig">
+          <div class="blk-lbl">O2 (21.5~27.0초 · 원음 5.5초)</div>
+          <div class="blk-txt">[리센느 수상소감 감사 인사 원음 — m6_VBsOB_J0]</div>
+          <div class="sub-chips"><span class='sub-chip'>믿고 기다려 주신 팬분들 정말 감사합니다</span></div>
+        </div>
+        
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N3 (27.0~36.0초 · 나레이션)</div>
+          <div class="blk-txt">실제로 리센느는 일주일 새 국내 7관왕에 이어, 방금 발표된 2026 한국 유튜브 최고 인기곡 톱텐에서도 당당히 3위를 기록하며 이유를 숫자로 증명하고 있습니다.</div>
+          <div class="sub-chips"><span class='sub-chip'>일주일 7관왕 + 2026 유튜브 인기곡 TOP10 3위!</span><span class='sub-chip'>왜 5년 만에 상이 열렸는지 숫자로 증명하고 있습니다</span></div>
+        </div>
+        </div>
+
+      <div class="sec-h">💬 실제 시청자 베댓 카드 (하단 2단 흰색 말풍선 큐시트)</div>
+      <div class="cmt-list"><div class='cmt-item'><span class='cmt-who'>👍19 · @myeongcheolkim5633</span><span class='cmt-txt'>MAMA급 신인상 — 역대 수상자 라인업이 증명해 버림</span></div><div class='cmt-item'><span class='cmt-who'>👍96 · @jefferjin4983</span><span class='cmt-txt'>원이가 참 생각이 깊은 아이구나.. 본인들이 어떻게 올라온지에 대한 기본을 잊지 않겠다고 다짐하는 듯하네</span></div></div>
+
+      <div class="sec-h">🎞️ 확보된 1080p 공식 소스 링크</div>
+      <div class="src-row"><a class='src-link' href='https://youtu.be/Nja097GTVXE' target='_blank'>🎬 Mnet 2026 MAMA LOVE ATTACK 무대 (Nja097GTVXE)</a><a class='src-link' href='https://youtu.be/m6_VBsOB_J0' target='_blank'>🎬 리센느 2026 MAMA 수상소감 (m6_VBsOB_J0)</a><a class='src-link' href='https://youtu.be/9XttLI0oH0I' target='_blank'>🎬 리센느 LOVE ATTACK 공식 MV 3,427만뷰 (9XttLI0oH0I)</a></div>
+
+      <textarea class="memo" id="memo-A2" placeholder="수정하고 싶은 멘트·강조 포인트·각도 메모가 있으면 적어 주세요 (선택 사항)"></textarea>
+    </article>
+    
+    <article class="card" id="card-A3" data-code="A3">
+      <div class="card-top">
+        <div class="badges">
+          <span class="code-b">A3</span>
+          <span class="rank-b">★ 3순위 · 감동·낭만 트랙 (👍10,000 베댓 직결 · 526만뷰 공식무대)</span>
+          <span class="spec-b">약 37초 · COPY-02 v4 템플릿</span>
+        </div>
+        <label class="pick-toggle">
+          <input type="checkbox" class="angle-chk" value="A3" onchange="syncUI()" />
+          <span>이 기획안 제작 선택</span>
+        </label>
+      </div>
+
+      <h2 class="card-title">MAMA 엔딩서 예쁜 포즈 대신 목례한 걸그룹, 무대 뒤 숨은 약속</h2>
+      <div class="hook-bar">
+        <span class="pink-box">MAMA 엔딩서 목례한 팀</span>
+        <span class="line2-box">무대 뒤 숨은 약속</span>
+      </div>
+      <div class="ratio-pill">🛡️ 수익창출 안전 비중: <strong>나레이션 61% (22.5초) · 원음 33% (12.0초) · 호흡 6%</strong></div>
+      <p class="hook-note">💡 <strong>훅 역공학 포인트:</strong> Mnet 공식 무대(526만 뷰)에서 좋아요 10,000개·8,900개·3,500개가 터진 &#x27;미나미 목례 엔딩 + 삼촌과의 새끼손가락 약속&#x27; 감동 포인트를 돌판집 감동 톤(P2 김장훈 결)으로 구현.</p>
+
+      <div class="sec-h">📜 N-O-N-O-N 5구획 풀 대본 & 자막 쪼개기 (돌판집 오리지널 해요체)</div>
+      <div class="blk-list">
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N1 (0~5.5초 · 나레이션)</div>
+          <div class="blk-txt">보통 시상식 엔딩 요정은 카메라를 보며 예쁜 포즈를 취하잖아요. 근데 데뷔 첫 마마 무대에 선 리센느의 엔딩은 완전히 달랐어요.</div>
+          <div class="sub-chips"><span class='sub-chip'>보통 시상식 엔딩은 예쁜 포즈를 취하잖아요</span><span class='sub-chip'>근데 첫 마마 무대 리센느의 엔딩은 달랐어요</span></div>
+        </div>
+        
+        <div class="blk blk-orig">
+          <div class="blk-lbl">O1 (5.5~11.5초 · 원음 6.0초)</div>
+          <div class="blk-txt">[오프닝 미나미 나레이션 원음 — &quot;꿈이었지만 이젠 꿈이 아니야, 지금 우리가 여기 있으니까&quot; — XW0jCabK8vU]</div>
+          <div class="sub-chips"><span class='sub-chip'>꿈이었지만 이젠 꿈이 아니야</span><span class='sub-chip'>지금 우리가 여기 있으니까</span></div>
+        </div>
+        
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N2 (11.5~21.5초 · 나레이션)</div>
+          <div class="blk-txt">무명 시절 삼촌과 약속했던 새끼손가락 포즈를 꿈의 무대에서 그대로 지켜 낸 원이, 그리고 마지막 순간 고개를 숙여 조용히 &#x27;감사합니다&#x27;라고 읊조린 미나미였거든요.</div>
+          <div class="sub-chips"><span class='sub-chip'>무명 시절 삼촌과 약속한 새끼손가락 포즈를 지킨 원이</span><span class='sub-chip'>마지막엔 고개 숙여 &#x27;감사합니다&#x27; 읊조린 미나미</span></div>
+        </div>
+        
+        <div class="blk blk-orig">
+          <div class="blk-lbl">O2 (21.5~27.5초 · 원음 6.0초)</div>
+          <div class="blk-txt">[6:10 미나미 목례 엔딩 &amp; 원이 새끼손가락 포즈 + 관객 환호 원음 — XW0jCabK8vU]</div>
+          <div class="sub-chips"><span class='sub-chip'>(고개 숙여 조용히 &#x27;감사합니다&#x27; 목례하는 엔딩)</span></div>
+        </div>
+        
+        <div class="blk blk-narr">
+          <div class="blk-lbl">N3 (27.5~37.0초 · 나레이션)</div>
+          <div class="blk-txt">5년 만에 봉인이 풀린 베스트 오브 넥스트 트로피까지 품에 안은 리센느. 팬이 아닌 사람들까지 &#x27;요즘 가장 필요한 낭만&#x27;이라며 뜨거운 응원을 보내고 있습니다.</div>
+          <div class="sub-chips"><span class='sub-chip'>5년 만에 열린 베스트 오브 넥스트까지 품에 안은 리센느</span><span class='sub-chip'>팬 아니어도 울컥한다는 응원이 쏟아지고 있습니다</span></div>
+        </div>
+        </div>
+
+      <div class="sec-h">💬 실제 시청자 베댓 카드 (하단 2단 흰색 말풍선 큐시트)</div>
+      <div class="cmt-list"><div class='cmt-item'><span class='cmt-who'>👍10,000 · @카롱카롱-g6l</span><span class='cmt-txt'>삼촌과의 약속을 지켰다. 낭만 그자체! 눈물난다.</span></div><div class='cmt-item'><span class='cmt-who'>👍3,500 · @user-vj2db2ec1z</span><span class='cmt-txt'>미나미 목례하면서 감사합니다라고 읊조리는 저 엔딩,,, 진심 담백한 감사함이 담긴 엔딩이라 더 눈물 난다</span></div></div>
+
+      <div class="sec-h">🎞️ 확보된 1080p 공식 소스 링크</div>
+      <div class="src-row"><a class='src-link' href='https://youtu.be/XW0jCabK8vU' target='_blank'>🎬 Mnet 2026 MAMA 풀무대 526만뷰 (XW0jCabK8vU)</a><a class='src-link' href='https://youtu.be/_WOr9EdudWg' target='_blank'>🎬 디스패치 MAMA 귀국 공항 인터뷰 (_WOr9EdudWg)</a></div>
+
+      <textarea class="memo" id="memo-A3" placeholder="수정하고 싶은 멘트·강조 포인트·각도 메모가 있으면 적어 주세요 (선택 사항)"></textarea>
+    </article>
+    
+</div>
+
+<div class="sticky-bar">
+  <div class="sticky-in">
+    <button type="button" class="btn-b all" onclick="pickAll()">☑️ 모두 고르기</button>
+    <button type="button" class="btn-b" onclick="clearAll()">☐ 전체 해제</button>
+    <span id="bot-stat" style="color:#9aa6be;font-size:13.5px;font-weight:700;">선택 없음 (0 / 3)</span>
+    <button type="button" class="btn-send" id="agy-send-btn" onclick="sendSelected()">🚀 고른 기획안 바로 제작 지시 보내기</button>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"code": "A1", "title": "의미 없는 참가상이라 조롱받던 리센느 MAMA 상, 10년 명단 까고 대역풍", "h1": "참가상이라 깎아내리다", "h2": "10년 명단 보고 역풍"}, {"code": "A2", "title": "5년 내내 비워둔 MAMA 상, 리센느 앞에서만 봉인 풀린 진짜 이유", "h1": "5년간 비워둔 MAMA 상", "h2": "리센느에 열린 이유"}, {"code": "A3", "title": "MAMA 엔딩서 예쁜 포즈 대신 목례한 걸그룹, 무대 뒤 숨은 약속", "h1": "MAMA 엔딩서 목례한 팀", "h2": "무대 뒤 숨은 약속"}];
+const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+
+function syncUI() {
+  let n = 0;
+  document.querySelectorAll('.angle-chk').forEach(chk => {
+    const card = document.getElementById('card-' + chk.value);
+    if (chk.checked) { card.classList.add('selected'); n++; }
+    else { card.classList.remove('selected'); }
+  });
+  const txt = n ? `${n}편 선택됨 (${n} / ${ITEMS.length})` : `선택 없음 (0 / ${ITEMS.length})`;
+  document.getElementById('top-stat').textContent = txt;
+  document.getElementById('bot-stat').textContent = txt;
+}
+function pickAll() {
+  document.querySelectorAll('.angle-chk').forEach(c => c.checked = true);
+  syncUI();
+}
+function clearAll() {
+  document.querySelectorAll('.angle-chk').forEach(c => c.checked = false);
+  syncUI();
+}
+function showToast(msg, err) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = err ? '#dc2626' : '#16a34a';
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 4200);
+}
+async function sendSelected() {
+  const chosen = [];
+  document.querySelectorAll('.angle-chk:checked').forEach(chk => {
+    const it = ITEMS.find(x => x.code === chk.value);
+    const memo = (document.getElementById('memo-' + chk.value).value || '').trim().replace(/\n+/g, ' ');
+    chosen.push(`- [${it.code}] ${it.title} (${it.h1} / ${it.h2})${memo ? ' | 메모: ' + memo : ''}`);
+  });
+  if (!chosen.length) {
+    showToast('먼저 제작할 기획안을 1개 이상 선택해 주세요!', true);
+    return;
+  }
+  const payload = [
+    '채널: 돌판집',
+    '출처: O03 리센느 MAMA 아웃라이어(295.2배) 신규 기획안 3편',
+    '요청: 선택한 기획안 COPY-02 v4 통일 템플릿으로 바로 제작해 줘',
+    ...chosen
+  ].join('\n');
+
+  // 1) PC 로컬 서버 우선 시도
+  try {
+    const c1 = new AbortController();
+    setTimeout(() => c1.abort(), 1800);
+    const r = await fetch('http://127.0.0.1:8788/send', {
+      method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body: payload, signal: c1.signal
+    });
+    if (r.ok) { showToast('✅ PC(agy 돌판집 창)로 바로 전송 완료!'); return; }
+  } catch (e) {}
+
+  // 2) 모바일 원격 ntfy 브릿지 전송
+  try {
+    const c2 = new AbortController();
+    setTimeout(() => c2.abort(), 5000);
+    const r2 = await fetch(NTFY_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body: payload, signal: c2.signal
+    });
+    if (r2.ok) { showToast('📲 모바일 ➔ PC(agy 돌판집 창) 원격 전송 완료!'); return; }
+  } catch (e) {}
+
+  try {
+    await navigator.clipboard.writeText(payload);
+    showToast('📋 클립보드에 복사했습니다! 디스코드 #돌판집에 붙여넣어 주세요.', true);
+  } catch (e) {
+    showToast('❌ 전송 실패 — 디스코드 #돌판집으로 코드(A1/A2/A3)를 보내 주세요.', true);
+  }
+}
+</script>
+</body>
+</html>
