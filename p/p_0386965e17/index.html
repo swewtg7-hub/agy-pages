@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 숏폼(쇼츠) 구독자 대비 조회수(V/S) 아웃라이어 TOP 16 · 2026-12-05</title>
+<style>
+  :root {
+    --bg: #090c13;
+    --surface: #121725;
+    --surface2: #192136;
+    --border: #273452;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --pink: #f277db;
+    --yellow: #f2ef1f;
+    --cyan: #38bdf8;
+    --green: #4ade80;
+    --orange: #fb923c;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 98px;
+  }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 24px 18px; }
+
+  .hero {
+    background: linear-gradient(135deg, #22112a 0%, #141c33 55%, #0e242c 100%);
+    border: 1px solid #3c2b52; border-radius: 20px; padding: 26px 28px; margin-bottom: 18px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .pill {
+    font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: rgba(242,119,219,0.16); color: var(--pink); border: 1px solid rgba(242,119,219,0.38);
+  }
+  .pill.red { background: rgba(255,77,109,0.18); color: #ff6b86; border-color: rgba(255,77,109,0.45); }
+  .pill.green { background: rgba(74,222,128,0.14); color: var(--green); border-color: rgba(74,222,128,0.38); }
+  .pill.cyan { background: rgba(56,189,248,0.14); color: var(--cyan); border-color: rgba(56,189,248,0.38); }
+  .pill.warn { background: rgba(251,146,60,0.16); color: var(--orange); border-color: rgba(251,146,60,0.42); }
+  h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .hero p { font-size: 13.8px; color: #cbd5e1; max-width: 980px; }
+
+  .tip-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+  }
+  .tip {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px;
+    font-size: 13px; color: #dbeafe;
+  }
+  .tip.a { border-left: 4px solid var(--green); }
+  .tip.b { border-left: 4px solid var(--orange); }
+  .tip strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .tip.a strong { color: var(--green); }
+  .tip.b strong { color: var(--orange); }
+
+  .controls {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(9,12,19,0.95); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .bar-grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+    padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.14s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .btn.active { background: var(--pink); color: #120917; border-color: var(--pink); }
+  .btn.cyan-btn { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.42); color: var(--cyan); }
+  .btn.send-btn {
+    background: linear-gradient(135deg, #f277db, #a855f7); color: #fff; border: none;
+    padding: 9px 18px; font-size: 13.5px; font-weight: 900;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 17px 19px; display: flex; flex-direction: column; gap: 10px;
+    transition: 0.14s; cursor: pointer;
+  }
+  .card.safe { border-top: 3px solid var(--green); }
+  .card.kw { border-top: 3px solid var(--orange); }
+  .card:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .card.selected { border-color: var(--pink); background: #1d152b; box-shadow: 0 0 0 1px rgba(242,119,219,0.5); }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .ratio-badge {
+    font-size: 13.5px; font-weight: 900; padding: 3px 9px; border-radius: 8px;
+    background: rgba(242,239,31,0.18); color: var(--yellow); border: 1px solid rgba(242,239,31,0.5);
+  }
+  .check-box {
+    width: 26px; height: 26px; border-radius: 8px; border: 2px solid #475569;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900;
+    flex-shrink: 0; background: #0a0d14;
+  }
+  .card.selected .check-box { background: var(--pink); border-color: var(--pink); color: #120917; }
+  .card h3 { font-size: 16px; font-weight: 800; line-height: 1.38; }
+
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .st { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; }
+  .st .l { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .st .v { font-size: 13.5px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .st .v.y { color: var(--yellow); }
+  .st .v.g { color: var(--green); }
+
+  .insight {
+    background: rgba(255,255,255,0.03); border-left: 3px solid var(--cyan);
+    border-radius: 0 9px 9px 0; padding: 8px 11px; font-size: 12.6px; color: #e2e8f0;
+  }
+  .insight b { color: var(--cyan); }
+  .insight .apply { margin-top: 4px; color: #fde68a; }
+
+  .yt-btn {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    font-size: 12px; font-weight: 800; color: #93c5fd;
+    background: rgba(59,130,246,0.14); border: 1px solid rgba(59,130,246,0.35);
+    padding: 6px 11px; border-radius: 8px; width: fit-content;
+  }
+  .yt-btn:hover { background: rgba(59,130,246,0.32); color: #fff; }
+
+  .send-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(12,16,26,0.97); backdrop-filter: blur(12px);
+    border-top: 1.5px solid var(--pink); padding: 12px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .cnt-pill { background: var(--pink); color: #120917; font-weight: 900; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+  .sel-preview { font-size: 12.2px; color: var(--muted); max-width: 500px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toast {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: #10b981; color: #052e16; font-weight: 800; font-size: 13px;
+    padding: 10px 16px; border-radius: 10px; opacity: 0; transform: translateY(-8px);
+    transition: 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 960px) { .grid, .tip-box { grid-template-columns: 1fr; } }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="toast" id="toast">전송 완료!</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="badges">
+      <span class="pill">📱 돌판집 숏폼(쇼츠) 전용 실측</span>
+      <span class="pill red">어제(12/4)·그제(12/3) 47만~233만 폭발 포함!</span>
+      <span class="pill green">돌판집 동종 쇼츠 DB 1,122채널 전수 실측</span>
+      <span class="pill cyan">구독자 대비 44배 ~ 1,910배 아웃라이어 TOP 16</span>
+    </div>
+    <h1>돌판집 숏폼(쇼츠) 구독자 대비 조회수(V/S) 아웃라이어 TOP 16</h1>
+    <p>
+      아까는 일반 검색 특성상 롱폼 위주로 나왔고, 이번엔 <strong>돌판집 동종 한국어 쇼츠 채널 DB(1,122개) + 해시태그 `/shorts` 탭</strong>을 직접 긁어 <strong>진짜 쇼츠 아웃라이어 16편</strong>을 실측했습니다.
+      <strong>🟢 그룹 A(수익창출 안전 · 나레이션/스토리형 30초~3분 쇼츠)</strong>와 <strong>🟠 그룹 B(어제·그제 하루 만에 63만~233만 터진 실시간 키워드 신호 — 돌판집 나레이션 입혀서 제작!)</strong>로 딱 나눠 두었습니다.
+    </p>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip a">
+      <strong>🟢 그룹 A · 수익창출 안전 「나레이션·스토리 쇼츠 (30초~3분)」 (8편)</strong>
+      구독자 1,170~2.3만 명 채널이 <b>어제·그제 하루 만에 47만~55만</b>, 최근 2주간 <b>109만~595만 뷰</b>를 터뜨린 <b>해설·스토리형 쇼츠 & 롱쇼츠(2~3분)</b>. 돌판집 오리지널 해요체 나레이션으로 그대로 제작하면 수익창출 100% 안전!
+    </div>
+    <div class="tip b">
+      <strong>🟠 그룹 B · 어제·그제(12/3~12/4) 폭발 「실시간 쇼츠 키워드 신호」 (8편)</strong>
+      6~17초 짤 형태라 그대로 복제하면 수익창출 위험 ❌. 대신 <b>지금 당장 알고리즘이 미친 듯이 밀어주는 실시간 떡상 인물·주제</b>이므로, 돌판집이 <b>30초 오리지널 나레이션 + 전후 비교·비하인드</b>로 재가공하면 수익창출 안전 + 트래픽 직격!
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="bar-grp">
+      <button class="btn active" data-f="all">전체 (16)</button>
+      <button class="btn" data-f="safe">🟢 수익안전·나레이션 쇼츠 (8)</button>
+      <button class="btn" data-f="recent">🔴 어제·그제(12/3~4) 초신선 (8)</button>
+      <button class="btn" data-f="kw">🟠 실시간 키워드 신호 (8)</button>
+    </div>
+    <div class="bar-grp">
+      <button class="btn cyan-btn" id="btnBest4">⭐ 수익안전 어제·최근 TOP 4</button>
+      <button class="btn cyan-btn" id="btnAllTop">☑️ 한꺼번에 모두 고르기</button>
+      <button class="btn" id="btnClearTop">☐ 전체 해제</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="send-bar">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span class="cnt-pill" id="cntPill">선택 0편</span>
+    <span class="sel-preview" id="selPreview">원하는 쇼츠 아웃라이어를 선택해 보내면 돌판집 오리지널 해요체 나레이션 쇼츠로 기획해 드립니다.</span>
+  </div>
+  <div class="bar-grp">
+    <button class="btn" id="btnAllBot">☑️ 모두 고르기</button>
+    <button class="btn" id="btnClearBot">☐ 해제</button>
+    <button class="btn send-btn" id="btnSend">🚀 선택한 결로 쇼츠 기획하기 전송</button>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  // 그룹 A: 수익창출 안전 · 나레이션/스토리형 쇼츠 (30초~178초)
+  {
+    code: "S01", group: "safe", fresh: true, best4: true, cat: "🎬 드라마/코미디",
+    ratio: "406.1배", views: "475,089", subs: "1,170명", date: "12/04 (어제!)", dur: "31초",
+    ch: "씬비화", id: "mZVcBfEbfAQ",
+    title: "웃음 터진 홍춘이만 국장님한테 혼난 이유",
+    why: "딱 어제(12/4)! 구독 1,170명 채널이 '드라마/예능 촬영장 비화 31초 나레이션'으로 하루 만에 47.5만 뷰 돌파!",
+    apply: "🎯 돌판집 직결 1순위: 31초 짧은 호흡 + '왜 이 사람만 혼났나?' 궁금증 + 오리지널 해요체 나레이션 = 수익창출 100% 안전!"
+  },
+  {
+    code: "S02", group: "safe", fresh: true, best4: true, cat: "📺 예능/OTT",
+    ratio: "364.7배", views: "550,668", subs: "1,510명", date: "12/03 (그제!)", dur: "39초",
+    ch: "너굴양", id: "Lib-oJhIB5E",
+    title: "홍진경의 말을 듣고 결국 눈물까지 흘리는 참가자 #스타일워즈 #디즈니플러스",
+    why: "그제(12/3)! 구독 1,510명 채널이 디즈니+ 신작 예능 '스타일워즈' 감동 원음 + 나레이션 39초로 이틀 만에 55만 뷰!",
+    apply: "🎯 돌판집 직결: 지금 방영 중인 디즈니+ '스타일워즈'는 빈집! 35~40초 감동·반전 나레이션 쇼츠 즉시 진입 가능!"
+  },
+  {
+    code: "S03", group: "safe", fresh: false, best4: true, cat: "🎬 드라마/배우",
+    ratio: "280.2배 / 212배", views: "109만 / 82.4만", subs: "3,890명", date: "11/17 · 11/25", dur: "139~166초 (롱쇼츠)",
+    ch: "복숭아누나", id: "ZKqOdStRAzA",
+    title: "개진상 엄마 염혜란이 딸 대신 의사들에게 한 말 (82.4만) / 술집 새엄마 (109만)",
+    why: "구독 3,890명 채널이 '2분 30초 롱쇼츠(스토리 나레이션+명대사)'로 연달아 82만·109만 뷰! 시청시간·RPM 모두 최상!",
+    apply: "🎯 돌판집 확장 카드: 3분까지 늘어난 유튜브 롱쇼츠(2분대 스토리 나레이션)는 수익창출 안전 + 광고 단가도 유리!"
+  },
+  {
+    code: "S04", group: "safe", fresh: false, best4: true, cat: "🌟 인물/예능",
+    ratio: "250.1배 (4연타!)", views: "595만 · 469만 · 390만", subs: "23,800명", date: "11/18~24", dur: "156~178초 (롱쇼츠)",
+    ch: "와따마", id: "T5UzAIJsQeQ",
+    title: "남고딩처럼 순수하게 극딜 박는 찐친 (595만) / 세상에서 제일 웃긴 교수 (469만) / 조나단 (361만)",
+    why: "구독 2.3만 채널이 '2분 50초 인물 캐릭터 집중 롱쇼츠'로 올리는 족족 360만~595만 뷰! 지금 쇼츠판 최강 머니 포맷!",
+    apply: "🎯 돌판집 직결: '한 사람의 캐릭터(극딜 찐친·입담 교수·예능 만렙)'를 2분 30초 나레이션으로 압축하는 롱쇼츠 포맷!"
+  },
+  {
+    code: "S05", group: "safe", fresh: false, best4: false, cat: "🎵 음악/아이돌",
+    ratio: "291.9배 / 253배", views: "93.7만 / 81.3만", subs: "3,210명", date: "11/10 · 11/11", dur: "47~50초",
+    ch: "케이팝오이시", id: "lli-YVlJu68",
+    title: "비주얼이냐 퍼포먼스냐 세대별 센터 vs 메인댄서 (93.7만) / 세대별 메인보컬 (81.3만)",
+    why: "구독 3,210명이 '세대별 A vs B 비교' 50초 쇼츠로 연달아 93만·81만 뷰! 댓글 논쟁을 부르는 구조!",
+    apply: "🎯 돌판집 적용: '세대별 라이브 1황', '2세대 vs 5세대 엔딩요정' 등 비교 해설 나레이션 45초 쇼츠!"
+  },
+  {
+    code: "S06", group: "safe", fresh: false, best4: false, cat: "📺 예능/코미디",
+    ratio: "240.8배", views: "3,058,492", subs: "12,700명", date: "11/25", dur: "79초",
+    ch: "메차쿠차형님", id: "o-cvSlMO4Zo",
+    title: "군인도 피할 수 없는 웃참실패 TOP5 #예능",
+    why: "구독 1.2만 채널이 79초 TOP5 랭킹 포맷으로 305만 뷰 폭발!",
+    apply: "🎯 돌판집 적용: 단순 짤 나열 대신 돌판집 해요체 나레이션으로 '왜 터졌는지' 1줄씩 짚어주는 60초 TOP3/TOP5!"
+  },
+  {
+    code: "S07", group: "safe", fresh: false, best4: false, cat: "🎬 영화/배우",
+    ratio: "123.6배", views: "438,878", subs: "3,550명", date: "11/27", dur: "58초",
+    ch: "깔깔코끼리", id: "1YsFz0T_hTs",
+    title: "그 시절 신세 많이 졌던 슬랜더 눈나 #영화 #배우 #드라마",
+    why: "구독 3,550명 채널이 58초 추억 소환 배우 스토리 나레이션으로 43.8만 뷰!",
+    apply: "🎯 돌판집 적용: '그 시절 전설의 배우/가수 근황' 45~55초 나레이션 스토리 쇼츠!"
+  },
+  {
+    code: "S08", group: "safe", fresh: false, best4: false, cat: "🎵 음악/무대",
+    ratio: "43.9배", views: "6,668,756", subs: "152,000명", date: "11/22", dur: "23초",
+    ch: "패션탐정냥", id: "ntb0ALthIR4",
+    title: "의상 찢기 퍼포먼스 '절망편 vs 희망편'",
+    why: "23초 초압축 '절망편 vs 희망편' 직관적 대비 구조로 666만 뷰 대폭발!",
+    apply: "🎯 돌판집 적용: '같은 상황 절망편 vs 희망편' 25~30초 나레이션 대비 포맷!"
+  },
+
+  // 그룹 B: 어제·그제(12/3~4) 하루 만에 63만~233만 폭발 실시간 키워드 신호 (※나레이션 입혀 재가공!)
+  {
+    code: "K01", group: "kw", fresh: true, best4: false, cat: "🎵 음악/아이돌",
+    ratio: "352.9배", views: "1,591,512", subs: "4,510명", date: "12/04 (어제!)", dur: "11초",
+    ch: "주접보스", id: "ezPSx4u6EIw",
+    title: "코디 때문에 비율 엉망 됐다는 카리나 근황",
+    why: "어제(12/4) 하루 만에 159만 뷰! '비율 엉망 논란 → 사실은 압도적 실물' 반전 훅이 지금 알고리즘 최상단!",
+    apply: "⚠️ 11초 짤 금지 → 돌판집 30초 나레이션으로 '코디 논란 난 옷인데 카리나가 살려낸 반전 전후 비교'로 안전 제작!"
+  },
+  {
+    code: "K02", group: "kw", fresh: true, best4: false, cat: "🎵 음악/아이돌",
+    ratio: "299.5배", views: "1,425,845", subs: "4,760명", date: "12/04 (어제!)", dur: "6초",
+    ch: "죄와돌", id: "8liShGOrFmc",
+    title: "안무 연습 때도 뚝딱거린다는 지수",
+    why: "어제(12/4) 하루 만에 142만 뷰! 지수 트래픽이 지금도 쇼츠에서 어마어마하게 살아있음 입증!",
+    apply: "⚠️ 6초 짤 금지 → '연습실선 뚝딱대는데 본무대·로코에선 180도 돌변하는 지수' 35초 나레이션 반전 쇼츠!"
+  },
+  {
+    code: "K03", group: "kw", fresh: true, best4: false, cat: "😂 코미디/셀럽",
+    ratio: "201.2배", views: "2,334,327", subs: "11,600명", date: "12/03 (그제!)", dur: "12초",
+    ch: "아이돌 에디션", id: "UQHStYoM8uk",
+    title: "지수 실물 본 김원훈 반응ㅋㅋㅋㅋ",
+    why: "그제(12/3) 이틀 만에 233만 뷰!! 지수 × 개그맨(김원훈) 실물 리액션이 지금 쇼츠판 최고 화력!",
+    apply: "⚠️ 12초 짤 금지 → 본편 앞뒤 맥락 + 다른 연예인들 지수 실물 반응까지 묶어 32초 돌판집 나레이션 쇼츠!"
+  },
+  {
+    code: "K04", group: "kw", fresh: true, best4: false, cat: "🌟 인물/셀럽",
+    ratio: "267.8배", views: "1,464,653", subs: "5,470명", date: "12/03 (그제!)", dur: "13초",
+    ch: "시력상승", id: "spGZAk4dFKQ",
+    title: "신민아가 김우빈과 결혼한 이유",
+    why: "그제(12/3) 이틀 만에 146만 뷰! 신민아×김우빈 서사가 여전히 최강 대중 트래픽!",
+    apply: "⚠️ 13초 짤 금지 → 과거 투병 시기부터 최근 다정함까지 35초 해요체 나레이션으로 안전하게 재구성!"
+  },
+  {
+    code: "K05", group: "kw", fresh: true, best4: false, cat: "🎵 음악/5세대",
+    ratio: "189.1배", views: "826,288", subs: "4,370명", date: "12/03 (그제!)", dur: "15초",
+    ch: "하마", id: "XXehWAwA3TA",
+    title: "스텔라는 어려운 말을 알까? #하츠투하츠",
+    why: "그제(12/3) 구독 4,370명 채널이 5세대 대세 '하츠투하츠(SM)' 멤버 캐릭터 1개로 이틀 만에 82.6만 뷰!",
+    apply: "🎯 5세대 신인(하츠투하츠·키키·코르티스) 멤버별 갭모에 캐릭터 30초 나레이션 쇼츠는 초블루오션!"
+  },
+  {
+    code: "K06", group: "kw", fresh: true, best4: false, cat: "🎵 음악/2세대",
+    ratio: "139.9배", views: "630,915", subs: "4,510명", date: "12/03 (그제!)", dur: "12초",
+    ch: "주접보스", id: "ty3B0sNXmOQ",
+    title: "이제 인플루언서보다 인기가 더 없다는 효린 근황",
+    why: "그제(12/3) 이틀 만에 63만 뷰! '인기 떨어졌다?(도발) → 알고 보니 ○○(반전)' 훅이 2세대 가수에서 계속 먹힘!",
+    apply: "🎯 '인기 식었다는 말 뒤집은 2세대 실력파 근황' 35초 나레이션 반전 쇼츠!"
+  },
+  {
+    code: "K07", group: "kw", fresh: false, best4: false, cat: "🎵 음악/아이돌",
+    ratio: "1,909.9배", views: "2,291,901", subs: "1,200명", date: "11/27", dur: "13초",
+    ch: "리어카", id: "kenzQHXeC5w",
+    title: "취향 갈린다는 본무대 vs 리허설 카리나 (229만) / 지수 안야 옆자리 (107만)",
+    why: "구독 1,200명 채널이 '본무대 vs 리허설', 'A 옆자리 피한 이유' 딱 1개 비교 구도로 229만 + 107만 연타!",
+    apply: "🎯 '본무대 vs 리허설 갭차이'는 돌판집 나레이션 30초로 풀기 딱 좋은 황금 비교 포맷!"
+  },
+  {
+    code: "K08", group: "kw", fresh: false, best4: false, cat: "🌟 인물/셀럽",
+    ratio: "660.3배", views: "2,826,242", subs: "4,280명", date: "11/23", dur: "17초",
+    ch: "볼사람", id: "yO3a94WrOH8",
+    title: "직장인들이 감동한 채령의 행동 (282만) / 유죄인간 이종석 (370만)",
+    why: "구독 4,280명 채널이 '직장인들이 감동한 ○○의 행동' 1줄 공략으로 282만 뷰! 타깃층(직장인) 명시 훅 위력!",
+    apply: "🎯 '직장인들이/스태프가 감동한 연예인의 작은 행동' 30초 해요체 나레이션 쇼츠!"
+  }
+];
+
+const selected = new Set();
+let fMode = "all";
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 2100);
+}
+
+function visible() {
+  return ITEMS.filter(d => {
+    if (fMode === "all") return true;
+    if (fMode === "safe") return d.group === "safe";
+    if (fMode === "kw") return d.group === "kw";
+    if (fMode === "recent") return d.fresh;
+    return true;
+  });
+}
+
+function render() {
+  const g = document.getElementById("grid");
+  g.innerHTML = visible().map(d => {
+    const sel = selected.has(d.code) ? "selected" : "";
+    return `
+      <article class="card ${d.group} ${sel}" data-code="${d.code}">
+        <div class="card-top">
+          <div class="tags">
+            <span class="ratio-badge">🔥 ${d.ratio}</span>
+            ${d.fresh ? `<span class="pill red">🔴 ${d.date}</span>` : `<span class="pill cyan">${d.date}</span>`}
+            <span class="pill cyan">${d.cat}</span>
+            ${d.group === "safe" ? `<span class="pill green">✅ 수익안전·나레이션</span>` : `<span class="pill warn">⚠️ 키워드만 뺏어 나레이션화</span>`}
+          </div>
+          <div class="check-box">${sel ? "✓" : ""}</div>
+        </div>
+        <h3>[${d.code}] ${d.title}</h3>
+        <div class="stat-row">
+          <div class="st"><div class="l">실측 조회수</div><div class="v y">${d.views}</div></div>
+          <div class="st"><div class="l">채널 구독자</div><div class="v g">${d.subs} (${d.ch})</div></div>
+          <div class="st"><div class="l">쇼츠 길이</div><div class="v">${d.dur}</div></div>
+        </div>
+        <div class="insight">
+          <div><b>💡 왜 터졌나:</b> ${d.why}</div>
+          <div class="apply">${d.apply}</div>
+        </div>
+        <a class="yt-btn" href="https://www.youtube.com/shorts/${d.id}" target="_blank" onclick="event.stopPropagation()">▶ 유튜브 쇼츠 바로 보기 (${d.id})</a>
+      </article>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".card").forEach(el => {
+    el.addEventListener("click", () => {
+      const c = el.dataset.code;
+      if (selected.has(c)) selected.delete(c);
+      else selected.add(c);
+      render(); updateBar();
+    });
+  });
+}
+
+function updateBar() {
+  const arr = ITEMS.filter(d => selected.has(d.code));
+  document.getElementById("cntPill").textContent = `선택 ${arr.length}편`;
+  document.getElementById("selPreview").textContent = arr.length
+    ? arr.map(d => `[${d.code}] ${d.ratio} ${d.ch}`).join(" · ")
+    : "원하는 쇼츠 아웃라이어를 선택해 보내면 돌판집 오리지널 해요체 나레이션 쇼츠로 기획해 드립니다.";
+}
+
+document.querySelectorAll("[data-f]").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("[data-f]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    fMode = b.dataset.f;
+    render();
+  });
+});
+
+document.getElementById("btnBest4").addEventListener("click", () => {
+  selected.clear();
+  ITEMS.filter(d => d.best4).forEach(d => selected.add(d.code));
+  render(); updateBar();
+  toast("⭐ 수익안전 쇼츠 아웃라이어 TOP 4 선택 완료!");
+});
+
+function selAll() {
+  visible().forEach(d => selected.add(d.code));
+  render(); updateBar();
+  toast(`${selected.size}편 모두 선택됨`);
+}
+function clrAll() {
+  selected.clear();
+  render(); updateBar();
+  toast("전체 해제됨");
+}
+document.getElementById("btnAllTop").addEventListener("click", selAll);
+document.getElementById("btnAllBot").addEventListener("click", selAll);
+document.getElementById("btnClearTop").addEventListener("click", clrAll);
+document.getElementById("btnClearBot").addEventListener("click", clrAll);
+
+document.getElementById("btnSend").addEventListener("click", async () => {
+  const arr = ITEMS.filter(d => selected.has(d.code));
+  if (!arr.length) return toast("먼저 1편 이상 선택하세요!");
+
+  const lines = [
+    "채널: 돌판집",
+    "출처: 돌판집 숏폼(쇼츠) 구독자 대비 조회수(V/S) 아웃라이어 TOP 16 (2026-12-05)",
+    "요청: 선택한 쇼츠 아웃라이어 결 그대로 돌판집 오리지널 해요체 나레이션 쇼츠 기획안 뽑아줘",
+    ...arr.map(d => `- [${d.code}] (${d.cat} · ${d.ratio} · ${d.date} · 구독 ${d.subs}→조회 ${d.views} · ${d.dur}) ${d.ch} - ${d.title} | https://youtube.com/shorts/${d.id}`)
+  ];
+  const payload = lines.join("\n");
+
+  try {
+    const res = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: payload
+    });
+    if (res.ok) {
+      toast(`✅ ${arr.length}편 agy로 전송 완료! 바로 기획 들어갑니다.`);
+      return;
+    }
+  } catch (e) {}
+
+  await navigator.clipboard?.writeText(payload).catch(()=>{});
+  toast(`📋 클립보드에 ${arr.length}편 복사 완료!`);
+});
+
+render();
+updateBar();
+</script>
+</body>
+</html>
