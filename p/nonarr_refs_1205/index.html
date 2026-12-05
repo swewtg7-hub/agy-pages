@@ -1,0 +1,3653 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 채널 중 나레이션 없는 채널 전수 리스트업 (2026-12-05)</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2330; --line:#2b3445; --txt:#e6edf3; --sub:#9aa7b8; --acc:#58a6ff; --gold:#f5b942; --green:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; }
+  .wrap { max-width:1280px; margin:0 auto; padding:20px 16px 64px; }
+  header { background:linear-gradient(135deg,#172033,#111622); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:18px; }
+  header h1 { margin:0 0 8px; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:0; color:var(--sub); font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:16px; }
+  .kpi { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi .v { font-size:22px; font-weight:800; color:var(--gold); }
+  .kpi .k { font-size:12px; color:var(--sub); margin-top:2px; }
+  .top-box { background:linear-gradient(135deg,rgba(245,185,66,.12),rgba(88,166,255,.08)); border:1px solid rgba(245,185,66,.35); border-radius:16px; padding:16px; margin-bottom:20px; }
+  .top-box h2 { margin:0 0 10px; font-size:16px; color:var(--gold); }
+  .top-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:10px; }
+  .top-card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; transition:.15s; }
+  .top-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+  .t-badge { font-size:11px; color:var(--acc); font-weight:700; }
+  .t-name { font-size:16px; font-weight:800; margin:3px 0; }
+  .t-meta { font-size:12px; color:var(--gold); font-weight:700; }
+  .t-note { font-size:12px; color:var(--sub); margin-top:5px; }
+  .toolbar { position:sticky; top:0; z-index:20; background:rgba(13,17,23,.94); backdrop-filter:blur(8px); padding:10px 0 12px; border-bottom:1px solid var(--line); margin-bottom:18px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .tab { background:var(--card); color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:7px 12px; font-size:12.5px; cursor:pointer; font-weight:600; }
+  .tab.active { background:var(--acc); color:#09101a; border-color:var(--acc); }
+  .search { width:100%; background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:14px; outline:none; }
+  .search:focus { border-color:var(--acc); }
+  .sec { margin-bottom:28px; }
+  .sec-head { margin-bottom:12px; border-left:4px solid var(--acc); padding-left:12px; }
+  .sec-head h2 { margin:0; font-size:18px; }
+  .sec-head .cnt { font-size:13px; color:var(--gold); margin-left:6px; }
+  .sec-head p { margin:4px 0 0; font-size:13px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+  .card:hover { border-color:#445269; background:var(--card2); }
+  .card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .ch-name { font-size:16px; font-weight:800; word-break:break-word; }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:rgba(245,185,66,.16); color:var(--gold); white-space:nowrap; }
+  .tags { display:flex; flex-wrap:wrap; gap:5px; }
+  .tag { font-size:11.5px; padding:2px 7px; border-radius:6px; background:#212836; color:#b8c4d4; }
+  .tag.type { background:rgba(63,185,80,.15); color:#6ee787; }
+  .tag.meta { background:rgba(88,166,255,.14); color:#8cc4ff; }
+  .note { margin:0; font-size:13px; color:#d0d8e4; }
+  .sample { font-size:12px; color:var(--sub); background:rgba(0,0,0,.22); padding:7px 9px; border-radius:8px; }
+  .sample span { color:#c9d3e0; }
+  .links { display:flex; gap:8px; margin-top:auto; padding-top:4px; }
+  .btn { flex:1; text-align:center; text-decoration:none; font-size:12.5px; font-weight:700; padding:8px 10px; border-radius:8px; border:1px solid var(--line); color:var(--txt); background:#1f2735; }
+  .btn.primary { background:var(--acc); color:#08101c; border-color:var(--acc); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:24px; }
+  summary { cursor:pointer; font-weight:700; color:var(--sub); font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+  th,td { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--sub); }
+  .hidden { display:none !important; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📋 내 레퍼런스 채널 중 「나레이션 없는 채널」 전수 리스트업</h1>
+    <p>옵시디언 채널보관함(442개) + 마스터 분석/레퍼런스 노트 중 핵심 <b>330개 채널의 실제 최신 쇼츠 자막·ASR 음성 여부</b>를 직접 실측해, 대본·나레이션 없이 돌아가는 채널만 100% 검증해 추렸습니다. (2026-12-05 실측)</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">186개</div><div class="k">나레이션 0% 확정 채널</div></div>
+      <div class="kpi"><div class="v">26개</div><div class="k">돌판집 직결 (연예·예능·댓글형)</div></div>
+      <div class="kpi"><div class="v">27개</div><div class="k">초단편·텍스트·번역자막형</div></div>
+      <div class="kpi"><div class="v">17개</div><div class="k">영화·드라마 원음 컷</div></div>
+      <div class="kpi"><div class="v">116개</div><div class="k">동물·양산·스포츠·BGM·플리</div></div>
+    </div>
+  </header>
+
+  <div class="top-box">
+    <h2>🎯 대본 스트레스 0% — 돌판집/쇼츠 포맷 전환 최우선 벤치마킹 TOP 6</h2>
+    <div class="top-grid">
+  <a class="top-card" href="https://www.youtube.com/@recess-p9h" target="_blank">
+    <div class="t-badge">예능 원음+자막</div>
+    <div class="t-name">휴식시간</div>
+    <div class="t-meta">최근 240만뷰 ★</div>
+    <div class="t-note">2편 연속 나레이션 0% · 소녀시대·엔믹스 등 예능/아이돌 원음 클립 그대로</div>
+  </a>
+
+  <a class="top-card" href="https://www.youtube.com/@%EC%9B%83%EB%8B%A4%EC%A7%80%EC%B9%A8" target="_blank">
+    <div class="t-badge">댓글형(원음+댓글)</div>
+    <div class="t-name">웃다지침</div>
+    <div class="t-meta">최근 49.6만뷰 ★</div>
+    <div class="t-note">2편 연속 원음 100% · 예능 레전드 대화 + 상단 제목 + 베스트 댓글</div>
+  </a>
+
+  <a class="top-card" href="https://www.youtube.com/@예능팬튜브" target="_blank">
+    <div class="t-badge">댓글형(원음+댓글)</div>
+    <div class="t-name">하하웃자</div>
+    <div class="t-meta">최근 45.9만뷰 ★</div>
+    <div class="t-note">2편 연속 원음 100% · 예능/시트콤/유튜브 원음 클립 + 댓글 반응</div>
+  </a>
+
+  <a class="top-card" href="https://www.youtube.com/@%EC%97%B0%EC%98%88%EC%86%8C%EC%8B%9D%EB%89%B4%EC%8A%A4" target="_blank">
+    <div class="t-badge">BGM+자막형</div>
+    <div class="t-name">연예소식뉴스</div>
+    <div class="t-meta">돌판집 직결 ★</div>
+    <div class="t-note">ASR 음성 0% 확정(2편 연속) · 아이돌 화제 순간 + BGM + 상단/하단 텍스트 자막만</div>
+  </a>
+
+  <a class="top-card" href="https://www.youtube.com/@%EC%A3%BC%EC%A0%91%EB%B3%B4%EC%8A%A4" target="_blank">
+    <div class="t-badge">원음/BGM+자막형</div>
+    <div class="t-name">주접보스</div>
+    <div class="t-meta">돌판집 직결 ★</div>
+    <div class="t-note">2편 연속 나레이션 0% · 아이돌 예능·비주얼 컷 + 짧은 자막/반응만 (최근 22만뷰)</div>
+  </a>
+
+  <a class="top-card" href="https://www.youtube.com/@humanwon" target="_blank">
+    <div class="t-badge">초단편 무음/BGM</div>
+    <div class="t-name">인간국</div>
+    <div class="t-meta">구독 49.8만 · 196만뷰 ★</div>
+    <div class="t-note">ASR 음성 0% 확정(2편 연속) · 13초 상황 영상 + 상단 1줄 제목 + BGM/현장음</div>
+  </a></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs"><button class="tab active" data-filter="all">전체 (186)</button><button class="tab" data-filter="ent_idol">🔥 연예·아이돌·K-POP (10)</button><button class="tab" data-filter="ent_variety">🤣 예능·토크 원음 클립 & 댓글형 (16)</button><button class="tab" data-filter="short_card">⚡ 초단편 바이럴 · 텍스트/카드/번역자막형 (27)</button><button class="tab" data-filter="movie_clip">🎬 영화·드라마 원음 컷 & 비하인드 (17)</button><button class="tab" data-filter="animal">🐾 동물 힐링·유머 (40)</button><button class="tab" data-filter="nonverbal">⚙️ 기술·농기계·스포츠·요가·음식·BGM·플리 (76)</button></div>
+    <input id="q" class="search" type="search" placeholder="채널명, 폴더, 포맷(댓글형/BGM/원음/아이돌 등) 검색...">
+  </div>
+
+  
+    <section class="sec" data-sec="ent_idol">
+      <div class="sec-head">
+        <h2>🔥 연예·아이돌·K-POP (돌판집 직결) <span class="cnt">10개</span></h2>
+        <p>아이돌·셀럽 클립에 BGM·자막·원음만 얹는 무나레이션 포맷</p>
+      </div>
+      <div class="grid">
+    <div class="card" data-group="ent_idol" data-search="연예소식뉴스 분석노트(돌판집) bgm+자막형 asr 음성 0% 확정(2편 연속) · 아이돌 화제 순간 + bgm + 상단/하단 텍스트 자막만 멘헤라 여친 연기 잘한다고 난리난 정연 ㅋㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">연예소식뉴스</div>
+        <span class="badge">돌판집 직결 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">분석노트(돌판집)</span>
+        <span class="tag type">BGM+자막형</span>
+        <span class="tag meta">구독 1.4만 · 샘플 24.0만뷰 · 24초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정(2편 연속) · 아이돌 화제 순간 + BGM + 상단/하단 텍스트 자막만</p>
+      <div class="sample">📺 최근 샘플: <span>멘헤라 여친 연기 잘한다고 난리난 정연 ㅋㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%97%B0%EC%98%88%EC%86%8C%EC%8B%9D%EB%89%B4%EC%8A%A4" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/AUv8KKrGEJE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="주접보스 분석노트(돌판집) 원음/bgm+자막형 2편 연속 나레이션 0% · 아이돌 예능·비주얼 컷 + 짧은 자막/반응만 (최근 22만뷰) the weird stunts san pulled on variety shows... #idol #kpop #san #ateez #entertainmentnews #shorts">
+      <div class="card-top">
+        <div class="ch-name">주접보스</div>
+        <span class="badge">돌판집 직결 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">분석노트(돌판집)</span>
+        <span class="tag type">원음/BGM+자막형</span>
+        <span class="tag meta">샘플 22.0만뷰</span>
+      </div>
+      <p class="note">2편 연속 나레이션 0% · 아이돌 예능·비주얼 컷 + 짧은 자막/반응만 (최근 22만뷰)</p>
+      <div class="sample">📺 최근 샘플: <span>The weird stunts San pulled on variety shows... #idol #kpop #San #ATEEZ #enter</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%A3%BC%EC%A0%91%EB%B3%B4%EC%8A%A4" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/y4eiXjxhT-E" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="돌바라기 분석노트(돌판집) bgm+자막형 2편 연속 음악/원음만 · k-pop 화제 장면 + bgm + 자막 편집 (나레이션 0%) 일본에서 논란 중이라는 하츠투하츠 스텔라 음주 장면">
+      <div class="card-top">
+        <div class="ch-name">돌바라기</div>
+        <span class="badge">돌판집 직결 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">분석노트(돌판집)</span>
+        <span class="tag type">BGM+자막형</span>
+        <span class="tag meta">샘플 1.5만뷰</span>
+      </div>
+      <p class="note">2편 연속 음악/원음만 · K-POP 화제 장면 + BGM + 자막 편집 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>일본에서 논란 중이라는 하츠투하츠 스텔라 음주 장면</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EB%8F%8C%EB%B0%94%EB%9D%BC%EA%B8%B0" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/m8HLh1h9KoY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="빨간이슈 redissue 연예인.이슈 원음/무대음+자막 2편 연속 원음·무대음만 · 코르티스·yg 등 아이돌/연예 이슈 원음 클립 + 자막 코르티스발 서울쎄쎄쎄 vs 지방쎄쎄쎄 논란 ㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">빨간이슈 RedIssue</div>
+        <span class="badge">돌판집 직결</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">연예인.이슈</span>
+        <span class="tag type">원음/무대음+자막</span>
+        <span class="tag meta">샘플 3.1만뷰</span>
+      </div>
+      <p class="note">2편 연속 원음·무대음만 · 코르티스·YG 등 아이돌/연예 이슈 원음 클립 + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>코르티스발 서울쎄쎄쎄 vs 지방쎄쎄쎄 논란 ㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@red-issue" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/65L5sm-DS_8" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="blackpinrkss 연예인.이슈 bgm+상단텍스트 asr 음성 0% 확정 · 아이돌 직캠/모먼트 + bgm + 한 줄 영문 캡션 the bodyguard always has a flashlight on to light the way for lisa ✨🤩 #blackpink">
+      <div class="card-top">
+        <div class="ch-name">BLACKPINRKSS</div>
+        <span class="badge">구독 227만</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">연예인.이슈</span>
+        <span class="tag type">BGM+상단텍스트</span>
+        <span class="tag meta">구독 227.0만 · 샘플 4.9만뷰 · 18초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 아이돌 직캠/모먼트 + BGM + 한 줄 영문 캡션</p>
+      <div class="sample">📺 최근 샘플: <span>The bodyguard always has a flashlight on to light the way for Lisa ✨🤩 #blackpi</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@blackpinrkss" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/5tJOE8eX8i4" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="starzy 연예인.이슈 초단편 bgm+자막 asr 음성 0% 확정 · 할리우드/셀럽 7초 모먼트 + bgm + 텍스트 chris hemsworth shows his true character">
+      <div class="card-top">
+        <div class="ch-name">Starzy</div>
+        <span class="badge">7초 초단편</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">연예인.이슈</span>
+        <span class="tag type">초단편 BGM+자막</span>
+        <span class="tag meta">구독 2.8만 · 샘플 1.2만뷰 · 7초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 할리우드/셀럽 7초 모먼트 + BGM + 텍스트</p>
+      <div class="sample">📺 최근 샘플: <span>CHRIS HEMSWORTH SHOWS HIS TRUE CHARACTER</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@starzy_news" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/YafV2-cfgss" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="kpopストーリー 팬튜브 bgm+자막형 노래/bgm + 아이돌 무대·이슈 컷편집 + 일본어 자막 (나레이션 0%) 【k-pop】アイドルのステージ事故 改めて見ても胸が痛む">
+      <div class="card-top">
+        <div class="ch-name">kpopストーリー</div>
+        <span class="badge">일본 K-POP</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">팬튜브</span>
+        <span class="tag type">BGM+자막형</span>
+        <span class="tag meta">구독 5.5만 · 샘플 6.4만뷰 · 24초</span>
+      </div>
+      <p class="note">노래/BGM + 아이돌 무대·이슈 컷편집 + 일본어 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>【K-POP】アイドルのステージ事故 改めて見ても胸が痛む</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@kpopストーリー" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/d7Hkxj2umkM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="celoteh_kpop 팬튜브 bgm+자막형 2편 연속 음악만 · 아이돌 짧은 모먼트 + bgm + 한 줄 텍스트 mukanya polos bgt #kyungsoo #exo #kpop #trending #세훈 #카이 #디오 #찬열 #레이 #수호 #첸 #백현 #시우민 #엑소">
+      <div class="card-top">
+        <div class="ch-name">celoteh_kpop</div>
+        <span class="badge">해외 K-POP</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">팬튜브</span>
+        <span class="tag type">BGM+자막형</span>
+        <span class="tag meta">샘플 1.4천뷰</span>
+      </div>
+      <p class="note">2편 연속 음악만 · 아이돌 짧은 모먼트 + BGM + 한 줄 텍스트</p>
+      <div class="sample">📺 최근 샘플: <span>mukanya polos bgt #kyungsoo #exo #kpop #trending #세훈 #카이 #디오 #찬열 #레이 #수호 #첸 #백</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@celoteh_kpop" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/-cd_5LrJzlA" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="the graham norton show 연예인.이슈 토크 원음 클립 셀럽 토크쇼 원음 대화 그대로 + 자막 jack lowden cornered colin firth🚶🏻‍♂">
+      <div class="card-top">
+        <div class="ch-name">The Graham Norton Show</div>
+        <span class="badge">해외 토크쇼</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">연예인.이슈</span>
+        <span class="tag type">토크 원음 클립</span>
+        <span class="tag meta">구독 578.0만 · 샘플 12.0만뷰 · 116초</span>
+      </div>
+      <p class="note">셀럽 토크쇼 원음 대화 그대로 + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>Jack Lowden cornered Colin Firth🚶🏻‍♂</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@officialgrahamnorton" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/skLABAs2gR4" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_idol" data-search="vt 연예인.이슈 셀럽 원음 클립 셀럽 인터뷰·퀴즈 원음 그대로 geri halliwell forgets spice girls records?! 😱">
+      <div class="card-top">
+        <div class="ch-name">VT</div>
+        <span class="badge">해외 셀럽</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">연예인.이슈</span>
+        <span class="tag type">셀럽 원음 클립</span>
+        <span class="tag meta">구독 9.3만 · 샘플 2.0천뷰 · 69초</span>
+      </div>
+      <p class="note">셀럽 인터뷰·퀴즈 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>Geri Halliwell FORGETS Spice Girls records?! 😱</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@junglevt" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/dKvjoPVTg94" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div></div>
+    </section>
+    <section class="sec" data-sec="ent_variety">
+      <div class="sec-head">
+        <h2>🤣 예능·토크 원음 클립 & 댓글형 (돌판집 직결) <span class="cnt">16개</span></h2>
+        <p>대본 0줄! 원본 예능/유튜브 대화 그대로 자르고 위제목·자막·댓글만 배치</p>
+      </div>
+      <div class="grid">
+    <div class="card" data-group="ent_variety" data-search="휴식시간 예능 예능 원음+자막 2편 연속 나레이션 0% · 소녀시대·엔믹스 등 예능/아이돌 원음 클립 그대로 hyoyeon&#x27;s sharp wit, which was already extraordinary 20 years ago">
+      <div class="card-top">
+        <div class="ch-name">휴식시간</div>
+        <span class="badge">최근 240만뷰 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">예능</span>
+        <span class="tag type">예능 원음+자막</span>
+        <span class="tag meta">샘플 240.0만뷰</span>
+      </div>
+      <p class="note">2편 연속 나레이션 0% · 소녀시대·엔믹스 등 예능/아이돌 원음 클립 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>Hyoyeon&#x27;s sharp wit, which was already extraordinary 20 years ago</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@recess-p9h" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/VRpd3nMxqoY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="웃다지침 댓글형 댓글형(원음+댓글) 2편 연속 원음 100% · 예능 레전드 대화 + 상단 제목 + 베스트 댓글 how kim seung-jin introduces himself when picking up girls">
+      <div class="card-top">
+        <div class="ch-name">웃다지침</div>
+        <span class="badge">최근 49.6만뷰 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">댓글형</span>
+        <span class="tag type">댓글형(원음+댓글)</span>
+        <span class="tag meta">샘플 49.6만뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 예능 레전드 대화 + 상단 제목 + 베스트 댓글</p>
+      <div class="sample">📺 최근 샘플: <span>How Kim Seung-jin introduces himself when picking up girls</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%9B%83%EB%8B%A4%EC%A7%80%EC%B9%A8" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/gmm5a0vzyPI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="하하웃자 댓글형 댓글형(원음+댓글) 2편 연속 원음 100% · 예능/시트콤/유튜브 원음 클립 + 댓글 반응 대학교에 무조건 있는 유형의 사람 ㅋㅋㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">하하웃자</div>
+        <span class="badge">최근 45.9만뷰 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">댓글형</span>
+        <span class="tag type">댓글형(원음+댓글)</span>
+        <span class="tag meta">샘플 45.9만뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 예능/시트콤/유튜브 원음 클립 + 댓글 반응</p>
+      <div class="sample">📺 최근 샘플: <span>대학교에 무조건 있는 유형의 사람 ㅋㅋㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@예능팬튜브" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/UwMLHWRtFzc" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="유머스낵 대박 예능 원음 클립 2편 연속 나레이션 0% · 김경호 등 예능 웃긴 장면 원음 그대로 kim kyung-ho pissed off at the staff">
+      <div class="card-top">
+        <div class="ch-name">유머스낵</div>
+        <span class="badge">최근 15.5만뷰</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">대박</span>
+        <span class="tag type">예능 원음 클립</span>
+        <span class="tag meta">샘플 15.5만뷰</span>
+      </div>
+      <p class="note">2편 연속 나레이션 0% · 김경호 등 예능 웃긴 장면 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>Kim Kyung-ho pissed off at the staff</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@humorsnack" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/i9zlndxwz7k" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="예능순삭소 댓글형 댓글형(원음+댓글) 2편 연속 원음 100% · 추성훈·유튜브 토크 원음 + 댓글 추성훈의 충격적인 아이돌 체험">
+      <div class="card-top">
+        <div class="ch-name">예능순삭소</div>
+        <span class="badge">예능 원음</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">댓글형</span>
+        <span class="tag type">댓글형(원음+댓글)</span>
+        <span class="tag meta">구독 2.8천 · 샘플 3.9만뷰 · 22초</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 추성훈·유튜브 토크 원음 + 댓글</p>
+      <div class="sample">📺 최근 샘플: <span>추성훈의 충격적인 아이돌 체험</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%98%88%EB%8A%A5%EC%88%9C%EC%82%AD%EC%86%8C1" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/7YTXgY5s70Y" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="1분멍뭉미 예능 예능 원음 클립 2편 연속 원음 100% · 예능 클립 원음 그대로 컷편집 john park vs. 2pac: what’s the real reason behind this situation?">
+      <div class="card-top">
+        <div class="ch-name">1분멍뭉미</div>
+        <span class="badge">사용자 메모: 예짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">예능</span>
+        <span class="tag type">예능 원음 클립</span>
+        <span class="tag meta">샘플 2.8만뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 예능 클립 원음 그대로 컷편집</p>
+      <div class="sample">📺 최근 샘플: <span>John Park vs. 2Pac: What’s the real reason behind this situation?</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@1분멍뭉미" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/XLeEFgu4u1s" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="예능부장 예능 예능 원음 클립 2편 연속 원음 100% · 김병만 등 예능 토크 원음 그대로 kim byung-man, who caused a real accident just for a laugh">
+      <div class="card-top">
+        <div class="ch-name">예능부장</div>
+        <span class="badge">예능 원음</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">예능</span>
+        <span class="tag type">예능 원음 클립</span>
+        <span class="tag meta">샘플 2.7만뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 김병만 등 예능 토크 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>Kim Byung-man, who caused a real accident just for a laugh</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@예능_부장" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/e8XQja9oHRo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="펭픽 예능 원음+댓글 성지순례 2편 연속 원음 100% · 충주맨 등 화제 인터뷰 원음 + 댓글 포인트 김선태의 홍명보 빙의 레전드 (댓글 성지순례 중)">
+      <div class="card-top">
+        <div class="ch-name">펭픽</div>
+        <span class="badge">화제 발언 원음</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">예능</span>
+        <span class="tag type">원음+댓글 성지순례</span>
+        <span class="tag meta">샘플 2.5만뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 충주맨 등 화제 인터뷰 원음 + 댓글 포인트</p>
+      <div class="sample">📺 최근 샘플: <span>김선태의 홍명보 빙의 레전드 (댓글 성지순례 중)</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@펭픽" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/r5sl2rVzbRU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="김펩씨 댓글형 댓글형(원음+댓글) 2편 연속 원음 100% · 김지원·탁재훈 등 웹예능 원음 + 댓글 kim ji-won came empty-handed, and jang do-yeon is more bummed out about it lol">
+      <div class="card-top">
+        <div class="ch-name">김펩씨</div>
+        <span class="badge">살롱드립/유튜브</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">댓글형</span>
+        <span class="tag type">댓글형(원음+댓글)</span>
+        <span class="tag meta">샘플 1.5만뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 김지원·탁재훈 등 웹예능 원음 + 댓글</p>
+      <div class="sample">📺 최근 샘플: <span>Kim Ji-won came empty-handed, and Jang Do-yeon is more bummed out about it lol</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@김펩씨" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/dgD20v4oCXE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="입담맛집 예능 토크 원음 클립 2편 연속 원음 100% · 토크쇼/예능 입담 구간 그대로 컷편집 the flex of rich sisters that left even tak jae-hoon speechless">
+      <div class="card-top">
+        <div class="ch-name">입담맛집</div>
+        <span class="badge">토크 원음</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">예능</span>
+        <span class="tag type">토크 원음 클립</span>
+        <span class="tag meta">샘플 9.0천뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 토크쇼/예능 입담 구간 그대로 컷편집</p>
+      <div class="sample">📺 최근 샘플: <span>The Flex of Rich Sisters That Left Even Tak Jae-hoon Speechless</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@yammytalk" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/VHGdVmBzA-E" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="푸히호 댓글형 댓글형(원음+댓글) 2편 연속 원음 100% · 미미미누·1타강사 등 토크 원음 + 댓글 answers you should never give in a medical school interview #mimiminu">
+      <div class="card-top">
+        <div class="ch-name">푸히호</div>
+        <span class="badge">유튜브 토크</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">댓글형</span>
+        <span class="tag type">댓글형(원음+댓글)</span>
+        <span class="tag meta">샘플 1.2천뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 미미미누·1타강사 등 토크 원음 + 댓글</p>
+      <div class="sample">📺 최근 샘플: <span>Answers You Should Never Give in a Medical School Interview #Mimiminu</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@푸히호" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/edUmQEwvSVg" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="호박고구마 댓글형 댓글형(원음+댓글) 2편 연속 원음 100% · 명예영국인 등 토크 원음 + 댓글 telling everyone not to say &quot;i think,&quot; then saying it again anyway lol">
+      <div class="card-top">
+        <div class="ch-name">호박고구마</div>
+        <span class="badge">유튜브 토크</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">댓글형</span>
+        <span class="tag type">댓글형(원음+댓글)</span>
+        <span class="tag meta">샘플 699뷰</span>
+      </div>
+      <p class="note">2편 연속 원음 100% · 명예영국인 등 토크 원음 + 댓글</p>
+      <div class="sample">📺 최근 샘플: <span>Telling everyone not to say &quot;I think,&quot; then saying it again anyway lol</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%ED%98%B8%EB%B0%95%EA%B3%A0%EA%B5%AC%EB%A7%88-p9t" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/v4t8fFPabcM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="짧지만깊다 영짜드짜 예능 원음 클립 김원훈 등 예능/개그 토크 원음 클립 그대로 진지한 표정으로 선 넘나드는 요즘 대세 김원훈 ㅋㅋ #김원훈 #예능 #유머 #웃긴영상">
+      <div class="card-top">
+        <div class="ch-name">짧지만깊다</div>
+        <span class="badge">영짜드짜 폴더</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜</span>
+        <span class="tag type">예능 원음 클립</span>
+        <span class="tag meta">샘플 1.2천뷰</span>
+      </div>
+      <p class="note">김원훈 등 예능/개그 토크 원음 클립 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>진지한 표정으로 선 넘나드는 요즘 대세 김원훈 ㅋㅋ #김원훈 #예능 #유머 #웃긴영상</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%A7%A7%EC%A7%80%EB%A7%8C%EA%B9%8A%EB%8B%A4" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/6_NzfBHpXJk" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="feudwithsteveh 예능 해외 예능 원음 해외 퀴즈쇼 원음 대화 그대로 + 자막 my mother-in-law has a big...">
+      <div class="card-top">
+        <div class="ch-name">FeudWithSteveH</div>
+        <span class="badge">최근 120만뷰</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">예능</span>
+        <span class="tag type">해외 예능 원음</span>
+        <span class="tag meta">구독 2.7만 · 샘플 120.0만뷰 · 67초</span>
+      </div>
+      <p class="note">해외 퀴즈쇼 원음 대화 그대로 + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>My mother-in-law has a BIG...</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@feudwithsteveh" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/iYCoZJwd4VY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="crowd control 예능 스탠드업 원음 해외 스탠드업 코미디 원음 그대로 + 자막 jeff arcuri&#x27;s wild michigan story 😱">
+      <div class="card-top">
+        <div class="ch-name">Crowd Control</div>
+        <span class="badge">최근 110만뷰</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">예능</span>
+        <span class="tag type">스탠드업 원음</span>
+        <span class="tag meta">구독 12.7만 · 샘플 110.0만뷰 · 130초</span>
+      </div>
+      <p class="note">해외 스탠드업 코미디 원음 그대로 + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>Jeff Arcuri&#x27;s WILD Michigan Story 😱</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@crowdcontroldo" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/Jg27ayd2_nQ" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="ent_variety" data-search="이슈쉼터 댓글형 준무나레이션(1줄훅) 도입 1문장만 짧은 상황 멘트, 본편 95%는 예능 원음+댓글 the private who answered a challenge with ramen brand names">
+      <div class="card-top">
+        <div class="ch-name">이슈쉼터</div>
+        <span class="badge">참고 · 95% 원음</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">댓글형</span>
+        <span class="tag type">준무나레이션(1줄훅)</span>
+        <span class="tag meta">샘플 3.5만뷰</span>
+      </div>
+      <p class="note">도입 1문장만 짧은 상황 멘트, 본편 95%는 예능 원음+댓글</p>
+      <div class="sample">📺 최근 샘플: <span>The Private Who Answered a Challenge With Ramen Brand Names</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%9D%B4%EC%8A%88%EC%89%BC%ED%84%B0" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/1VlRDIWt304" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div></div>
+    </section>
+    <section class="sec" data-sec="short_card">
+      <div class="sec-head">
+        <h2>⚡ 초단편 바이럴 · 텍스트/카드/번역자막형 <span class="cnt">27개</span></h2>
+        <p>7~25초 임팩트 영상 + 한 줄 제목/카드/번역 자막 + BGM만으로 터지는 포맷</p>
+      </div>
+      <div class="grid">
+    <div class="card" data-group="short_card" data-search="인간국 대박 초단편 무음/bgm asr 음성 0% 확정(2편 연속) · 13초 상황 영상 + 상단 1줄 제목 + bgm/현장음 배달원이 얼마나 다급했으면...">
+      <div class="card-top">
+        <div class="ch-name">인간국</div>
+        <span class="badge">구독 49.8만 · 196만뷰 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">대박</span>
+        <span class="tag type">초단편 무음/BGM</span>
+        <span class="tag meta">구독 49.8만 · 샘플 195.5만뷰 · 13초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정(2편 연속) · 13초 상황 영상 + 상단 1줄 제목 + BGM/현장음</p>
+      <div class="sample">📺 최근 샘플: <span>배달원이 얼마나 다급했으면...</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@humanwon" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/VAu9z_A7mJE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="yepppi_story 대박 초단편 bgm+자막 asr 음성 0% 확정(2편 연속) · 25초 임팩트 클립 + 짧은 자막 + bgm the thin line between genius and madness">
+      <div class="card-top">
+        <div class="ch-name">yepppi_story</div>
+        <span class="badge">구독 22.8만 · 72.8만뷰 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">대박</span>
+        <span class="tag type">초단편 BGM+자막</span>
+        <span class="tag meta">구독 22.8만 · 샘플 72.8만뷰 · 25초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정(2편 연속) · 25초 임팩트 클립 + 짧은 자막 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>The Thin Line Between Genius and Madness</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@globalfamily78" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/RbIHVDfO9pc" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="이채알 대박 초단편 bgm+텍스트 asr 음성 0% 확정(2편 연속) · 신기한 물건/장면 12초 + 상단 제목 + bgm 전기가 1도 필요없는 원목 스피커">
+      <div class="card-top">
+        <div class="ch-name">이채알</div>
+        <span class="badge">27.4만뷰 · 12초 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">대박</span>
+        <span class="tag type">초단편 BGM+텍스트</span>
+        <span class="tag meta">구독 3.0만 · 샘플 27.3만뷰 · 12초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정(2편 연속) · 신기한 물건/장면 12초 + 상단 제목 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>전기가 1도 필요없는 원목 스피커</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%9D%B4%EC%B1%84%EC%95%8C" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/oy0pv5UemK0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="지식북 템플릿 텍스트 카드+bgm 2편 연속 나레이션 0% · 텍스트 카드 템플릿 + 자료 영상 + bgm 열면 세상 망한다던 2천년 석관ㄷㄷ">
+      <div class="card-top">
+        <div class="ch-name">지식북</div>
+        <span class="badge">템플릿 · 6.4만뷰</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">템플릿</span>
+        <span class="tag type">텍스트 카드+BGM</span>
+        <span class="tag meta">구독 2.7만 · 샘플 6.4만뷰 · 27초</span>
+      </div>
+      <p class="note">2편 연속 나레이션 0% · 텍스트 카드 템플릿 + 자료 영상 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>열면 세상 망한다던 2천년 석관ㄷㄷ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%A7%80%EC%8B%9D%EB%B6%81" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/V-qAXPfqVbs" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="지식봄 대박 텍스트 카드+bgm 2편 연속 음악만 · 지식/자연 장면 + 자막 텍스트 + bgm 옛날 tv에 가까이 가면 솜털이 곤두서던 이유">
+      <div class="card-top">
+        <div class="ch-name">지식봄</div>
+        <span class="badge">대박 폴더</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">대박</span>
+        <span class="tag type">텍스트 카드+BGM</span>
+        <span class="tag meta">샘플 1.9만뷰</span>
+      </div>
+      <p class="note">2편 연속 음악만 · 지식/자연 장면 + 자막 텍스트 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>옛날 TV에 가까이 가면 솜털이 곤두서던 이유</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%A7%80%EC%8B%9D%EC%9D%84%EB%B3%B4%EB%8B%A4" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/VMdqkk7yPAM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="똥꾸뇨옹 분석노트(히야) 해외 원음+한글자막 마스터 분석노트에서도 &#x27;나레이션 없음·자막만·편집만&#x27; 확정 · 해외 원음에 한글 번역 자막만 동물의 무해함에 마음을 뺏긴 남자">
+      <div class="card-top">
+        <div class="ch-name">똥꾸뇨옹</div>
+        <span class="badge">분석노트 확정 ★</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">분석노트(히야)</span>
+        <span class="tag type">해외 원음+한글자막</span>
+        <span class="tag meta">샘플 5.0만뷰</span>
+      </div>
+      <p class="note">마스터 분석노트에서도 &#x27;나레이션 없음·자막만·편집만&#x27; 확정 · 해외 원음에 한글 번역 자막만</p>
+      <div class="sample">📺 최근 샘플: <span>동물의 무해함에 마음을 뺏긴 남자</span></div>
+      <div class="links">
+        <a href="https://youtube.com/@donggunyong" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/rHEZwo1sihw" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="하탄방 미분류 vs질문+현장원음 상단 vs 질문 제목 + 해외 현장 원음 그대로 트럭에 치일뻔한 남자 참는다 vs 못참는다 ??">
+      <div class="card-top">
+        <div class="ch-name">하탄방</div>
+        <span class="badge">8.2만뷰 · 17초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">미분류</span>
+        <span class="tag type">VS질문+현장원음</span>
+        <span class="tag meta">구독 2.1만 · 샘플 8.2만뷰 · 17초</span>
+      </div>
+      <p class="note">상단 VS 질문 제목 + 해외 현장 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>트럭에 치일뻔한 남자 참는다 VS 못참는다 ??</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%ED%95%98%ED%83%84%EB%B0%A9" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/4swF-9W8I_Q" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="하면하고 분석할채널 top랭킹+현장음 top5~8 랭킹 영상 모음 + 현장음/bgm + 숫자 자막 초능력을 가진 엄빠 랭킹 top8">
+      <div class="card-top">
+        <div class="ch-name">하면하고</div>
+        <span class="badge">랭킹 포맷</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">분석할채널</span>
+        <span class="tag type">TOP랭킹+현장음</span>
+        <span class="tag meta">구독 12.9만 · 샘플 1.2만뷰 · 34초</span>
+      </div>
+      <p class="note">TOP5~8 랭킹 영상 모음 + 현장음/BGM + 숫자 자막</p>
+      <div class="sample">📺 최근 샘플: <span>초능력을 가진 엄빠 랭킹 TOP8</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@youdoido99" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/WeePJc81MWI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="밈구리 독특 해외 원음+한글자막 해외 팁/현장 원음 그대로 + 한글 자막 30년 넘은 세차장에 단골이 많은 이유">
+      <div class="card-top">
+        <div class="ch-name">밈구리</div>
+        <span class="badge">3.6만뷰 · 16초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">독특</span>
+        <span class="tag type">해외 원음+한글자막</span>
+        <span class="tag meta">구독 6.9만 · 샘플 3.6만뷰 · 16초</span>
+      </div>
+      <p class="note">해외 팁/현장 원음 그대로 + 한글 자막</p>
+      <div class="sample">📺 최근 샘플: <span>30년 넘은 세차장에 단골이 많은 이유</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EB%A8%B9%EB%B3%B4%EB%84%88%EA%B5%AC%EB%A6%AC" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/HUVVqZXTLE0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="짤고리즘 분석노트(일단드루와) 현장음+반응자막 현장 웃긴 순간 원음 + 자막만 (2편 연속 나레이션 0%) 새 차 출고 9분 만에 폐차 직전 만든 거 보고 남자들 반응ㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">짤고리즘</div>
+        <span class="badge">분석노트</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">분석노트(일단드루와)</span>
+        <span class="tag type">현장음+반응자막</span>
+        <span class="tag meta">샘플 5.2천뷰</span>
+      </div>
+      <p class="note">현장 웃긴 순간 원음 + 자막만 (2편 연속 나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>새 차 출고 9분 만에 폐차 직전 만든 거 보고 남자들 반응ㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%A7%A4%EA%B3%A0%EB%A6%AC%EC%A6%98-m2f" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/3yvichszinI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="썰동그라미 분석노트(일단드루와) bgm+자막형 2편 연속 음악만 · 감동/동물 사연 영상 + 자막 + bgm 노견을 위해 주인이 만든 댕댕이 전용 엘리베이터">
+      <div class="card-top">
+        <div class="ch-name">썰동그라미</div>
+        <span class="badge">분석노트</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">분석노트(일단드루와)</span>
+        <span class="tag type">BGM+자막형</span>
+        <span class="tag meta">구독 1.5만 · 샘플 7.2천뷰 · 36초</span>
+      </div>
+      <p class="note">2편 연속 음악만 · 감동/동물 사연 영상 + 자막 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>노견을 위해 주인이 만든 댕댕이 전용 엘리베이터</span></div>
+      <div class="links">
+        <a href="https://youtube.com/@ssul-circle" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/YgtV18ZfBpw" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="낭만보따리 연예인.이슈 bgm+자막형 2편 연속 나레이션 0% · 꿀팁/생활 장면 + bgm + 자막 책상에서 충전선 없애는 간단한 방법">
+      <div class="card-top">
+        <div class="ch-name">낭만보따리</div>
+        <span class="badge">18초 초단편</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">연예인.이슈</span>
+        <span class="tag type">BGM+자막형</span>
+        <span class="tag meta">구독 8.1만 · 샘플 4.2천뷰 · 18초</span>
+      </div>
+      <p class="note">2편 연속 나레이션 0% · 꿀팁/생활 장면 + BGM + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>책상에서 충전선 없애는 간단한 방법</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@nangmanbundl" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/_BhxeumeBdU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="bflookalikecam 닮은꼴 닮은꼴 비교+bgm 관중석 닮은꼴 카메라 비교 + 신나는 bgm look alike cam #lookalike">
+      <div class="card-top">
+        <div class="ch-name">BFlookalikecam</div>
+        <span class="badge">최근 21.1만뷰</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">닮은꼴</span>
+        <span class="tag type">닮은꼴 비교+BGM</span>
+        <span class="tag meta">구독 117.0만 · 샘플 21.1만뷰 · 60초</span>
+      </div>
+      <p class="note">관중석 닮은꼴 카메라 비교 + 신나는 BGM</p>
+      <div class="sample">📺 최근 샘플: <span>Look alike cam #lookalike</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@fbmvlookalikecam" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/bHoMR8cNYHI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="boik 닮은꼴 비교/아우라+bgm 짧은 비교 컷편집 + bgm #aura">
+      <div class="card-top">
+        <div class="ch-name">Boik</div>
+        <span class="badge">닮은꼴 폴더</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">닮은꼴</span>
+        <span class="tag type">비교/아우라+BGM</span>
+        <span class="tag meta">구독 683 · 샘플 3.0만뷰 · 24초</span>
+      </div>
+      <p class="note">짧은 비교 컷편집 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>#aura</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@boikmen" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/1AD4bpPHxPM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="history exposed shorts 트위터형 트위터형 카드+현장음 트위터/x 게시물 스타일 상단 텍스트 + 촬영장 원음/bgm when andrew lincoln left rick grimes behind between takes 😂🧟">
+      <div class="card-top">
+        <div class="ch-name">History Exposed Shorts</div>
+        <span class="badge">트위터형 · 17초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">트위터형</span>
+        <span class="tag type">트위터형 카드+현장음</span>
+        <span class="tag meta">구독 32.5만 · 샘플 2.5천뷰 · 17초</span>
+      </div>
+      <p class="note">트위터/X 게시물 스타일 상단 텍스트 + 촬영장 원음/BGM</p>
+      <div class="sample">📺 최근 샘플: <span>When Andrew Lincoln Left Rick Grimes Behind Between Takes 😂🧟</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@historryexposed" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/i4Eczy_0tJ0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="justmotorhead 템플릿 7초 텍스트 템플릿 asr 음성 0% 확정 · 7초 영화/장면 팩트 텍스트 템플릿 in fargo (2014), jeffrey donovan buries a man alive under 300°f asphalt">
+      <div class="card-top">
+        <div class="ch-name">JustMotorHead</div>
+        <span class="badge">구독 5.6만 · 7초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">템플릿</span>
+        <span class="tag type">7초 텍스트 템플릿</span>
+        <span class="tag meta">구독 5.6만 · 샘플 1.2천뷰 · 7초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 7초 영화/장면 팩트 텍스트 템플릿</p>
+      <div class="sample">📺 최근 샘플: <span>In Fargo (2014), Jeffrey Donovan buries a man alive under 300°F asphalt</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/channel/UCnaHpYxU2UHqlfh3roavqQg" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/yshd_KuOqz4" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="ショーツ見る日 일본채널 초단편 일본 자막형 asr 음성 0% 확정 · 10초 가족/일상 순간 + 자막 出張帰りのパパを見た瞬間の寝起き一言ww">
+      <div class="card-top">
+        <div class="ch-name">ショーツ見る日</div>
+        <span class="badge">구독 19.2만 · 10초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">일본채널</span>
+        <span class="tag type">초단편 일본 자막형</span>
+        <span class="tag meta">구독 19.2만 · 샘플 9.0만뷰 · 10초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 10초 가족/일상 순간 + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>出張帰りのパパを見た瞬間の寝起き一言ww</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@ショーツ見る日" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/2q-YdhfR4Bw" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="nonstophistorytv 양산형\일본보내기 6초 텍스트+bgm 6초 역사/지식 한 줄 텍스트 + 배경 영상 + bgm iceland had no army and defeated the royal navy three times #shorts">
+      <div class="card-top">
+        <div class="ch-name">NonStopHistoryTV</div>
+        <span class="badge">양산형 · 6초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\일본보내기</span>
+        <span class="tag type">6초 텍스트+BGM</span>
+        <span class="tag meta">구독 7.3만 · 샘플 5.3만뷰 · 6초</span>
+      </div>
+      <p class="note">6초 역사/지식 한 줄 텍스트 + 배경 영상 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>Iceland Had No Army And Defeated The Royal Navy Three Times #shorts</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@nonstophistorytv" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/L07LIBxu6vg" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="techie sapien 양산형\일본보내기 6초 텍스트+bgm 6초 기술 영상 + 텍스트 + bgm china&#x27;s humanoid robot struggles to cut a cucumber! 🤯">
+      <div class="card-top">
+        <div class="ch-name">Techie Sapien</div>
+        <span class="badge">양산형 · 6초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\일본보내기</span>
+        <span class="tag type">6초 텍스트+BGM</span>
+        <span class="tag meta">구독 18.4만 · 샘플 10.2만뷰 · 6초</span>
+      </div>
+      <p class="note">6초 기술 영상 + 텍스트 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>China&#x27;s Humanoid Robot Struggles to Cut a Cucumber! 🤯</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@techiesapien" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/hEBG2-PsMGQ" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="unova 양산형\일본보내기 4초 우주/과학+bgm asr 음성 0% 확정 · 4초 초단편 텍스트 + 영상 a flashing green light was captured on jupiter! 🟢">
+      <div class="card-top">
+        <div class="ch-name">Unova</div>
+        <span class="badge">구독 9.8만 · 4초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\일본보내기</span>
+        <span class="tag type">4초 우주/과학+BGM</span>
+        <span class="tag meta">구독 9.8만 · 샘플 808뷰 · 4초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 4초 초단편 텍스트 + 영상</p>
+      <div class="sample">📺 최근 샘플: <span>A Flashing Green Light Was Captured on Jupiter! 🟢</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@theunovaverse" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/ZabtAZ5S4Eg" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="k.c trippin tv 해외 8초 과학/트릭 asr 음성 0% 확정 · 8초 신기한 과학 현상 현장음/bgm the science behind a jumping spoon 🥄">
+      <div class="card-top">
+        <div class="ch-name">K.C Trippin Tv</div>
+        <span class="badge">구독 53.4만 · 8초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">해외</span>
+        <span class="tag type">8초 과학/트릭</span>
+        <span class="tag meta">구독 53.4만 · 샘플 71뷰 · 8초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 8초 신기한 과학 현상 현장음/BGM</p>
+      <div class="sample">📺 최근 샘플: <span>The Science Behind A Jumping Spoon 🥄</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@kctrippintv" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/AYtasNZdHew" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="beautyfitlife 분석할채널 공감툰 이미지+bgm asr 음성 0% 확정 · 공감툰 카드 슬라이드 + bgm 다녀오면 더 건강해지는 교도소 라이프 스타일! #공감툰">
+      <div class="card-top">
+        <div class="ch-name">beautyfitlife</div>
+        <span class="badge">분석할채널</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">분석할채널</span>
+        <span class="tag type">공감툰 이미지+BGM</span>
+        <span class="tag meta">구독 3.1천 · 샘플 1.0천뷰 · 27초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 공감툰 카드 슬라이드 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>다녀오면 더 건강해지는 교도소 라이프 스타일! #공감툰</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@beautyfitlife" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/iS1q-B3YCF8" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="alwayspilipili 몰카 몰카 현장음+bgm 현장 리액션/bgm 11초 gym guy ran #youtubeshorts #trending">
+      <div class="card-top">
+        <div class="ch-name">ALWAYSPILIPILI</div>
+        <span class="badge">몰카 · 11초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">몰카</span>
+        <span class="tag type">몰카 현장음+BGM</span>
+        <span class="tag meta">구독 123.0만 · 샘플 7.1천뷰 · 11초</span>
+      </div>
+      <p class="note">현장 리액션/BGM 11초</p>
+      <div class="sample">📺 최근 샘플: <span>Gym Guy Ran #youtubeshorts #trending</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@alwayspilipili" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/yFsDqTIhTD4" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="밀크 milk 창작 해외 원음+자막 해외 상황극/현장 원음 + 한글 자막 a tiktoker who wants to help but can&#x27;t put down the camera">
+      <div class="card-top">
+        <div class="ch-name">밀크 Milk</div>
+        <span class="badge">창작 · 33초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">창작</span>
+        <span class="tag type">해외 원음+자막</span>
+        <span class="tag meta">구독 3.5만 · 샘플 2.0만뷰 · 33초</span>
+      </div>
+      <p class="note">해외 상황극/현장 원음 + 한글 자막</p>
+      <div class="sample">📺 최근 샘플: <span>A TikToker who wants to help but can&#x27;t put down the camera</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@밀크좋아요" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/L8ubPcmIStU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="blindspot 해외 7초 현장 원음 짧은 현장 순간 원음 + 상단 캡션 this kid knew exactly what he was doing 😭">
+      <div class="card-top">
+        <div class="ch-name">Blindspot</div>
+        <span class="badge">해외 · 7초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">해외</span>
+        <span class="tag type">7초 현장 원음</span>
+        <span class="tag meta">구독 18.2만 · 샘플 1.5만뷰 · 7초</span>
+      </div>
+      <p class="note">짧은 현장 순간 원음 + 상단 캡션</p>
+      <div class="sample">📺 최근 샘플: <span>This Kid Knew EXACTLY What He Was Doing 😭</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@blindspotdot" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/e-PVu1laciI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="truecaught 해외 cctv/도어벨 원음 현관 cctv 원음 그대로 + 상단 캡션 when your neighbor doesn’t know you have a doorbell camera 😂">
+      <div class="card-top">
+        <div class="ch-name">TrueCaught</div>
+        <span class="badge">해외 · 17초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">해외</span>
+        <span class="tag type">CCTV/도어벨 원음</span>
+        <span class="tag meta">구독 29.9만 · 샘플 2.8만뷰 · 17초</span>
+      </div>
+      <p class="note">현관 CCTV 원음 그대로 + 상단 캡션</p>
+      <div class="sample">📺 최근 샘플: <span>When Your Neighbor Doesn’t Know You Have A Doorbell Camera 😂</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@truecaught" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/kssaSucjhIU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="short_card" data-search="nopey 해외 현장음+캡션 ufc 등 현장 순간 원음 + 상단 질문 텍스트 why did he ignored him?... (@ufceurope)">
+      <div class="card-top">
+        <div class="ch-name">Nopey</div>
+        <span class="badge">해외 · 18초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">해외</span>
+        <span class="tag type">현장음+캡션</span>
+        <span class="tag meta">구독 2.6만 · 샘플 2.3천뷰 · 18초</span>
+      </div>
+      <p class="note">UFC 등 현장 순간 원음 + 상단 질문 텍스트</p>
+      <div class="sample">📺 최근 샘플: <span>Why Did He Ignored Him?... (@ufceurope)</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@imnopey" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/06seeSPWy9U" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div></div>
+    </section>
+    <section class="sec" data-sec="movie_clip">
+      <div class="sec-head">
+        <h2>🎬 영화·드라마 원음 컷 & 비하인드 <span class="cnt">17개</span></h2>
+        <p>해설 나레이션 없이 영화·드라마 원음 대사·촬영장 NG·자막만으로 승부</p>
+      </div>
+      <div class="grid">
+    <div class="card" data-group="movie_clip" data-search="수라무비 영짜드짜 영화 컷+bgm/무음 asr 음성 0% 확정 · 영화 명장면 편집 + 자막 (나레이션 0%) the most tragic death in the avengers">
+      <div class="card-top">
+        <div class="ch-name">수라무비</div>
+        <span class="badge">ASR=0 확정</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜</span>
+        <span class="tag type">영화 컷+BGM/무음</span>
+        <span class="tag meta">구독 1.1만 · 샘플 2.9만뷰 · 31초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 영화 명장면 편집 + 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>The Most Tragic Death in the Avengers</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@수라무비" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/d8xUUTZJY8Q" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="띵장면저장소 영짜드짜 드라마 원음 컷 드라마 명장면 대사 원음 그대로 + 자막 how a top-tier company catches criminals using ai glasses">
+      <div class="card-top">
+        <div class="ch-name">띵장면저장소</div>
+        <span class="badge">영짜드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜</span>
+        <span class="tag type">드라마 원음 컷</span>
+        <span class="tag meta">샘플 1.2만뷰</span>
+      </div>
+      <p class="note">드라마 명장면 대사 원음 그대로 + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>How a Top-Tier Company Catches Criminals Using AI Glasses</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@띵장면저장소" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/-ZIu-SDkEgc" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="롤더쿠 영짜드짜 드라마/예능 원음 드라마/예능 대사 원음 그대로 the reason my husband suddenly gave me a tight hug">
+      <div class="card-top">
+        <div class="ch-name">롤더쿠</div>
+        <span class="badge">영짜드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜</span>
+        <span class="tag type">드라마/예능 원음</span>
+        <span class="tag meta">샘플 2.8천뷰</span>
+      </div>
+      <p class="note">드라마/예능 대사 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>The reason my husband suddenly gave me a tight hug</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@롤더쿠1" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/lBZ0sDHJRIM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="냐옹무비 영짜드짜 해외영화 원음+자막 외국 영화·드라마 원음 대사 그대로 + 한글 자막 경찰의 불시검문으로부터 벗어나는 방법">
+      <div class="card-top">
+        <div class="ch-name">냐옹무비</div>
+        <span class="badge">영짜드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜</span>
+        <span class="tag type">해외영화 원음+자막</span>
+        <span class="tag meta">구독 10.0만 · 샘플 6.9천뷰 · 83초</span>
+      </div>
+      <p class="note">외국 영화·드라마 원음 대사 그대로 + 한글 자막</p>
+      <div class="sample">📺 최근 샘플: <span>경찰의 불시검문으로부터 벗어나는 방법</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EB%83%90%EC%98%B9%EB%AC%B4%EB%B9%84" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/7uWdBwR_oz8" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="경주최씨 충렬공파 39대손 영짜드짜 해외영상 원음+자막 해외 추격전 등 원음 + 한글 자막 답답해서 속 터질뻔했다는 미국 추격전ㅋㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">경주최씨 충렬공파 39대손</div>
+        <span class="badge">영짜드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜</span>
+        <span class="tag type">해외영상 원음+자막</span>
+        <span class="tag meta">구독 37.4만 · 샘플 4.3만뷰 · 26초</span>
+      </div>
+      <p class="note">해외 추격전 등 원음 + 한글 자막</p>
+      <div class="sample">📺 최근 샘플: <span>답답해서 속 터질뻔했다는 미국 추격전ㅋㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@hangbaekun2" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/vPaZaOjD-Jk" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="the panther watches 영짜드짜\요약 7초 영화 캡션 asr 음성 0% 확정 · 영화 7초 클립 + 상단 1줄 캡션 bro really became the bomb instead of using a rifle | the black demon (2023)">
+      <div class="card-top">
+        <div class="ch-name">The Panther Watches</div>
+        <span class="badge">구독 12.4만 · 7초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\요약</span>
+        <span class="tag type">7초 영화 캡션</span>
+        <span class="tag meta">구독 12.4만 · 샘플 7.7만뷰 · 7초</span>
+      </div>
+      <p class="note">ASR 음성 0% 확정 · 영화 7초 클립 + 상단 1줄 캡션</p>
+      <div class="sample">📺 최근 샘플: <span>Bro Really Became the Bomb Instead of Using a Rifle | The Black Demon (2023)</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@thepantherwatches" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/074NaMcuXuE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="cineanalyze 영짜드짜\비하인드 영화 비하인드 bgm 영화 비하인드 팩트 텍스트 + bgm matthew mcconaughey held a real queen bee for 40 minutes for this scene.">
+      <div class="card-top">
+        <div class="ch-name">CineAnalyze</div>
+        <span class="badge">비하인드 · 15초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\비하인드</span>
+        <span class="tag type">영화 비하인드 BGM</span>
+        <span class="tag meta">구독 10.2만 · 샘플 2.8만뷰 · 15초</span>
+      </div>
+      <p class="note">영화 비하인드 팩트 텍스트 + BGM</p>
+      <div class="sample">📺 최근 샘플: <span>Matthew McConaughey Held a Real Queen Bee for 40 Minutes for This Scene.</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@cine.analyze" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/AifSO2W7IqA" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="wealthteachers 영짜드짜\비하인드 촬영장 원음 컷 촬영장 ng/비하인드 원음 그대로 tom holland&#x27;s hilarious prop gun blooper with jon bernthal">
+      <div class="card-top">
+        <div class="ch-name">WealthTeachers</div>
+        <span class="badge">비하인드 · 8초</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\비하인드</span>
+        <span class="tag type">촬영장 원음 컷</span>
+        <span class="tag meta">구독 52.6만 · 샘플 1.2만뷰 · 8초</span>
+      </div>
+      <p class="note">촬영장 NG/비하인드 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>Tom Holland&#x27;s Hilarious Prop Gun Blooper with Jon Bernthal</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@wealthteachers" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/dmPPZartDBc" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="alien farmer 영짜드짜\요약 애니 원음 편집 애니메이션 원음+효과음 컷편집 bleach 1 minute recap arrancar arc">
+      <div class="card-top">
+        <div class="ch-name">Alien farmer</div>
+        <span class="badge">요약 폴더</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\요약</span>
+        <span class="tag type">애니 원음 편집</span>
+        <span class="tag meta">구독 109.0만 · 샘플 280.0만뷰 · 84초</span>
+      </div>
+      <p class="note">애니메이션 원음+효과음 컷편집</p>
+      <div class="sample">📺 최근 샘플: <span>BLEACH 1 Minute Recap Arrancar Arc</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@alien_farmer" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/Z4175FzEM0o" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="movie_shorts 영짜드짜\해외영드짜 해외영화 원음 영화 대사 원음 그대로 + 자막 the universes mixed and all three spiders met (movie: spider-man: no way home) #shorts #spiderman">
+      <div class="card-top">
+        <div class="ch-name">movie_shorts</div>
+        <span class="badge">해외영드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\해외영드짜</span>
+        <span class="tag type">해외영화 원음</span>
+        <span class="tag meta">구독 22.5만 · 샘플 3.2만뷰 · 59초</span>
+      </div>
+      <p class="note">영화 대사 원음 그대로 + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>The universes mixed and all three spiders met (movie: Spider-Man: No Way Home)</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@movie_shorts_eng" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/2NSbdeI4Qow" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="banana movies 영짜드짜\해외영드짜 해외영화 원음 마블 등 영화 원음 클립 그대로 as rdj’s doctor doom arrives, let’s reminisce about his iron man! #ironman #robertdowneyjr #marvel">
+      <div class="card-top">
+        <div class="ch-name">Banana Movies</div>
+        <span class="badge">해외영드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\해외영드짜</span>
+        <span class="tag type">해외영화 원음</span>
+        <span class="tag meta">구독 26.2만 · 샘플 1.1천뷰 · 174초</span>
+      </div>
+      <p class="note">마블 등 영화 원음 클립 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>As RDJ’s Doctor Doom arrives, let’s reminisce about his Iron Man! #ironman #ro</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@banana2movie" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/ek777Hdc9-8" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="shefasiu 영짜드짜\해외영드짜 해외영화 원음 영화 명대사 원음 그대로 bro was waiting to say that 😭🙏">
+      <div class="card-top">
+        <div class="ch-name">Shefasiu</div>
+        <span class="badge">해외영드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\해외영드짜</span>
+        <span class="tag type">해외영화 원음</span>
+        <span class="tag meta">구독 188.0만 · 샘플 1.9천뷰 · 39초</span>
+      </div>
+      <p class="note">영화 명대사 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>Bro Was WAITING to Say That 😭🙏</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@shefasiu" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/EbWWQNQY4Ak" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="lil summary 영짜드짜\해외영드짜 해외드라마 원음 드라마 원음 대사 + 자막 reacher (2022) | don&#x27;t mess with reacher 😠 #shorts #sad #cinema #movie">
+      <div class="card-top">
+        <div class="ch-name">Lil Summary</div>
+        <span class="badge">해외영드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\해외영드짜</span>
+        <span class="tag type">해외드라마 원음</span>
+        <span class="tag meta">구독 375.0만 · 샘플 130.0만뷰 · 55초</span>
+      </div>
+      <p class="note">드라마 원음 대사 + 자막</p>
+      <div class="sample">📺 최근 샘플: <span>Reacher (2022) | Don&#x27;t mess with Reacher 😠 #shorts #sad #cinema #movie</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@lilresumen" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/UPwQeWLA2B8" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="laughtrack 영짜드짜\해외영드짜 시트콤 원음 시트콤 원음 그대로 her efforts finally paid off😭 | malcolm in the middle (2000) - 4k edit | funk mandala (slowed)">
+      <div class="card-top">
+        <div class="ch-name">LaughTrack</div>
+        <span class="badge">해외영드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\해외영드짜</span>
+        <span class="tag type">시트콤 원음</span>
+        <span class="tag meta">구독 317.0만 · 샘플 13.1만뷰 · 30초</span>
+      </div>
+      <p class="note">시트콤 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>Her efforts finally paid off😭 | Malcolm in the Middle (2000) - 4k Edit | FUNK </span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@laughtrackreels" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/XlQ2Dfmjzqo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="clinjo ae 영짜드짜\해외영드짜 영화 컷+bgm 편집 영화 명장면 + bgm/효과음 편집 &quot;doom’s aura is completely unmatched 🥶&quot; | avengers: doomsday  | x cool slowed  | #trending #shorts">
+      <div class="card-top">
+        <div class="ch-name">Clinjo AE</div>
+        <span class="badge">해외영드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\해외영드짜</span>
+        <span class="tag type">영화 컷+BGM 편집</span>
+        <span class="tag meta">구독 147.0만 · 샘플 1.2만뷰 · 32초</span>
+      </div>
+      <p class="note">영화 명장면 + BGM/효과음 편집</p>
+      <div class="sample">📺 최근 샘플: <span>&quot;Doom’s aura is completely unmatched 🥶&quot; | Avengers: Doomsday  | X COOL Slowed </span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@clinjoae" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/PzKF-xFmR58" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="multiverse defteri 영짜드짜\해외영드짜 해외영화 원음 영화 장면 원음 그대로 tarihin en rahat havalimanı kontrolü!">
+      <div class="card-top">
+        <div class="ch-name">Multiverse Defteri</div>
+        <span class="badge">해외영드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\해외영드짜</span>
+        <span class="tag type">해외영화 원음</span>
+        <span class="tag meta">구독 30.6만 · 샘플 12.5만뷰 · 56초</span>
+      </div>
+      <p class="note">영화 장면 원음 그대로</p>
+      <div class="sample">📺 최근 샘플: <span>Tarihin En Rahat Havalimanı Kontrolü!</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@multiversedefteri" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/3GpeiOTqCwc" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="movie_clip" data-search="skslayed 영짜드짜\해외영드짜 영화 컷+bgm 편집 짧은 영화 컷 + 음악 편집 she didn&#x27;t see it coming 💀🔥">
+      <div class="card-top">
+        <div class="ch-name">SKSLAYED</div>
+        <span class="badge">해외영드짜</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">영짜드짜\해외영드짜</span>
+        <span class="tag type">영화 컷+BGM 편집</span>
+        <span class="tag meta">구독 113.0만 · 샘플 5.0만뷰 · 20초</span>
+      </div>
+      <p class="note">짧은 영화 컷 + 음악 편집</p>
+      <div class="sample">📺 최근 샘플: <span>She Didn&#x27;t See It Coming 💀🔥</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@skslayed" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/_xA8yi1QG_k" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div></div>
+    </section>
+    <section class="sec" data-sec="animal">
+      <div class="sec-head">
+        <h2>🐾 동물 힐링·유머 (BGM/현장음) <span class="cnt">40개</span></h2>
+        <p>나레이션 없이 동물 행동 클립 + BGM/노래/귀여운 자막만</p>
+      </div>
+      <div class="grid">
+    <div class="card" data-group="animal" data-search="asyik cerita 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) mukanya gitu amat cing 🗿">
+      <div class="card-top">
+        <div class="ch-name">Asyik Cerita</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 16.3만 · 샘플 18.8만뷰 · 6초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Mukanya Gitu Amat Cing 🗿</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@asyikcerita" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/b0G8GPQe-Nw" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="dogzsome 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) my adopted baby 🥹 #dogshorts #funny #dgsquad #puppy">
+      <div class="card-top">
+        <div class="ch-name">Dogzsome</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 3.4만 · 샘플 269뷰 · 12초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>My adopted baby 🥹 #dogshorts #funny #dgsquad #puppy</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@dogzsomee" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/BJKUdCxIi7A" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="caring animal shelter 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) what happens to a stray dog after being rescued 🐶#animalrescue #rescuedog">
+      <div class="card-top">
+        <div class="ch-name">Caring Animal Shelter</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 85.7만 · 샘플 53.9만뷰 · 57초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>What happens to a stray dog after being rescued 🐶#animalrescue #rescuedog</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@caringanimalshelter" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/MTxnJz4CYs0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="dogsbeingfun 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) i am a hunting poodle mama! aren&#x27;t you proud of me?">
+      <div class="card-top">
+        <div class="ch-name">dogsbeingfun</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 1.5천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>I am a HUNTING poodle Mama! Aren&#x27;t you proud of me?</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@dogsbeingfun" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/1ZhDq7rkDmA" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="364일 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 그저 안마를 해주고 싶었던 허스키">
+      <div class="card-top">
+        <div class="ch-name">364일</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 3.6천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>그저 안마를 해주고 싶었던 허스키</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@364daysss" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/ZPhu50uco_Y" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="the pet collective 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) man finds kittens inside sofa">
+      <div class="card-top">
+        <div class="ch-name">The Pet Collective</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 959.0만 · 샘플 6.4천뷰 · 14초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Man Finds Kittens Inside Sofa</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@petcollective" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/-1cYznSLFVc" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="dylan anderson 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) he was able to help an animal in pain ♥️">
+      <div class="card-top">
+        <div class="ch-name">Dylan Anderson</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 7.7만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>He was able to help an animal in pain ♥️</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@dylan_anderson" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/5beB5T2v9lo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="감동물 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 호기심 많은 댕댕이가 무슨 잘못이 있겠어요 ㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">감동물</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 1.3만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>호기심 많은 댕댕이가 무슨 잘못이 있겠어요 ㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EB%8F%99%EB%AC%BC" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/wRQ2Ne8a-Io" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="귀염단속반 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 새벽에 시작된 고양이의 위대한 항해ㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">귀염단속반</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 2.2만 · 샘플 2.1만뷰 · 24초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>새벽에 시작된 고양이의 위대한 항해ㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@cutecheck" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/yLZBYPB0pbc" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="wholesome tails 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) when your aunt is your  biggest problem 😂💀#funnyaunt #auntandniece #familycomedy #funnymoments">
+      <div class="card-top">
+        <div class="ch-name">Wholesome Tails</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 4.2천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>When your aunt is your  biggest problem 😂💀#FunnyAunt #AuntAndNiece #FamilyCome</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@wholesometails-77" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/2ZLlZOJY5pw" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="갓즐 enjoy together 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 새끼 고양이 3남매 물먹방">
+      <div class="card-top">
+        <div class="ch-name">갓즐 Enjoy Together</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 19.5만 · 샘플 2.3만뷰 · 23초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>새끼 고양이 3남매 물먹방</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EA%B0%93%EC%A6%90" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/aqlJEPvrIFs" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="zoozoo 동물 노래/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) i found a lump on the stray dog from the dump, so i took him to the vet... #straydog #puppy #anim...">
+      <div class="card-top">
+        <div class="ch-name">zoozoo</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">노래/BGM+자막</span>
+        <span class="tag meta">샘플 237뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>I found a lump on the stray dog from the dump, so I took him to the vet... #st</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@zoozoo-zoo" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/gP0jI52aXGQ" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="김말콩이 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 나무를 차지하기 위한 소형견들의 치열한 한판 승부">
+      <div class="card-top">
+        <div class="ch-name">김말콩이</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 9.3천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>나무를 차지하기 위한 소형견들의 치열한 한판 승부</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EA%B9%80%EB%A7%90%EC%BD%A9%EC%9D%B4" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/oe1h_iomvko" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="개떡상 동물 노래/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 길에서 만난 강아지의 충격적인 모습.. 운명을 바꾼 기적의 감동스토리">
+      <div class="card-top">
+        <div class="ch-name">개떡상</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">노래/BGM+자막</span>
+        <span class="tag meta">샘플 19.4만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>길에서 만난 강아지의 충격적인 모습.. 운명을 바꾼 기적의 감동스토리</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EA%B0%9C%EB%96%A1%EC%83%81dream2" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/CclK-LfTnkI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="vetventures 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) should your cat share your toilet? #goodtoknow #vet #medicine #educational #funfacts #lifehack #hack">
+      <div class="card-top">
+        <div class="ch-name">Vetventures</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 1.4만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Should Your Cat Share Your Toilet? #goodtoknow #vet #medicine #educational #fu</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@vetventures" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/NOSJjK7eG5g" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="we love animals 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) biker risks angry monkey troop to free trapped baby 🐒❤️">
+      <div class="card-top">
+        <div class="ch-name">We Love Animals</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 8.5만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Biker Risks Angry Monkey Troop To Free Trapped Baby 🐒❤️</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@we_love_animals" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/_I8_oOBggCY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="냥뇽멍냥 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 공원에서 집에 가기 싫은 허스키의 최후">
+      <div class="card-top">
+        <div class="ch-name">냥뇽멍냥</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 2.5천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>공원에서 집에 가기 싫은 허스키의 최후</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EA%B5%AC%EB%8F%85%EC%9D%80%ED%96%89%EB%B3%B5%ED%95%98%EB%8B%A4%EB%A9%8D%EB%83%A5" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/pmXl1pslJr0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="동물맛 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) the furious kung fu rabbit">
+      <div class="card-top">
+        <div class="ch-name">동물맛</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 1.2만 · 샘플 2.4천뷰 · 10초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>The Furious Kung Fu Rabbit</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EB%8F%99%EB%AC%BC%EB%A7%9B" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/7rnF-KnrIOE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="멍냥일기 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 이 순간만 기다렸다 ㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">멍냥일기</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 8.6만 · 샘플 7.8천뷰 · 8초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>이 순간만 기다렸다 ㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EA%B5%AC%EB%8F%85%ED%95%98%EC%8B%9C%EB%A9%B4%ED%96%89%EC%9A%B4%EC%9D%B4" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/BzCakfG7-bM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="냥심멍심 동물 노래/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 쫑알대는 친구가 답답했던 고양이 반응">
+      <div class="card-top">
+        <div class="ch-name">냥심멍심</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">노래/BGM+자막</span>
+        <span class="tag meta">샘플 1.1만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>쫑알대는 친구가 답답했던 고양이 반응</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EB%83%A5%EC%8B%AC%EB%A9%8D%EC%8B%AC" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/rv0y-89gBVw" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="라온이네하우스 raonine house 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 새끼살리려 불속에 뛰어든 어미소의 놀라운 행동#감동동물#소 #송아지">
+      <div class="card-top">
+        <div class="ch-name">라온이네하우스 Raonine House</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 42.8만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>새끼살리려 불속에 뛰어든 어미소의 놀라운 행동#감동동물#소 #송아지</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@raoninehouse7608" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/A8spqfNSg2M" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="무이 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 인상 좀 펴.. 초집중 진지한 댕댕이">
+      <div class="card-top">
+        <div class="ch-name">무이</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 8.9만 · 샘플 2.7천뷰 · 11초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>인상 좀 펴.. 초집중 진지한 댕댕이</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@mooyi-9" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/5vMeYSVOJQk" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="무비윅 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 고민이 많을 때 뜻밖의 답을 주는 존재 #강아지">
+      <div class="card-top">
+        <div class="ch-name">무비윅</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 3.6만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>고민이 많을 때 뜻밖의 답을 주는 존재 #강아지</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@영화제목은" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/wNdqgIc-U84" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="사랑스런동물 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) ﻿무지개 다리 건넌 반려견의 무덤 앞에서 벌어진 기적">
+      <div class="card-top">
+        <div class="ch-name">사랑스런동물</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 2.8만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>﻿무지개 다리 건넌 반려견의 무덤 앞에서 벌어진 기적</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@사랑스런동물" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/keP8j21JojE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="숏동물원 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 스파이가 숨어있다!!#고양이 #강아지">
+      <div class="card-top">
+        <div class="ch-name">숏동물원</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 1.5만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>스파이가 숨어있다!!#고양이 #강아지</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%88%8F%EB%8F%99%EB%AC%BC%EC%9B%90" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/f5dfVQwrzA8" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="스트로베리 터틀 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 다리붙잡고 안놔주는 길냥이의 간택 방법ㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">스트로베리 터틀</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 13.3만 · 샘플 250뷰 · 14초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>다리붙잡고 안놔주는 길냥이의 간택 방법ㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%8A%A4%ED%8A%B8%EB%A1%9C%EB%B2%A0%EB%A6%AC%ED%84%B0%ED%8B%80" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/n9YTs4I3qtQ" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="애니멀로그 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 다람쥐 한 마리 때문에 진심이 된 인간들 ㅋㅋ #동물 #다람쥐">
+      <div class="card-top">
+        <div class="ch-name">애니멀로그</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 566뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>다람쥐 한 마리 때문에 진심이 된 인간들 ㅋㅋ #동물 #다람쥐</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%95%A0%EB%8B%88%EB%A9%80%EB%A1%9C%EA%B7%B8-g2i" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/N9QBpWidnsY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="댕냥저장소 동물 노래/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 태어나서 처음으로 거울 본 아기강쥐 반응">
+      <div class="card-top">
+        <div class="ch-name">댕냥저장소</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">노래/BGM+자막</span>
+        <span class="tag meta">샘플 1.5천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>태어나서 처음으로 거울 본 아기강쥐 반응</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EB%8C%95%EB%83%A5%EC%A0%80%EC%9E%A5%EC%86%8C" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/eYG65rpcdCY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="어머니는 고양이가 싫다고 하셨어 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 개판났다는 아침마당 (출처: 아침마당) #동물짤 #각종유머 #cute #웃긴 #pets #웃긴짤 #강아지 #유머">
+      <div class="card-top">
+        <div class="ch-name">어머니는 고양이가 싫다고 하셨어</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 1.3만 · 샘플 1.1만뷰 · 10초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>개판났다는 아침마당 (출처: 아침마당) #동물짤 #각종유머 #cute #웃긴 #pets #웃긴짤 #강아지 #유머</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@moms_hate_cat" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/gi4TQ7X8HC0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="애니멀씬 animal scene 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 산에서 내려온 멧돼지를 마을 밖으로 쫓아낸 동네 강아지들 ㄷㄷ (feat. 마을 수비대)">
+      <div class="card-top">
+        <div class="ch-name">애니멀씬 Animal Scene</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 10.2만 · 샘플 2.9천뷰 · 22초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>산에서 내려온 멧돼지를 마을 밖으로 쫓아낸 동네 강아지들 ㄷㄷ (feat. 마을 수비대)</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@scene_animal" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/BoR_Yh7wooU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="여우냥 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 냥생 처음 셰퍼드와 마주친 아기 냥이의 반응">
+      <div class="card-top">
+        <div class="ch-name">여우냥</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 3.4만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>냥생 처음 셰퍼드와 마주친 아기 냥이의 반응</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%97%AC%EC%9A%B0%EB%83%A5-r1n" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/f8pcS61cwqY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="주월드 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 간식 덜 나눠주자 삐진 댕댕이가 보인 귀여운 행동 #강아지 #댕댕이">
+      <div class="card-top">
+        <div class="ch-name">주월드</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 9.3만 · 샘플 3.7천뷰 · 14초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>간식 덜 나눠주자 삐진 댕댕이가 보인 귀여운 행동 #강아지 #댕댕이</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%A3%BC%EC%9B%94%EB%93%9Czooworld" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/3NzkivuBv9A" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="유머 동물원 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 딸을 가진 아빠들이 모이는 행사">
+      <div class="card-top">
+        <div class="ch-name">유머 동물원</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 3.3만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>딸을 가진 아빠들이 모이는 행사</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@humor_zoo" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/oK7eR00WW78" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="유머사자 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 기립박수 받는 참전용사들">
+      <div class="card-top">
+        <div class="ch-name">유머사자</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 3.8천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>기립박수 받는 참전용사들</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%9C%A0%EB%A8%B8%EC%82%AC%EC%9E%90" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/1hxEyGQBcyk" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="키덕키덕 동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 금지된 기술을 만들어버린 전설의 파일럿">
+      <div class="card-top">
+        <div class="ch-name">키덕키덕</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 8.8천 · 샘플 99.2만뷰 · 18초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>금지된 기술을 만들어버린 전설의 파일럿</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%ED%82%A4%EB%8D%95_%ED%82%A4%EB%8D%95" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/NMLDadPgZNM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="즐겁개 함께해옹 동물 노래/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 블랙박스에 찍힌 산책길 영상 보고서 오열한 이유">
+      <div class="card-top">
+        <div class="ch-name">즐겁개 함께해옹</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">노래/BGM+자막</span>
+        <span class="tag meta">샘플 7.6만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>블랙박스에 찍힌 산책길 영상 보고서 오열한 이유</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%A6%90%EA%B2%81%EA%B0%9C%ED%95%A8%EA%BB%98%ED%95%B4%EC%98%B9" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/6PBWQtpsBfs" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="탈출한삐약이 동물 노래/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 사람 놀리는 신박한 방법 ㅋㅋㅋ">
+      <div class="card-top">
+        <div class="ch-name">탈출한삐약이</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">노래/BGM+자막</span>
+        <span class="tag meta">샘플 2.0천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>사람 놀리는 신박한 방법 ㅋㅋㅋ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%ED%83%88%EC%B6%9C%ED%95%9C%EC%82%90%EC%95%BD%EC%9D%B4" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/-gsSw93U6cg" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="포근한 발자국 동물 노래/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) i thought it was a stray dog, but... its identity gave me chills lol #plottwist #funnyvideo #shorts">
+      <div class="card-top">
+        <div class="ch-name">포근한 발자국</div>
+        <span class="badge">동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">동물</span>
+        <span class="tag type">노래/BGM+자막</span>
+        <span class="tag meta">샘플 2.3천뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>I thought it was a stray dog, but... its identity gave me chills LOL #plottwis</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@pogunham" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/r5_-x8m2_hw" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="yuru info 일본채널\동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) why you shouldn&#x27;t carry your shopping bags low at the market🐶🐰 #puppy #rabbit #cute">
+      <div class="card-top">
+        <div class="ch-name">Yuru info</div>
+        <span class="badge">일본채널\동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">일본채널\동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">샘플 1.5만뷰</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Why you shouldn&#x27;t carry your shopping bags low at the market🐶🐰 #puppy #rabbit </span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@yasashikoko" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/KdYbSQHfWxk" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="animal" data-search="アニマルランド 일본채널\동물 동물 원음/bgm+자막 동물 행동 영상 + bgm/현장음 + 짧은 자막 (나레이션 0%) 鹿に対する態度の違い">
+      <div class="card-top">
+        <div class="ch-name">アニマルランド</div>
+        <span class="badge">일본채널\동물</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">일본채널\동물</span>
+        <span class="tag type">동물 원음/BGM+자막</span>
+        <span class="tag meta">구독 30.8만 · 샘플 1.6천뷰 · 13초</span>
+      </div>
+      <p class="note">동물 행동 영상 + BGM/현장음 + 짧은 자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>鹿に対する態度の違い</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@animal_lands" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/3BTLUH48bwo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div></div>
+    </section>
+    <section class="sec" data-sec="nonverbal">
+      <div class="sec-head">
+        <h2>⚙️ 기술·농기계·스포츠·요가·음식·BGM·플리 <span class="cnt">76개</span></h2>
+        <p>언어 장벽 0% 비언어 현장음·동작·음악 기반 채널</p>
+      </div>
+      <div class="grid">
+    <div class="card" data-group="nonverbal" data-search="숏체인저 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) ফ্রান্সের বিপক্ষে ব্রাজিল নামবে কোন ফর্মেশনে? 🇧🇷 ইউরোপের জায়ান্টদের আটকাতে আনচেলত্তির প্ল্যান  কী?">
+      <div class="card-top">
+        <div class="ch-name">숏체인저</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.5천뷰 · 260초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>ফ্রান্সের বিপক্ষে ব্রাজিল নামবে কোন ফর্মেশনে? 🇧🇷 ইউরোপের জায়ান্টদের আটকাতে আনচ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@short_changer05" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/pTPssx2W-Jg" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="먼지박사 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) french pie with peanut butter is a total game changer">
+      <div class="card-top">
+        <div class="ch-name">먼지박사</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.2천뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>French Pie with peanut butter is a total game changer</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@dust_dr" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/lh2WOv03k6I" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="개쩌는 신사의 채널 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 집에서 람보르기니를 만든 미국 가족;;;">
+      <div class="card-top">
+        <div class="ch-name">개쩌는 신사의 채널</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 120.0만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>집에서 람보르기니를 만든 미국 가족;;;</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@구독하면개쩔어" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/tsjJ-1JPaXA" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="rsggf suredit bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) others container finds vs king of container">
+      <div class="card-top">
+        <div class="ch-name">Rsggf suredit</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 140.0만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Others Container Finds Vs king Of Container</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@rsggfsuredit" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/w9zTMbmxk5Q" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="유머라쿤 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 사람이 사람을 통해 회복되는 과정">
+      <div class="card-top">
+        <div class="ch-name">유머라쿤</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.5만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>사람이 사람을 통해 회복되는 과정</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@유머-라쿤" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/hE7wLVWGT2c" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="빱바바빱 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 조커의 일기장에 적힌 것">
+      <div class="card-top">
+        <div class="ch-name">빱바바빱</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.0만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>조커의 일기장에 적힌 것</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@bbabbababab_1" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/Gy0ianA3iBs" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="월급루팡 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 캣 휠 좀 타본 냥이">
+      <div class="card-top">
+        <div class="ch-name">월급루팡</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 52.7만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>캣 휠 좀 타본 냥이</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@salary_lupin" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/4cs2RqOPHqE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="우당탕 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 엄빠가 줄행랑 친 이유">
+      <div class="card-top">
+        <div class="ch-name">우당탕</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.0만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>엄빠가 줄행랑 친 이유</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@좋아요행운가득" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/mitdNyvEvSk" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="십잡스 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 꼬마 훈수 반영한 토니">
+      <div class="card-top">
+        <div class="ch-name">십잡스</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 36.2만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>꼬마 훈수 반영한 토니</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@10jobs-tt6xf6rw3f" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/EGtvJ6MhO8s" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="쇼츠백과 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 전 세계를 매료시킨 &quot;메이드 인 코리아&quot; 광고">
+      <div class="card-top">
+        <div class="ch-name">쇼츠백과</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 610.0만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>전 세계를 매료시킨 &quot;메이드 인 코리아&quot; 광고</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EC%87%BC%EC%B8%A0%EB%B0%B1%EA%B3%BC86" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/mJBcdoIwNfs" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="귀여움팩토리 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 맹수들이 표효하는 방법ㄷㄷㄷㄷ">
+      <div class="card-top">
+        <div class="ch-name">귀여움팩토리</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.7천뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>맹수들이 표효하는 방법ㄷㄷㄷㄷ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@%EA%B7%80%EC%97%AC%EC%9B%80%ED%8C%A9%ED%86%A0%EB%A6%AC-r4m" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/rd0hCU3gOA0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="호랑구팔 bgm 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 바다 속에 또 다른 바다????">
+      <div class="card-top">
+        <div class="ch-name">호랑구팔</div>
+        <span class="badge">BGM</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">BGM</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 5.8만뷰</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>바다 속에 또 다른 바다????</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@tiger_98_shorts" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/TFYYx2ECdnY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="alexandrosthenics 스포츠 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) they weren’t expecting me to do this 💀(the end🤯) #calisthenics #motivation  #gym #gymmotivation">
+      <div class="card-top">
+        <div class="ch-name">Alexandrosthenics</div>
+        <span class="badge">스포츠</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">구독 115.0만 · 샘플 230.0만뷰 · 36초</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>They weren’t expecting me to do THIS 💀(The end🤯) #calisthenics #motivation  #g</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@alexandrosthenics" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/5uOjBdpDU0Q" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="azim_zalatoy1 스포츠\무술 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) my hobby sports  #shortvideo #sports #shorts #uzbekistan #tashkent #usa">
+      <div class="card-top">
+        <div class="ch-name">azim_zalatoy1</div>
+        <span class="badge">스포츠\무술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\무술</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 2.1만뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>My hobby sports  #shortvideo #sports #shorts #uzbekistan #tashkent #usa</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@azim_zalotoy" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/KiX7o37fMjE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="rodrich the hunter 스포츠\격투 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) #mma #artesmarciais #capoeira #taekwondo #martialarts #muaythai">
+      <div class="card-top">
+        <div class="ch-name">Rodrich The Hunter</div>
+        <span class="badge">스포츠\격투</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\격투</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">구독 45.1만 · 샘플 6.1천뷰 · 16초</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>#mma #artesmarciais #capoeira #taekwondo #martialarts #muaythai</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@rodrich.hunter" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/aAt40v9MCvQ" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="bfs oficial 스포츠\무술 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) vídeo humor engraçado 🤣 pra rir muito #humor #risada #gargalhada #viral #fyp #fyy #favela #funk">
+      <div class="card-top">
+        <div class="ch-name">BFS OFICIAL</div>
+        <span class="badge">스포츠\무술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\무술</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 1.2만뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>VÍDEO HUMOR ENGRAÇADO 🤣 PRA RIR MUITO #humor #risada #gargalhada #viral #fyp #</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@brasilfightshow" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/OmWreh_Io6g" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="jesse enkamp 스포츠\무술 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) i kicked eddie hall 😱">
+      <div class="card-top">
+        <div class="ch-name">Jesse Enkamp</div>
+        <span class="badge">스포츠\무술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\무술</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 140.0만뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>I Kicked Eddie Hall 😱</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@karatebyjesse" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/AVxfznj5c1o" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="joshua iyalla 스포츠\무술 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) it started off as a normal boxing session...">
+      <div class="card-top">
+        <div class="ch-name">Joshua Iyalla</div>
+        <span class="badge">스포츠\무술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\무술</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 1.7천뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>It started off as a normal boxing session...</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@joshua_iyalla" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/q2wN7Rcp9qo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="littos media 스포츠\무술 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) dreams come true 🛞💸#littos #asalsaparbaeva">
+      <div class="card-top">
+        <div class="ch-name">Littos Media</div>
+        <span class="badge">스포츠\무술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\무술</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">구독 837.0만 · 샘플 52.8만뷰 · 38초</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Dreams come true 🛞💸#littos #asalsaparbaeva</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@asallittos" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/5X3ojzT_9y4" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="nat hearn 스포츠\무술 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) which room are you training in?">
+      <div class="card-top">
+        <div class="ch-name">Nat Hearn</div>
+        <span class="badge">스포츠\무술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\무술</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 4.6만뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Which room are you training in?</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@nathearn" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/EQFylC_4vkA" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="shuanglong kung-fu 스포츠\무술 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) when your wife tests your iron head training. #shorts #funny #couple #kungfu #comedy">
+      <div class="card-top">
+        <div class="ch-name">ShuangLong Kung-Fu</div>
+        <span class="badge">스포츠\무술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\무술</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 1.8천뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>When Your Wife Tests Your Iron Head Training. #shorts #funny #couple #kungfu #</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@shuanglongkung-fu" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/BJeb3_vzGSI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="kenny 스포츠\무술 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) shoumen-uchi irimi nage#合気道 #aikido #martialarts #budo #combat #shorts #shortvideo #samurai">
+      <div class="card-top">
+        <div class="ch-name">Kenny</div>
+        <span class="badge">스포츠\무술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\무술</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">구독 16.3만 · 샘플 3.2만뷰 · 5초</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Shoumen-uchi Irimi Nage#合気道 #aikido #martialarts #budo #combat #shorts #shortv</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@kennyofficial-06" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/BkE3nMi_XfQ" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="volleyball fan channel 스포츠\배구 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) behind the line… still a fault? 🏐#rolfsuperleague#volleyru#volarvl-100">
+      <div class="card-top">
+        <div class="ch-name">Volleyball Fan Channel</div>
+        <span class="badge">스포츠\배구</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\배구</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 133뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Behind the Line… Still a Fault? 🏐#RolfSuperLeague#volleyru#VolarVL-100</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@fan_volleyball" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/784rHW9tHM8" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="geerastory 스포츠\체조 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) she celebrated with her flag before reaching the finish line 😳🏁 #racewalking #athletics #womenins...">
+      <div class="card-top">
+        <div class="ch-name">GeeraStory</div>
+        <span class="badge">스포츠\체조</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\체조</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 33.2만뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>She celebrated with her flag before reaching the finish line 😳🏁 #racewalking #</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@geerastory" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/M3n_dEMxyNU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="coxeredit 스포츠\축구 중계원음+bgm 편집 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) iconic football commentaries 🤩🥶">
+      <div class="card-top">
+        <div class="ch-name">CoxerEdit</div>
+        <span class="badge">스포츠\축구</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\축구</span>
+        <span class="tag type">중계원음+BGM 편집</span>
+        <span class="tag meta">샘플 1600.0만뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Iconic Football Commentaries 🤩🥶</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@coxeredit" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/vUbWaGTV1lE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="football time 스포츠\축구 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) no girl can give you this joy ⚽️">
+      <div class="card-top">
+        <div class="ch-name">Football Time</div>
+        <span class="badge">스포츠\축구</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\축구</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 4.5천뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>No girl can give you this joy ⚽️</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@footballtime_live" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/4aOUpOGTrJk" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="supergymnastics 스포츠\체조 스포츠/무술 실전영상 스포츠·무술·체조 현장 영상 + bgm/현장음 (나레이션 0%) gymnastics has changed so much😳 #gymnastics #olympics #gymnast #simonebiles">
+      <div class="card-top">
+        <div class="ch-name">SuperGymnastics</div>
+        <span class="badge">스포츠\체조</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">스포츠\체조</span>
+        <span class="tag type">스포츠/무술 실전영상</span>
+        <span class="tag meta">샘플 83.1만뷰</span>
+      </div>
+      <p class="note">스포츠·무술·체조 현장 영상 + BGM/현장음 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Gymnastics Has Changed So Much😳 #gymnastics #olympics #gymnast #simonebiles</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@supergymnastics" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/dw-1FEasjwU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="craftsman vision 양산형 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) vet electric dehorning for yellow cattle: horn removal with an electric dehorning tool">
+      <div class="card-top">
+        <div class="ch-name">Craftsman Vision</div>
+        <span class="badge">양산형</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 1360.0만 · 샘플 14.7만뷰 · 5초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Vet electric dehorning for yellow cattle: horn removal with an electric dehorn</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@craftsmanvision" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/0RAhOpNf6XY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="ahmed mechanic official 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) computer wheel balancing #auto  #mechanic">
+      <div class="card-top">
+        <div class="ch-name">Ahmed mechanic official</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 18.3만 · 샘플 3.7천뷰 · 31초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Computer wheel balancing #auto  #mechanic</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@ahmedmechanicoffical" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/HIOH1qdTPx4" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="buildtech 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) brilliant diy circular saw bench idea for precise wood cutting!">
+      <div class="card-top">
+        <div class="ch-name">Buildtech</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 18.9만 · 샘플 2.4천뷰 · 5초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Brilliant DIY Circular Saw Bench Idea for Precise Wood Cutting!</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@buildtech-z8r" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/pVPf88owq2g" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="fishy mechanic 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) how to install a new brake disc">
+      <div class="card-top">
+        <div class="ch-name">FISHY MECHANIC</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 16.5만 · 샘플 1.6만뷰 · 15초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>How to install a new brake disc</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@fishymechanic" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/cVJxjFp-Hvo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="mike pepler 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) chainsaw and lever for felling tree">
+      <div class="card-top">
+        <div class="ch-name">Mike Pepler</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 9.0만 · 샘플 1.2천뷰 · 18초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Chainsaw and Lever for Felling Tree</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@mikepepler" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/2FpX3_DBGvY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="crafts people 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) the glazing process of roof tiles">
+      <div class="card-top">
+        <div class="ch-name">Crafts people</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">샘플 8.7만뷰</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>The glazing process of roof tiles</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@craftspeople" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/NZ6URrsFITI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="opelservice kyiv 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) winter tires in action – steady starts and stops on snow">
+      <div class="card-top">
+        <div class="ch-name">opelservice kyiv</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 78.0만 · 샘플 1.1천뷰 · 29초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>winter tires in action – steady starts and stops on snow</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@opelservicekyiv" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/Lo-iOwS65Es" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="watchawit 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) diy fender alignment hack! no paint needed! #carrepair #ซ่อมรถ">
+      <div class="card-top">
+        <div class="ch-name">Watchawit</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 76.3만 · 샘플 594뷰 · 25초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>DIY Fender Alignment Hack! No Paint Needed! #carrepair #ซ่อมรถ</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@watchawit77" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/LoD-HMoEOEQ" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="peace working shorts 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) i ditched my rod for this pocket slingshot🏹">
+      <div class="card-top">
+        <div class="ch-name">Peace Working Shorts</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 97.7만 · 샘플 2.4만뷰 · 6초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>I ditched my rod for this pocket slingshot🏹</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@peaceworkingshorts" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/bSEmaVKUbpw" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="sn tools 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) upgrade your workshop with a compact brushless saw #woodworking #diy">
+      <div class="card-top">
+        <div class="ch-name">SN Tools</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">샘플 5.1천뷰</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Upgrade Your Workshop with a Compact Brushless Saw #woodworking #diy</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@sntools." target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/K3l1Iqi5Xuo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="weareworking 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) ⚒️ extending wooden beams without conventional metal fasteners">
+      <div class="card-top">
+        <div class="ch-name">WeAreWorking</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">샘플 18.4만뷰</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>⚒️ Extending Wooden Beams Without Conventional Metal Fasteners</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@weareworking9" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/z8C24GlEZUY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="ss saikumar shorts 양산형\농기계 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) mahindra 4wd tractor #shorts #trending #tractor">
+      <div class="card-top">
+        <div class="ch-name">ss saikumar shorts</div>
+        <span class="badge">양산형\농기계</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\농기계</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 161.0만 · 샘플 460뷰 · 28초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Mahindra 4wd tractor #shorts #trending #tractor</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@sssaikumarshorts" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/HpaxerztlOA" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="agri gears 양산형\농기계 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) does removing bad peppers help the rest grow">
+      <div class="card-top">
+        <div class="ch-name">Agri Gears</div>
+        <span class="badge">양산형\농기계</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\농기계</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">샘플 388뷰</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Does Removing Bad Peppers Help the Rest Grow</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@agrigears" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/hawV4hs-04o" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="zhang 양산형\기술 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) sleepy satisfying asmr with foil paper 🌟⚡.  #crunchyasmr #asmr #satisfying #sleepsounds">
+      <div class="card-top">
+        <div class="ch-name">Zhang</div>
+        <span class="badge">양산형\기술</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\기술</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 65.5만 · 샘플 1.7천뷰 · 12초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Sleepy Satisfying ASMR with foil paper 🌟⚡.  #crunchyasmr #asmr #satisfying #Sl</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@zhang-ch2xn" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/bIeDIQh2SHI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="norbert schindhelm 양산형\농기계 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) getreideernte, grain harvest in thüringen thuringia, 4k uhd">
+      <div class="card-top">
+        <div class="ch-name">Norbert Schindhelm</div>
+        <span class="badge">양산형\농기계</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\농기계</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 6.1만 · 샘플 8.6천뷰 · 850초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Getreideernte, Grain harvest in Thüringen Thuringia, 4K UHD</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@norbertschindhelm6380" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/Sv-uwKA6A5k" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="tractor and agricultural videos 양산형\농기계 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) 🌽 🚜🌽🚜🌽🚜">
+      <div class="card-top">
+        <div class="ch-name">Tractor and Agricultural Videos</div>
+        <span class="badge">양산형\농기계</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\농기계</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">샘플 671뷰</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>🌽 🚜🌽🚜🌽🚜</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@traktorvetarmvideolar" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/KlHkhxfBdx0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="traktörün gücü 양산형\농기계 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) the tractor that brings trees down from the mountain">
+      <div class="card-top">
+        <div class="ch-name">Traktörün Gücü</div>
+        <span class="badge">양산형\농기계</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\농기계</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 65.4만 · 샘플 1.1천뷰 · 27초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>THE TRACTOR THAT BRINGS TREES DOWN FROM THE MOUNTAIN</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@tractorpower0" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/WxHK8TEJEmg" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="tractorspotter 양산형\농기계 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) ploughing &amp; harvest | lexion 8900 | case ih quadtrac 620 | 12 f lemken vari-titan | mj &amp; sc collins">
+      <div class="card-top">
+        <div class="ch-name">Tractorspotter</div>
+        <span class="badge">양산형\농기계</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\농기계</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">구독 149.0만 · 샘플 24.6만뷰 · 508초</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Ploughing &amp; Harvest | Lexion 8900 | Case IH Quadtrac 620 | 12 F Lemken Vari-Ti</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@tractorspotter" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/1Bh-racEtfg" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="mb mining tech 양산형\중장비 현장 작업음/asmr 기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%) drilling ⛏️ charging 💥 blasting 🔥 | underground mining #drilling #charging #blasting #mining #shorts">
+      <div class="card-top">
+        <div class="ch-name">MB MINING TECH</div>
+        <span class="badge">양산형\중장비</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">양산형\중장비</span>
+        <span class="tag type">현장 작업음/ASMR</span>
+        <span class="tag meta">샘플 8뷰</span>
+      </div>
+      <p class="note">기술·농기계·중장비 현장 작업 영상 (대본·나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Drilling ⛏️ Charging 💥 Blasting 🔥 | Underground mining #Drilling #Charging #Bl</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@mbminingtech" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/Ngc6dgRyA3I" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="alina 요가 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) spine moblilation test #yoga# #challenge">
+      <div class="card-top">
+        <div class="ch-name">Alina</div>
+        <span class="badge">요가</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">요가</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">구독 2.2만 · 샘플 2뷰 · 8초</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>spine Moblilation test #yoga# #challenge</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@yoga_gym-e2y" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/nWJvVdIC6R0" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="flow with adee 요가 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) whoops 🤣#mobility #yogareels #funny #flexibility">
+      <div class="card-top">
+        <div class="ch-name">flow with adee</div>
+        <span class="badge">요가</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">요가</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">샘플 8.3천뷰</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Whoops 🤣#mobility #yogareels #funny #flexibility</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@flowwithadee" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/7yZLLicLvWY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="eva martinez 요가 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) let&#x27;s see how flexible you are! try this challenge and tell me how it goes. 🤗">
+      <div class="card-top">
+        <div class="ch-name">Eva Martinez</div>
+        <span class="badge">요가</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">요가</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">샘플 5.8천뷰</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Let&#x27;s see how flexible you are! Try this challenge and tell me how it goes. 🤗</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@evamartinezcf" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/hqsAjVPzBik" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="kiwigirlxox 요가 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) day in the life of a fs worker melbourne #kiwigirlxox #dayinthelife #pov #australia #reply">
+      <div class="card-top">
+        <div class="ch-name">Kiwigirlxox</div>
+        <span class="badge">요가</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">요가</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">샘플 55뷰</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>day in the life of a Fs worker Melbourne #kiwigirlxox #dayinthelife #pov #aust</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@annafitness69" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/rfZpNxB24cU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="rhyanna watson 요가 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) real time #yoga #strengthtraining for #core #handstandworkout #flexibility">
+      <div class="card-top">
+        <div class="ch-name">Rhyanna Watson</div>
+        <span class="badge">요가</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">요가</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">구독 72.3만 · 샘플 2.9천뷰 · 58초</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Real time #yoga #strengthtraining for #core #handstandworkout #flexibility</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@rhyannawatson" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/iQBvqSH1ACs" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="fran valez 요가 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) dor na coluna e ciático? faça isso 💡✨ #sciatica #backpain #ciatico">
+      <div class="card-top">
+        <div class="ch-name">Fran Valez</div>
+        <span class="badge">요가</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">요가</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">구독 31.1만 · 샘플 1.4만뷰 · 59초</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Dor na coluna e ciático? Faça isso 💡✨ #sciatica #backpain #ciatico</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@franvalez" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/RM_RBb8E3wE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="sonya&amp;egon 운동,스트레칭 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) sorry but look at that bicep tho">
+      <div class="card-top">
+        <div class="ch-name">sonya&amp;egon</div>
+        <span class="badge">운동,스트레칭</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">운동,스트레칭</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">구독 14.5만 · 샘플 4.0만뷰 · 8초</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>sorry but look at that bicep tho</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@sonyaegon" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/1K-fAXUJuDo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="michael dean 운동,스트레칭 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) try these 3 stretches for the next 30 days🙏 #posture #health #backpain">
+      <div class="card-top">
+        <div class="ch-name">Michael Dean</div>
+        <span class="badge">운동,스트레칭</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">운동,스트레칭</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">샘플 7.6천뷰</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Try these 3 stretches for the next 30 days🙏 #posture #health #backpain</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@michaeldean2.0" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/OPKVM0D1W6w" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="sport-mix 요가 동작 시연+bgm 요가/스트레칭 동작 + bgm (나레이션 0%) middle splits = game-changing flexibility hack! 💥 strong legs fast">
+      <div class="card-top">
+        <div class="ch-name">Sport-MIX</div>
+        <span class="badge">요가</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">요가</span>
+        <span class="tag type">동작 시연+BGM</span>
+        <span class="tag meta">구독 27.4만 · 샘플 8.0천뷰 · 13초</span>
+      </div>
+      <p class="note">요가/스트레칭 동작 + BGM (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Middle Splits = Game-Changing Flexibility Hack! 💥 Strong Legs FAST</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@sport-mix" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/cRUe6PA1GTU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="cookrate - romania 음식 시각/요리+bgm 요리·패션 비주얼 + bgm/자막 (나레이션 0%) the famous puff pastry appetizer that’s taking the world by storm!">
+      <div class="card-top">
+        <div class="ch-name">Cookrate - Romania</div>
+        <span class="badge">음식</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">음식</span>
+        <span class="tag type">시각/요리+BGM</span>
+        <span class="tag meta">샘플 1.7천뷰</span>
+      </div>
+      <p class="note">요리·패션 비주얼 + BGM/자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>The famous puff pastry appetizer that’s taking the world by storm!</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@cookrate.romania" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/b__CFhIy6FU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="world recipes 음식 시각/요리+bgm 요리·패션 비주얼 + bgm/자막 (나레이션 0%) tarif yorumda🙌🏻 #recipe  #tarif #halimepolat">
+      <div class="card-top">
+        <div class="ch-name">World Recipes</div>
+        <span class="badge">음식</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">음식</span>
+        <span class="tag type">시각/요리+BGM</span>
+        <span class="tag meta">구독 22.3만 · 샘플 2.0만뷰 · 30초</span>
+      </div>
+      <p class="note">요리·패션 비주얼 + BGM/자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Tarif yorumda🙌🏻 #recipe  #tarif #halimepolat</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@halime-pol" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/qfGG4-BUi5M" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="tomatoのかわいいごはん 음식 시각/요리+bgm 요리·패션 비주얼 + bgm/자막 (나레이션 0%) どれが好き？3種のクリスマスおにぎり弁当！ #簡単レシピ #クリスマスレシピ #おにぎり #お弁当">
+      <div class="card-top">
+        <div class="ch-name">tomatoのかわいいごはん</div>
+        <span class="badge">음식</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">음식</span>
+        <span class="tag type">시각/요리+BGM</span>
+        <span class="tag meta">구독 17.2만 · 샘플 9.6천뷰 · 26초</span>
+      </div>
+      <p class="note">요리·패션 비주얼 + BGM/자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>どれが好き？3種のクリスマスおにぎり弁当！ #簡単レシピ #クリスマスレシピ #おにぎり #お弁当</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@tomochu15" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/4Bzy-0GcoZM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="happiko 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) have yourself a merry little christmas! ( oldie christmas jazz and fireplace sound)">
+      <div class="card-top">
+        <div class="ch-name">Happiko</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.2만뷰 · 1519초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Have yourself a Merry Little Christmas! ( Oldie Christmas jazz and fireplace s</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@happikochannel" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/GKRFy_DZj3o" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="aaron_park 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) alon">
+      <div class="card-top">
+        <div class="ch-name">Aaron_park</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 4.1천뷰 · 2514초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>ALON</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@aaron_park" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/iwn0u_Efn_Q" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="onia music 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) for you, still at your desk on christmas 🎄 snowy night focus lofi ❄️">
+      <div class="card-top">
+        <div class="ch-name">onia music</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 3.8천뷰 · 8538초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>For You, Still at Your Desk on Christmas 🎄 Snowy Night Focus Lofi ❄️</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@oniaplaylist" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/bUVEX09PLtY" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="oof d 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 미리메리크리수마수🌟🤞🏻🪽🎄🤶🏻🎼">
+      <div class="card-top">
+        <div class="ch-name">oof D</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.2천뷰 · 1472초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>미리메리크리수마수🌟🤞🏻🪽🎄🤶🏻🎼</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@oofdo" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/8zAIErQ-_04" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="pariswav 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 𝐏𝐋𝐀𝐘𝐋𝐈𝐒𝐓 christmas funky hip-hop🎅 santa hipster&#x27;s music taste is immaculate😎 | jazzy upbeat hip-hop">
+      <div class="card-top">
+        <div class="ch-name">pariswav</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 5.1천뷰 · 11841초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>𝐏𝐋𝐀𝐘𝐋𝐈𝐒𝐓 Christmas Funky Hip-Hop🎅 Santa HIPSTER&#x27;s Music Taste Is Immaculate😎 |</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@pariswav" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/SGXwQUCyNSg" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="quiet please. 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) background music.">
+      <div class="card-top">
+        <div class="ch-name">quiet please.</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 87.8만뷰 · 3600초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>background music.</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@quietpleasefm" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/ej5iR58cfas" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="timeless hour 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) morning light — espresso jazz to start the day">
+      <div class="card-top">
+        <div class="ch-name">Timeless Hour</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 523뷰 · 1167초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Morning Light — Espresso Jazz to Start the Day</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@timelesshour.official" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/wsug89vWGrI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="아오링고 잡화점 aoringgo 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 𝐏𝐥𝐚𝐲𝐥𝐢𝐬𝐭 | a little tea house in kyoto, tangerine black tea jazz 🍊🎧">
+      <div class="card-top">
+        <div class="ch-name">아오링고 잡화점 AORINGGO</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 2.1만뷰 · 15399초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>𝐏𝐥𝐚𝐲𝐥𝐢𝐬𝐭 | A Little Tea House in Kyoto, Tangerine Black Tea Jazz 🍊🎧</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@아오링고잡화점" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/kBLwADW-Evo" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="좋아해 근데 교양은 없어 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 내가 너 선물 주면 안되냐? 𝗽𝗹𝗮𝘆𝗹𝗶𝘀𝘁">
+      <div class="card-top">
+        <div class="ch-name">좋아해 근데 교양은 없어</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 6.2천뷰 · 9798초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>내가 너 선물 주면 안되냐? 𝗽𝗹𝗮𝘆𝗹𝗶𝘀𝘁</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@좋아해근데교양은없어" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/WvpULQiiS14" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="포 시즌 플리 four seasons playlist 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) [중간광고없음] 와 이거 진짜, 올겨울 최고의 크리스마스 빈티지재즈 캐롤 플리인데? ✨ | playlist jazz 작업용, 휴식용 bgm">
+      <div class="card-top">
+        <div class="ch-name">포 시즌 플리 Four Seasons Playlist</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 2.3천뷰 · 4096초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>[중간광고없음] 와 이거 진짜, 올겨울 최고의 크리스마스 빈티지재즈 캐롤 플리인데? ✨ | playlist Jazz 작업용, 휴식용 BGM</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@fourpetalplaylist" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/VSiuJo-5lQI" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="𝑯𝒆𝒂𝒍𝒊𝒎𝒂𝒍𝒔 플리 음악/bgm 전용 음악·플레이리스트 전용 채널 (나레이션 0%) 🌿 𝑯𝒆𝒂𝒍𝒊𝒎𝒂𝒍𝒔 | christmas arrives at our little forest hotel 🎄 | vintage christmas carol jazz">
+      <div class="card-top">
+        <div class="ch-name">𝑯𝒆𝒂𝒍𝒊𝒎𝒂𝒍𝒔</div>
+        <span class="badge">플리</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">플리</span>
+        <span class="tag type">음악/BGM 전용</span>
+        <span class="tag meta">샘플 1.2만뷰 · 7540초</span>
+      </div>
+      <p class="note">음악·플레이리스트 전용 채널 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>🌿 𝑯𝒆𝒂𝒍𝒊𝒎𝒂𝒍𝒔 | Christmas Arrives at Our Little Forest Hotel 🎄 | Vintage Christm</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@healimals" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/BEf_f3V0lTA" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="street outfit style 패션 시각/요리+bgm 요리·패션 비주얼 + bgm/자막 (나레이션 0%) street fashion style #fashion #style">
+      <div class="card-top">
+        <div class="ch-name">Street Outfit Style</div>
+        <span class="badge">패션</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">패션</span>
+        <span class="tag type">시각/요리+BGM</span>
+        <span class="tag meta">구독 111.0만 · 샘플 21.7만뷰 · 8초</span>
+      </div>
+      <p class="note">요리·패션 비주얼 + BGM/자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>Street Fashion Style #fashion #style</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@streetoutfitstyle" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/oMiNKeldHCA" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="dhawani chugh 패션 시각/요리+bgm 요리·패션 비주얼 + bgm/자막 (나레이션 0%) who is still wearing leggings? also leggings from @halara (code dha if u wanna 🛍️) #fashion">
+      <div class="card-top">
+        <div class="ch-name">dhawani chugh</div>
+        <span class="badge">패션</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">패션</span>
+        <span class="tag type">시각/요리+BGM</span>
+        <span class="tag meta">샘플 4.2만뷰</span>
+      </div>
+      <p class="note">요리·패션 비주얼 + BGM/자막 (나레이션 0%)</p>
+      <div class="sample">📺 최근 샘플: <span>WHO IS STILL WEARING LEGGINGS? Also leggings from @Halara (code dha if u wanna</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@dhawanichugh" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/FGxMotJ5vEs" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="andrew camarata 미분류 농기계/작업 현장음 대형 농기계·장비 현장 영상 (asr 음성 0% / bgm만) clean up tires short">
+      <div class="card-top">
+        <div class="ch-name">Andrew Camarata</div>
+        <span class="badge">미분류(농기계)</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">미분류</span>
+        <span class="tag type">농기계/작업 현장음</span>
+        <span class="tag meta">구독 153.0만 · 샘플 16.8만뷰 · 108초</span>
+      </div>
+      <p class="note">대형 농기계·장비 현장 영상 (ASR 음성 0% / BGM만)</p>
+      <div class="sample">📺 최근 샘플: <span>Clean up tires Short</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@andrewcamarata" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/02cIokFUXlE" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="bigtractorpower 미분류 농기계/작업 현장음 대형 농기계·장비 현장 영상 (asr 음성 0% / bgm만) oliver 990 tractor #bigtractorpower #agco #tractor">
+      <div class="card-top">
+        <div class="ch-name">bigtractorpower</div>
+        <span class="badge">미분류(농기계)</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">미분류</span>
+        <span class="tag type">농기계/작업 현장음</span>
+        <span class="tag meta">구독 97.6만 · 샘플 2.2만뷰 · 21초</span>
+      </div>
+      <p class="note">대형 농기계·장비 현장 영상 (ASR 음성 0% / BGM만)</p>
+      <div class="sample">📺 최근 샘플: <span>OLIVER 990 Tractor #bigtractorpower #agco #tractor</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@bigtractorpower" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/H4yx8q3ad7c" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="mike less - farmhand mike 미분류 농기계/작업 현장음 대형 농기계·장비 현장 영상 (asr 음성 0% / bgm만) john deere 8r 540 &amp; hsd29 high-speed disk in action!">
+      <div class="card-top">
+        <div class="ch-name">Mike Less - Farmhand Mike</div>
+        <span class="badge">미분류(농기계)</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">미분류</span>
+        <span class="tag type">농기계/작업 현장음</span>
+        <span class="tag meta">구독 23.0만 · 샘플 1.2만뷰 · 39초</span>
+      </div>
+      <p class="note">대형 농기계·장비 현장 영상 (ASR 음성 0% / BGM만)</p>
+      <div class="sample">📺 최근 샘플: <span>John Deere 8R 540 &amp; HSD29 High-Speed Disk in Action!</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@farmhandmike" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/SNNMRdhNlyM" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="agrifoto 미분류 농기계/작업 현장음 대형 농기계·장비 현장 영상 (asr 음성 0% / bgm만) working until the sun sets  #farming">
+      <div class="card-top">
+        <div class="ch-name">Agrifoto</div>
+        <span class="badge">미분류(농기계)</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">미분류</span>
+        <span class="tag type">농기계/작업 현장음</span>
+        <span class="tag meta">구독 8.7만 · 샘플 1.4만뷰 · 31초</span>
+      </div>
+      <p class="note">대형 농기계·장비 현장 영상 (ASR 음성 0% / BGM만)</p>
+      <div class="sample">📺 최근 샘플: <span>Working until the sun sets  #farming</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@agrifotodotnl" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/obbh179EXek" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div>
+
+    <div class="card" data-group="nonverbal" data-search="tractor tv 미분류 농기계/작업 현장음 대형 농기계·장비 현장 영상 (asr 음성 0% / bgm만) bu i̇şler çok zor !!!">
+      <div class="card-top">
+        <div class="ch-name">Tractor TV</div>
+        <span class="badge">미분류(농기계)</span>
+      </div>
+      <div class="tags">
+        <span class="tag folder">미분류</span>
+        <span class="tag type">농기계/작업 현장음</span>
+        <span class="tag meta">구독 3.4만 · 샘플 8.4천뷰 · 641초</span>
+      </div>
+      <p class="note">대형 농기계·장비 현장 영상 (ASR 음성 0% / BGM만)</p>
+      <div class="sample">📺 최근 샘플: <span>BU İŞLER ÇOK ZOR !!!</span></div>
+      <div class="links">
+        <a href="https://www.youtube.com/@tractortv-c8l" target="_blank" class="btn primary">채널 열기 ↗</a>
+        <a href="https://www.youtube.com/shorts/kA4R_A8REtU" target="_blank" class="btn">샘플 쇼츠 보기 ▶</a>
+      </div>
+    </div></div>
+    </section>
+
+  <details>
+    <summary>🛡️ 오판 방지 필터링 내역 (자막형처럼 보이지만 실측 결과 나레이션이 있어 제외한 9개 대표 채널)</summary>
+    <table>
+      <thead><tr><th>채널명</th><th>원래 폴더</th><th>제외 사유 (실측 팩트)</th></tr></thead>
+      <tbody><tr><td><b>ケーポたんてい</b></td><td>팬튜브</td><td>겉보기엔 자막형 같지만 실측 결과 일본어 나레이션 있음 (ja-orig 확인)</td></tr>
+<tr><td><b>K-story</b></td><td>일본채널</td><td>아이돌 12초 쇼츠지만 실측 결과 일본어 나레이션 있음 (ja-orig 확인)</td></tr>
+<tr><td><b>13.1cm</b></td><td>독특</td><td>1편은 무음 같았으나 2편 크로스체크 결과 한국어 나레이션 있음</td></tr>
+<tr><td><b>Daily Dose Of Internet</b></td><td>연예인.이슈</td><td>최근 14초 클립만 무음이었고 원래 영어 나레이션 기반 채널</td></tr>
+<tr><td><b>FrameRoaster</b></td><td>연예인.이슈</td><td>실측 결과 영어 해설 나레이션 있음 (en-orig 확인)</td></tr>
+<tr><td><b>두루무비</b></td><td>분석노트(돌판집)</td><td>1편은 원음만이나 2편에서 짧은 해설 나레이션 혼용 확인</td></tr>
+<tr><td><b>The Outliners / Ink Explainer / PsychToons</b></td><td>3D / 애니메이션</td><td>실측 결과 영어 해설 나레이션 있음 (en-orig 확인)</td></tr>
+<tr><td><b>GravityBreak / スポビト / FitVision</b></td><td>스포츠 / 해외</td><td>실측 결과 영어·일본어 해설 나레이션 있음</td></tr>
+<tr><td><b>DriveAtlas / かつおぶし / 一瞬だけ</b></td><td>일본채널 / 해짜</td><td>실측 결과 일본어·영어 해설 나레이션 있음</td></tr></tbody>
+    </table>
+  </details>
+</div>
+<script>
+const tabs = document.querySelectorAll('.tab');
+const secs = document.querySelectorAll('.sec');
+const cards = document.querySelectorAll('.card');
+const q = document.getElementById('q');
+let cur = 'all';
+function apply(){
+  const kw = q.value.trim().toLowerCase();
+  cards.forEach(c => {
+    const gOk = cur === 'all' || c.dataset.group === cur;
+    const kOk = !kw || c.dataset.search.includes(kw);
+    c.classList.toggle('hidden', !(gOk && kOk));
+  });
+  secs.forEach(s => {
+    const visible = s.querySelectorAll('.card:not(.hidden)').length;
+    s.classList.toggle('hidden', visible === 0);
+  });
+}
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  cur = t.dataset.filter;
+  apply();
+}));
+q.addEventListener('input', apply);
+</script>
+</body>
+</html>
