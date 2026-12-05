@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>79xEv_lzUrY 대본 관점 & 편집 흐름 해부 — @duckducklog 빅뱅 형들 반응 (2026-12-06)</title>
+<style>
+  :root { --bg:#0b0d13; --panel:#141926; --line:#273046; --txt:#f1f5f9; --muted:#98a4be; --lime:#80ff55; --pink:#ffb5db; --purple:#e07aff; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:18px 14px 60px; background:var(--bg); color:var(--txt); font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#251433,#13212d); border:1px solid #40305c; border-radius:18px; padding:20px; margin-bottom:16px; }
+  .hero h1 { margin:0 0 8px; font-size:21px; line-height:1.35; }
+  .hero p { margin:0; color:#cbd5e1; font-size:14px; line-height:1.55; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+  @media (max-width:700px) { .kpi-grid { grid-template-columns:repeat(2,1fr); } }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .kpi .l { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .kpi .v { font-size:17px; font-weight:900; }
+  .sec { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
+  .sec h2 { margin:0 0 12px; font-size:17.5px; color:#fbcfe8; }
+  .strip { width:100%; border-radius:12px; display:block; border:1px solid #2b344d; }
+  table.flow { width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.flow th, table.flow td { border-bottom:1px solid #232c42; padding:10px 8px; text-align:left; vertical-align:top; line-height:1.5; }
+  table.flow th { color:var(--muted); font-size:12px; background:#0f131f; }
+  .g { color:var(--lime); font-weight:800; }
+  .p { color:var(--pink); font-weight:800; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  @media (max-width:740px) { .grid2 { grid-template-columns:1fr; } }
+  .box { background:#0e121e; border:1px solid #242e45; border-radius:12px; padding:14px; font-size:13.5px; line-height:1.6; }
+  .box h3 { margin:0 0 8px; font-size:15px; color:#fde047; }
+  .box ul { margin:0; padding-left:18px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>🔬 79xEv_lzUrY 대본 관점 & 편집 흐름 정밀 해부</h1>
+    <p>
+      <strong>@duckducklog (덕덕로그)</strong> · <i>"동생 섹쉬댄스에 대해 전혀 다른 빅뱅 형들 반응 ㅋㅋㅋ"</i> (36.1초 · 조회 9.5만 · 2026-12-03)<br>
+      단순 연습실 클립이 아니라 <strong>'2층 자막 분리(상단 해설 vs 하단 원음)'</strong> + <strong>'연습실 빌드업 → MAMA 실제 본무대 카타르시스'</strong> 4막 기승전결 구조가 핵심입니다.
+    </p>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="l">길이 / 컷 수</div><div class="v" style="color:#e07aff;">36.1초 · 8컷</div></div>
+    <div class="kpi"><div class="l">오디오 구조</div><div class="v" style="color:#80ff55;">무나레 100% 원음</div></div>
+    <div class="kpi"><div class="l">자막 설계</div><div class="v" style="color:#fde047;">상단 해설 + 하단 대사</div></div>
+    <div class="kpi"><div class="l">핵심 반전 장치</div><div class="v" style="color:#38bdf8;">연습실 → 본무대 3초</div></div>
+  </div>
+
+  <section class="sec">
+    <h2>1. 12컷 전체 타임라인 육안 해부 (36초 전 구간)</h2>
+    <img class="strip" src="./assets/img_01.jpg" alt="79xEv 12 frames" />
+  </section>
+
+  <section class="sec">
+    <h2>2. 대본을 쓰는 '관점' (왜 일반 요약과 전혀 다르게 느껴지는가?)</h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>① '뉴스 요약자'가 아니라 '옆에서 같이 웃는 팬(1인칭 구경꾼)' 관점</h3>
+        <ul>
+          <li><strong>설명하지 않고 '가리킨다':</strong> "지드래곤이 대성에게 섹시 안무를 제안했습니다"(X) → <span class="g">"단체안무 맞추는 것보다는 / 섹시 안무 들어가야 한다고"</span>(O) — 대사 바로 앞 1초에 <strong>시선 유도 가이드</strong>만 던짐.</li>
+          <li><strong>숨은 리액션 포착 주석:</strong> 7.5초에 대성이 춤추는데 우측 뒤에 앉은 태양 위에 작은 노란 글씨로 <i>"뒤에서 빤~히 보고 있는 태양 ㅋㅋㅋㅋ"</i> 꽂아 시청자 눈을 뒤로 끌어당김!</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>② '2층 자막 완전 분리' — 뇌 피로도 0% 설계</h3>
+        <ul>
+          <li><strong>상단 연두색 노박스 자막 (해설/상황):</strong> <i>"지디 제안대로 → 섹시안무 맞춰보는데 → 웃음소리 ㅋㅋㅎㅋ → 구수하게 가사 바꾸라고 ㅋㅋㅋ → 대성은 무릎 아프다는데ㅠ → 그건 그거고 지디는 → 결국 무대 반응 난리남 ㄷㄷ"</i></li>
+          <li><strong>하단 검정 바 자막 (출연진 실제 원음):</strong> <i>"아님 거기 가사를 바꿔" / "남녀노소~ 날 좀 보소~" / "이 아픔을 다 견디는 거야?" / "무릎 하나 깨진다 생각하고 돌려라"</i></li>
+          <li>→ 시청자가 <strong>'누가 한 말인지'와 '편집자 코멘트'를 0.1초 만에 분리 인식</strong>!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>3. 36초 4막 편집 흐름 (기-승-전-결 정밀 타임코드)</h2>
+    <table class="flow">
+      <thead><tr><th style="width:14%;">구간</th><th style="width:20%;">상단 해설 자막 (연두)</th><th style="width:28%;">실제 화면 · 원음</th><th style="width:38%;">편집 심리 장치</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1막 · 발단</strong><br>0~7.4초</td>
+          <td class="g">단체안무 맞추는 것보다는<br>섹시 안무 들어가야 한다고</td>
+          <td>지디 직접 무릎 꿇고 시범 ("계속 이렇게 가줘야 된다고")</td>
+          <td>1초 만에 상황 설명 끝. 지디가 직접 시범 보이며 호기심 점화</td>
+        </tr>
+        <tr>
+          <td><strong>2막 · 대비①</strong><br>7.4~21.5초</td>
+          <td class="g">지디 제안대로 섹시안무<br>웃음소리 ㅋㅋㅎㅋ<br>구수하게 가사 바꾸라고</td>
+          <td>대성 무릎 춤 → <strong>태양 클로즈업 줌인</strong>("핳하핳") → "남녀노소~ 날 좀 보소~"</td>
+          <td><strong>형 #1(태양) = 놀리고 웃는 형!</strong> 카운트 소리 직후 웃음소리 폭발시켜 첫 번째 웃음 터뜨림</td>
+        </tr>
+        <tr>
+          <td><strong>3막 · 대비②</strong><br>21.5~29.5초</td>
+          <td class="g">대성은 무릎 아프다는데ㅠ<br>그건 그거고 지디는</td>
+          <td>대성 고통("내가 하면 아프냐ㅠ") → 지디 단호("무릎 하나 깨진다 생각하고 돌려라") + <strong>대성 충격 짤 1초 팝업!</strong></td>
+          <td><strong>형 #2(지디) = 사정 안 봐주는 스파르타 형!</strong> (베댓 1위 👍108 "사정 안 봐주는 지디ㅋㅋ" 직격)</td>
+        </tr>
+        <tr>
+          <td><strong>4막 · 카타르시스</strong><br>29.5~36.1초</td>
+          <td class="g">결국 무대 반응 난리남 ㄷㄷ</td>
+          <td><strong>Mnet 실제 본무대(MAMA)</strong> 대성 무릎 섹시댄스 + 함성·음악 폭발!</td>
+          <td><strong>가장 강력한 한 수!</strong> 연습실(비하인드)에서 끝내지 않고 마지막 6초에 <strong>실제 본무대 결과물</strong>을 붙여 완벽한 회수 + 댓글 폭발("지디는 역시 다르네")</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2>4. 우리 돌판집(S1/S2 확정 공식)에 당장 흡수할 3가지 킬러 기술</h2>
+    <div class="box">
+      <ul>
+        <li><strong>① [가장 중요] '연습/토크 → 실제 결과물' 5초 엔딩 회수 공식:</strong> 토크나 비하인드에서 끝내지 말고, 마지막 4~5초에 <strong>그 말의 실제 결과 무대/장면</strong>을 붙여 주면 시청자 만족도와 댓글 참여가 3배 뜁니다!</li>
+        <li><strong>② 1인칭 구경꾼 톤 + 숨은 리액션 포착:</strong> 나레이션이나 자막을 "A가 B했습니다"가 아니라 <strong>"뒤에서 빤히 쳐다보는 형 / 그건 그거고 단호한 형"</strong>처럼 옆에서 구경하며 콕 집어 주는 관점으로 쓰면 몰입도가 확 올라갑니다.</li>
+        <li><strong>③ 맥락 없는 밈은 즉시 컷 (방금 원희 '프링글스 사건' 교훈!):</strong> 시청자가 0.5초 만에 이해 못 하는 외부 밈(프링글스 사건 등)은 과감히 자르고, <strong>영상 안에서 바로 웃고 회수되는 구간</strong>만 남깁니다.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</body>
+</html>
