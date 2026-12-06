@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유튜브 애드센스 가입·세팅 완벽 총정리 마스터 가이드 (2026.12.07)</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131a2e;
+    --panel2: #19233d;
+    --border: #263354;
+    --text: #e8eefc;
+    --muted: #98a7c8;
+    --accent: #60a5fa;
+    --accent2: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --purple: #a78bfa;
+    --chip: #1e293b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Header / Hero */
+  .hero {
+    background: radial-gradient(circle at 20% 20%, #1e3a8a55, transparent 55%),
+                radial-gradient(circle at 80% 10%, #065f4655, transparent 50%),
+                linear-gradient(180deg, #0f172a 0%, #0b1020 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 24px 28px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .badge {
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
+  }
+  .badge.blue { background: #1d4ed826; border-color: #3b82f688; color: #93c5fd; }
+  .badge.green { background: #04785726; border-color: #10b98188; color: #6ee7b7; }
+  .badge.amber { background: #b4530926; border-color: #f59e0b88; color: #fcd34d; }
+  .badge.purple { background: #6d28d926; border-color: #8b5cf688; color: #c4b5fd; }
+  .hero h1 {
+    margin: 0 0 10px; font-size: 30px; font-weight: 800; letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff, #93c5fd 60%, #6ee7b7);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p.sub { margin: 0 0 22px; color: var(--muted); font-size: 15px; max-width: 820px; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+  }
+  .kpi {
+    background: rgba(19, 26, 46, 0.85); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .kpi .num { font-size: 22px; font-weight: 800; color: #fff; }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi .sub2 { font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+  /* Search & Sticky Nav */
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 16, 32, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    font-size: 12.5px; font-weight: 600; color: #cbd5e1;
+    padding: 6px 11px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .nav-links a:hover { background: #1e3a8a55; border-color: var(--accent); color: #fff; text-decoration: none; }
+  .search-wrap { position: relative; min-width: 240px; flex: 0 1 300px; }
+  .search-wrap input {
+    width: 100%; padding: 8px 12px 8px 34px; border-radius: 8px;
+    background: var(--panel); border: 1px solid var(--border); color: #fff; font-size: 13px;
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--muted); }
+
+  /* Main Sections */
+  main { padding: 28px 24px 80px; }
+  section { margin-bottom: 42px; scroll-margin-top: 76px; }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .sec-head .tag { font-size: 12px; color: var(--muted); }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
+  }
+  .card.warn { border-color: #f59e0b66; background: linear-gradient(180deg, #1f1a10, var(--panel)); }
+  .card.danger { border-color: #ef444466; background: linear-gradient(180deg, #241317, var(--panel)); }
+  .card.good { border-color: #10b98166; background: linear-gradient(180deg, #0e221c, var(--panel)); }
+  .card h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+
+  /* Flow Banner */
+  .flow-box {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0;
+  }
+  .flow-item {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; position: relative;
+  }
+  .flow-item .step-no { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+  .flow-item .title { font-size: 15px; font-weight: 800; margin: 4px 0; color: #fff; }
+  .flow-item .desc { font-size: 12.5px; color: var(--muted); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--panel); }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #17213a; color: #cbd5e1; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(96, 165, 250, 0.05); }
+
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    margin-right: 4px; vertical-align: middle;
+  }
+  .pill.red { background: #ef444428; color: #fca5a5; border: 1px solid #ef444466; }
+  .pill.green { background: #10b98128; color: #6ee7b7; border: 1px solid #10b98166; }
+  .pill.amber { background: #f59e0b28; color: #fcd34d; border: 1px solid #f59e0b66; }
+  .pill.blue { background: #3b82f628; color: #93c5fd; border: 1px solid #3b82f666; }
+  .pill.purple { background: #8b5cf628; color: #c4b5fd; border: 1px solid #8b5cf666; }
+
+  /* Interactive Checklist Steps */
+  .progress-bar-wrap {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px;
+  }
+  .progress-track { flex: 1; height: 10px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.25s; }
+  .progress-txt { font-size: 13px; font-weight: 700; color: var(--accent2); min-width: 95px; text-align: right; }
+  .reset-btn {
+    background: #1e293b; border: 1px solid #334155; color: #cbd5e1; font-size: 12px;
+    padding: 5px 10px; border-radius: 6px; cursor: pointer;
+  }
+  .reset-btn:hover { background: #334155; color: #fff; }
+
+  .step-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 14px; transition: border-color 0.2s;
+  }
+  .step-card.completed { border-color: #10b98188; opacity: 0.92; }
+  .step-top {
+    display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px;
+  }
+  .step-num {
+    min-width: 58px; text-align: center; padding: 5px 8px; border-radius: 8px;
+    background: #1d4ed833; border: 1px solid #3b82f666; color: #93c5fd;
+    font-size: 12px; font-weight: 800;
+  }
+  .step-num.danger { background: #ef444428; border-color: #ef444466; color: #fca5a5; }
+  .step-title { font-size: 17px; font-weight: 800; margin: 0; color: #fff; }
+  .step-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .chk-list { list-style: none; padding: 0; margin: 10px 0 0; }
+  .chk-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: 8px; margin-bottom: 6px;
+    background: rgba(15, 23, 42, 0.55); border: 1px solid transparent;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .chk-list li:hover { background: rgba(30, 58, 138, 0.22); border-color: #334155; }
+  .chk-list input[type="checkbox"] {
+    margin-top: 4px; width: 16px; height: 16px; accent-color: #10b981; cursor: pointer; flex-shrink: 0;
+  }
+  .chk-list li.done .chk-text { text-decoration: line-through; color: #64748b; }
+  .chk-text { font-size: 13.8px; color: #e2e8f0; }
+  .chk-text strong { color: #fff; }
+  .tip-box {
+    margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+    background: #17213a; border-left: 3px solid var(--accent); font-size: 13px; color: #cbd5e1;
+  }
+  .tip-box.warn { border-left-color: var(--warn); background: #261e10; color: #fde68a; }
+  .tip-box.danger { border-left-color: var(--danger); background: #291318; color: #fecaca; }
+
+  /* 3-col cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .order-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+  }
+  .order-card h3 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .order-steps { list-style: none; padding: 0; margin: 0; }
+  .order-steps li {
+    position: relative; padding: 8px 10px 8px 34px; margin-bottom: 8px;
+    background: var(--panel2); border-radius: 8px; font-size: 13.2px;
+  }
+  .order-steps li .n {
+    position: absolute; left: 9px; top: 8px; width: 19px; height: 19px; border-radius: 50%;
+    background: var(--accent); color: #0b1020; font-size: 11px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .order-steps li.highlight { border: 1px solid #fbbf24aa; background: #2b2210; }
+  .order-steps li.highlight .n { background: #fbbf24; }
+
+  /* Copy buttons */
+  .copy-btn {
+    background: #1e293b; border: 1px solid #334155; color: #93c5fd;
+    font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    cursor: pointer; margin-left: 6px;
+  }
+  .copy-btn:hover { background: #2563eb; color: #fff; border-color: #3b82f6; }
+  code {
+    background: #0f172a; border: 1px solid #263354; padding: 2px 6px; border-radius: 5px;
+    font-family: Consolas, monospace; font-size: 12.5px; color: #93c5fd;
+  }
+
+  /* Accordion FAQ */
+  details.faq {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    margin-bottom: 10px; padding: 14px 18px;
+  }
+  details.faq[open] { border-color: var(--accent); }
+  details.faq summary {
+    cursor: pointer; font-weight: 700; font-size: 14.5px; color: #fff; list-style: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "＋"; color: var(--accent); font-weight: 800; font-size: 16px; }
+  details.faq[open] summary::after { content: "－"; }
+  details.faq .ans {
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+    font-size: 13.8px; color: #cbd5e1;
+  }
+
+  .src-tag {
+    display: inline-block; font-size: 11px; color: #94a3b8; background: #0f172a;
+    border: 1px solid #263354; border-radius: 5px; padding: 1px 6px; margin-left: 4px;
+  }
+
+  .hidden-by-search { display: none !important; }
+  #searchStatus { font-size: 12px; color: var(--warn); margin-left: 8px; }
+
+  @media (max-width: 900px) {
+    .kpi-grid, .flow-box, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 24px; }
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge blue">📚 PC 전자책 57권 전수 스캔 (핵심 9권 정독)</span>
+      <span class="badge green">💬 카톡 단톡방 6개 · 4,000+건 추출</span>
+      <span class="badge amber">☕ 네이버 카페 3곳 실시간 수집 (스위칭2기·쇼벤3/4기)</span>
+      <span class="badge purple">🗒️ 노션·옵시디언 마스터 교차검증</span>
+    </div>
+    <h1>유튜브 애드센스 가입 · 세팅 완벽 총정리 마스터 가이드</h1>
+    <p class="sub">
+      내 PC 속 전자책(시도남·월억남·부자프로그램·원두·양봉여리·월억로드 등), 카톡 단톡방(운영반1·2, 창작반, 쇼벤3·4기 사담방),
+      네이버 카페 3곳, 노션 원본까지 <strong>전부 찾아서 서로 헷갈리던 내용만 깔끔하게 교통정리</strong>했습니다.
+      아래 체크리스트대로 순서만 따라 하면 실수 없이 한 번에 끝납니다.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="num">57권 → 9권</div>
+        <div class="lbl">PC 전자책 전수 검사 / 핵심 정독</div>
+        <div class="sub2">시도남 · 월억남 · 부프 · 원두 · 양봉여리</div>
+      </div>
+      <div class="kpi">
+        <div class="num">4,000+건</div>
+        <div class="lbl">카톡 단톡방 애드센스 Q&A 분석</div>
+        <div class="sub2">운영반1·2 · 창작반 · 쇼벤3·4기 · 줌특강</div>
+      </div>
+      <div class="kpi">
+        <div class="num">3개 카페</div>
+        <div class="lbl">네이버 카페 최신글(2026.12까지)</div>
+        <div class="sub2">AI스위칭2기 · 쇼츠투벤츠3기 · 4기</div>
+      </div>
+      <div class="kpi">
+        <div class="num">7 STEP</div>
+        <div class="lbl">실수 제로 가입·인증·계좌 체크리스트</div>
+        <div class="sub2">체크 상태 브라우저 자동 저장</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-bar">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#sec-why">1. 왜 헷갈렸나 (충돌 정리)</a>
+      <a href="#sec-steps">2. 7단계 가입 체크리스트</a>
+      <a href="#sec-types">3. 개인·사업자·법인 순서</a>
+      <a href="#sec-multi">4. 다계정·연좌제 전략</a>
+      <a href="#sec-bank">5. 외화통장·SWIFT·세금</a>
+      <a href="#sec-err">6. 오류·거절·32일 대처</a>
+      <a href="#sec-faq">7. 핵심 Q&A</a>
+      <a href="#sec-sources">8. 출처 원문 인덱스</a>
+    </div>
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="궁금한 키워드 검색 (예: PIN, 32일, 사업자, SWIFT, 신분증)">
+      <div id="searchStatus"></div>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SECTION 1 -->
+  <section id="sec-why">
+    <div class="sec-head">
+      <h2>1. 30초 구조 이해 &amp; "왜 맨날 헷갈렸나?" 충돌 의견 교통정리</h2>
+      <span class="tag">책·카페·카톡마다 말이 달랐던 6가지 쟁점 종결</span>
+    </div>
+
+    <div class="card good searchable">
+      <h3>💡 애드센스 한 줄 정의 = "유튜브 수익을 달러로 받아 내 은행으로 보내주는 중간 은행"</h3>
+      <div class="flow-box">
+        <div class="flow-item">
+          <div class="step-no">FLOW 1 · 수익 발생</div>
+          <div class="title">유튜브 채널 (1월 1~31일)</div>
+          <div class="desc">조회수·쇼츠·롱폼 광고 수익이 스튜디오에 매일 추정치로 쌓임</div>
+        </div>
+        <div class="flow-item">
+          <div class="step-no">FLOW 2 · 정산 집계</div>
+          <div class="title">애드센스 잔고 (익월 10~15일)</div>
+          <div class="desc">미국 원천징수 세금이 자동 공제된 후 달러($)로 애드센스에 확정 반영</div>
+        </div>
+        <div class="flow-item">
+          <div class="step-no">FLOW 3 · 송금 처리</div>
+          <div class="title">구글 지급 (익월 21일)</div>
+          <div class="desc">잔고 <strong>$100 이상</strong> + 본인·PIN·세금·계좌 완료 시 자동 송금 처리</div>
+        </div>
+        <div class="flow-item">
+          <div class="step-no">FLOW 4 · 통장 입금</div>
+          <div class="title">내 은행 입금 (익월 22~26일)</div>
+          <div class="desc">은행 확인 후 입금(첫 고액 입금 시 확인 전화 올 수 있음 · <strong>통장 명의자가 국내 세금 신고</strong>)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap searchable">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:17%">헷갈리던 핵심 쟁점</th>
+            <th style="width:24%">옛날 정보 / 헷갈리는 말</th>
+            <th style="width:37%">✅ 최종 결론 (2025~2026 최신 강사진 합의)</th>
+            <th style="width:22%">교차검증 출처</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 어디서 가입하나?</strong></td>
+            <td><span class="pill red">구 노션 메모</span> <code>adsense.google.com</code>에 먼저 들어가서 가입해 두기</td>
+            <td><strong>절대 공홈에서 미리 만들지 말 것!</strong><br>반드시 <strong>PC 유튜브 스튜디오 → 수익 창출 탭</strong>('시작' 또는 '변경')을 통해 가입·연결해야 함. 공홈 선발급은 연결 실패·서류 요구·지급 보류의 1순위 원인.</td>
+            <td>월억남 끝판왕, 부프 가이드, 원두 부록, 아모르(쇼벤4기 #690), 구글 공식 도움말</td>
+          </tr>
+          <tr>
+            <td><strong>② 가입 때 실명/실주소 vs 가명/임시주소?</strong></td>
+            <td><span class="pill amber">정석 vs 다계정</span> 처음부터 실명·실주소 쓰라는데, 어떤 책은 뻥데이터 쓰라고 함</td>
+            <td>
+              • <strong>1개 정석 가입</strong>: 처음부터 실명 + PIN 받을 실제 주소 입력(전화번호는 선택이므로 비움).<br>
+              • <strong>2개 이상 다계정 신규 연결</strong>: 초기 연결 심사 때 중복 억까를 피하려 가명·미사용 주소로 먼저 통과시킨 뒤, <strong>$10 달성 후 '본인인증' 단계에서 입력하는 실명·실주소가 애드센스 진짜 주인으로 덮어씌워짐</strong>!
+            </td>
+            <td>정석(시도남·부기 #2286) vs 다계정(월억남 끝판왕 P.42·60, 월억로드 P.130, 부프 P.63)</td>
+          </tr>
+          <tr>
+            <td><strong>③ 애드센스 명의 ≠ 통장 명의 가능?</strong></td>
+            <td><span class="pill amber">초기 경험담</span> 명의 다르면 지급 중지·서류 요구 뜬다 vs 그냥 바로 된다</td>
+            <td>
+              <strong>국내 애드센스는 타인/본인 다른 명의 계좌 등록 가능!</strong><br>
+              • <strong>세금 부과 기준</strong> = 애드센스 명의자가 아니라 <strong>실제 돈을 입금받는 계좌 명의자</strong>.<br>
+              • 단, 간혹 초기 오류 시 애드센스 동일 명의 계좌로 1회 저장 → 수정으로 변경. (주의: 해외 애드센스는 명의 일치+소액인증 강화 중 → 은행은 가급적 분산 추천)
+            </td>
+            <td>시도남 P.71, 월억남 P.77, 부기(#2307·2294), 몽억이(#781), 마라하기 노션, 유라짱(#862)</td>
+          </tr>
+          <tr>
+            <td><strong>④ 기존 블로그 애드센스 연결해도 되나?</strong></td>
+            <td><span class="pill amber">반반</span> 승인돼 있으니 편하게 붙이면 되지 않나?</td>
+            <td><strong>강사진 전원 강력 비추(사실상 금지)!</strong><br>블로그 부정클릭·무효트래픽으로 정지되면 거기 묶인 <strong>유튜브 채널 수익까지 통째로 날아감</strong>. 유튜브 전용 신규 생성 권장.</td>
+            <td>룰루센세(쇼벤4기 #916), 월억남 끝판왕 P.25, 마라하기 카톡, 부프 P.69</td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 개인사업자 애드센스 어떻게 만드나?</strong></td>
+            <td><span class="pill red">오해</span> 구글 계정을 비즈니스 계정으로 만들거나, 애드센스 계좌유형을 '조직'으로 선택?</td>
+            <td>
+              <strong>구글 계정은 일반 깡통 계정 그대로 + 애드센스 계좌유형도 '개인' 선택!</strong><br>
+              ('조직'은 <strong>법인사업자</strong> 전용 · 중도 변경 불가!).<br>
+              연결 승인 직후 <strong>본인인증보다 먼저 '미국 세금정보(W-8BEN)'의 외국인 TIN란에 사업자등록번호 입력 + 사업자등록증 제출</strong>하면 개인사업자 애드센스로 구분됨!
+            </td>
+            <td>월억남 끝판왕 P.36·66, 악싱(쇼벤 사담방 part21), 시도남 P.68~70, 양봉여리 P.104</td>
+          </tr>
+          <tr>
+            <td><strong>⑥ 미국 세금정보(W-8BEN) 주민번호(TIN) 넣나?</strong></td>
+            <td><span class="pill amber">헷갈림</span> 10% 감면받으려면 주민번호 넣어야 한다던데?</td>
+            <td>
+              • <strong>개인(국내 시청자 위주)</strong>: <strong>TIN 공란 + 조세조약 '아니요(30%)' 추천!</strong> 미국 시청자 수익에만 적용되므로 국내 채널은 1억 수익당 차이 30만원 미만. 주민번호 미기재로 다계정 노출 차단.<br>
+              • <strong>개인사업자 / 미국 타깃 채널</strong>: TIN에 사업자번호(또는 1번 계정에 한해 주민번호) 입력 + 조세조약 '예(10%)'.
+            </td>
+            <td>시도남 P.62, 월억남 끝판왕 P.76, 원두 부록 P.26~28, 부프 P.66</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="sec-steps">
+    <div class="sec-head">
+      <h2>2. 따라만 하면 끝나는 유튜브 애드센스 7단계 완벽 체크리스트</h2>
+      <span class="tag">클릭해서 체크하세요 · 진행률이 자동 저장됩니다</span>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <strong style="font-size:13px;white-space:nowrap;">✅ 내 진행률</strong>
+      <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-txt" id="progTxt">0 / 0 (0%)</div>
+      <button class="reset-btn" onclick="resetChecks()">체크 초기화</button>
+    </div>
+
+    <!-- STEP 0 -->
+    <div class="step-card searchable" data-step="0">
+      <div class="step-top">
+        <span class="step-num danger">STEP 0</span>
+        <div>
+          <h3 class="step-title">시작 전 절대 금지 5계명 &amp; 환경 준비</h3>
+          <div class="step-sub">여기서 꼬이면 32일 대기하거나 채널이 통째로 날아갑니다</div>
+        </div>
+      </div>
+      <ul class="chk-list">
+        <li><input type="checkbox" data-id="s0_1"><span class="chk-text"><strong>PC에서만 진행</strong> — 모바일로 애드센스 가입·다계정 접속은 기기값 엮임 위험으로 <strong>절대 금지</strong>. <span class="src-tag">월억로드·부프</span></span></li>
+        <li><input type="checkbox" data-id="s0_2"><span class="chk-text"><strong>크롬 프로필 완전 분리</strong>(또는 안티디텍트 브라우저 / PC방 엣지) — 채널마다 별도 크롬 프로필 사용. <span class="src-tag">부기·월억남·부프</span></span></li>
+        <li><input type="checkbox" data-id="s0_3"><span class="chk-text"><strong>애드센스 공홈 선가입 금지</strong> — <code>adsense.google.com</code>에 먼저 가입하지 말고 유튜브 스튜디오에서 시작. <span class="src-tag">전 강사 공통</span></span></li>
+        <li><input type="checkbox" data-id="s0_4"><span class="chk-text"><strong>구글 계정 2단계 인증 사전 활성화</strong> — 애드센스 연결 시 필수 요구됨(구글 외 OTP 앱 <code>Aegis</code>/<code>2FAS</code> 또는 독립 번호 권장). <span class="src-tag">부프·원두</span></span></li>
+        <li><input type="checkbox" data-id="s0_5"><span class="chk-text"><strong>(수창 구매 채널인 경우)</strong> 소유권 이전 완료 후 <strong>7일 안정화</strong> 뒤 변경 권장 + 직전 연결일로부터 <strong>+32일</strong> 경과 여부 확인. <span class="src-tag">시도남·월억로드</span></span></li>
+      </ul>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step-card searchable" data-step="1">
+      <div class="step-top">
+        <span class="step-num">STEP 1</span>
+        <div>
+          <h3 class="step-title">유튜브 스튜디오에서 애드센스 생성/연결 시작</h3>
+          <div class="step-sub">신규 생성 시점은 딱 2가지: ① 자력 1차 수창 달성 ② 기존 수창 채널 '변경'</div>
+        </div>
+      </div>
+      <ul class="chk-list">
+        <li><input type="checkbox" data-id="s1_1"><span class="chk-text"><strong>유튜브 스튜디오(PC) → 좌측 [수익 창출] 탭</strong> 진입. (자력 1차 수창 조건: 구독자 500명 + 영상 3개 + 롱폼 3,000시간 또는 쇼츠 300만 뷰 → 1차 수창만 돼도 애드센스 생성 가능!) <span class="src-tag">월억남</span></span></li>
+        <li><input type="checkbox" data-id="s1_2"><span class="chk-text">자력 수창이면 <strong>[지금 신청하기] → 1단계 약관 동의 → 2단계 '유튜브용 애드센스 가입' [시작]</strong> 클릭. / 기존 수창 채널이면 우측 Pub코드 아래 <strong>[변경]</strong> 버튼 클릭.</span></li>
+        <li><input type="checkbox" data-id="s1_3"><span class="chk-text"><strong>가장 중요한 갈림길 선택</strong>:<br>
+          • <strong>새 애드센스 만들기</strong> → <code>아니요, 기존 계정이 없습니다</code> 선택 → 애드센스가 없는 새 구글 계정(깡통 가능) 로그인 → 화면에 <strong>"지금 시작하세요"</strong> 문구 확인!<br>
+          • <strong>이미 활성화된 애드센스 연결</strong> → <code>예, 기존 계정이 있습니다</code> 선택 → 활성 애드센스 구글 계정 로그인 → <strong>"이 계정으로 계속하시겠습니까?"</strong> 확인(심사 없이 몇 초 만에 연결!).</span></li>
+        <li><input type="checkbox" data-id="s1_4"><span class="chk-text"><strong>[뒤처리 필수!]</strong> 다른 구글 계정으로 로그인해 연결했다면, 작업 직후 <strong>로그아웃 → 다시 로그인 → 계정 더보기에서 방금 쓴 타 계정 삭제</strong>(크롬 프로필에 계정 혼선 방지). <span class="src-tag">월억로드 P.103·117</span></span></li>
+      </ul>
+      <div class="tip-box">
+        💡 <strong>채널 구글 계정과 애드센스 구글 계정은 달라도 됩니다!</strong> 애드센스용 구글 계정이 해당 채널의 소유자나 관리자가 아니어도 정상 연결됩니다. <span class="src-tag">부프 P.50</span>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-card searchable" data-step="2">
+      <div class="step-top">
+        <span class="step-num">STEP 2</span>
+        <div>
+          <h3 class="step-title">고객정보 입력 및 연결 심사 대기 ('활성화 애드센스' 만들기)</h3>
+          <div class="step-sub">구글이 중복 계정 여부를 1차 심사하는 관문</div>
+        </div>
+      </div>
+      <ul class="chk-list">
+        <li><input type="checkbox" data-id="s2_1"><span class="chk-text"><strong>계좌 유형 선택 (중도 변경 불가!)</strong>: 개인 &amp; 개인사업자 → <strong><code>개인</code></strong> 선택 / 법인사업자만 → <strong><code>조직</code></strong> 선택. <span class="src-tag">월억남 P.36</span></span></li>
+        <li><input type="checkbox" data-id="s2_2"><span class="chk-text"><strong>이름 &amp; 주소 입력 (한글 입력)</strong>:<br>
+          • <strong>첫 계정(정석)</strong>: 실명 + 우편(PIN) 받을 도로명/상세주소 정확히 입력.<br>
+          • <strong>다계정 신규 연결(우회)</strong>: 중복 반려 방지를 위해 미사용 주소·임시명으로 먼저 심사 통과 → 추후 STEP 4 본인인증에서 진짜 실명·실주소로 교체됨.</span></li>
+        <li><input type="checkbox" data-id="s2_3"><span class="chk-text"><strong>전화번호 입력란은 비워두기 추천!</strong> (선택 사항이므로 굳이 기입하지 않는 것이 중복 회피에 유리). <span class="src-tag">시도남 P.54 · 월억로드 P.114</span></span></li>
+        <li><input type="checkbox" data-id="s2_4"><span class="chk-text"><strong>[제출] → [YouTube로 리디렉션]</strong> 클릭 후 심사 대기 (신규 1~4일~최대 2~3주 / 기존 변경 8일 내외). 문자 인증 팝업이 뜨면 한국 번호(+82)로 단순 인증.</span></li>
+      </ul>
+      <div class="tip-box warn">
+        ⚠️ <strong>연결 심사 중에는 수익 카운팅이 멈추며</strong>, 승인 완료되어 <code>ID: pub-XXXXXXXX</code>가 표시되면 <strong>"활성화된 애드센스"</strong>가 완성됩니다! (이 단계까지 통과하면 90% 성공!)
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-card searchable" data-step="3">
+      <div class="step-top">
+        <span class="step-num">STEP 3</span>
+        <div>
+          <h3 class="step-title">유튜브 스튜디오 광고 활성화 (놓치면 수익 0원!)</h3>
+          <div class="step-sub">애드센스 연결만 하고 이걸 안 켜면 조회수가 터져도 돈이 안 쌓입니다</div>
+        </div>
+      </div>
+      <ul class="chk-list">
+        <li><input type="checkbox" data-id="s3_1"><span class="chk-text">유튜브 스튜디오 → <strong>[수익 창출]</strong> 탭에서 <strong>[보기 페이지 광고]</strong> 및 <strong>[쇼츠 피드 광고]</strong> 각각 <strong>[지금 시작하기]</strong> 클릭해 약관 동의 및 켜기. <span class="src-tag">부프 P.59 · 시도남 P.55</span></span></li>
+        <li><input type="checkbox" data-id="s3_2"><span class="chk-text">유튜브 스튜디오 → <strong>[콘텐츠]</strong> 탭의 '수익 창출' 열에 <strong>초록색 달러($) 아이콘</strong>이 켜졌는지 확인!</span></li>
+      </ul>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-card searchable" data-step="4">
+      <div class="step-top">
+        <span class="step-num">STEP 4</span>
+        <div>
+          <h3 class="step-title">본인 인증 (수익 $10 달성 시 오픈 · 45일 이내 필수!)</h3>
+          <div class="step-sub">여기서 입력한 실명·주소가 애드센스의 진짜 주인으로 최종 확정됩니다</div>
+        </div>
+      </div>
+      <ul class="chk-list">
+        <li><input type="checkbox" data-id="s4_1"><span class="chk-text"><strong>접속 경로 주의!</strong> 유튜브 스튜디오 안의 버튼을 누르지 말고(다른 계정으로 꼬임!), 반드시 애드센스 구글계정 프로필로 <code>https://adsense.google.com/adsense/u/</code> 직접 접속(즐겨찾기 권장). <span class="src-tag">월억남 P.55 · 시도남 P.56</span></span></li>
+        <li><input type="checkbox" data-id="s4_2"><span class="chk-text">좌측 <strong>[지급] → [본인 확인] → 빨간색 [지금 확인하기]</strong> 클릭 (수익 $10 발생 후 버튼 생성, <strong>45일 이내 미인증 시 애드센스 정지!</strong>).</span></li>
+        <li><input type="checkbox" data-id="s4_3"><span class="chk-text"><strong>4가지 정보 정확히 입력</strong>: ① 실명 ② 주민등록번호 앞 7자리 ③ <strong>실명과 명의가 일치하는 휴대폰 번호</strong>(듀얼번호 비추 · 알뜰폰이면 통신사 반드시 '알뜰폰' 선택!) ④ <strong>PIN 우편을 실제 받을 주소</strong>.</span></li>
+      </ul>
+      <div class="tip-box danger">
+        🚨 <strong>본인인증 주의 2가지!</strong><br>
+        1) <strong>명의자 ≠ 휴대폰 명의자</strong>면 인증 자체가 막힙니다(통신사 오선택 포함 3회 실패 시 24시간 잠금). <span class="src-tag">부기 #2307 · 월억남 P.61</span><br>
+        2) <strong>개인사업자 애드센스라면</strong> 이 본인인증 단계보다 <strong>STEP 6(미국 세금정보에 사업자번호 입력)을 먼저</strong> 진행하는 것이 가장 안전합니다! (아래 3번 섹션 참고)
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-card searchable" data-step="5">
+      <div class="step-top">
+        <span class="step-num">STEP 5</span>
+        <div>
+          <h3 class="step-title">주소 인증 — 구글 PIN 번호(6자리) 우편 수령 및 입력</h3>
+          <div class="step-sub">본인인증 완료 후 2~3일 뒤 자동 발송 · 보통 2~4주 소요</div>
+        </div>
+      </div>
+      <ul class="chk-list">
+        <li><input type="checkbox" data-id="s5_1"><span class="chk-text"><code>지급 → 본인 확인</code> 화면에서 <strong>'주소 확인: 주의 필요'</strong> 및 PIN 발송일 확인 (우편봉투에 Google AdSense 표기).</span></li>
+        <li><input type="checkbox" data-id="s5_2"><span class="chk-text"><strong>3주 이상 안 오면?</strong> 3주 간격으로 <strong>[PIN 다시 보내기]</strong> 클릭(최대 3~4회). <strong>재발송해도 기존 PIN 6자리 숫자와 동일</strong>하므로 먼저 온 편지로 입력해도 OK! <span class="src-tag">원두 P.25 · 월억남 P.64</span></span></li>
+        <li><input type="checkbox" data-id="s5_3"><span class="chk-text">우편 도착 후 <strong>6자리 정확히 입력 → 제출 → '주소 확인 완료'</strong> 확인. (21일 지급일 지나서 입력해도 다음 달로 안 밀리고 <strong>입력 후 2~4일 내 즉시 송금</strong>됨!)</span></li>
+      </ul>
+      <div class="tip-box danger">
+        🚨 <strong>절대 금지:</strong> PIN 번호 6자리를 대충 찍어서 입력하지 마세요! <strong>3번 틀리면 애드센스가 닫힙니다.</strong> 무조건 우편 올 때까지 기다리세요.
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step-card searchable" data-step="6">
+      <div class="step-top">
+        <span class="step-num">STEP 6</span>
+        <div>
+          <h3 class="step-title">미국 세금 정보 입력 (W-8BEN) — 신분증 요구 피하는 핵심 꿀팁</h3>
+          <div class="step-sub">미입력 시 전체 수익의 24% 원천징수! 반드시 입력 필수</div>
+        </div>
+      </div>
+      <ul class="chk-list">
+        <li><input type="checkbox" data-id="s6_1"><span class="chk-text">애드센스 <code>지급 → 지급 정보 → 설정 관리 → 미국 세금 정보(연필) → 세금 정보 추가 → 양식 시작</code> 클릭 (구글 재로그인 요청됨).</span></li>
+        <li><input type="checkbox" data-id="s6_2"><span class="chk-text">계좌 유형: <strong>개인</strong> (법인만 비개인/법인) → 미국 시민/거주자: <strong>아니요</strong> → 세금 양식 유형: <strong>W-8BEN</strong> 선택.</span></li>
+        <li><input type="checkbox" data-id="s6_3"><span class="chk-text"><strong>★ 초핵심 꿀팁 — 영문 이름은 반드시 <code>이름 성</code> 순서로 입력!</strong><br>
+          ✅ 올바른 예: <code>GILDONG HONG</code> (신분증 추가 제출 없이 통과 확률 급상승!)<br>
+          ❌ 피할 예: <code>HONG GILDONG</code> (성-이름 순서로 쓰면 신분증 요구 매우 자주 뜸). <span class="src-tag">월억로드 P.143 · 시도남 P.62 · 부프 P.66</span></span></li>
+        <li><input type="checkbox" data-id="s6_4"><span class="chk-text"><strong>외국인 TIN(납세자 번호) &amp; 조세조약 선택</strong>:<br>
+          • <strong>개인(국내 채널·다계정)</strong>: 외국인 TIN <strong>공란</strong> → 조세조약 <strong>아니요(30%)</strong> 선택.<br>
+          • <strong>개인사업자</strong>: 외국인 TIN에 <strong>사업자등록번호(하이픈 없이)</strong> 입력 → 조세조약 <strong>예(10% 모두 체크)</strong> → 서류 요청 시 <strong>사업자등록증</strong> 제출.<br>
+          • 주소: 영문 주소 변환기 사용(동·호수 포함), <code>우편 주소 = 영구 거주지 주소</code> 체크, 미국 내 활동 <strong>아니요</strong>, 전자서명 후 제출.</span></li>
+        <li><input type="checkbox" data-id="s6_5"><span class="chk-text"><strong>'문서 누락' / 신분증 요구가 떴다면?</strong> 본인인증한 명의자의 주민등록증·운전면허증·여권(사업자는 사업자등록증)을 스캔/촬영해 제출. (다계정 시 민증→면허증→여권 순 분산 권장) <span class="src-tag">부프 P.68 · 월억남 P.93</span></span></li>
+      </ul>
+    </div>
+
+    <!-- STEP 7 -->
+    <div class="step-card searchable" data-step="7">
+      <div class="step-top">
+        <span class="step-num">STEP 7</span>
+        <div>
+          <h3 class="step-title">지급 계좌(외화통장) 등록 및 입금 대기 ($100 이상 지급)</h3>
+          <div class="step-sub">마지막 관문! 예금주 영문명 + 은행 영문명 + SWIFT 코드 + 계좌번호</div>
+        </div>
+      </div>
+      <ul class="chk-list">
+        <li><input type="checkbox" data-id="s7_1"><span class="chk-text">애드센스 <code>지급 → 지급 정보 → 결제 수단 관리 → 결제 수단 추가 → 새 은행 송금 세부 정보 추가</code> 클릭.</span></li>
+        <li><input type="checkbox" data-id="s7_2"><span class="chk-text"><strong>정보 입력</strong>: ① 예금주 이름(영문, 순서 무관) ② 은행 영문명 ③ SWIFT 코드(BIC) ④ 계좌번호(하이픈 없이) → <strong>[기본 지급 수단으로 설정]</strong> 체크 후 저장. (아래 5번 섹션 표에서 원클릭 복사!)</span></li>
+        <li><input type="checkbox" data-id="s7_3"><span class="chk-text"><strong>계좌 명의 규칙</strong>: 애드센스 명의와 달라도 등록 가능(세금은 <strong>돈을 받는 계좌 명의자</strong>가 신고). 만약 등록 시 오류가 뜨면 애드센스 동일 명의 계좌로 1회 등록 완료 후 원하는 계좌를 추가해 기본 수단으로 변경! <span class="src-tag">원두 P.32 · 마라하기</span></span></li>
+        <li><input type="checkbox" data-id="s7_4"><span class="chk-text">완료 후에도 "조치 필요"나 안내 배너가 며칠 남아있을 수 있으나, 본인·PIN·세금·계좌 4개가 모두 승인/등록 상태면 무시하고 익월 21~26일 입금 대기! <span class="src-tag">시도남 P.74</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="sec-types">
+    <div class="sec-head">
+      <h2>3. 개인 vs 개인사업자 vs 법인사업자 — 안전한 진행 순서 한눈에 비교</h2>
+      <span class="tag">월억남 33개 애드센스 실전 검증 순서 (특히 개인사업자 순서 주의!)</span>
+    </div>
+
+    <div class="grid-3 searchable">
+      <div class="order-card">
+        <h3>👤 개인 <span class="pill blue">가장 기본</span></h3>
+        <ol class="order-steps">
+          <li><span class="n">1</span><strong>스튜디오 애센 연결</strong><br>계좌유형: <code>개인</code> 선택 → 활성화 완료</li>
+          <li><span class="n">2</span><strong>본인 인증 ($10+)</strong><br>실명 + 주민앞자리 + 본인 명의 폰 + 실주소</li>
+          <li><span class="n">3</span><strong>주소 인증 (PIN)</strong><br>우편 6자리 입력 (2~4주)</li>
+          <li><span class="n">4</span><strong>미국 세금 정보 (W-8BEN)</strong><br>영문 <code>이름 성</code> · TIN 공란(권장) · 조세조약 아니요</li>
+          <li><span class="n">5</span><strong>계좌 입력</strong><br>외화통장(하나 밀리언달러 등) 등록</li>
+        </ol>
+      </div>
+
+      <div class="order-card" style="border-color:#fbbf2477;">
+        <h3>🏢 개인사업자 <span class="pill amber">순서 주의!</span></h3>
+        <ol class="order-steps">
+          <li><span class="n">1</span><strong>스튜디오 애센 연결</strong><br>계좌유형: 반드시 <strong><code>개인</code></strong> 선택! ('조직' 아님!)</li>
+          <li class="highlight"><span class="n">2</span><strong>★ 미국 세금 정보 먼저!</strong><br>본인인증 전 TIN에 <strong>사업자번호</strong> 입력 + 조세조약 '예(10%)' + <strong>사업자등록증</strong> 제출</li>
+          <li><span class="n">3</span><strong>본인 인증 ($10+)</strong><br>대표자 명의로 휴대폰 인증</li>
+          <li><span class="n">4</span><strong>주소 인증 (PIN)</strong><br>우편 6자리 입력 (2~4주)</li>
+          <li><span class="n">5</span><strong>계좌 입력</strong><br>사업자/개인 외화통장 등록 (영세율 증빙 유리)</li>
+        </ol>
+      </div>
+
+      <div class="order-card" style="border-color:#a78bfa77;">
+        <h3>🏛️ 법인사업자 <span class="pill purple">계좌유형 주의</span></h3>
+        <ol class="order-steps">
+          <li class="highlight"><span class="n">1</span><strong>스튜디오 애센 연결</strong><br>계좌유형: 반드시 <strong><code>조직</code></strong>(회사명) 선택! (중도 변경 불가!)</li>
+          <li><span class="n">2</span><strong>미국 세금 정보 입력</strong><br>W-8BEN-E · 법인 사업자번호 입력</li>
+          <li><span class="n">3</span><strong>조직 인증</strong><br>법인 등기/사업자 서류 인증</li>
+          <li><span class="n">4</span><strong>주소 인증 (PIN)</strong><br>법인 주소지 우편 6자리 입력</li>
+          <li><span class="n">5</span><strong>법인 계좌 입력</strong><br>법인 외화통장 등록 → 법인 소득 신고</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top:14px;">
+      📌 <strong>사업자 업종 코드 팁 (땡모반 FAQ · 몽억이 #810):</strong> 홈택스(또는 토스)에서 10분 만에 온라인 신청 가능하며 보통 24시간 내 발급됩니다. 업종은 <strong>「1인 미디어 콘텐츠 창작업(940306 / 면세)」</strong> 또는 <strong>「미디어 콘텐츠 창작업(921505 / 과세 · 외화 영세율 환급 가능)」</strong>으로 많이 등록합니다. (정확한 과세/면세 유불리는 유튜브 구조 아는 세무사 상담 권장)
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="sec-multi">
+    <div class="sec-head">
+      <h2>4. 다채널 · 다애드센스 분리 및 연좌제 방지 전략</h2>
+      <span class="tag">왜 1채널 1애드센스를 강조하는가? &amp; 단계별 안전 확장 로드맵</span>
+    </div>
+
+    <div class="card danger searchable">
+      <h3>🔥 왜 굳이 애드센스를 여러 개로 나누나?</h3>
+      <p style="margin:0;font-size:14px;color:#fecaca;">
+        이론상 1개 애드센스에 여러 채널을 무제한 묶을 수 있지만, <strong>한 채널이 저작권 3스트라이크·허위 콘텐츠·관련 채널 정지를 맞으면 같은 애드센스에 묶인 정상 채널까지 통째로 연좌제 정지/삭제</strong>되는 사례가 2025~2026년 폭증했습니다.
+        그래서 현시점 강사진 공통 원칙은 <strong>「1 구글계정 · 1 채널 · 1 애드센스」</strong>(최대 1애드센스에 1~2채널) 분리입니다!
+      </p>
+    </div>
+
+    <div class="table-wrap searchable">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:15%">확장 단계</th>
+            <th style="width:28%">확보 방법</th>
+            <th style="width:37%">핵심 세팅 포인트</th>
+            <th style="width:20%">안전도 &amp; 출처</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tier 1<br>(가장 안전·정석)</strong></td>
+            <td>본인(개인/개인사업자/법인) + 가족(배우자·부모님·형제) 명의</td>
+            <td>• 본인만으로 <code>개인 1 + 개인사업자 1 + 법인 1 = 최대 3개</code> 정식 가능<br>• 가족 명의 활용 시 <strong>반드시 허락 하에 본인인증(폰)·신분증(세금) 진행</strong>, 단 <strong>지급 통장만 내 계좌로 일원화</strong>하면 가족에게 세금 피해 전혀 없음!</td>
+            <td><span class="pill green">최상 (정석)</span><br>부기·몽억이·땡모반·부프</td>
+          </tr>
+          <tr>
+            <td><strong>Tier 2<br>(사업자 확장)</strong></td>
+            <td>비상주 공유오피스 / 추가 개인사업자 활용</td>
+            <td>• 집 주소 1개 + 가까운 타 구 비상주 공유오피스로 신규 사업자 개설(사업자 번호만 다르면 별개 주체 인식)<br>• 각각 다른 휴대폰 번호 + 세금정보에 <strong>사업자등록증</strong> 첨부로 신분증 대체 가능</td>
+            <td><span class="pill blue">상 (실전 검증)</span><br>양봉여리 P.104~108 · 몽억이 #810 · 월억남 P.94</td>
+          </tr>
+          <tr>
+            <td><strong>Tier 3<br>(1인 다계정 우회)</strong></td>
+            <td>동일 이름 + 다른 폰번호(알뜰폰) + 주소 변형</td>
+            <td>• <strong>폰번호는 무조건 다르게</strong>(KT M모바일·SK 세븐모바일·U+ 유모바일은 3개월 2회 무료 번호변경 지원)<br>• <strong>주소 표기 변형</strong>: 도로명/지번 혼용, <code>1101호 → 11층 1호 / 11층 01호</code>(단, 옆집 호수 금지 — 우편 못 받음)<br>• 신분증 요청 시 민증 → 운전면허증 → 여권 분산 사용</td>
+            <td><span class="pill amber">중 (회색지대)</span><br>부기 #2292·2320 · 원두 · 월억남 · 부프</td>
+          </tr>
+          <tr>
+            <td><strong>Tier 4<br>(활성 애센 양산)</strong></td>
+            <td>방패 채널(1차 수창 or 저가 수창 채널) 활용</td>
+            <td>• 주력 채널에서 신규 생성 실패 시 32일 멈추는 리스크를 피하기 위해, <strong>방패 채널에서 먼저 신규 애드센스를 심사 통과('활성화')</strong>시킨 뒤 주력 채널에 즉시 연결(몇 초 완료)!</td>
+            <td><span class="pill purple">고급 전략</span><br>월억남 끝판왕 P.82~97</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3 searchable" style="margin-top:14px;">
+      <div class="card">
+        <h3>🛡️ 연좌제 철칙 ① 기기 분리</h3>
+        <p style="font-size:13.3px;color:var(--muted);margin:0;">
+          연좌제의 가장 큰 원인은 <strong>같은 스마트폰에 여러 구글/애드센스 계정을 로그인</strong>하는 것(기기 지문).
+          <strong>모바일에서 여러 애드센스 접속 절대 금지!</strong> PC 크롬 프로필 분리(또는 안티디텍트 브라우저) 사용.
+        </p>
+      </div>
+      <div class="card">
+        <h3>🛡️ 연좌제 철칙 ② 관리자 초대 방식</h3>
+        <p style="font-size:13.3px;color:var(--muted);margin:0;">
+          브랜드 계정 단위에서 초대하면 '공동 소유자'로 엮여 연좌제 위험! 반드시 주 소유자 계정에서
+          <strong>스튜디오 → 설정 → 권한 → [권한 이동] → 스튜디오 단위 초대</strong> 진행 후 <code>관리자입니다</code> 문구 확인! <span class="src-tag">부프 P.46~47</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3>🛡️ 연좌제 철칙 ③ 계좌 분산</h3>
+        <p style="font-size:13.3px;color:var(--muted);margin:0;">
+          한 통장으로 여러 애드센스 수령 자체는 가능하지만(부기·몽억이 확인), 만일의 연좌제 대비해
+          <strong>시도남·부프·원두·유라짱 공통 권장: 1개 통장당 애드센스 2~4개씩 은행 분산!</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="sec-bank">
+    <div class="sec-head">
+      <h2>5. 외화통장 추천 · 은행별 SWIFT 코드 복사표 · 국내 세금 핵심</h2>
+      <span class="tag">월억로드 3주차 공식표 &amp; 단톡방 실사용 후기 종합</span>
+    </div>
+
+    <div class="grid-2 searchable">
+      <div class="card good">
+        <h3>🏦 단톡방·강사진 최다 추천 통장: 하나은행 「밀리언달러 통장」</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;color:#d1fae5;">
+          <li><strong>비대면 개설 가능</strong>: 하나원큐 앱에서 은행 방문 없이 바로 발급</li>
+          <li><strong>외화입금증명서 앱 발급 편리</strong>: 사업자 부가세 영세율(0%) 증빙 시 은행 안 가고 집에서 바로 출력 가능 <span class="src-tag">카톡 운영반·단톡방</span></li>
+          <li><strong>원화 통장 vs 외화 통장?</strong> 일반 원화 통장도 입금은 되지만, <strong>외화통장</strong>으로 받아야 달러 환율 유리할 때 환전 + 해외 수출 증빙이 훨씬 깔끔함!</li>
+          <li><strong>체크 포인트</strong>: 첫 고액 입금 시 은행(특히 국민은행 등)에서 애드센스 화면 캡처/확인 전화가 올 수 있음.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧾 국내 세금 핵심 3줄 요약 (절대 안 헷갈림!)</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;color:#cbd5e1;">
+          <li><strong>원칙 1 (납세 주체)</strong>: 애드센스 가입 명의가 누구든 상관없이, <strong>실제 돈을 입금받은 '통장 명의자'</strong>에게 국내 종합소득세(또는 법인세)가 부과됨.</li>
+          <li><strong>원칙 2 (미국 세금 vs 한국 세금)</strong>: 애드센스의 W-8BEN은 미국 국세청(IRS)용이며 한국 국세청과 별개. (미국에서 원천징수된 금액은 국내 종소세 신고 시 외국납부세액공제 가능)</li>
+          <li><strong>원칙 3 (부가세 영세율)</strong>: 구글(해외)에서 받는 애드센스 수익은 <strong>수출(영세율 0%)</strong> 해당 → 일반과세 사업자라면 외화입금증명서 챙겨서 부가세 0% 신고 + 장비/AI 구독비 매입세액 환급 가능!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap searchable" style="margin-top:12px;">
+      <table>
+        <thead>
+          <tr>
+            <th>은행명</th>
+            <th>은행 영문명 (그대로 입력)</th>
+            <th>SWIFT Code (BIC)</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>하나은행</strong> <span class="pill green">최다추천</span></td>
+            <td><code>KEB HANA BANK</code> <button class="copy-btn" onclick="copyText('KEB HANA BANK', this)">복사</button></td>
+            <td><code>KOEXKRSE</code> <button class="copy-btn" onclick="copyText('KOEXKRSE', this)">복사</button></td>
+            <td>밀리언달러 통장 (비대면·증빙 최고)</td>
+          </tr>
+          <tr>
+            <td><strong>우리은행</strong></td>
+            <td><code>WOORI BANK</code> <button class="copy-btn" onclick="copyText('WOORI BANK', this)">복사</button></td>
+            <td><code>HVBKKRSEXXX</code> <button class="copy-btn" onclick="copyText('HVBKKRSEXXX', this)">복사</button></td>
+            <td>크리에이터 우대 외화통장 인기</td>
+          </tr>
+          <tr>
+            <td><strong>국민은행</strong></td>
+            <td><code>KOOKMIN BANK</code> <button class="copy-btn" onclick="copyText('KOOKMIN BANK', this)">복사</button></td>
+            <td><code>CZNBKRSE</code> <button class="copy-btn" onclick="copyText('CZNBKRSE', this)">복사</button></td>
+            <td>고액 입금 시 증빙 캡처 전화 올 수 있음</td>
+          </tr>
+          <tr>
+            <td><strong>신한은행</strong></td>
+            <td><code>SHINHAN BANK</code> <button class="copy-btn" onclick="copyText('SHINHAN BANK', this)">복사</button></td>
+            <td><code>SHBKKRSE</code> <button class="copy-btn" onclick="copyText('SHBKKRSE', this)">복사</button></td>
+            <td>크리에이터 플러스 통장</td>
+          </tr>
+          <tr>
+            <td><strong>SC제일은행</strong></td>
+            <td><code>STANDARD CHARTERED FIRST BANK KOREA</code> <button class="copy-btn" onclick="copyText('STANDARD CHARTERED FIRST BANK KOREA', this)">복사</button></td>
+            <td><code>SCBLKRSE</code> <button class="copy-btn" onclick="copyText('SCBLKRSE', this)">복사</button></td>
+            <td>소액($300 미만) 수수료 유리</td>
+          </tr>
+          <tr>
+            <td><strong>기업은행</strong></td>
+            <td><code>INDUSTRIAL BANK OF KOREA</code> <button class="copy-btn" onclick="copyText('INDUSTRIAL BANK OF KOREA', this)">복사</button></td>
+            <td><code>IBKOKRSE</code> <button class="copy-btn" onclick="copyText('IBKOKRSE', this)">복사</button></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>농협은행</strong></td>
+            <td><code>NATIONAL AGRICULTURAL</code> <button class="copy-btn" onclick="copyText('NATIONAL AGRICULTURAL', this)">복사</button></td>
+            <td><code>NACFKRSEXXX</code> <button class="copy-btn" onclick="copyText('NACFKRSEXXX', this)">복사</button></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>카카오뱅크</strong></td>
+            <td><code>KAKAOBANK OF KOREA CORP</code> <button class="copy-btn" onclick="copyText('KAKAOBANK OF KOREA CORP', this)">복사</button></td>
+            <td><code>KAKOKR22</code> <button class="copy-btn" onclick="copyText('KAKOKR22', this)">복사</button></td>
+            <td>원화 계좌 수령 가능</td>
+          </tr>
+          <tr>
+            <td><strong>우체국은행</strong></td>
+            <td><code>KOREA POST OFFICE</code> <button class="copy-btn" onclick="copyText('KOREA POST OFFICE', this)">복사</button></td>
+            <td><code>SHBKKRSEPO</code> <button class="copy-btn" onclick="copyText('SHBKKRSEPO', this)">복사</button></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="sec-err">
+    <div class="sec-head">
+      <h2>6. 막혔을 때 바로 꺼내 보는 오류 · 거절 · 32일 응급 대처 매뉴얼</h2>
+      <span class="tag">카톡·카페·전자책에서 가장 많이 터진 6대 사고 해결법</span>
+    </div>
+
+    <div class="table-wrap searchable">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%">발생 상황 / 오류 증상</th>
+            <th style="width:26%">원인 진단</th>
+            <th style="width:50%">🛠️ 실전 해결 매뉴얼</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 2단계 연결 실패 / 중복 계정 거절</strong></td>
+            <td>기존 애드센스와 이름+주소·IP·기기·브라우저가 겹쳤거나 랜덤 억까</td>
+            <td>
+              • <strong>자력 수창 채널</strong>: 바로 [연결 변경] 가능! <strong>완전히 새로운 구글 계정 + 새 브라우저(또는 PC방 엣지) + 미사용 주소/이름</strong>으로 재신청.<br>
+              • <strong>구매/기존 수창 채널</strong>: 한 번 실패하면 <strong>32일 대기 필수(우회 불가)</strong>. 32일 후 가급적 <strong>이미 활성화된 애드센스</strong>로 연결할 것!
+            </td>
+          </tr>
+          <tr>
+            <td><strong>② 2단계 무한 검토 / 재제출 무한 루프</strong></td>
+            <td>애드센스 공홈 선발급, 꼬인 구글 결제 프로필 잔상</td>
+            <td>
+              1) 꼬인 애드센스 계정을 <strong>해지(폐쇄) + 구글 결제 프로필(payments.google.com)까지 완전 삭제</strong>해야 연결이 끊어짐. <span class="src-tag">부프 P.68</span><br>
+              2) 또는 지메일 <strong>'신청서 검토하기' → 제출</strong> 후 유튜브 스튜디오 <strong>크리에이터 지원팀 1:1 채팅</strong>으로 사유 문의. <span class="src-tag">양봉여리 P.110</span><br>
+              3) 그래도 루프면 그 구글 계정은 과감히 포기하고 새 계정으로 연결.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>③ 스튜디오 '변경' 버튼이 비활성화됨</strong></td>
+            <td>직전 애드센스 연결 후 32일이 아직 안 지남</td>
+            <td>유튜브 정책상 애드센스 변경은 <strong>32일에 1회만</strong> 가능. 우측에 표시된 마지막 연결 날짜 기준 <strong>+32일</strong> 뒤 자동 활성화됨.</td>
+          </tr>
+          <tr>
+            <td><strong>④ 2단계 진행 시 하얀 화면만 뜨고 안 넘어감</strong></td>
+            <td>브라우저 쿠키·확장프로그램 충돌 또는 안티브라우저/IP 오류</td>
+            <td>다른 PC(PC방 엣지)나 시크릿 모드, 또는 다른 브라우저/가상 모바일 환경으로 전환해 재시도. <span class="src-tag">원두 P.19 · 꿈돌이 #1112</span></td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 수창 정지(재사용·관련·허위) 맞았는데 전달 수익금은?</strong></td>
+            <td>21일 지급 처리 직전에 성급히 항소 실패하면 전달 수익까지 회수될 수 있음</td>
+            <td>
+              • 항소 기한이 여유 있다면 <strong>21일 송금 처리 → 23일 내 통장 입금 확인 후 항소</strong> 진행! <span class="src-tag">월억남 P.102</span><br>
+              • 묶여있던 다른 정상 채널은 즉시 다른 애드센스로 대피 검토 (특히 허위·관련 정지 시).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>⑥ 관련 정지 맞은 애드센스, 다른 채널에 다시 써도 되나?</strong></td>
+            <td>채널 정지와 애드센스 상태가 다름</td>
+            <td>• <strong>재사용/단순 관련 정지</strong>: 채널은 버려도 애드센스 자체는 살아있어 새 자력수창 채널에 재연결 가능(부기 #1745).<br>• <strong>허위 콘텐츠 / 스팸 삭제 / 무효트래픽 정지</strong>: 연좌제 위험이 크므로 <strong>새 채널 연결 비추(폐기 권장)</strong>. <span class="src-tag">부프 P.69 · 마라하기</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section id="sec-faq">
+    <div class="sec-head">
+      <h2>7. 카톡·카페 최다 질문 실전 FAQ 10선</h2>
+      <span class="tag">클릭해서 정답을 펼쳐보세요</span>
+    </div>
+
+    <details class="faq searchable" open>
+      <summary>Q1. 깡통 구글 계정으로 유튜브 채널 만들었는데, 애드센스 가입할 때 깡통 가명을 쓰나요, 내 실명을 쓰나요?</summary>
+      <div class="ans">
+        <strong>유튜브 깡통 계정의 가명과 애드센스 명의는 무관합니다.</strong><br>
+        • 애드센스 1개 정석 운영이라면 처음부터 <strong>본인 실명 + PIN 받을 실제 주소</strong>를 적으시면 됩니다.<br>
+        • 다계정 신규 연결 시에만 초기 중복 억까 회피용으로 임시명/주소를 쓰고, <strong>$10 달성 후 본인인증 단계에서 실제 인증 가능한 실명·폰번호·실주소</strong>로 확정합니다. <span class="src-tag">부기 #2286 · 월억남 P.60</span>
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q2. 유튜브 중급인증(썸네일 등)에 썼던 전화번호를 다른 채널 애드센스 인증에 써도 연좌제 안 걸리나요?</summary>
+      <div class="ans">
+        AI스위칭쇼츠 조교진 다수 사례 검증 결과, <strong>유튜브 중급인증 번호와 애드센스 번호가 겹쳐서 연좌제에 걸린 사례는 없었습니다</strong>(고급인증은 얼굴인증이라 별개). 단, <strong>애드센스끼리</strong>는 반드시 서로 다른 휴대폰 번호를 써야 중복 계정에 안 걸립니다! <span class="src-tag">부기 #1565</span>
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q3. 가족/지인 명의로 애드센스를 만들 때 정확히 무엇을 빌려야 하나요? 가족에게 세금 피해는 없나요?</summary>
+      <div class="ans">
+        • <strong>필요한 것 딱 2단계</strong>: ① 본인인증 시 가족의 <strong>주민앞자리 + 휴대폰 문자 인증번호</strong> ② 미국 세금정보 입력 시 신분증 요구가 뜨면 <strong>가족 신분증 사진</strong> (이름-성 순서로 잘 적으면 안 뜰 때도 많음).<br>
+        • <strong>주소(PIN)</strong>는 내가 받을 주소로 적으면 되고, <strong>지급 계좌는 내 통장</strong>을 넣으면 됩니다.<br>
+        • <strong>가족 세금 피해 = 0원!</strong> 국내 세금은 오직 <strong>실제 돈을 입금받은 통장 명의자(본인)</strong>에게만 부과됩니다. (연금 수급자·겸업금지 직장인도 통장만 다른 명의면 안전) <span class="src-tag">월억남 P.76~77 · 부기 #2294 · 몽억이 #781</span>
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q4. 본인 명의 알뜰폰 회선을 여러 개 파면 내 이름으로 애드센스를 여러 개 만들 수 있나요?</summary>
+      <div class="ans">
+        현시점 실전 기준 <strong>가능합니다(부기·월억남·원두·부프 공통 확인)</strong>. 공식은 <strong><code>이름(동일 가능) + 폰번호(무조건 다르게) + 주소(표기 변형 또는 지인 주소) + 다른 구글계정</code></strong>입니다. 단, 구글 정책상 회색지대이므로 <strong>1순위는 가족 명의 / 개인사업자</strong>, 2순위로 본인 다회선 방식을 권장합니다. <span class="src-tag">부기 #2320·2292</span>
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q5. 같은 집 주소로 PIN 우편을 여러 개 받을 때 주소를 어떻게 다르게 적나요?</summary>
+      <div class="ans">
+        옆집 호수(예: 1101호→1103호)로 바꾸면 우편 수령이 괴롭습니다. 실제 우체부가 우리 집으로 배달할 수 있게 <strong>표기만 변형</strong>합니다:<br>
+        • 도로명 주소 / 구 지번 주소 번갈아 사용<br>
+        • <code>1101동 1101호</code> → <code>1101동 11층 1호</code> / <code>1101동 11층 01호</code> / <code>1101-1101</code> / <code>1101동 1101호 A실</code> 등 조합! <span class="src-tag">부기 #2292 · 월억남 P.60 · 원두 P.21</span>
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q6. 애드센스 여러 개를 내 통장 1개로 몰아서 받아도 되나요?</summary>
+      <div class="ans">
+        <strong>기술적으로 가능합니다</strong>(부기 #2307, 몽억이 #781 확인). 다만 추후 구글 정책 강화나 연좌제 리스크를 분산하기 위해 <strong>시도남·부프·원두·유라짱은 1개 계좌당 애드센스 2~4개씩 은행을 나눠 등록</strong>하는 것을 권장합니다.
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q7. 수익창출 승인 후 애드센스에 바로 돈이 찍히지 않아요. 언제 PIN 오고 언제 입금되나요?</summary>
+      <div class="ans">
+        • 유튜브 스튜디오 수익은 <strong>매일 추정치</strong>로 보이지만, 애드센스 잔고에는 <strong>매월 10~15일</strong>에 전달 치가 한꺼번에 확정 반영됩니다.<br>
+        • 누적 수익 <strong>$10 달성</strong> → 본인인증 오픈 &amp; PIN 자동 발송(2~4주 소요).<br>
+        • 누적 수익 <strong>$100 달성</strong> + 본인·PIN·세금·계좌 완료 → <strong>매월 21일 송금 처리 → 22~26일 통장 입금!</strong>
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q8. PIN 번호가 늦게 와서 21일 지급일을 넘겼어요. 다음 달 21일까지 기다려야 하나요?</summary>
+      <div class="ans">
+        <strong>아니요! 바로 쏴줍니다!</strong> 예를 들어 2월 수익이 3/10 확정됐는데 PIN이 늦어 3/24에 입력했다면, 다음 달로 넘어가지 않고 <strong>입력 후 2~4일 이내(3/26~27)에 바로 입금 처리</strong>됩니다. <span class="src-tag">월억남 끝판왕 P.18·65</span>
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q9. 이미 개인 애드센스를 쓰는데, 개인사업자를 냈습니다. 기존 걸 수정할까요, 새로 만들까요?</summary>
+      <div class="ans">
+        <strong>기존 개인 애드센스를 굳이 건드리지 말고, 새 구글 계정으로 개인사업자 애드센스를 1개 더 만드세요!</strong> (개인 1개 + 개인사업자 1개 = 총 2개 확보로 채널 분리 리스크 분산 효과까지 얻음). 단, 기존 채널 수익만 사업자로 받고 싶다면 <strong>지급 계좌만 사업자 외화통장으로 변경</strong>해도 국내 세금 처리는 사업자로 잡힙니다. <span class="src-tag">원두(운영반2) · 땡모반</span>
+      </div>
+    </details>
+
+    <details class="faq searchable">
+      <summary>Q10. 스튜디오 수익창출 화면에 "조치 필요"가 계속 떠 있는데 애드센스에서는 다 완료됐어요.</summary>
+      <div class="ans">
+        유튜브 스튜디오의 애드센스 상태 표시는 <strong>반영이 매우 느리거나 오류가 잦습니다</strong>. 반드시 <code>adsense.google.com</code>에 직접 로그인해서 <strong>① 본인확인 완료 ② 주소확인(PIN) 완료 ③ 미국 세금정보 승인됨 ④ 결제 수단 등록됨</strong> 4가지만 체크되어 있으면 스튜디오 문구는 무시하셔도 됩니다. <span class="src-tag">월억남 P.55 · 시도남 P.74</span>
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 8 -->
+  <section id="sec-sources">
+    <div class="sec-head">
+      <h2>8. 이번 총정리에 수색·반영한 내 PC 전체 출처 인덱스</h2>
+      <span class="tag">필요할 때 원본 파일이나 카페 글을 바로 열어볼 수 있습니다</span>
+    </div>
+
+    <div class="table-wrap searchable">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">분류</th>
+            <th style="width:36%">자료명 / 위치</th>
+            <th style="width:50%">핵심 반영 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill blue">전자책 PDF</span></td>
+            <td><strong>에드센스 끝판왕 _ 현재 유튜브 대처법.pdf</strong><br><span class="src-tag">월억남 · Downloads (110p)</span></td>
+            <td>애드센스 33개 실전 노하우, 개인/개인사업자/법인 안전 순서, 공홈 선가입 금지, 뻥데이터→본인인증 덮어쓰기, 방패채널, 21일 입금 후 항소 타이밍</td>
+          </tr>
+          <tr>
+            <td><span class="pill blue">전자책 PDF</span></td>
+            <td><strong>부자프로그램 BULLETPROOF 연좌제 방지 완벽 가이드 v1.02.pdf</strong><br><span class="src-tag">부자프로그램 · Downloads (74p)</span></td>
+            <td>7장 애드센스 A to Z, 광고 활성화 필수 체크, 스튜디오 단위 권한 이동(연좌제 차단), Aegis/2FAS OTP, 2단계 무한검토 시 결제프로필 삭제법</td>
+          </tr>
+          <tr>
+            <td><span class="pill blue">전자책 PDF</span></td>
+            <td><strong>(시도남) 구글계정과 브랜드채널, 에드센스까지 총정리본.pdf</strong><br><span class="src-tag">시도남 · Downloads (75p)</span></td>
+            <td>깡통계정·브랜드채널 세팅, 7일 안정화 후 변경, 전화번호 비우기, 개인/개인사업자 세금정보 단계별 캡처 가이드, 1계좌 3애센 분산</td>
+          </tr>
+          <tr>
+            <td><span class="pill blue">전자책 PDF</span></td>
+            <td><strong>[부록] 애드센스 무한생성 방법 및 기초적 운영화 방법론.pdf</strong><br><span class="src-tag">원두0603 · Downloads (38p)</span></td>
+            <td>중복 판별 3요소(이름·주소·폰), 알뜰폰 3사 무료 번호변경, PC방 엣지 접속, TIN 미기재 이유, 초기 계좌 오류 시 수정 팁</td>
+          </tr>
+          <tr>
+            <td><span class="pill blue">전자책 PDF</span></td>
+            <td><strong>월억로드 3주차 정규강의 최종본 (압축).pdf</strong><br><span class="src-tag">월억남 · Downloads (165p)</span></td>
+            <td>은행별 영문명·SWIFT 코드 공식표, 중복 로그인 뒤처리, 영문 이름 <code>GILDONG HONG</code> 팁, 32일 변경 대기 규칙</td>
+          </tr>
+          <tr>
+            <td><span class="pill blue">전자책 PDF</span></td>
+            <td><strong>누구나 2천벌기V1.01.pdf</strong> / <strong>부업 다카테고리 다채널.pdf</strong> / <strong>월천직진안내서</strong> / <strong>땡모반 FAQ</strong><br><span class="src-tag">E:\C드라이브보관 &amp; Downloads</span></td>
+            <td>사업자등록증 치트키·공동대표 트릭, 2단계 억까 채팅 문의법, 홈택스 미디어창작업 등록, 신주소·구주소 분리법</td>
+          </tr>
+          <tr>
+            <td><span class="pill amber">네이버 카페</span></td>
+            <td><strong>AI스위칭쇼츠 2기</strong> (2026.09~12 최신 14편)<br><span class="src-tag">#2333 #2325 #2320 #2307 #2294 #2292 #2286 #2258 #1745 #1565</span></td>
+            <td>조교 부기 최신 답변: 1인 다애센(이름동일·폰다르게·주소변형), 본인인증 폰명의 일치 필수, 동일계좌 수령 및 세금주체, 중급인증 번호 무관</td>
+          </tr>
+          <tr>
+            <td><span class="pill amber">네이버 카페</span></td>
+            <td><strong>쇼츠투벤츠 3기 · 4기</strong> (핵심 25편)<br><span class="src-tag">3기 #1726 #1692 #1691 #1667 #1547 · 4기 #1126 #916 #862 #810 #781 #690 #1112</span></td>
+            <td>룰루센세 블로그 애센 금지, 아모르 스튜디오 필수 연동, 유라짱 해외 소액인증 동향, 몽억이 비상주 사업자 &amp; 가족명의 계좌 일원화, 첫 입금 지연</td>
+          </tr>
+          <tr>
+            <td><span class="pill green">카톡 채팅방</span></td>
+            <td><strong>운영반1 · 운영반2 · 창작반 · 쇼벤4기 · 쇼벤사담방(21파트) · 단톡방 · 줌특강</strong><br><span class="src-tag">Documents\카카오톡 받은 파일 &amp; Downloads</span></td>
+            <td>하나 밀리언달러 통장 추천 &amp; 외화입금증명서 영세율 팁, 개인사업자 TIN 입력 실전 Q&A, 계좌 변경 사례, 해지 잔상 대처</td>
+          </tr>
+          <tr>
+            <td><span class="pill purple">노션 · 마스터</span></td>
+            <td><strong>노션원본 (애드센스.md) &amp; 옵시디언 마스터 지침</strong><br><span class="src-tag">Documents\노션원본\21ed6faaf02580d696f4ea3233ceaaef.md</span></td>
+            <td>마라하기 애드센스 질문 정리, 개인/브랜드 채널 연결 오류 해제 절차, 7일 소유권 이관, 32일 변경 규칙</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // LocalStorage checklist persistence
+  const STORAGE_KEY = 'adsense_master_guide_checks_v1';
+  const checkboxes = document.querySelectorAll('.chk-list input[type="checkbox"]');
+
+  function loadChecks() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+    checkboxes.forEach(cb => {
+      cb.checked = !!saved[cb.dataset.id];
+      updateRowStyle(cb);
+    });
+    updateProgress();
+  }
+
+  function updateRowStyle(cb) {
+    const li = cb.closest('li');
+    if (li) li.classList.toggle('done', cb.checked);
+    const card = cb.closest('.step-card');
+    if (card) {
+      const all = card.querySelectorAll('input[type="checkbox"]');
+      const checked = card.querySelectorAll('input[type="checkbox"]:checked');
+      card.classList.toggle('completed', all.length > 0 && all.length === checked.length);
+    }
+  }
+
+  function saveChecks() {
+    const saved = {};
+    checkboxes.forEach(cb => { if (cb.checked) saved[cb.dataset.id] = true; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = checkboxes.length;
+    const done = document.querySelectorAll('.chk-list input[type="checkbox"]:checked').length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progTxt').textContent = `${done} / ${total} (${pct}%)`;
+  }
+
+  function resetChecks() {
+    if (!confirm('체크리스트 진행 상태를 모두 초기화할까요?')) return;
+    checkboxes.forEach(cb => { cb.checked = false; updateRowStyle(cb); });
+    saveChecks();
+  }
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => { updateRowStyle(cb); saveChecks(); });
+    cb.closest('li').addEventListener('click', (e) => {
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+        cb.checked = !cb.checked;
+        updateRowStyle(cb);
+        saveChecks();
+      }
+    });
+  });
+
+  // Copy helper
+  function copyText(txt, btn) {
+    navigator.clipboard.writeText(txt).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '복사됨!';
+      btn.style.background = '#059669';
+      btn.style.color = '#fff';
+      setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 1300);
+    });
+  }
+
+  // Instant search filter
+  const searchInput = document.getElementById('searchInput');
+  const searchStatus = document.getElementById('searchStatus');
+  const searchables = document.querySelectorAll('.searchable');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      searchables.forEach(el => el.classList.remove('hidden-by-search'));
+      searchStatus.textContent = '';
+      return;
+    }
+    let shown = 0;
+    searchables.forEach(el => {
+      const match = el.innerText.toLowerCase().includes(q);
+      el.classList.toggle('hidden-by-search', !match);
+      if (match) {
+        shown++;
+        if (el.tagName === 'DETAILS') el.open = true;
+      }
+    });
+    searchStatus.textContent = `"${q}" 일치 블록 ${shown}개`;
+  });
+
+  loadChecks();
+</script>
+</body>
+</html>
