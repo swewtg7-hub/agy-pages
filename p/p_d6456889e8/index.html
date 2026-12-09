@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>돌판집 완성 확인 — 아이돌 현실 말투 TOP3 (ID1) · 2세대 vs 5세대 (ID2)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#0b0e14; --panel:#141925; --line:#263046; --txt:#f1f5f9; --ok:#22c55e; --fix:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px 16px 124px; background:var(--bg); color:var(--txt); font-family:'Pretendard','Malgun Gothic',sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#1e1b4b 0%,#831843 55%,#064e3b 100%); border:1.5px solid #f472b6; border-radius:18px; padding:20px 24px; margin-bottom:16px; }
+  .hero h1 { margin:0 0 8px; font-size:22px; }
+  .hero p { margin:0; color:#e2e8f0; font-size:14px; line-height:1.55; }
+  .bulk-bar { display:flex; flex-wrap:wrap; gap:9px; align-items:center; background:rgba(20,25,37,0.96); backdrop-filter:blur(8px); border:1px solid var(--line); border-radius:14px; padding:11px 15px; margin-bottom:16px; position:sticky; top:0; z-index:40; }
+  .btn-b { border:1px solid #3c4661; background:#1e2536; color:var(--txt); padding:8px 14px; border-radius:10px; font-weight:800; cursor:pointer; font-size:13.5px; }
+  .btn-b.all { background:#163624; border-color:#2f7a50; color:#86efac; }
+  .card { background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:20px; margin-bottom:20px; }
+  .card.state-ok { border-color:var(--ok); box-shadow:0 0 0 3px rgba(34,197,94,.24); }
+  .card.state-fix { border-color:var(--fix); box-shadow:0 0 0 3px rgba(245,158,11,.24); }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; align-items:center; }
+  .b-new { background:#ffb5db; color:#110a0f; font-weight:900; padding:4px 10px; border-radius:7px; font-size:12.5px; }
+  .b-hot { background:#ec4899; color:#fff; font-weight:900; padding:4px 10px; border-radius:7px; font-size:12.5px; }
+  .b-ok  { background:#14532d; color:#86efac; font-weight:900; padding:4px 10px; border-radius:7px; font-size:12.5px; }
+  .b-spec { background:#172638; color:#7dd3fc; padding:4px 10px; border-radius:7px; font-size:12.5px; }
+  .pts { margin:0 0 14px; padding-left:18px; color:#cbd5e1; font-size:13.5px; line-height:1.65; }
+  .grid { display:grid; grid-template-columns:340px 1fr; gap:20px; align-items:start; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .vid { background:#000; border-radius:14px; overflow:hidden; border:1px solid #2b344d; }
+  .vid video { width:100%; display:block; max-height:600px; background:#000; }
+  .txt-pre { margin:0 0 12px; padding:12px 14px; background:#0d1018; border:1px solid #252c3f; border-radius:10px; color:#dbe4f8; font-size:13px; line-height:1.55; white-space:pre-wrap; max-height:320px; overflow-y:auto; font-family:inherit; }
+  .btn-row { display:flex; gap:8px; margin-bottom:8px; }
+  .btn-pick { flex:1; padding:12px; border-radius:10px; border:2px solid #343d54; background:#1b2232; color:var(--txt); font-size:14.5px; font-weight:800; cursor:pointer; }
+  .card.state-ok .btn-ok { background:#16a34a; border-color:#4ade80; color:#fff; }
+  .card.state-fix .btn-fix { background:#d97706; border-color:#fbbf24; color:#fff; }
+  .memo { width:100%; min-height:54px; padding:9px 11px; border-radius:9px; border:1px solid #2f3850; background:#0f131d; color:var(--txt); font-family:inherit; font-size:13.5px; }
+  .sticky { position:fixed; left:0; right:0; bottom:0; z-index:999; background:rgba(11,14,20,.96); border-top:2px solid #22c55e; padding:12px 20px; }
+  .sticky-in { max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .btn-send { margin-left:auto; background:linear-gradient(135deg,#22c55e,#ec4899); color:#fff; border:none; border-radius:12px; padding:12px 24px; font-size:15px; font-weight:900; cursor:pointer; }
+  #toast { position:fixed; top:16px; right:16px; z-index:9999; background:#16a34a; color:#fff; padding:12px 18px; border-radius:12px; font-weight:800; display:none; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div id="toast"></div>
+<div class="wrap">
+  <div class="hero">
+    <h1>🎬 돌판집 완성 확인 — 아이돌 현실 말투 확장 2편 (ID1 · ID2)</h1>
+    <p>
+      선택하신 <strong>ID1(현실 말투 TOP3)</strong>과 <strong>ID2(2세대 vs 5세대 예능 태도 차이 · 요청 엔딩 멘트 반영)</strong> 2편을 YuNet 얼굴 키프레임 추적 + 앞단 프리체크 검증 후 1회 최종 렌더했습니다.<br>
+      확인 후 <strong>👍 좋아</strong>를 눌러 전송하시면 <code>G:\내 드라이브\영상작업\돌판집\대기</code>로 제목 사본(<code>.mp4</code>+<code>.txt</code>)이 즉시 자동 배포됩니다.
+    </p>
+  </div>
+
+  <div class="bulk-bar">
+    <button type="button" class="btn-b all" onclick="pickAllOk()">☑️ 한꺼번에 모두 고르기 (👍 좋아)</button>
+    <button type="button" class="btn-b" onclick="clearAll()">☐ 전체 해제</button>
+    <span id="stat" style="margin-left:auto;color:#86efac;font-size:14px;font-weight:800;">선택 없음</span>
+  </div>
+
+  
+  <section class="card" id="card-ID1">
+    <div class="badges">
+      <span class="b-new">ID1 · 방송 까먹고 본캐 나온 / 현실 말투 TOP3</span>
+      <span class="b-hot">🔥 원희(1,046만) · 해원(1,016만) · 안유진(334만) 3연타 원음</span>
+      <span class="b-ok">✅ 화자 100% 고증 · 원음 풀문장 · YuNet 키프레임 고정</span>
+      <span class="b-spec">39.95초 · 23.10MB</span>
+    </div>
+    <h2 style="margin:0 0 10px;font-size:19px;">방송 카메라도 까먹고 본캐 튀어나온 아이돌 현실 말투 TOP3 (원희·해원·안유진)</h2>
+    <ul class="pts">
+      <li><strong>① TOP 1 아일릿 원희 (SBS 런닝맨):</strong> 양세찬 "나 260!" → 원희 "아 미친, 잠시만!" → 하하 "뭐야, 야 왜 미쳐?!" 칼컷 훅 + 4K Magnetic 청순 갭모에!</li>
+      <li><strong>② TOP 2 엔믹스 해원 (워크돌 1,016만뷰):</strong> 참한 승무원 이미지 빌드업 → 엘리베이터 거울 "외모 췍!" + "아 선배님 근데 저 진짜 너무 깁스한 거 같은데?" 풀문장 원음!</li>
+      <li><strong>③ TOP 3 아이브 안유진 (지구오락실):</strong> 나영석 PD 앞에서 전혀 주눅 들지 않는 맑눈광 본캐 "영석이 형, 관리해야지요." 본인 단독 클로즈업 원음!</li>
+    </ul>
+    <div class="grid">
+      <div class="vid"><video controls playsinline preload="metadata" src="file:///C:/Users/pcom/agy-work/제작/돌판집_1209_2편_아이돌현실말투/[돌판집] 방송 카메라도 까먹고 본캐 튀어나온 아이돌 현실 말투 TOP3 원희 해원 안유진.mp4?v=1796824878"></video></div>
+      <div>
+        <pre class="txt-pre">[제목]
+방송 카메라도 까먹고 본캐 튀어나온 아이돌 현실 말투 TOP3 (원희·해원·안유진)
+
+[제목 후보 5개]
+1. 방송 카메라도 까먹고 본캐 튀어나온 아이돌 현실 말투 TOP3 (원희·해원·안유진)
+2. 무대 위 완벽 인형 어디 갔어?! 방송 까먹고 생활 말투 터진 아이돌 TOP3ㅋㅋ
+3. 원희 &#x27;아 미친&#x27;부터 해원 &#x27;외모 췍&#x27;, 안유진 &#x27;영석이 형&#x27;까지 현실 말투 레전드 모음
+4. 천만 뷰 터진 요즘 아이돌 본캐 모먼트 TOP3, 필터 0%라 더 열광하는 이유
+5. 카메라 돌아가는 거 잊어버린 아이돌 3명, 꾸밈없는 현실 말투 레전드 모음ㅋㅋ
+
+[설명]
+무대 위 완벽한 비주얼과 달리 방송 카메라가 돌아가는 것도 잊고 현실 본캐 말투를 그대로 터뜨려 천만 뷰를 기록한 아이돌 TOP3를 모았습니다. SBS 런닝맨 아일릿 원희, 워크돌 승무원 엔믹스 해원의 &#x27;외모 췍!&#x27;과 현실 토크, 그리고 나영석 PD에게 &#x27;영석이 형, 관리해야지요&#x27;를 날린 아이브 안유진까지 여러분의 원픽 본캐 모먼트를 골라 보세요.
+
+[해시태그]
+#아일릿 #원희 #엔믹스 #해원 #아이브 #안유진 #현실말투 #본캐 #예능레전드 #쇼츠 #shorts
+</pre>
+        <div class="btn-row">
+          <button type="button" class="btn-pick btn-ok" onclick="setPick('ID1','ok')">👍 좋아 (대기폴더 바로 보내기)</button>
+          <button type="button" class="btn-pick btn-fix" onclick="setPick('ID1','fix')">🔁 수정 요청</button>
+        </div>
+        <textarea class="memo" id="memo-ID1" placeholder="수정이 필요하면 어느 부분인지 적어 주세요"></textarea>
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer;font-size:12.5px;color:#93c5fd;font-weight:700;">🔍 앞단 YuNet 얼굴 키프레임 3~6프레임 프리체크 시트 보기</summary>
+          <img src="./assets/img_01.jpg" style="width:100%;border-radius:8px;margin-top:8px;border:1px solid #334155;">
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="card-ID2">
+    <div class="badges">
+      <span class="b-new">ID2 · 2세대 vs 5세대 / 아이돌 예능 태도 차이</span>
+      <span class="b-hot">⚡ 김준수·대성 집대성(408만) + 2009 소녀시대 ↔ 5세대 3연타</span>
+      <span class="b-ok">✅ 화자 100% 고증 · 원음 풀문장 · YuNet 키프레임 고정</span>
+      <span class="b-spec">41.03초 · 27.08MB</span>
+    </div>
+    <h2 style="margin:0 0 10px;font-size:19px;">2세대 vs 5세대 아이돌 예능 태도 차이, 김준수·대성 고백과 요즘 본캐 비교ㄷㄷ</h2>
+    <ul class="pts">
+      <li><strong>① 2세대 엄격한 예절 (집대성 408만뷰 + MBC 소녀시대):</strong> 김준수 "우리 때는 예능 나가라고 하면 싫었거든" · 대성 "부담스러우니까" + "순간 정지했을 때 각 틀리면 혼나는 시절이었으니까" 풀문장 원음!</li>
+      <li><strong>② 5세대 노필터 본캐 3연타:</strong> 아일릿 원희("아 미친, 잠시만!") + 엔믹스 해원("외모 췍!") + 아이브 안유진("영석이 형, 관리해야지요.") 180도 온도차 대조!</li>
+      <li><strong>③ ★ 요청하신 엔딩 멘트 100% 반영:</strong> <code>"완벽한 예절의 2세대와 솔직한 매력의 5세대, 진짜 시대가 많이 바꼈네요"</code>로 깔끔하게 마무리!</li>
+    </ul>
+    <div class="grid">
+      <div class="vid"><video controls playsinline preload="metadata" src="file:///C:/Users/pcom/agy-work/제작/돌판집_1209_2편_아이돌현실말투/[돌판집] 2세대 vs 5세대 아이돌 예능 태도 차이 김준수 대성 고백과 요즘 본캐 비교ㄷㄷ.mp4?v=1796824878"></video></div>
+      <div>
+        <pre class="txt-pre">[제목]
+2세대 vs 5세대 아이돌 예능 태도 차이, 김준수·대성 고백과 요즘 본캐 비교ㄷㄷ
+
+[제목 후보 5개]
+1. 2세대 vs 5세대 아이돌 예능 태도 차이, 김준수·대성 고백과 요즘 본캐 비교ㄷㄷ
+2. &#x27;예능 나가라면 싫었거든&#x27; 2세대 vs &#x27;외모 췍!&#x27; 5세대, 확 바뀐 아이돌 예능 온도차ㄷㄷ
+3. 완벽한 예절의 2세대와 솔직한 매력의 5세대, 아이돌 예능 태도가 이렇게 달라졌네요
+4. 순간 정지 각 틀리면 혼나던 2세대 vs 필터 없이 본캐 터뜨리는 5세대 예능 비교
+5. 2세대 김준수·대성부터 5세대 원희·해원까지, 시대가 바꾼 아이돌 예능 매력 차이
+
+[설명]
+&#x27;우리 때는 예능 나가라고 하면 부담스러워 싫었다&#x27;, &#x27;각 틀리면 혼나는 시절이었다&#x27;는 2세대 김준수·대성의 생생한 증언과, 필터 없는 솔직한 본캐 말투로 천만 뷰를 터뜨리는 요즘 세대 아이돌(원희·해원·안유진)의 예능 태도를 한눈에 비교했습니다. 완벽한 예절의 2세대와 솔직한 매력의 5세대, 진짜 시대가 많이 바꼈네요.
+
+[해시태그]
+#2세대아이돌 #5세대아이돌 #김준수 #대성 #소녀시대 #아일릿 #원희 #해원 #안유진 #쇼츠 #shorts
+</pre>
+        <div class="btn-row">
+          <button type="button" class="btn-pick btn-ok" onclick="setPick('ID2','ok')">👍 좋아 (대기폴더 바로 보내기)</button>
+          <button type="button" class="btn-pick btn-fix" onclick="setPick('ID2','fix')">🔁 수정 요청</button>
+        </div>
+        <textarea class="memo" id="memo-ID2" placeholder="수정이 필요하면 어느 부분인지 적어 주세요"></textarea>
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer;font-size:12.5px;color:#93c5fd;font-weight:700;">🔍 앞단 YuNet 얼굴 키프레임 3~6프레임 프리체크 시트 보기</summary>
+          <img src="./assets/img_02.jpg" style="width:100%;border-radius:8px;margin-top:8px;border:1px solid #334155;">
+        </details>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <button type="button" class="btn-b all" onclick="pickAllOk()">☑️ 모두 좋아</button>
+    <button type="button" class="btn-b" onclick="clearAll()">☐ 해제</button>
+    <span id="stat2" style="color:#86efac;font-weight:800;font-size:14px;">선택 없음</span>
+    <button type="button" class="btn-send" onclick="sendNow()">🚀 선택한 결과 agy로 전송</button>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"code": "ID1", "title": "방송 카메라도 까먹고 본캐 튀어나온 아이돌 현실 말투 TOP3 (원희·해원·안유진)", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\돌판집_1209_2편_아이돌현실말투\\[돌판집] 방송 카메라도 까먹고 본캐 튀어나온 아이돌 현실 말투 TOP3 원희 해원 안유진.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\돌판집_1209_2편_아이돌현실말투\\[돌판집] 방송 카메라도 까먹고 본캐 튀어나온 아이돌 현실 말투 TOP3 원희 해원 안유진.txt"}, {"code": "ID2", "title": "2세대 vs 5세대 아이돌 예능 태도 차이, 김준수·대성 고백과 요즘 본캐 비교ㄷㄷ", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\돌판집_1209_2편_아이돌현실말투\\[돌판집] 2세대 vs 5세대 아이돌 예능 태도 차이 김준수 대성 고백과 요즘 본캐 비교ㄷㄷ.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\돌판집_1209_2편_아이돌현실말투\\[돌판집] 2세대 vs 5세대 아이돌 예능 태도 차이 김준수 대성 고백과 요즘 본캐 비교ㄷㄷ.txt"}];
+const picks = {};
+function setPick(code, st) {
+  if (picks[code] === st) delete picks[code]; else picks[code] = st;
+  renderState();
+}
+function pickAllOk() { ITEMS.forEach(it => picks[it.code] = 'ok'); renderState(); }
+function clearAll() { Object.keys(picks).forEach(k => delete picks[k]); renderState(); }
+function renderState() {
+  let ok = 0, fix = 0;
+  ITEMS.forEach(it => {
+    const el = document.getElementById('card-' + it.code);
+    el.classList.remove('state-ok', 'state-fix');
+    if (picks[it.code] === 'ok') { el.classList.add('state-ok'); ok++; }
+    if (picks[it.code] === 'fix') { el.classList.add('state-fix'); fix++; }
+  });
+  const txt = (ok + fix === 0) ? '선택 없음' : `👍 좋아 ${ok}편 · 🔁 수정 ${fix}편`;
+  document.getElementById('stat').textContent = txt;
+  document.getElementById('stat2').textContent = txt;
+}
+function toast(msg, bg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.background = bg || '#16a34a'; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 4500);
+}
+async function sendNow() {
+  const lines = ['[돌판집 완성 확인 결과]', '채널: 돌판집'];
+  let cnt = 0;
+  ITEMS.forEach(it => {
+    const st = picks[it.code];
+    if (!st) return;
+    cnt++;
+    const memo = (document.getElementById('memo-' + it.code).value || '').trim();
+    if (st === 'ok') {
+      lines.push(`- [${it.code}] 좋아 | ${it.title} | ${it.mp4} | ${it.txt}`);
+    } else {
+      lines.push(`- [${it.code}] 수정 | ${it.title} | 메모: ${memo || '(내용 없음)'}`);
+    }
+  });
+  if (!cnt) { toast('먼저 👍 좋아 또는 🔁 수정 요청을 골라 주세요!', '#d97706'); return; }
+  try {
+    const res = await fetch('http://127.0.0.1:8788/send', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ text: lines.join('\n') })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    toast('✅ agy로 전송 완료! 좋아 선택 편은 대기폴더로 자동 배포됩니다.', '#16a34a');
+  } catch (e) {
+    toast('❌ 전송 실패: ' + e.message, '#dc2626');
+  }
+}
+</script>
+</body>
+</html>
