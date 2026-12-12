@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>쇼츠 대박 소재 → 롱폼 전환 블루오션 TOP 7 · 2026-12-12</title>
+<style>
+  :root { --bg:#0d1017; --card:#161b26; --border:#273043; --pink:#ff5ca8; --green:#22c55e; --blue:#38bdf8; --text:#f3f4f6; --muted:#9ca3af; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:22px 16px 60px; background:var(--bg); color:var(--text); font-family:"Pretendard","Malgun Gothic",-apple-system,sans-serif; line-height:1.58; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:24px; font-weight:900; }
+  .sub { color:var(--muted); font-size:13.5px; margin:0 0 18px; }
+  .formula { background:#131825; border:1px solid #2b3650; border-radius:14px; padding:14px 16px; margin-bottom:18px; font-size:13.5px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .tab { background:#181d2b; color:#cbd5e1; border:1px solid var(--border); padding:7px 13px; border-radius:999px; font-size:13px; font-weight:700; cursor:pointer; }
+  .tab.active { background:var(--pink); border-color:var(--pink); color:#fff; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
+  .top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+  .code { background:#2a3146; color:#fff; font-weight:900; padding:3px 9px; border-radius:7px; font-size:13px; }
+  .badge { font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:7px; }
+  .b-pink { background:rgba(255,92,168,0.18); color:#ff8bc2; border:1px solid rgba(255,92,168,0.4); }
+  .b-green { background:rgba(34,197,94,0.16); color:#4ade80; border:1px solid rgba(34,197,94,0.35); }
+  .tit { font-size:17px; font-weight:900; color:#fff; margin-bottom:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  @media (max-width:700px) { .grid2 { grid-template-columns:1fr; } }
+  .box { background:#111520; border:1px solid #242c3e; border-radius:10px; padding:10px 12px; font-size:12.5px; color:#e5e7eb; }
+  .bl { font-weight:800; color:#7dd3fc; margin-bottom:4px; font-size:12px; }
+  .thumb-copy { background:#0b0e14; border-left:3px solid var(--pink); padding:9px 12px; border-radius:0 8px 8px 0; font-size:13px; margin-bottom:8px; color:#f9a8d4; }
+  .struct { font-size:13px; color:#d1d5db; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <h1>💎 쇼츠 대박 소재 → <span style="color:var(--pink);">롱폼 전환 블루오션</span> TOP 7 (전 채널 실측)</h1>
+  <p class="sub">2026-12-12 · 핫이글(288편 2.25억뷰) + 픽더스토리(3.17억뷰) + 베스트픽 등 초대형 바이럴 쇼츠 교차 발굴 → 유튜브 3.5분+ 롱폼 시장 빈집 실측 검증</p>
+
+  <div class="formula">
+    <strong>★ 쇼츠 → 롱폼 전환 황금 필터 3원칙:</strong>
+    ① 쇼츠 100만~1,900만 뷰로 <strong>대중 트래픽 100% 사전 검증</strong> ·
+    ② 30초 단발 클립(턱걸이·공주님안기·결혼식) 제외, <strong>8~12분 인과 스토리텔링(왜? → 그런데 → 그래서) 확장 가능</strong> ·
+    ③ 설민석·고몽 등 포화 레드오션 제외, <strong>유튜브 롱폼 시장 실측 빈집</strong>만 엄선!
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-f="all">전체 (7)</button>
+    <button class="tab" data-f="dolpan">돌판집 롱폼 (3)</button>
+    <button class="tab" data-f="titan">타이탄로그 (2)</button>
+    <button class="tab" data-f="history">추적5000년 (1)</button>
+    <button class="tab" data-f="ildan">일단드루와 (1)</button>
+  </div>
+
+  <div id="list">
+    <div class="card" data-ch="titan">
+      <div class="top">
+        <span class="code">L01</span>
+        <span class="badge b-pink">타이탄로그</span>
+        <span class="badge b-green">🟢 1순위 · 지금 100만+ 재폭발 중</span>
+      </div>
+      <div class="tit">호텔 숙박비 1억 쓰고 월세 밀리던 중졸 가수 — 200억 기부하고도 웃는 김장훈의 진짜 인생</div>
+      <div class="grid2">
+        <div class="box"><div class="bl">📈 쇼츠 트래픽 검증</div><div>픽더스토리 1,165만 + 306만 = 1,471만 뷰</div></div>
+        <div class="box"><div class="bl">🎯 롱폼 시장 빈집 실측</div><div>8일 전 만날텐데 126만 · 3주 전 휴먼스토리 138만 (37~70분뿐, 9분 다큐 빈집)</div></div>
+      </div>
+      <div class="thumb-copy"><strong>🖼 썸네일 설계:</strong> 좌(김장훈 1억 호텔/공연 열창) × 우(월세 밀린 소박한 일상) · 카피: '호텔비 1억 쓰면서 월세 밀린 이유'</div>
+      <div class="struct"><strong>🎬 8~12분 롱폼 인과 뼈대:</strong> ① 0~10초 훅: 공연 50회 수익 0원·호텔비 1억의 모순 ② 중졸·가난에서 독도·200억 기부까지 ③ 8일 전 성시경 만날텐데 반전 고백 ④ 욕먹어도 꺾이지 않는 김장훈식 인생 철학 (9~11분)</div>
+    </div>
+    <div class="card" data-ch="dolpan">
+      <div class="top">
+        <span class="code">L02</span>
+        <span class="badge b-pink">돌판집 롱폼</span>
+        <span class="badge b-green">🟢 1순위 · D+1 · 파트2 12/18 D-6</span>
+      </div>
+      <div class="tit">송혜교·공유가 22살을 직접 연기하고 아역 흡연까지 넣은 진짜 이유 — 《천천히 강렬하게》 800억에 숨긴 1960년대 연예계 생존기</div>
+      <div class="grid2">
+        <div class="box"><div class="bl">📈 쇼츠 트래픽 검증</div><div>핫이글 37만+13만(24h) + 아역 논란 29편 폭주</div></div>
+        <div class="box"><div class="bl">🎯 롱폼 시장 빈집 실측</div><div>10만+ 리뷰 롱폼 단 1편(히트메이커스 21.8만, 40분) — 10분 압축 해설 완전 빈집!</div></div>
+      </div>
+      <div class="thumb-copy"><strong>🖼 썸네일 설계:</strong> 송혜교 22살 스틸 × 1960년대 흑백 미8군 무대 · 카피: '22살을 왜 직접?' / '800억에 숨긴 충격 실화'</div>
+      <div class="struct"><strong>🎬 8~12분 롱폼 인과 뼈대:</strong> ① 공개 하루 만에 1위+아역 흡연 논란 정면 해부 ② 1960~80년대 미8군 쇼단 실제 가요계 밑바닥 고증 ③ 송혜교·공유 22살 연기의 서사적 필연 ④ 12/18 파트2 복선 3가지 (9~11분)</div>
+    </div>
+    <div class="card" data-ch="titan">
+      <div class="top">
+        <span class="code">L03</span>
+        <span class="badge b-pink">타이탄로그 / 돌판집 롱폼</span>
+        <span class="badge b-green">🟢 1순위 · 12/20 결혼 1주년 D-8 · 롱폼 단 3편!</span>
+      </div>
+      <div class="tit">비인두암 투병부터 10년 열애 끝 결혼 1주년 — 나영석 PD가 '난 잘못 살았다' 무릎 꿇은 김우빈♥신민아의 10년</div>
+      <div class="grid2">
+        <div class="box"><div class="bl">📈 쇼츠 트래픽 검증</div><div>베스트픽 251만 뷰 + 채널십오야 31편 대유행 중</div></div>
+        <div class="box"><div class="bl">🎯 롱폼 시장 빈집 실측</div><div>유튜브 전체 롱폼 단 3편! (13일 전 10.1만 1편 외 전무 — 극초강력 빈집!)</div></div>
+      </div>
+      <div class="thumb-copy"><strong>🖼 썸네일 설계:</strong> 김우빈·신민아 투샷 × 나영석 멘붕 표정 · 카피: '10년 버틴 사랑' / '결혼 1주년 앞둔 반전 인성'</div>
+      <div class="struct"><strong>🎬 8~12분 롱폼 인과 뼈대:</strong> ① 12/09 발리 룩 발언에 나영석 51년 현타 훅 ② 2015년 열애 → 2017년 비인두암 투병과 신민아의 곁 ③ 2025.12.20 신라호텔 결혼 & 당일 3억 기부 ④ 곧 1주년(12/20) — 모두가 김우빈을 좋아하는 이유 (8~10분)</div>
+    </div>
+    <div class="card" data-ch="dolpan">
+      <div class="top">
+        <span class="code">L04</span>
+        <span class="badge b-pink">돌판집 롱폼</span>
+        <span class="badge b-green">🟢 에버그린 초대박 · 최근 1달 롱폼 0편</span>
+      </div>
+      <div class="tit">시청률 30% 찍고도 매주 3번 집합하던 개그콘서트가 끝내 무너진 구조 — 그리고 그 지옥에서 살아남은 정형돈</div>
+      <div class="grid2">
+        <div class="box"><div class="bl">📈 쇼츠 트래픽 검증</div><div>픽더스토리 정형돈 왕따 1,230만 + 전성기 379만 + 개콘 30% 집합 318만 = 1,927만 뷰!</div></div>
+        <div class="box"><div class="bl">🎯 롱폼 시장 빈집 실측</div><div>과거 299만·234만 수요 입증 · 최근 1달 롱폼 0편 완전 빈집!</div></div>
+      </div>
+      <div class="thumb-copy"><strong>🖼 썸네일 설계:</strong> 개콘 30% 전성기 무대 × 정형돈 고백 클로즈업 · 카피: '시청률 30%에 집합?' / '개콘이 무너진 진짜 이유'</div>
+      <div class="struct"><strong>🎬 8~12분 롱폼 인과 뼈대:</strong> ① 시청률 30% 전성기 이면의 기수·집합 문화 ② 공채 출신 아닌 정형돈이 겪은 텃세와 반전 역전극 ③ 유튜브·웹예능 전환기에 왜 개콘식 서열이 무너졌는가 ④ 2026년 웹예능 전성시대와의 대비 (10분)</div>
+    </div>
+    <div class="card" data-ch="history">
+      <div class="top">
+        <span class="code">L05</span>
+        <span class="badge b-pink">추적5000년</span>
+        <span class="badge b-green">🟢 생활사 블루오션 · 181만~210만 수요 입증</span>
+      </div>
+      <div class="tit">조선 왕 평균 수명 46세인데, 왕 옆 내시는 70세 넘게 살았다? — 왕실이 평생 몰랐던 조선 최장수 직업의 소름 돋는 비밀</div>
+      <div class="grid2">
+        <div class="box"><div class="bl">📈 쇼츠 트래픽 검증</div><div>픽더스토리 218만 뷰 ('조선시대 가장 수명이 길었던 직업')</div></div>
+        <div class="box"><div class="bl">🎯 롱폼 시장 빈집 실측</div><div>벌거벗은한국사 210만(3년전)·교양만두 181만(2년전) — 2026 생활사 10분 다큐 빈집!</div></div>
+      </div>
+      <div class="thumb-copy"><strong>🖼 썸네일 설계:</strong> 조선 왕 vs 70세 장수 내시 수명 막대 대비 · 카피: '왕은 46세에 죽는데' / '내시만 70세 넘긴 이유'</div>
+      <div class="struct"><strong>🎬 8~12분 롱폼 인과 뼈대:</strong> ① 천하를 가진 왕(46세) vs 궁궐 내시(70세+) 충격 통계 비교 ② 인하대 민경진 교수 실제 양세계보 실측 연구 ③ 과로·스트레스·호르몬·식단 4가지 생활사 해부 ④ 현대 직장인에게 던지는 반전 (10~12분)</div>
+    </div>
+    <div class="card" data-ch="ildan">
+      <div class="top">
+        <span class="code">L06</span>
+        <span class="badge b-pink">일단드루와</span>
+        <span class="badge b-green">🟢 5일 전 64.5만 재점화 · 최근 1달 단 2편!</span>
+      </div>
+      <div class="tit">바가지 논란으로 망하는 지역축제 사이에서 인구 13만 김천이 '김밥천국' 자학개그로 전국을 뒤집은 4가지 역발상</div>
+      <div class="grid2">
+        <div class="box"><div class="bl">📈 쇼츠 트래픽 검증</div><div>핫이글 461만 뷰 (채널 전체 4위)</div></div>
+        <div class="box"><div class="bl">🎯 롱폼 시장 빈집 실측</div><div>5일 전 MBC충북 64.5만 재폭발! 최근 1달 롱폼 단 2편 초강력 빈집!</div></div>
+      </div>
+      <div class="thumb-copy"><strong>🖼 썸네일 설계:</strong> 텅 빈 바가지 축제 vs 구름 인파 김천 김밥축제 · 카피: '김밥천국 줄임말로?' / '전국 뒤집은 9급 역발상'</div>
+      <div class="struct"><strong>🎬 8~12분 롱폼 인과 뼈대:</strong> ① 수십억 예산 쓰고 텅 빈 지자체 축제 vs 10만 인파 몰린 김천 ② '김천=김밥천국' 조롱을 기회로 바꾼 9급·담당자 기획 ③ 바비킴 섭외·바가지 0원·다회용기 시스템 ④ 전국 지자체가 배우러 오는 역전 구조 (8~10분)</div>
+    </div>
+    <div class="card" data-ch="dolpan">
+      <div class="top">
+        <span class="code">L07</span>
+        <span class="badge b-pink">돌판집 롱폼</span>
+        <span class="badge b-green">🟡 2,000만+ 쇼츠 검증 · 10분 압축판 빈집</span>
+      </div>
+      <div class="tit">장동민이 10위 하고 정현규·현경렬이 판을 뒤집은 진짜 심리전 — 《데블스플랜3》 14시간을 10분 만에 끝내는 승부처 5장면</div>
+      <div class="grid2">
+        <div class="box"><div class="bl">📈 쇼츠 트래픽 검증</div><div>핫이글 20편 합산 2,000만+ 뷰 (정현규 383만 · 현경렬 218만 · 장동민 117만)</div></div>
+        <div class="box"><div class="bl">🎯 롱폼 시장 빈집 실측</div><div>재재 223만·애매티지 178만·안될과학 94만 — 전부 30~48분 수다 토크뿐, 10분 압축 해부 빈집!</div></div>
+      </div>
+      <div class="thumb-copy"><strong>🖼 썸네일 설계:</strong> 정현규(쌉T) × 현경렬(노트딱지) × 장동민(10위) 3분할 · 카피: '장동민이 왜 10위?' / '10분 만에 보는 심리전 5'</div>
+      <div class="struct"><strong>🎬 8~12분 롱폼 인과 뼈대:</strong> ① 14시간짜리 서바이벌에서 대중이 가장 열광한 5대 씬(핫이글 조회수 실증) ② 장동민 큐브 10위 반전 ③ 정현규 쌉T vs 현경렬 3대 노트딱지좌 ④ 재재 마방진 & 최종 우승 인과 정리 (10~12분)</div>
+    </div></div>
+</div>
+<script>
+document.getElementById("tabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  const f = btn.dataset.f;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
+  document.querySelectorAll(".card").forEach(c => {
+    c.style.display = (f === "all" || c.dataset.ch === f) ? "block" : "none";
+  });
+});
+</script>
+</body>
+</html>
