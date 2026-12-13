@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><title>CleverSnap 7일 테스트 최종 결과 리포트</title>
+<style>
+  body { margin:0; padding:26px; background:#0d1117; color:#e6edf3; font-family:'Malgun Gothic',system-ui,sans-serif; line-height:1.55; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  a { color:#38bdf8; text-decoration:none; }
+  .hero { background:#161b22; border:2px solid #22c55e; border-radius:16px; padding:24px 26px; margin-bottom:20px; }
+  .badge { display:inline-block; padding:6px 14px; border-radius:999px; font-weight:800; font-size:14px; background:#22c55e22; color:#22c55e; border:1px solid #22c55e; }
+  h1 { margin:12px 0 8px; font-size:24px; }
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:20px; }
+  .kpi { background:#161b22; border:1px solid #2b3342; border-radius:12px; padding:14px; }
+  .kpi .l { font-size:12px; color:#8b949e; }
+  .kpi .v { font-size:22px; font-weight:800; margin-top:4px; }
+  .card { background:#161b22; border:1px solid #2b3342; border-radius:14px; padding:20px 22px; margin-bottom:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; color:#8b949e; border-bottom:1px solid #2b3342; padding:8px; font-size:12px; }
+  td { padding:9px 8px; border-bottom:1px solid #232a36; }
+</style>
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head><body><div class="wrap">
+  <div class="hero">
+    <span class="badge">🟢 GO · 정상 회복 (채널 유지·확장)</span>
+    <h1>📊 CleverSnap (@cleversnaps) 7일 초압축 A/B 테스트 결과</h1>
+    <p style="font-size:15px;color:#e2e8f0;margin:8px 0">테스트 12편 중 8편이 1,500뷰를 돌파(최고 7,553뷰 · 중앙값 3,128뷰 · 평균 AVP 120.0%)하며 시드풀이 정상 회복됐습니다!</p>
+    <p style="font-size:14px;color:#7dd3fc;margin:0"><strong>👉 다음 액션:</strong> 1) channels.json에서 회수제외:true 원복 2) 10~13초 초압축 + 신선 클립 포맷으로 CleverSnap 그대로 확장!</p>
+    <div style="font-size:12px;color:#8b949e;margin-top:10px">자동 집계 시각: 2026-12-13 13:05 · 채널 구독자 18,700명 · 누적 조회수 111,349,052회</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">테스트 게시 편수</div><div class="v">12편</div></div>
+    <div class="kpi"><div class="l">1,500뷰 돌파</div><div class="v" style="color:#4ade80">8편</div></div>
+    <div class="kpi"><div class="l">중앙값 (이전 167➔)</div><div class="v" style="color:#22c55e">3,128</div></div>
+    <div class="kpi"><div class="l">평균 시청률(AVP)</div><div class="v">120.0%</div></div>
+    <div class="kpi"><div class="l">좋아요 / 댓글 / 구독</div><div class="v" style="font-size:17px">74 / 0 / +9</div></div>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:17px">테스트 영상별 상세 성적 (12/06 이후 게시분)</h2>
+    <table>
+      <thead><tr><th>#</th><th>게시(UTC)</th><th>제목</th><th style="text-align:right">길이</th><th style="text-align:right">조회수</th><th style="text-align:right">AVP (AVD)</th><th style="text-align:right">좋/댓/구독</th><th>상위 국가</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>12-12 08:11</td>
+          <td><a href="https://youtube.com/shorts/Fpexwsj50Ds" target="_blank">A PVC Pipe Trick Veteran Plumbers Rarely Share! 👀💧</a></td>
+          <td style="text-align:right">13초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">4,071</td>
+          <td style="text-align:right">집계중 <span style="color:#8b949e;font-size:11px">(-)</span></td>
+          <td style="text-align:right">4 / 0 / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>12-12 02:01</td>
+          <td><a href="https://youtube.com/shorts/4Z_q-2r8l8g" target="_blank">How Pro Body Shops Pull a Bent Frame Back to 0.1mm! 📏🚗</a></td>
+          <td style="text-align:right">13초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">2,413</td>
+          <td style="text-align:right">집계중 <span style="color:#8b949e;font-size:11px">(-)</span></td>
+          <td style="text-align:right">7 / 0 / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>12-11 22:01</td>
+          <td><a href="https://youtube.com/shorts/SLBJw01iNWE" target="_blank">Add This Simple Wood Stop to Your Miter Saw — Pure Genius! 🤯🪵</a></td>
+          <td style="text-align:right">14초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">5,378</td>
+          <td style="text-align:right">집계중 <span style="color:#8b949e;font-size:11px">(-)</span></td>
+          <td style="text-align:right">3 / 0 / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>12-11 13:00</td>
+          <td><a href="https://youtube.com/shorts/RjyC0QdBrY4" target="_blank">Why Mechanics Swear By This Tiny Connector Tool! 🔧✨</a></td>
+          <td style="text-align:right">12초</td>
+          <td style="text-align:right;font-weight:800;color:#fbbf24">1,418</td>
+          <td style="text-align:right">집계중 <span style="color:#8b949e;font-size:11px">(-)</span></td>
+          <td style="text-align:right">4 / 0 / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>12-11 01:22</td>
+          <td><a href="https://youtube.com/shorts/btTA1CYTvSQ" target="_blank">Engine Rebuild Detail Only Veteran Mechanics Catch! 👀🔧</a></td>
+          <td style="text-align:right">12초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">6,763</td>
+          <td style="text-align:right">92.3% <span style="color:#8b949e;font-size:11px">(11.0s)</span></td>
+          <td style="text-align:right">13 / 0 / +0</td>
+          <td style="color:#8b949e;font-size:12px">KR:433, JP:164, US:127</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>12-10 01:32</td>
+          <td><a href="https://youtube.com/shorts/nSVOpsen_7U" target="_blank">Miter Saw Hack 90% of Carpenters Don’t Know! 🤔🪚</a></td>
+          <td style="text-align:right">14초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">7,553</td>
+          <td style="text-align:right">117.0% <span style="color:#8b949e;font-size:11px">(16.0s)</span></td>
+          <td style="text-align:right">15 / 0 / +5</td>
+          <td style="color:#8b949e;font-size:12px">KR:934, US:513, FR:156</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>12-08 22:52</td>
+          <td><a href="https://youtube.com/shorts/Mp1Ylv_ANfg" target="_blank">Restoring a 50-Year-Old Rusted Claw Hammer in 12 Seconds! ✨🔨</a></td>
+          <td style="text-align:right">13초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">5,844</td>
+          <td style="text-align:right">116.5% <span style="color:#8b949e;font-size:11px">(15.0s)</span></td>
+          <td style="text-align:right">8 / 0 / +1</td>
+          <td style="color:#8b949e;font-size:12px">KR:615, IN:389, UZ:369</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>12-08 11:32</td>
+          <td><a href="https://youtube.com/shorts/ErPUfpOH07I" target="_blank">Clean This 1 Tiny Sensor Before Paying $500 for Car AC Repair! ❄️🔧</a></td>
+          <td style="text-align:right">13초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">1,953</td>
+          <td style="text-align:right">90.4% <span style="color:#8b949e;font-size:11px">(11.0s)</span></td>
+          <td style="text-align:right">6 / 0 / +2</td>
+          <td style="color:#8b949e;font-size:12px">US:221, IN:99, KR:67</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>12-06 22:02</td>
+          <td><a href="https://youtube.com/shorts/-2k0-u466UQ" target="_blank">No Protractor, No Math — Perfect Corner Cut in 11 Seconds! 🔥🪵</a></td>
+          <td style="text-align:right">12초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">3,128</td>
+          <td style="text-align:right">194.8% <span style="color:#8b949e;font-size:11px">(23.0s)</span></td>
+          <td style="text-align:right">12 / 0 / +1</td>
+          <td style="color:#8b949e;font-size:12px">US:265, ID:113, IT:110</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>12-06 13:12</td>
+          <td><a href="https://youtube.com/shorts/ZIovoo1UVaw" target="_blank">TIG Pipe Welding Bead So Clean It Looks 3D-Printed! 🔥⚡</a></td>
+          <td style="text-align:right">12초</td>
+          <td style="text-align:right;font-weight:800;color:#f87171">241</td>
+          <td style="text-align:right">101.5% <span style="color:#8b949e;font-size:11px">(12.0s)</span></td>
+          <td style="text-align:right">0 / 0 / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>12-06 09:12</td>
+          <td><a href="https://youtube.com/shorts/Ru2w_u2NNnk" target="_blank">Forging a Heavy Iron Latch Guide in 11 Seconds! 🔩🔥</a></td>
+          <td style="text-align:right">12초</td>
+          <td style="text-align:right;font-weight:800;color:#f87171">410</td>
+          <td style="text-align:right">117.5% <span style="color:#8b949e;font-size:11px">(14.0s)</span></td>
+          <td style="text-align:right">1 / 0 / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>12-06 05:12</td>
+          <td><a href="https://youtube.com/shorts/YbUlqhivvdU" target="_blank">3000W Laser Evaporates Heavy Rust in Seconds! ⚡✨</a></td>
+          <td style="text-align:right">12초</td>
+          <td style="text-align:right;font-weight:800;color:#f87171">251</td>
+          <td style="text-align:right">130.2% <span style="color:#8b949e;font-size:11px">(15.0s)</span></td>
+          <td style="text-align:right">1 / 0 / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr></tbody>
+    </table>
+  </div>
+</div></body></html>
