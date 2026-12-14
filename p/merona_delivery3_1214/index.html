@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎬 올때메로나 완성 확인 — 아파트 택배대란 3대 관점 (M1-B3 · M1-B5 · M1-B6)</title>
+<style>
+  :root { --bg:#0c0f16; --card:#151b27; --line:#283248; --text:#eef2f9; --muted:#9aa5ba; --acc:#ffd644; --green:#22c55e; --orange:#f97316; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Malgun Gothic",sans-serif; line-height:1.5; padding-bottom:110px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:24px 18px; }
+  .hero { background:linear-gradient(135deg,#132138,#241538); border:1.5px solid #6366f1; border-radius:18px; padding:18px 22px; margin-bottom:16px; }
+  .hero h1 { margin:0 0 6px; font-size:22px; }
+  .hero p { margin:0; font-size:13.5px; color:#cbd5e1; }
+  .top-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#111724; border:1px solid #263149; border-radius:14px; padding:12px 16px; margin-bottom:18px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:18px; padding:20px; margin-bottom:18px; transition:border-color .15s, box-shadow .15s; }
+  .card.sel-like { border-color:var(--green); box-shadow:0 0 0 2px rgba(34,197,94,.28); }
+  .card.sel-fix { border-color:var(--orange); box-shadow:0 0 0 2px rgba(249,115,22,.28); }
+  .grid { display:grid; grid-template-columns:320px 1fr; gap:22px; align-items:start; }
+  @media(max-width:780px){ .grid { grid-template-columns:1fr; } }
+  video { width:100%; border-radius:14px; background:#000; border:1px solid #2b354b; aspect-ratio:9/16; object-fit:contain; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .b { font-size:12px; font-weight:800; padding:3px 9px; border-radius:999px; }
+  .b-code { background:#ffd644; color:#111; }
+  .b-ok { background:#14532d; color:#86efac; border:1px solid #22c55e; }
+  .b-fix { background:#1e3a8a; color:#bfdbfe; border:1px solid #3b82f6; }
+  .angle { font-size:13px; color:#fde047; font-weight:700; margin-bottom:4px; }
+  h2.ttl { margin:0 0 10px; font-size:20px; color:#fff; }
+  .meta-box { background:#0e131e; border:1px solid #242e44; border-radius:12px; padding:12px 14px; font-size:13px; color:#cbd5e1; margin-bottom:12px; }
+  .meta-box b { color:#ffd644; }
+  .cands { margin:6px 0 0; padding-left:18px; color:#e2e8f0; }
+  .tags { margin-top:8px; color:#7dd3fc; font-weight:700; font-size:12.5px; }
+  .act-row { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 10px; }
+  .pick-btn { flex:1; min-width:170px; padding:12px 14px; border-radius:12px; border:1.5px solid #334155; background:#1c2436; color:#e2e8f0; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .pick-btn.active-like { background:#166534; border-color:#22c55e; color:#fff; }
+  .pick-btn.active-fix { background:#9a3412; border-color:#f97316; color:#fff; }
+  .memo { width:100%; background:#0e121b; border:1px solid #2c364c; color:#fff; border-radius:10px; padding:10px 12px; font-size:13px; font-family:inherit; }
+  .sticky { position:fixed; left:0; right:0; bottom:0; background:rgba(12,15,22,.96); backdrop-filter:blur(8px); border-top:1px solid #283248; padding:12px 18px; z-index:99; }
+  .sticky-in { max-width:1040px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+  button { cursor:pointer; border:none; border-radius:10px; font-family:inherit; font-weight:800; }
+  .btn-all { background:#22c55e; color:#052e16; padding:9px 14px; font-size:13px; }
+  .btn-none { background:#273044; color:#e2e8f0; padding:9px 14px; font-size:13px; }
+  .btn-send { background:linear-gradient(135deg,#ffd644,#f59e0b); color:#111; padding:12px 24px; font-size:15px; border-radius:12px; }
+  .btn-send:disabled { opacity:.55; cursor:not-allowed; }
+  #status { font-size:13.5px; font-weight:700; color:#93c5fd; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🎬 올때메로나 완성 확인 — 아파트 택배대란 3대 관점 (3편)</h1>
+    <p>원천 JTBC 단독 보도(2026-12-14) + 2018 다산신도시·2021 고덕 대란 실사 16:9 뉴스 원본 기반 · Fenrir Whisper medium 전수 0건 · 초기 0개 선택 · <b>👍 좋아</b> 전송 시 대기폴더에 자동 배포됩니다.</p>
+  </div>
+
+  <div class="top-bar">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn-all" onclick="pickAll()">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn-none" onclick="clearAll()">☐ 전체 해제</button>
+    </div>
+    <span style="font-size:12.5px;color:#94a3b8;">원천: <a href="https://n.news.naver.com/article/437/0000525528" target="_blank" style="color:#7dd3fc;">JTBC 단독(0000525528)</a> · 대기폴더 미투입(컨펌 후 자동 배포)</span>
+  </div>
+
+  <div class="card" id="card-M1-B3">
+    <div class="grid">
+      <div>
+        <video controls preload="metadata" src="file:///C:/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EC%A7%A7%EC%A3%BC_%EC%8B%A4%EC%82%AC/%EC%A7%A7%EC%A3%BC%EC%8B%A4%EC%82%AC%EC%9E%91%EC%97%85/20261214_M1B3_%EC%95%84%ED%8C%8C%ED%8A%B8%ED%83%9D%EB%B0%B0%EC%A7%91%EA%B0%92%EC%86%8D%EB%82%B4/%EB%B0%B0%ED%8F%AC%EC%9A%A9/%ED%83%9D%EB%B0%B0%EC%B0%A8%EB%A7%8C%20%EB%A7%89%EC%9D%80%20%EC%95%84%ED%8C%8C%ED%8A%B8%2C%20%EC%95%84%EC%9D%B4%20%EC%95%88%EC%A0%84%20%EB%92%A4%20%EC%86%8D%EB%82%B4.mp4" data-fs="http://127.0.0.1:8788/fs/C/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EC%A7%A7%EC%A3%BC_%EC%8B%A4%EC%82%AC/%EC%A7%A7%EC%A3%BC%EC%8B%A4%EC%82%AC%EC%9E%91%EC%97%85/20261214_M1B3_%EC%95%84%ED%8C%8C%ED%8A%B8%ED%83%9D%EB%B0%B0%EC%A7%91%EA%B0%92%EC%86%8D%EB%82%B4/%EB%B0%B0%ED%8F%AC%EC%9A%A9/%ED%83%9D%EB%B0%B0%EC%B0%A8%EB%A7%8C%20%EB%A7%89%EC%9D%80%20%EC%95%84%ED%8C%8C%ED%8A%B8%2C%20%EC%95%84%EC%9D%B4%20%EC%95%88%EC%A0%84%20%EB%92%A4%20%EC%86%8D%EB%82%B4.mp4" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fs;}"></video>
+      </div>
+      <div>
+        <div class="badges">
+          <span class="b b-code">M1-B3</span>
+          <span class="b b-ok">⏱️ 46.73초 · 17.48MB</span>
+          <span class="b b-ok">🎙️ Fenrir · Whisper 0건</span>
+          <span class="b b-fix">🎬 100% 실사 · 로고 0px</span>
+        </div>
+        <div class="angle">관점 ① 입주민 진짜 속내 — '아이 안전' 명분 뒤 공원형 아파트 집값 방어 논리</div>
+        <h2 class="ttl">택배차만 막은 아파트, 아이 안전 뒤 속내</h2>
+        <div class="meta-box">
+          <div><b>📺 상단 2줄 제목:</b> 택배차만 막은 아파트 / 아이 안전 뒤 속내 (11자·10자 / 공백제외 16자)</div>
+          <div><b>✅ Whisper 검증:</b> 전 12덩어리(제목+본문0~10) Whisper medium 0건 통과 (말끝잘림 0 · 숫자오독 0 · 존댓말변조 0)</div>
+          <div><b>🖼️ 화면 구성:</b> 20컷 · 21자막 · 100% 16:9 공식 뉴스 + 원천 JTBC 기사/실제 베댓 2건 · 로고/자막 0px</div>
+          <div style="margin-top:6px;"><b>🏷️ 제목 후보 5개:</b></div>
+          <ol class="cands"><li>택배차만 막은 아파트, 아이 안전 뒤 속내</li><li>이삿짐차는 되고 택배차만 막은 아파트 논란</li><li>지하주차장 2.2m로 낮춘 광교 아파트 진짜 이유</li><li>차 없는 조경 집값 방어? 택배차 출입금지 속내</li><li>우체국 공문도 무시한 아파트, 손수레 통보 논란</li></ol>
+          <div class="tags">#택배대란 #아파트택배 #광교아파트 #공원형아파트 #손수레배송 #집값논란 #이슈 #올때메로나 #shorts</div>
+        </div>
+        <div class="act-row">
+          <button type="button" class="pick-btn" id="like-M1-B3" onclick="setPick('M1-B3','좋아')">👍 좋아 (대기폴더 자동 배포)</button>
+          <button type="button" class="pick-btn" id="fix-M1-B3" onclick="setPick('M1-B3','수정')">🛠️ 수정 요청</button>
+        </div>
+        <input class="memo" id="memo-M1-B3" placeholder="수정 요청이나 메모가 있으면 적어주세요 (선택)">
+      </div>
+    </div>
+  </div>
+  <div class="card" id="card-M1-B5">
+    <div class="grid">
+      <div>
+        <video controls preload="metadata" src="file:///C:/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EC%A7%A7%EC%A3%BC_%EC%8B%A4%EC%82%AC/%EC%A7%A7%EC%A3%BC%EC%8B%A4%EC%82%AC%EC%9E%91%EC%97%85/20261214_M1B5_%EC%83%88%EB%B2%BD%EB%B0%B0%EC%86%A1%ED%83%9D%EB%B0%B0%EC%B0%A8%EC%9D%B4%EC%A4%91%EC%84%B1/%EB%B0%B0%ED%8F%AC%EC%9A%A9/%EC%83%88%EB%B2%BD%EB%B0%B0%EC%86%A1%EC%9D%80%20%EB%8B%B9%EC%97%B0%ED%95%9C%EB%8D%B0%20%ED%83%9D%EB%B0%B0%EC%B0%A8%EB%8A%94%20%EC%8B%AB%EB%8B%A4%EB%8A%94%20%EC%9D%B4%EC%9C%A0.mp4" data-fs="http://127.0.0.1:8788/fs/C/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EC%A7%A7%EC%A3%BC_%EC%8B%A4%EC%82%AC/%EC%A7%A7%EC%A3%BC%EC%8B%A4%EC%82%AC%EC%9E%91%EC%97%85/20261214_M1B5_%EC%83%88%EB%B2%BD%EB%B0%B0%EC%86%A1%ED%83%9D%EB%B0%B0%EC%B0%A8%EC%9D%B4%EC%A4%91%EC%84%B1/%EB%B0%B0%ED%8F%AC%EC%9A%A9/%EC%83%88%EB%B2%BD%EB%B0%B0%EC%86%A1%EC%9D%80%20%EB%8B%B9%EC%97%B0%ED%95%9C%EB%8D%B0%20%ED%83%9D%EB%B0%B0%EC%B0%A8%EB%8A%94%20%EC%8B%AB%EB%8B%A4%EB%8A%94%20%EC%9D%B4%EC%9C%A0.mp4" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fs;}"></video>
+      </div>
+      <div>
+        <div class="badges">
+          <span class="b b-code">M1-B5</span>
+          <span class="b b-ok">⏱️ 44.43초 · 17.88MB</span>
+          <span class="b b-ok">🎙️ Fenrir · Whisper 0건</span>
+          <span class="b b-fix">🎬 100% 실사 · 로고 0px</span>
+        </div>
+        <div class="angle">관점 ② 소비자 이중성 심리 — 새벽 7시 문 앞 배송은 당연한데 택배차는 혐오</div>
+        <h2 class="ttl">새벽배송은 당연한데 택배차는 싫다는 이유</h2>
+        <div class="meta-box">
+          <div><b>📺 상단 2줄 제목:</b> 새벽배송은 당연한데 / 택배차는 싫다는 이유 (10자·11자 / 공백제외 18자)</div>
+          <div><b>✅ Whisper 검증:</b> 전 11덩어리(제목+본문0~9) Whisper medium 0건 통과 (말끝잘림 0 · 숫자오독 0 · 존댓말변조 0)</div>
+          <div><b>🖼️ 화면 구성:</b> 18컷 · 19자막 · 100% 16:9 공식 뉴스 + 원천 JTBC 기사/실제 베댓 2건 · 로고/자막 0px</div>
+          <div style="margin-top:6px;"><b>🏷️ 제목 후보 5개:</b></div>
+          <ol class="cands"><li>새벽배송은 당연한데 택배차는 싫다는 이유</li><li>1년에 218번 택배 시키면서 탑차만 막는 한국 심리</li><li>문 앞 로켓배송은 원하고 택배차는 싫다는 모순</li><li>연 64억 개 택배 시대, 정문 배송·추가요금 논란</li><li>광교 아파트 손수레 통보에 터진 제주도 추가요금론</li></ol>
+          <div class="tags">#새벽배송 #로켓배송 #택배차출입금지 #아파트갑질논란 #택배기사 #이중성 #이슈 #올때메로나 #shorts</div>
+        </div>
+        <div class="act-row">
+          <button type="button" class="pick-btn" id="like-M1-B5" onclick="setPick('M1-B5','좋아')">👍 좋아 (대기폴더 자동 배포)</button>
+          <button type="button" class="pick-btn" id="fix-M1-B5" onclick="setPick('M1-B5','수정')">🛠️ 수정 요청</button>
+        </div>
+        <input class="memo" id="memo-M1-B5" placeholder="수정 요청이나 메모가 있으면 적어주세요 (선택)">
+      </div>
+    </div>
+  </div>
+  <div class="card" id="card-M1-B6">
+    <div class="grid">
+      <div>
+        <video controls preload="metadata" src="file:///C:/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EC%A7%A7%EC%A3%BC_%EC%8B%A4%EC%82%AC/%EC%A7%A7%EC%A3%BC%EC%8B%A4%EC%82%AC%EC%9E%91%EC%97%85/20261214_M1B6_%EB%8B%A4%EC%82%B0%EA%B3%A0%EB%8D%95%ED%83%9D%EB%B0%B0%EB%8C%80%EB%9E%80%EA%B2%B0%EB%A7%90/%EB%B0%B0%ED%8F%AC%EC%9A%A9/%ED%83%9D%EB%B0%B0%EC%B0%A8%20%EB%A7%89%EC%95%98%EB%8D%98%20%EC%95%84%ED%8C%8C%ED%8A%B8%2C%20%EB%8B%A4%EC%82%B0%20%EA%B3%A0%EB%8D%95%20%EC%8B%A4%EC%A0%9C%20%EA%B2%B0%EB%A7%90.mp4" data-fs="http://127.0.0.1:8788/fs/C/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EC%A7%A7%EC%A3%BC_%EC%8B%A4%EC%82%AC/%EC%A7%A7%EC%A3%BC%EC%8B%A4%EC%82%AC%EC%9E%91%EC%97%85/20261214_M1B6_%EB%8B%A4%EC%82%B0%EA%B3%A0%EB%8D%95%ED%83%9D%EB%B0%B0%EB%8C%80%EB%9E%80%EA%B2%B0%EB%A7%90/%EB%B0%B0%ED%8F%AC%EC%9A%A9/%ED%83%9D%EB%B0%B0%EC%B0%A8%20%EB%A7%89%EC%95%98%EB%8D%98%20%EC%95%84%ED%8C%8C%ED%8A%B8%2C%20%EB%8B%A4%EC%82%B0%20%EA%B3%A0%EB%8D%95%20%EC%8B%A4%EC%A0%9C%20%EA%B2%B0%EB%A7%90.mp4" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fs;}"></video>
+      </div>
+      <div>
+        <div class="badges">
+          <span class="b b-code">M1-B6</span>
+          <span class="b b-ok">⏱️ 44.1초 · 17.7MB</span>
+          <span class="b b-ok">🎙️ Fenrir · Whisper 0건</span>
+          <span class="b b-fix">🎬 100% 실사 · 로고 0px</span>
+        </div>
+        <div class="angle">관점 ③ 과거 데자뷔 결말 — 2018 다산신도시·2021 고덕 택배 대란 실제 결말</div>
+        <h2 class="ttl">택배차 막았던 아파트, 다산 고덕 실제 결말</h2>
+        <div class="meta-box">
+          <div><b>📺 상단 2줄 제목:</b> 택배차 막았던 아파트 / 다산 고덕 실제 결말 (11자·11자 / 공백제외 17자)</div>
+          <div><b>✅ Whisper 검증:</b> 전 12덩어리(제목+본문0~10) Whisper medium 0건 통과 (말끝잘림 0 · 숫자오독 0 · 존댓말변조 0)</div>
+          <div><b>🖼️ 화면 구성:</b> 18컷 · 18자막 · 100% 16:9 공식 뉴스 + 원천 JTBC 기사/실제 베댓 2건 · 로고/자막 0px</div>
+          <div style="margin-top:6px;"><b>🏷️ 제목 후보 5개:</b></div>
+          <ol class="cands"><li>택배차 막았던 아파트, 다산 고덕 실제 결말</li><li>2018 다산·2021 고덕 택배 대란 아파트 어떻게 끝났나</li><li>실버택배 20만 청원부터 택배산까지, 데자뷔 결말</li><li>또 터진 아파트 손수레 논란, 과거 대란의 씁쓸한 끝</li><li>신축만 2.7m 바꾼 정부, 기존 아파트 택배 대란 결말</li></ol>
+          <div class="tags">#다산신도시 #고덕그라시움 #택배대란 #실버택배 #광교아파트 #아파트택배 #이슈 #올때메로나 #shorts</div>
+        </div>
+        <div class="act-row">
+          <button type="button" class="pick-btn" id="like-M1-B6" onclick="setPick('M1-B6','좋아')">👍 좋아 (대기폴더 자동 배포)</button>
+          <button type="button" class="pick-btn" id="fix-M1-B6" onclick="setPick('M1-B6','수정')">🛠️ 수정 요청</button>
+        </div>
+        <input class="memo" id="memo-M1-B6" placeholder="수정 요청이나 메모가 있으면 적어주세요 (선택)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button type="button" class="btn-all" onclick="pickAll()">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn-none" onclick="clearAll()">☐ 전체 해제</button>
+      <span id="status">선택 대기 중 (초기 0개 선택)</span>
+    </div>
+    <button type="button" class="btn-send" id="sendBtn" onclick="sendChoice()">🚀 선택 결과 전송하기</button>
+  </div>
+</div>
+
+<script>
+
+const ITEMS = [{"code": "M1-B3", "title": "택배차만 막은 아파트, 아이 안전 뒤 속내", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261214_M1B3_아파트택배집값속내\\배포용\\택배차만 막은 아파트, 아이 안전 뒤 속내.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261214_M1B3_아파트택배집값속내\\배포용\\택배차만 막은 아파트, 아이 안전 뒤 속내.txt"}, {"code": "M1-B5", "title": "새벽배송은 당연한데 택배차는 싫다는 이유", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261214_M1B5_새벽배송택배차이중성\\배포용\\새벽배송은 당연한데 택배차는 싫다는 이유.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261214_M1B5_새벽배송택배차이중성\\배포용\\새벽배송은 당연한데 택배차는 싫다는 이유.txt"}, {"code": "M1-B6", "title": "택배차 막았던 아파트, 다산 고덕 실제 결말", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261214_M1B6_다산고덕택배대란결말\\배포용\\택배차 막았던 아파트, 다산 고덕 실제 결말.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261214_M1B6_다산고덕택배대란결말\\배포용\\택배차 막았던 아파트, 다산 고덕 실제 결말.txt"}];
+const picks = {};
+
+function render() {
+  let likeCnt = 0, fixCnt = 0;
+  for (const it of ITEMS) {
+    const v = picks[it.code] || "";
+    if (v === "좋아") likeCnt++;
+    if (v === "수정") fixCnt++;
+    const card = document.getElementById("card-" + it.code);
+    const bLike = document.getElementById("like-" + it.code);
+    const bFix = document.getElementById("fix-" + it.code);
+    card.className = "card" + (v === "좋아" ? " sel-like" : (v === "수정" ? " sel-fix" : ""));
+    bLike.className = "pick-btn" + (v === "좋아" ? " active-like" : "");
+    bFix.className = "pick-btn" + (v === "수정" ? " active-fix" : "");
+  }
+  const tot = likeCnt + fixCnt;
+  const st = document.getElementById("status");
+  if (tot === 0) {
+    st.style.color = "#93c5fd";
+    st.textContent = "선택 대기 중 (초기 0개 선택)";
+  } else {
+    st.style.color = "#fde047";
+    st.textContent = `선택됨: 총 ${tot}편 (👍 좋아 ${likeCnt} · 🛠️ 수정 ${fixCnt})`;
+  }
+}
+
+function setPick(code, val) {
+  picks[code] = (picks[code] === val) ? "" : val;
+  render();
+}
+
+function pickAll() {
+  for (const it of ITEMS) picks[it.code] = "좋아";
+  render();
+}
+
+function clearAll() {
+  for (const it of ITEMS) picks[it.code] = "";
+  render();
+}
+
+async function sendChoice() {
+  const lines = [];
+  for (const it of ITEMS) {
+    const v = picks[it.code];
+    if (!v) continue;
+    const memo = (document.getElementById("memo-" + it.code).value || "").trim();
+    let ln = `- [${it.code}] ${v} | ${it.title} | ${it.mp4} | ${it.txt}`;
+    if (memo) ln += ` | 메모: ${memo}`;
+    lines.push(ln);
+  }
+  if (lines.length === 0) {
+    alert("최소 1편 이상 👍 좋아 또는 🛠️ 수정 요청을 선택해 주세요!");
+    return;
+  }
+  const btn = document.getElementById("sendBtn");
+  const st = document.getElementById("status");
+  btn.disabled = true;
+  btn.textContent = "⏳ 전송 중...";
+  const payload = "채널: 올때메로나\n" + lines.join("\n");
+  try {
+    const res = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: payload })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    btn.textContent = "✅ 전송 완료!";
+    st.style.color = "#4ade80";
+    st.textContent = `✅ ${lines.length}편 선택 결과 전송 완료! (👍 좋아 편은 대기폴더 자동 배포)`;
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = "🚀 선택 결과 전송하기";
+    st.style.color = "#f87171";
+    st.textContent = "❌ 전송 실패: " + e.message;
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  clearAll();
+});
+
+</script>
+</body>
+</html>
