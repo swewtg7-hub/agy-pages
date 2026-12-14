@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>☀️ 아침 자동 소재 고르기 — 2026-12-14 (월) (10채널 · 21선)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg:#0b0f17; --panel:#111827; --card:#141c2b; --line:#263248;
+    --text:#eef2f9; --muted:#94a3b8; --acc:#ffd644; --green:#22c55e; --red:#ef4444; --orange:#f59e0b; --blue:#38bdf8;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard","Malgun Gothic",sans-serif; line-height:1.5; padding-bottom:135px;
+  }
+  .wrap { max-width:1160px; margin:0 auto; padding:22px 16px; }
+  .hero {
+    background:linear-gradient(135deg,#111d35,#201438);
+    border:1.5px solid #4f46e5; border-radius:18px; padding:18px 22px; margin-bottom:16px;
+  }
+  .hero h1 { margin:0 0 6px; font-size:23px; letter-spacing:-0.3px; }
+  .hero p { margin:0; font-size:13.5px; color:#cbd5e1; }
+  .kpi-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+  .kpi-pill {
+    background:rgba(15,23,42,.75); border:1px solid #334155; padding:5px 11px;
+    border-radius:999px; font-size:12.5px; font-weight:700; color:#e2e8f0;
+  }
+  .kpi-pill b { color:var(--acc); }
+  .inv-box {
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:12px 14px; margin-bottom:16px;
+  }
+  .inv-title { font-size:12.5px; font-weight:800; color:#cbd5e1; margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  .inv-grid { display:flex; flex-wrap:wrap; gap:6px; }
+  .inv-chip {
+    display:inline-flex; align-items:center; gap:5px; padding:5px 10px;
+    border-radius:999px; font-size:12px; border:1px solid #334155; background:#0f172a; color:#cbd5e1;
+  }
+  .inv-chip.clickable { cursor:pointer; font-family:inherit; transition:transform .12s, border-color .12s; }
+  .inv-chip.clickable:hover { transform:translateY(-1px); border-color:#ffd644; }
+  .inv-zero { background:#3b0a12; border-color:#ef4444; color:#fecaca; }
+  .inv-low { background:#3b2307; border-color:#f59e0b; color:#fde68a; }
+  .inv-ok { background:#0d2818; border-color:#15803d; color:#bbf7d0; opacity:.85; }
+  .inv-auto { background:#1e1b4b; border-color:#6366f1; color:#c7d2fe; opacity:.85; }
+  .global-toolbar {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    gap:8px; margin-bottom:14px;
+  }
+  .btn-group { display:flex; flex-wrap:wrap; gap:7px; }
+  button { cursor:pointer; border:none; border-radius:10px; font-family:inherit; font-weight:700; transition:all .14s; }
+  .btn-all { background:#22c55e; color:#052e16; padding:8px 13px; font-size:12.5px; }
+  .btn-green { background:#0ea5e9; color:#082f49; padding:8px 13px; font-size:12.5px; }
+  .btn-none { background:#273044; color:#e2e8f0; padding:8px 13px; font-size:12.5px; }
+  .tabs-bar {
+    display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px;
+    padding:8px; background:#0f1624; border:1px solid var(--line); border-radius:14px;
+  }
+  .tab-btn {
+    display:inline-flex; align-items:center; gap:6px;
+    background:#172033; color:#cbd5e1; border:1.5px solid #28354f;
+    padding:8px 12px; font-size:13px; border-radius:10px;
+  }
+  .tab-btn:hover { border-color:#64748b; color:#fff; }
+  .tab-btn.active {
+    background:linear-gradient(135deg,#1e3a8a,#312e81); color:#fff;
+    border-color:#60a5fa; box-shadow:0 0 0 2px rgba(96,165,250,.22);
+  }
+  .tab-cnt { font-size:11px; background:rgba(0,0,0,.35); padding:1px 6px; border-radius:999px; color:#e2e8f0; }
+  .tab-stock { font-size:11px; padding:1px 6px; border-radius:999px; font-weight:800; }
+  .st-zero { background:#dc2626; color:#fff; }
+  .st-low { background:#d97706; color:#fff; }
+  .tab-sel-cnt {
+    display:none; font-size:11px; background:#22c55e; color:#052e16;
+    padding:1px 7px; border-radius:999px; font-weight:900;
+  }
+  .tab-sel-cnt.has { display:inline-block; }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .ch-head {
+    background:var(--panel); border:1px solid #334155; border-radius:14px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .ch-head-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .ch-head h2 { margin:0; font-size:19px; display:flex; align-items:center; gap:8px; }
+  .fmt-chip { font-size:12px; background:#1e293b; color:#93c5fd; padding:2px 8px; border-radius:999px; }
+  .ch-pills { display:flex; flex-wrap:wrap; gap:6px; font-size:12px; font-weight:700; }
+  .pill-timely { background:#451a03; color:#fdba74; border:1px solid #f97316; padding:3px 9px; border-radius:999px; }
+  .pill-normal { background:#1e293b; color:#cbd5e1; border:1px solid #475569; padding:3px 9px; border-radius:999px; }
+  .pill-stock { background:#3b0a12; color:#fca5a5; border:1px solid #ef4444; padding:3px 9px; border-radius:999px; }
+  .pill-last { background:#0f172a; color:#94a3b8; border:1px solid #334155; padding:3px 9px; border-radius:999px; }
+  .ch-reminder {
+    margin-top:8px; background:#0b1220; border-left:3.5px solid #38bdf8;
+    padding:7px 11px; border-radius:6px; font-size:12.5px; color:#bae6fd;
+  }
+  .tab-toolbar { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+  .btn-tab-all { background:#16a34a; color:#fff; padding:6px 11px; font-size:12px; }
+  .btn-tab-green { background:#0284c7; color:#fff; padding:6px 11px; font-size:12px; }
+  .btn-tab-none { background:#334155; color:#e2e8f0; padding:6px 11px; font-size:12px; }
+  .card {
+    background:var(--card); border:1.5px solid var(--line); border-radius:15px;
+    padding:16px 18px; margin-bottom:12px; cursor:pointer;
+    transition:border-color .14s, box-shadow .14s, background .14s;
+  }
+  .card:hover { border-color:#475569; }
+  .card.selected {
+    border-color:var(--green); box-shadow:0 0 0 2px rgba(34,197,94,.28);
+    background:#10221f;
+  }
+  .head-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .badges { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .chk { width:19px; height:19px; accent-color:#22c55e; cursor:pointer; }
+  .badge { font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+  .b-code { background:#ffd644; color:#111; }
+  .b-green { background:#14532d; color:#86efac; border:1px solid #22c55e; }
+  .b-yellow { background:#422006; color:#fde047; border:1px solid #eab308; }
+  .b-red { background:#450a0a; color:#fca5a5; border:1px solid #ef4444; }
+  .b-src { background:#1e293b; color:#93c5fd; }
+  .b-fresh { background:#1f1635; color:#d8b4fe; }
+  .links { display:flex; gap:10px; flex-wrap:wrap; }
+  .src-link { color:#7dd3fc; font-size:12.5px; text-decoration:none; font-weight:700; }
+  .src-link:hover { text-decoration:underline; }
+  .yt-link { color:#fca5a5; }
+  .ttl { margin:4px 0 8px; font-size:17px; color:#fff; }
+  .title2-box {
+    display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+    background:#090d14; border:1px solid #263046; border-radius:9px;
+    padding:6px 11px; margin-bottom:8px; font-size:13.5px;
+  }
+  .t2-label { font-size:11px; font-weight:800; color:#94a3b8; background:#1e293b; padding:2px 7px; border-radius:5px; }
+  .t2-y { color:#effe1e; font-weight:900; }
+  .t2-sep { color:#475569; }
+  .t2-w { color:#ffffff; font-weight:900; }
+  .t2-len { font-size:11.5px; color:#94a3b8; margin-left:auto; }
+  .ko-box {
+    background:#171c2e; border-left:3.5px solid #a78bfa; padding:7px 11px;
+    border-radius:6px; font-size:13px; color:#e9d5ff; margin-bottom:8px;
+  }
+  .metrics {
+    background:#0d1320; border:1px solid #1e293b; border-radius:8px;
+    padding:6px 11px; font-size:12.5px; color:#cbd5e1; margin-bottom:8px;
+  }
+  .hook-box {
+    background:#182032; border-left:3.5px solid #ffd644;
+    padding:8px 11px; border-radius:6px; font-size:13px; color:#f8fafc; margin-bottom:8px;
+  }
+  .facts { margin:0 0 9px; padding-left:18px; font-size:12.5px; color:#cbd5e1; }
+  .facts li { margin-bottom:2px; }
+  .memo {
+    width:100%; background:#0c111b; border:1px solid #2c3850; color:#fff;
+    border-radius:8px; padding:7px 10px; font-size:12.5px; font-family:inherit;
+  }
+  .empty-all, .empty-tab {
+    background:var(--panel); border:1px dashed #334155; border-radius:14px;
+    padding:28px; text-align:center; color:#cbd5e1;
+  }
+  .sticky {
+    position:fixed; left:0; right:0; bottom:0;
+    background:rgba(11,15,23,.97); backdrop-filter:blur(8px);
+    border-top:1px solid #2c3954; padding:11px 16px; z-index:99;
+  }
+  .sticky-in {
+    max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap;
+    justify-content:space-between; align-items:center; gap:10px;
+  }
+  .sticky-left { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .btn-send {
+    background:linear-gradient(135deg,#ffd644,#f59e0b); color:#111;
+    padding:11px 22px; font-size:14.5px; border-radius:11px; font-weight:900;
+  }
+  .btn-send:disabled { opacity:.5; cursor:not-allowed; }
+  .btn-copy { background:#1e293b; color:#e2e8f0; border:1px solid #475569; padding:10px 14px; font-size:13px; }
+  #status { font-size:13px; font-weight:700; color:#93c5fd; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>☀️ 아침 자동 소재 고르기 — 2026-12-14 (월)</h1>
+    <p>매일 오전 07:00 전체 등록 채널 재고를 자동 스캔해 <b>유효 재고 1편 이하(0~1편)</b> 채널만 최신 시의성 소재·빈집 실측·채널 규격 맞춤 훅까지 정리했습니다. (초기 0개 선택 · 기제작 중복 자동 제외)</p>
+    <div class="kpi-row">
+      <span class="kpi-pill">생성 시각: <b>2026-12-14T21:12:10</b></span>
+      <span class="kpi-pill">자동 발굴 채널: <b>10곳</b> (시의성 2 · 일반 8)</span>
+      <span class="kpi-pill">총 후보: <b>21선</b> (🟢 초빈집 <b>14선</b>)</span>
+    </div>
+  </div>
+
+  <div class="inv-box">
+    <div class="inv-title">
+      <span>📦 전체 채널 재고 현황 (등록 16채널 · 0~1편 칩 클릭 시 해당 탭 이동)</span>
+      <span style="color:#94a3b8;">🔥 시의성 5채널: 올때메로나 · 돌판집 · 정치파도 · DailyTwist · 일단드루와</span>
+    </div>
+    <div class="inv-grid">
+      <button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('올때메로나')" title="클릭하여 올때메로나 소재 탭으로 이동"><span class="t-dot">🔥</span><b>올때메로나</b> <span>🚨 0편</span></button><button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('일단드루와')" title="클릭하여 일단드루와 소재 탭으로 이동"><span class="t-dot">🔥</span><b>일단드루와</b> <span>🚨 0편</span></button><button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('soft dial.')" title="클릭하여 soft dial. 소재 탭으로 이동"><b>soft dial.</b> <span>🚨 0편</span></button><button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('걸어서먼지속으로')" title="클릭하여 걸어서먼지속으로 소재 탭으로 이동"><b>걸어서먼지속으로</b> <span>🚨 0편</span></button><button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('역사채널')" title="클릭하여 역사채널 소재 탭으로 이동"><b>역사채널</b> <span>🚨 0편</span></button><button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('자와자와')" title="클릭하여 자와자와 소재 탭으로 이동"><b>자와자와</b> <span>🚨 0편</span></button><button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('잘산템')" title="클릭하여 잘산템 소재 탭으로 이동"><b>잘산템</b> <span>🚨 0편</span></button><button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('추적5000년')" title="클릭하여 추적5000년 소재 탭으로 이동"><b>추적5000년</b> <span>🚨 0편</span></button><button type="button" class="inv-chip inv-low clickable" onclick="switchTab('한장체크_롱폼')" title="클릭하여 한장체크_롱폼 소재 탭으로 이동"><b>한장체크_롱폼</b> <span>⚠️ 1편(예약1)</span></button><button type="button" class="inv-chip inv-low clickable" onclick="switchTab('히야')" title="클릭하여 히야 소재 탭으로 이동"><b>히야</b> <span>⚠️ 1편</span></button><span class="inv-chip inv-ok" title="마지막 업로드: 2026-12-14"><span class="t-dot">🔥</span><b>정치파도</b> <span>✅ 2편</span></span><span class="inv-chip inv-ok" title="마지막 업로드: 2026-12-14"><span class="t-dot">🔥</span><b>돌판집</b> <span>✅ 3편</span></span><span class="inv-chip inv-ok" title="마지막 업로드: 2026-12-14"><span class="t-dot">🔥</span><b>DailyTwist</b> <span>✅ 8편</span></span><span class="inv-chip inv-ok" title="마지막 업로드: 2026-12-14"><b>타이탄로그</b> <span>✅ 2편</span></span><span class="inv-chip inv-ok" title="마지막 업로드: 2026-12-14"><b>CleverSnap</b> <span>✅ 4편</span></span><span class="inv-chip inv-auto" title="마지막 업로드: 2026-12-14"><b>한장체크</b> <span>🤖 자동충전(16편)</span></span>
+    </div>
+  </div>
+
+  <div class="global-toolbar">
+    <div class="btn-group">
+      <button type="button" class="btn-all" onclick="selectAllGlobal()">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn-green" onclick="selectAllGreen()">🟢 전 탭 초빈집만 고르기</button>
+      <button type="button" class="btn-none" onclick="clearAllGlobal()">☐ 전체 해제</button>
+    </div>
+    <span style="font-size:12.5px;color:#94a3b8;">선택한 소재는 채널별로 자동 분류되어 각 agy 채널 우편함으로 전송됩니다.</span>
+  </div>
+
+  <div class="tabs-bar">
+    <button type="button" class="tab-btn active" data-tab="올때메로나" onclick="switchTab('올때메로나')">🔥 올때메로나 <span class="tab-cnt">1선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="올때메로나"></span></button><button type="button" class="tab-btn" data-tab="일단드루와" onclick="switchTab('일단드루와')">🔥 일단드루와 <span class="tab-cnt">1선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="일단드루와"></span></button><button type="button" class="tab-btn" data-tab="soft dial." onclick="switchTab('soft dial.')">soft dial. <span class="tab-cnt">4선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="soft dial."></span></button><button type="button" class="tab-btn" data-tab="걸어서먼지속으로" onclick="switchTab('걸어서먼지속으로')">걸어서먼지속으로 <span class="tab-cnt">0선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="걸어서먼지속으로"></span></button><button type="button" class="tab-btn" data-tab="역사채널" onclick="switchTab('역사채널')">역사채널 <span class="tab-cnt">5선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="역사채널"></span></button><button type="button" class="tab-btn" data-tab="자와자와" onclick="switchTab('자와자와')">자와자와 <span class="tab-cnt">0선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="자와자와"></span></button><button type="button" class="tab-btn" data-tab="잘산템" onclick="switchTab('잘산템')">잘산템 <span class="tab-cnt">0선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="잘산템"></span></button><button type="button" class="tab-btn" data-tab="추적5000년" onclick="switchTab('추적5000년')">추적5000년 <span class="tab-cnt">6선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="추적5000년"></span></button><button type="button" class="tab-btn" data-tab="한장체크_롱폼" onclick="switchTab('한장체크_롱폼')">한장체크_롱폼 <span class="tab-cnt">0선</span><span class="tab-stock st-low">1편</span><span class="tab-sel-cnt" data-sel-badge="한장체크_롱폼"></span></button><button type="button" class="tab-btn" data-tab="히야" onclick="switchTab('히야')">히야 <span class="tab-cnt">4선</span><span class="tab-stock st-low">1편</span><span class="tab-sel-cnt" data-sel-badge="히야"></span></button>
+  </div>
+
+  
+            <section class="tab-panel active" data-panel="올때메로나">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>🔥 올때메로나 <span class="fmt-chip">쇼츠</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-timely">🔥 시의성 최우선 채널 (당일/최근 48h 채굴)</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 0 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 2026-12-13</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> Fenrir 고정 · 열전사 영수증 폐기(100% 실사·캡처 복귀) · 정치색 배제 · 2줄 타이틀(노랑/흰)</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('올때메로나')">☑️ 이 탭(올때메로나) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('올때메로나')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('올때메로나')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                
+                <div class="card" data-cid="올때메로나__M01" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M01" data-grade="green"
+                     data-title="미국 직장 만족도, 60퍼센트,"
+                     data-url="https://news.google.com/rss/articles/CBMibkFVX3lxTE1sY1hkNXNYREVybnhUZl9paUU4b2IydlFtVzZSblVlb0NxdU1yeFpUalMxLXpDTlpMeHdZdlNKbXVKOVJ5cjFPZllBSmRDVXAydDBKYkE4RElES2U4aXBydGFHY1JqREM4T3hsYmtR?oc=5"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M01</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">📰 캐어유 뉴스</span>
+                      <span class="badge b-fresh">⏱ 7시간 전</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1sY1hkNXNYREVybnhUZl9paUU4b2IydlFtVzZSblVlb0NxdU1yeFpUalMxLXpDTlpMeHdZdlNKbXVKOVJ5cjFPZllBSmRDVXAydDBKYkE4RElES2U4aXBydGFHY1JqREM4T3hsYmtR?oc=5" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EB%AF%B8%EA%B5%AD%20%EC%A7%81%EC%9E%A5%20%EB%A7%8C%EC%A1%B1%EB%8F%84" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">미국 직장 만족도 60퍼센트, 55퍼센트는 퇴사 상상</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">미국 직장 만족도</span><span class="t2-sep">/</span><span class="t2-w">60퍼센트,</span><span class="t2-len">9자 · 6자 (합 15자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 출고 7시간 전 · 언론사 캐어유 뉴스</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 오늘 터진 &#x27;미국 직장&#x27; 논란 — 실사 보도 캡처 + 해외/법적 기준 대조로 찬반 폭발</div>
+                  <ul class="facts"><li>최신 보도 (7시간 전 · 캐어유 뉴스)</li><li>Fenrir 음슴체 나레이션 + 실사 180% 확대 크롭</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="일단드루와">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>🔥 일단드루와 <span class="fmt-chip">롱폼</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-timely">🔥 시의성 최우선 채널 (당일/최근 48h 채굴)</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 0 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 2026-12-13</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 4대 황금축(역전·비교·견제분쇄·1초대비) 전용 · 유료 틱허브 금지 · 마무리 &#x27;이상 일단드루와였습니다&#x27;/댓글유도 금지</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('일단드루와')">☑️ 이 탭(일단드루와) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('일단드루와')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('일단드루와')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                
+                <div class="card" data-cid="일단드루와__I01" data-ch="일단드루와" data-send="일단드루와"
+                     data-code="I01" data-grade="yellow"
+                     data-title="US Chip Investments: Tariff or Market Driven?"
+                     data-url="https://news.google.com/rss/articles/CBMieEFVX3lxTE9aeHlfZVBEN2hVSXVtV1pSZEhXa0hRSGpOVWVrLW9Sb3lOWXRGamt3d05SRU15akgwSVUtclN0YVAxdUZ3S2pRVWVzMEtlcUFyWDJ2cnJMSW9pUFBkRklubFNTUXh1SGh5NG1mRV9RTURqNk1oWHQyMQ?oc=5"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">I01</span>
+                      <span class="badge b-yellow">🟡 진입가능 (4편)</span>
+                      <span class="badge b-src">🌐 외신 원문 · Center for European Policy Analysis (CEPA)</span>
+                      <span class="badge b-fresh">⏱ 2일 전</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9aeHlfZVBEN2hVSXVtV1pSZEhXa0hRSGpOVWVrLW9Sb3lOWXRGamt3d05SRU15akgwSVUtclN0YVAxdUZ3S2pRVWVzMEtlcUFyWDJ2cnJMSW9pUFBkRklubFNTUXh1SGh5NG1mRV9RTURqNk1oWHQyMQ?oc=5" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=US%20Chip%20Investments" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">US Chip Investments: Tariff or Market Driven?</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> [영문 외신 최신 보도] 해외 시각·수치 팩트를 그대로 인용해 1차 소스 신뢰도 극대화</div>
+                  <div class="metrics">📊 <b>데이터:</b> 외신 Center for European Policy Analysis (CEPA) · 2일 전</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 외신 헤드라인 원문 캡처 → 선진국(미국·유럽·일본) 지표와 한국 1:1 수치 정면 대비</div>
+                  <ul class="facts"><li>100% 실제 외신 팩트 기반 (AI 창작 소설 0%)</li><li>마무리 멘트/댓글유도/연계쇼츠 영구 제외</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="soft dial.">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>soft dial. <span class="fmt-chip">2h+ 롱폼</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-normal">📦 재고 보충 채널</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 0 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 2026-12-12</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 파란 코트 토끼 수채화 화풍 고정(글자 0% 16:9 썸네일) · 상황과 음악 장르/톤만 변주</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('soft dial.')">☑️ 이 탭(soft dial.) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('soft dial.')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('soft dial.')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                
+                <div class="card" data-cid="soft dial.__SD01" data-ch="soft dial." data-send="locker404"
+                     data-code="SD01" data-grade="yellow"
+                     data-title="Snowy Midnight Bakery Jazz | 2 Hours Relaxing Music"
+                     data-url="https://www.youtube.com/results?search_query=Snowy%20Midnight%20Bakery%20Jazz"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">SD01</span>
+                      <span class="badge b-yellow">🟡 진입가능 (9편)</span>
+                      <span class="badge b-src">🐰 계절 테마 (12월)</span>
+                      <span class="badge b-fresh">⏱ 12월 추천</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=Snowy%20Midnight%20Bakery%20Jazz" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=Snowy%20Midnight%20Bakery" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Snowy Midnight Bakery Jazz</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> 눈 내리는 심야 베이커리 재즈 (난로·오븐 ASMR + 웜 피아노)</div>
+                  <div class="metrics">📊 <b>데이터:</b> 2시간+ 롱폼 · 파란 코트 토끼 수채화 화풍 고정</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 파란 코트 토끼(베아트릭스 포터풍 펜잉크+수채화 · 글자 0% 16:9) 통일감 유지 · 상황/장르만 변주</div>
+                  <ul class="facts"><li>눈 내리는 심야 베이커리 재즈 (난로·오븐 ASMR + 웜 피아노)</li><li>Seedance 2D 애니메이션 루프 + 2시간 이상 고음질 플레이리스트</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="soft dial.__SD02" data-ch="soft dial." data-send="locker404"
+                     data-code="SD02" data-grade="yellow"
+                     data-title="Old Bookshop Fireplace Rainy Jazz | 2 Hours Relaxing Music"
+                     data-url="https://www.youtube.com/results?search_query=Old%20Bookshop%20Fireplace%20Rainy%20Jazz"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">SD02</span>
+                      <span class="badge b-yellow">🟡 진입가능 (5편)</span>
+                      <span class="badge b-src">🐰 계절 테마 (12월)</span>
+                      <span class="badge b-fresh">⏱ 12월 추천</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=Old%20Bookshop%20Fireplace%20Rainy%20Jazz" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=Old%20Bookshop%20Fireplace" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Old Bookshop Fireplace Rainy Jazz</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> 벽난로 타닥이는 오래된 서점 겨울 재즈</div>
+                  <div class="metrics">📊 <b>데이터:</b> 2시간+ 롱폼 · 파란 코트 토끼 수채화 화풍 고정</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 파란 코트 토끼(베아트릭스 포터풍 펜잉크+수채화 · 글자 0% 16:9) 통일감 유지 · 상황/장르만 변주</div>
+                  <ul class="facts"><li>벽난로 타닥이는 오래된 서점 겨울 재즈</li><li>Seedance 2D 애니메이션 루프 + 2시간 이상 고음질 플레이리스트</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="soft dial.__SD03" data-ch="soft dial." data-send="locker404"
+                     data-code="SD03" data-grade="yellow"
+                     data-title="Quiet Winter Train Window Ambient Jazz | 2 Hours Relaxing Music"
+                     data-url="https://www.youtube.com/results?search_query=Quiet%20Winter%20Train%20Window%20Ambient%20Jazz"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">SD03</span>
+                      <span class="badge b-yellow">🟡 진입가능 (10편)</span>
+                      <span class="badge b-src">🐰 계절 테마 (12월)</span>
+                      <span class="badge b-fresh">⏱ 12월 추천</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=Quiet%20Winter%20Train%20Window%20Ambient%20Jazz" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=Quiet%20Winter%20Train" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Quiet Winter Train Window Ambient Jazz</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> 눈 덮인 겨울 기차 창밖 잔잔한 재즈</div>
+                  <div class="metrics">📊 <b>데이터:</b> 2시간+ 롱폼 · 파란 코트 토끼 수채화 화풍 고정</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 파란 코트 토끼(베아트릭스 포터풍 펜잉크+수채화 · 글자 0% 16:9) 통일감 유지 · 상황/장르만 변주</div>
+                  <ul class="facts"><li>눈 덮인 겨울 기차 창밖 잔잔한 재즈</li><li>Seedance 2D 애니메이션 루프 + 2시간 이상 고음질 플레이리스트</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="soft dial.__SD04" data-ch="soft dial." data-send="locker404"
+                     data-code="SD04" data-grade="red"
+                     data-title="Low Cortisol Winter Morning Coffee Jazz | 2 Hours Relaxing Music"
+                     data-url="https://www.youtube.com/results?search_query=Low%20Cortisol%20Winter%20Morning%20Coffee%20Jazz"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">SD04</span>
+                      <span class="badge b-red">🔴 경쟁많음 (15편+)</span>
+                      <span class="badge b-src">🐰 계절 테마 (12월)</span>
+                      <span class="badge b-fresh">⏱ 12월 추천</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=Low%20Cortisol%20Winter%20Morning%20Coffee%20Jazz" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=Low%20Cortisol%20Winter" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Low Cortisol Winter Morning Coffee Jazz</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> 스트레스 낮추는 겨울 아침 커피 재즈 (코르티솔 저감 60BPM)</div>
+                  <div class="metrics">📊 <b>데이터:</b> 2시간+ 롱폼 · 파란 코트 토끼 수채화 화풍 고정</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 파란 코트 토끼(베아트릭스 포터풍 펜잉크+수채화 · 글자 0% 16:9) 통일감 유지 · 상황/장르만 변주</div>
+                  <ul class="facts"><li>스트레스 낮추는 겨울 아침 커피 재즈 (코르티솔 저감 60BPM)</li><li>Seedance 2D 애니메이션 루프 + 2시간 이상 고음질 플레이리스트</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="걸어서먼지속으로">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>걸어서먼지속으로 <span class="fmt-chip">쇼츠</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-normal">📦 재고 보충 채널</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 0 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 2026-12-04</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 순수 검정(#000000) 상하단 · 별빛/네이비 금지 · 강아지 속마음 Gaegu-Bold 필기체</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('걸어서먼지속으로')">☑️ 이 탭(걸어서먼지속으로) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('걸어서먼지속으로')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('걸어서먼지속으로')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                <div class="empty-tab">⚠️ 걸어서먼지속으로 채널에서 조건에 맞는 신규 후보를 찾지 못했습니다. (네트워크 상태 또는 중복 필터 영향)</div>
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="역사채널">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>역사채널 <span class="fmt-chip">영문 롱폼</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-normal">📦 재고 보충 채널</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 0 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 이력없음</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 영어 전용 글로벌 세계사 롱폼 · 한국사 절대 금지!</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('역사채널')">☑️ 이 탭(역사채널) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('역사채널')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('역사채널')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                
+                <div class="card" data-cid="역사채널__EN01" data-ch="역사채널" data-send="역사채널"
+                     data-code="EN01" data-grade="green"
+                     data-title="Daily Life In Ancient Rome"
+                     data-url="https://www.youtube.com/results?search_query=daily%20life%20in%20ancient%20rome"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">EN01</span>
+                      <span class="badge b-green">🟢 초빈집 (3편)</span>
+                      <span class="badge b-src">🏛️ 영문 세계사 자동완성</span>
+                      <span class="badge b-fresh">⏱ 글로벌 수요</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=daily%20life%20in%20ancient%20rome" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=daily%20life%20in" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Daily Life In Ancient Rome</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> [영어 전용 세계사] 검색어 &#x27;daily life in ancient rome&#x27; 기반 글로벌 생활사 다큐 (한국사 0%)</div>
+                  <div class="metrics">📊 <b>데이터:</b> YouTube EN 자동완성: &#x27;daily life in ancient rome&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> What it actually felt like to survive &#x27;daily life in ancient rome&#x27; — 1st-person sensory documentary hook</div>
+                  <ul class="facts"><li>영어 전용 글로벌 채널 (한국사 절대 금지!)</li><li>서구권 고단가 RPM 일상사·생존사 포맷</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="역사채널__EN02" data-ch="역사채널" data-send="역사채널"
+                     data-code="EN02" data-grade="green"
+                     data-title="Medieval Living"
+                     data-url="https://www.youtube.com/results?search_query=medieval%20living"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">EN02</span>
+                      <span class="badge b-green">🟢 초빈집 (2편)</span>
+                      <span class="badge b-src">🏛️ 영문 세계사 자동완성</span>
+                      <span class="badge b-fresh">⏱ 글로벌 수요</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=medieval%20living" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=medieval%20living" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Medieval Living</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> [영어 전용 세계사] 검색어 &#x27;medieval living&#x27; 기반 글로벌 생활사 다큐 (한국사 0%)</div>
+                  <div class="metrics">📊 <b>데이터:</b> YouTube EN 자동완성: &#x27;medieval living&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> What it actually felt like to survive &#x27;medieval living&#x27; — 1st-person sensory documentary hook</div>
+                  <ul class="facts"><li>영어 전용 글로벌 채널 (한국사 절대 금지!)</li><li>서구권 고단가 RPM 일상사·생존사 포맷</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="역사채널__EN03" data-ch="역사채널" data-send="역사채널"
+                     data-code="EN03" data-grade="green"
+                     data-title="Victorian London"
+                     data-url="https://www.youtube.com/results?search_query=victorian%20london"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">EN03</span>
+                      <span class="badge b-green">🟢 초빈집 (3편)</span>
+                      <span class="badge b-src">🏛️ 영문 세계사 자동완성</span>
+                      <span class="badge b-fresh">⏱ 글로벌 수요</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=victorian%20london" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=victorian%20london" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Victorian London</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> [영어 전용 세계사] 검색어 &#x27;victorian london&#x27; 기반 글로벌 생활사 다큐 (한국사 0%)</div>
+                  <div class="metrics">📊 <b>데이터:</b> YouTube EN 자동완성: &#x27;victorian london&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> What it actually felt like to survive &#x27;victorian london&#x27; — 1st-person sensory documentary hook</div>
+                  <ul class="facts"><li>영어 전용 글로벌 채널 (한국사 절대 금지!)</li><li>서구권 고단가 RPM 일상사·생존사 포맷</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="역사채널__EN04" data-ch="역사채널" data-send="역사채널"
+                     data-code="EN04" data-grade="yellow"
+                     data-title="Medieval Winter"
+                     data-url="https://www.youtube.com/results?search_query=medieval%20winter"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">EN04</span>
+                      <span class="badge b-yellow">🟡 진입가능 (8편)</span>
+                      <span class="badge b-src">🏛️ 영문 세계사 자동완성</span>
+                      <span class="badge b-fresh">⏱ 글로벌 수요</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=medieval%20winter" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=medieval%20winter" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Medieval Winter</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> [영어 전용 세계사] 검색어 &#x27;medieval winter&#x27; 기반 글로벌 생활사 다큐 (한국사 0%)</div>
+                  <div class="metrics">📊 <b>데이터:</b> YouTube EN 자동완성: &#x27;medieval winter&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> What it actually felt like to survive &#x27;medieval winter&#x27; — 1st-person sensory documentary hook</div>
+                  <ul class="facts"><li>영어 전용 글로벌 채널 (한국사 절대 금지!)</li><li>서구권 고단가 RPM 일상사·생존사 포맷</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="역사채널__EN05" data-ch="역사채널" data-send="역사채널"
+                     data-code="EN05" data-grade="yellow"
+                     data-title="Medieval Life"
+                     data-url="https://www.youtube.com/results?search_query=medieval%20life"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">EN05</span>
+                      <span class="badge b-yellow">🟡 진입가능 (6편)</span>
+                      <span class="badge b-src">🏛️ 영문 세계사 자동완성</span>
+                      <span class="badge b-fresh">⏱ 글로벌 수요</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=medieval%20life" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=medieval%20life" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">Medieval Life</h3>
+                  
+                  <div class="ko-box">🇰🇷 <b>한국어 요약/포인트:</b> [영어 전용 세계사] 검색어 &#x27;medieval life&#x27; 기반 글로벌 생활사 다큐 (한국사 0%)</div>
+                  <div class="metrics">📊 <b>데이터:</b> YouTube EN 자동완성: &#x27;medieval life&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> What it actually felt like to survive &#x27;medieval life&#x27; — 1st-person sensory documentary hook</div>
+                  <ul class="facts"><li>영어 전용 글로벌 채널 (한국사 절대 금지!)</li><li>서구권 고단가 RPM 일상사·생존사 포맷</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="자와자와">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>자와자와 <span class="fmt-chip">쇼츠</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-normal">📦 재고 보충 채널</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 0 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 2026-12-12</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 100% 실사 초대형 농기계·중장비·작업 쇼츠 · 시각적 쾌감 중심</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('자와자와')">☑️ 이 탭(자와자와) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('자와자와')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('자와자와')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                <div class="empty-tab">⚠️ 자와자와 채널에서 조건에 맞는 신규 후보를 찾지 못했습니다. (네트워크 상태 또는 중복 필터 영향)</div>
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="잘산템">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>잘산템 <span class="fmt-chip">쇼츠</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-normal">📦 재고 보충 채널</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 0 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 이력없음</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 국내 실용템·가성비·품절 신상템 비교 리뷰 쇼츠</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('잘산템')">☑️ 이 탭(잘산템) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('잘산템')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('잘산템')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                <div class="empty-tab">⚠️ 잘산템 채널에서 조건에 맞는 신규 후보를 찾지 못했습니다. (네트워크 상태 또는 중복 필터 영향)</div>
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="추적5000년">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>추적5000년 <span class="fmt-chip">롱폼</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-normal">📦 재고 보충 채널</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 0 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 2026-12-13</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 생활밀착형(계절·몸·돈·먹거리) 전용 · 정치/전문용어 배제 · 가계도/복식 3대 게이트 · 2단계 대본승인 먼저</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('추적5000년')">☑️ 이 탭(추적5000년) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('추적5000년')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('추적5000년')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                
+                <div class="card" data-cid="추적5000년__CH01" data-ch="추적5000년" data-send="추적5000년"
+                     data-code="CH01" data-grade="green"
+                     data-title="조선시대 겨울 — 현대인이 1초 만에 궁금해할 진짜 생활사"
+                     data-url="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EA%B2%A8%EC%9A%B8"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">CH01</span>
+                      <span class="badge b-green">🟢 초빈집 (1편)</span>
+                      <span class="badge b-src">🔍 유튜브 자동완성 (조선시대 겨울)</span>
+                      <span class="badge b-fresh">⏱ 12월 계절맞춤</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EA%B2%A8%EC%9A%B8" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EA%B2%A8%EC%9A%B8" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">조선시대 겨울 — 현대인이 1초 만에 궁금해할 진짜 생활사</h3>
+                  
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 실제 검색 자동완성 키워드: &#x27;조선시대 겨울&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> &quot;나라면 조선시대 겨울 상황에서 하루를 버틸 수 있을까?&quot; — 일상 공감 질문으로 0초 진입</div>
+                  <ul class="facts"><li>생활밀착형 자동완성 시드 &#x27;조선시대 겨울&#x27;</li><li>가계도·복식·팩트 3대 게이트 + 2단계 대본 승인 선행</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="추적5000년__CH02" data-ch="추적5000년" data-send="추적5000년"
+                     data-code="CH02" data-grade="green"
+                     data-title="조선시대 겨울옷 — 현대인이 1초 만에 궁금해할 진짜 생활사"
+                     data-url="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EA%B2%A8%EC%9A%B8%EC%98%B7"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">CH02</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔍 유튜브 자동완성 (조선시대 겨울)</span>
+                      <span class="badge b-fresh">⏱ 12월 계절맞춤</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EA%B2%A8%EC%9A%B8%EC%98%B7" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EA%B2%A8%EC%9A%B8%EC%98%B7" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">조선시대 겨울옷 — 현대인이 1초 만에 궁금해할 진짜 생활사</h3>
+                  
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 실제 검색 자동완성 키워드: &#x27;조선시대 겨울옷&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> &quot;나라면 조선시대 겨울옷 상황에서 하루를 버틸 수 있을까?&quot; — 일상 공감 질문으로 0초 진입</div>
+                  <ul class="facts"><li>생활밀착형 자동완성 시드 &#x27;조선시대 겨울옷&#x27;</li><li>가계도·복식·팩트 3대 게이트 + 2단계 대본 승인 선행</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="추적5000년__CH03" data-ch="추적5000년" data-send="추적5000년"
+                     data-code="CH03" data-grade="green"
+                     data-title="조선시대 왕 겨울 — 현대인이 1초 만에 궁금해할 진짜 생활사"
+                     data-url="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EC%99%95%20%EA%B2%A8%EC%9A%B8"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">CH03</span>
+                      <span class="badge b-green">🟢 초빈집 (1편)</span>
+                      <span class="badge b-src">🔍 유튜브 자동완성 (조선시대 겨울)</span>
+                      <span class="badge b-fresh">⏱ 12월 계절맞춤</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EC%99%95%20%EA%B2%A8%EC%9A%B8" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EA%B2%A8%EC%9A%B8" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">조선시대 왕 겨울 — 현대인이 1초 만에 궁금해할 진짜 생활사</h3>
+                  
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 실제 검색 자동완성 키워드: &#x27;조선시대 왕 겨울&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> &quot;나라면 조선시대 왕 겨울 상황에서 하루를 버틸 수 있을까?&quot; — 일상 공감 질문으로 0초 진입</div>
+                  <ul class="facts"><li>생활밀착형 자동완성 시드 &#x27;조선시대 왕 겨울&#x27;</li><li>가계도·복식·팩트 3대 게이트 + 2단계 대본 승인 선행</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="추적5000년__CH04" data-ch="추적5000년" data-send="추적5000년"
+                     data-code="CH04" data-grade="green"
+                     data-title="조선시대 온돌 — 현대인이 1초 만에 궁금해할 진짜 생활사"
+                     data-url="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EC%98%A8%EB%8F%8C"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">CH04</span>
+                      <span class="badge b-green">🟢 초빈집 (1편)</span>
+                      <span class="badge b-src">🔍 유튜브 자동완성 (조선시대 난방 온돌)</span>
+                      <span class="badge b-fresh">⏱ 12월 계절맞춤</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EC%98%A8%EB%8F%8C" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EC%98%A8%EB%8F%8C" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">조선시대 온돌 — 현대인이 1초 만에 궁금해할 진짜 생활사</h3>
+                  
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 실제 검색 자동완성 키워드: &#x27;조선시대 온돌&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> &quot;나라면 조선시대 온돌 상황에서 하루를 버틸 수 있을까?&quot; — 일상 공감 질문으로 0초 진입</div>
+                  <ul class="facts"><li>생활밀착형 자동완성 시드 &#x27;조선시대 온돌&#x27;</li><li>가계도·복식·팩트 3대 게이트 + 2단계 대본 승인 선행</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="추적5000년__CH05" data-ch="추적5000년" data-send="추적5000년"
+                     data-code="CH05" data-grade="green"
+                     data-title="조선시대 난방 — 현대인이 1초 만에 궁금해할 진짜 생활사"
+                     data-url="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EB%82%9C%EB%B0%A9"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">CH05</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔍 유튜브 자동완성 (조선시대 난방 온돌)</span>
+                      <span class="badge b-fresh">⏱ 12월 계절맞춤</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EB%82%9C%EB%B0%A9" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%20%EB%82%9C%EB%B0%A9" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">조선시대 난방 — 현대인이 1초 만에 궁금해할 진짜 생활사</h3>
+                  
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 실제 검색 자동완성 키워드: &#x27;조선시대 난방&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> &quot;나라면 조선시대 난방 상황에서 하루를 버틸 수 있을까?&quot; — 일상 공감 질문으로 0초 진입</div>
+                  <ul class="facts"><li>생활밀착형 자동완성 시드 &#x27;조선시대 난방&#x27;</li><li>가계도·복식·팩트 3대 게이트 + 2단계 대본 승인 선행</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="추적5000년__CH06" data-ch="추적5000년" data-send="추적5000년"
+                     data-code="CH06" data-grade="green"
+                     data-title="궁궐 난방 — 현대인이 1초 만에 궁금해할 진짜 생활사"
+                     data-url="https://www.youtube.com/results?search_query=%EA%B6%81%EA%B6%90%20%EB%82%9C%EB%B0%A9"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">CH06</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔍 유튜브 자동완성 (조선시대 난방 온돌)</span>
+                      <span class="badge b-fresh">⏱ 12월 계절맞춤</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.youtube.com/results?search_query=%EA%B6%81%EA%B6%90%20%EB%82%9C%EB%B0%A9" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EA%B6%81%EA%B6%90%20%EB%82%9C%EB%B0%A9" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">궁궐 난방 — 현대인이 1초 만에 궁금해할 진짜 생활사</h3>
+                  
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 실제 검색 자동완성 키워드: &#x27;궁궐 난방&#x27;</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> &quot;나라면 궁궐 난방 상황에서 하루를 버틸 수 있을까?&quot; — 일상 공감 질문으로 0초 진입</div>
+                  <ul class="facts"><li>생활밀착형 자동완성 시드 &#x27;궁궐 난방&#x27;</li><li>가계도·복식·팩트 3대 게이트 + 2단계 대본 승인 선행</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="한장체크_롱폼">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>한장체크_롱폼 <span class="fmt-chip">롱폼</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-normal">📦 재고 보충 채널</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 1 = 유효 1편</span>
+                    <span class="pill-last">최근 업로드: 이력없음</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 매일 19:00 · 팟캐스트/정보 롱폼(14F 톤 또는 시니어세상 v7b) · 글로벌 14개국어 · AI 인물 0%</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('한장체크_롱폼')">☑️ 이 탭(한장체크_롱폼) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('한장체크_롱폼')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('한장체크_롱폼')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                <div class="empty-tab">⚠️ 한장체크_롱폼 채널에서 조건에 맞는 신규 후보를 찾지 못했습니다. (네트워크 상태 또는 중복 필터 영향)</div>
+              </div>
+            </section>
+            
+            <section class="tab-panel" data-panel="히야">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>히야 <span class="fmt-chip">쇼츠</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-normal">📦 재고 보충 채널</span>
+                    <span class="pill-stock">📦 대기 1 + 예약 0 = 유효 1편</span>
+                    <span class="pill-last">최근 업로드: 2026-12-14</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 무BGM(SFX+원음만) · 상단 2줄 각 11자 이내 · 숲속의온도식 사건 제목+태그 · 중국지명/위안 금지</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('히야')">☑️ 이 탭(히야) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('히야')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('히야')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              <div class="cards-wrap">
+                
+                <div class="card" data-cid="히야__H01" data-ch="히야" data-send="히야"
+                     data-code="H01" data-grade="green"
+                     data-title="[L105] 소재함 링크 L105 (인스타그램) #강아지감동 #동물구조 #dogrescue"
+                     data-url="https://www.instagram.com/reel/DfuUrkJI0gk/?dlrf=czd5emVsbnl6dTQz"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">H01</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">💌 히야 소재함 L105</span>
+                      <span class="badge b-fresh">⏱ 2026-11-16</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.instagram.com/reel/DfuUrkJI0gk/?dlrf=czd5emVsbnl6dTQz" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%86%8C%EC%9E%AC%ED%95%A8%20%EB%A7%81%ED%81%AC%20L105" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">[L105] 소재함 링크 L105 (인스타그램)</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">소재함 링크</span><span class="t2-sep">/</span><span class="t2-w">L105</span><span class="t2-len">6자 · 4자 (합 10자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 인스타그램 · 등록 2026-11-16 23:26</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 0~3초 빨간 원/화살표 + 확대 리플레이 → 무BGM(SFX+현장 원음만) · 좌우반전+수채화 필터</div>
+                  <ul class="facts"><li>히야 소재함(my_links.jsonl) 저장 원본 L105</li><li>상단 2줄 각 11자 이내 + 숲속의온도식 사건 제목</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="히야__H02" data-ch="히야" data-send="히야"
+                     data-code="H02" data-grade="green"
+                     data-title="[L104] 둘이 원만한 합의보기 바란다 #강아지감동 #동물구조 #dogrescue"
+                     data-url="https://www.instagram.com/reel/Dfw29NkAmk9/?cplk=dDBmZnp0b3hueWxq"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">H02</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">💌 히야 소재함 L104</span>
+                      <span class="badge b-fresh">⏱ 2026-11-16</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.instagram.com/reel/Dfw29NkAmk9/?cplk=dDBmZnp0b3hueWxq" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EB%91%98%EC%9D%B4%20%EC%9B%90%EB%A7%8C%ED%95%9C%20%ED%95%A9%EC%9D%98%EB%B3%B4%EA%B8%B0" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">[L104] 둘이 원만한 합의보기 바란다</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">둘이 원만한 바란다</span><span class="t2-sep">/</span><span class="t2-w">합의보기</span><span class="t2-len">10자 · 4자 (합 14자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 인스타그램 · 등록 2026-11-16 23:23</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 0~3초 빨간 원/화살표 + 확대 리플레이 → 무BGM(SFX+현장 원음만) · 좌우반전+수채화 필터</div>
+                  <ul class="facts"><li>히야 소재함(my_links.jsonl) 저장 원본 L104</li><li>상단 2줄 각 11자 이내 + 숲속의온도식 사건 제목</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="히야__H03" data-ch="히야" data-send="히야"
+                     data-code="H03" data-grade="green"
+                     data-title="[L103] 소재함 링크 L103 (인스타그램) #강아지감동 #동물구조 #dogrescue"
+                     data-url="https://www.instagram.com/reel/DfmPd0QMxnW/?cplk=Zmxlb2dleHZqY2V5"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">H03</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">💌 히야 소재함 L103</span>
+                      <span class="badge b-fresh">⏱ 2026-11-16</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.instagram.com/reel/DfmPd0QMxnW/?cplk=Zmxlb2dleHZqY2V5" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%86%8C%EC%9E%AC%ED%95%A8%20%EB%A7%81%ED%81%AC%20L103" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">[L103] 소재함 링크 L103 (인스타그램)</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">소재함 링크</span><span class="t2-sep">/</span><span class="t2-w">L103</span><span class="t2-len">6자 · 4자 (합 10자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 인스타그램 · 등록 2026-11-16 23:16</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 0~3초 빨간 원/화살표 + 확대 리플레이 → 무BGM(SFX+현장 원음만) · 좌우반전+수채화 필터</div>
+                  <ul class="facts"><li>히야 소재함(my_links.jsonl) 저장 원본 L103</li><li>상단 2줄 각 11자 이내 + 숲속의온도식 사건 제목</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="히야__H04" data-ch="히야" data-send="히야"
+                     data-code="H04" data-grade="green"
+                     data-title="[L102] 낙엽더미에 천막을 씌운 이유 #강아지감동 #동물구조 #dogrescue"
+                     data-url="https://www.instagram.com/reel/DflFBNiCwjH/?exln=cGpvNHV1Nmd3Nnky"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">H04</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">💌 히야 소재함 L102</span>
+                      <span class="badge b-fresh">⏱ 2026-11-12</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://www.instagram.com/reel/DflFBNiCwjH/?exln=cGpvNHV1Nmd3Nnky" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EB%82%99%EC%97%BD%EB%8D%94%EB%AF%B8%EC%97%90%20%EC%B2%9C%EB%A7%89%EC%9D%84%20%EC%94%8C%EC%9A%B4" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">[L102] 낙엽더미에 천막을 씌운 이유</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">낙엽더미에 천막을</span><span class="t2-sep">/</span><span class="t2-w">씌운 이유</span><span class="t2-len">9자 · 5자 (합 14자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 인스타그램 · 등록 2026-11-12 00:17</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 0~3초 빨간 원/화살표 + 확대 리플레이 → 무BGM(SFX+현장 원음만) · 좌우반전+수채화 필터</div>
+                  <ul class="facts"><li>히야 소재함(my_links.jsonl) 저장 원본 L102</li><li>상단 2줄 각 11자 이내 + 숲속의온도식 사건 제목</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택, 예: 0초 원음 강조 · 내일 업로드용)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+              </div>
+            </section>
+            
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <div class="sticky-left">
+      <button type="button" class="btn-all" onclick="selectAllGlobal()">☑️ 모두 고르기</button>
+      <button type="button" class="btn-none" onclick="clearAllGlobal()">☐ 전체 해제</button>
+      <span id="status">선택: 0건 (초기 상태 0개 선택)</span>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-copy" onclick="copyPicked()">📋 선택 내용 복사</button>
+      <button type="button" class="btn-send" id="btnSend" onclick="sendPicked()" disabled>🚀 선택한 소재 agy로 보내기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(ch) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ch));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === ch));
+}
+
+function syncCard(card) {
+  const chk = card.querySelector('.chk');
+  card.classList.toggle('selected', chk.checked);
+  updateSummary();
+}
+
+function toggleCard(e, card) {
+  if (e.target.closest('a, input, button')) return;
+  const chk = card.querySelector('.chk');
+  chk.checked = !chk.checked;
+  syncCard(card);
+}
+
+function selectTabAll(ch) {
+  document.querySelectorAll(`.card[data-ch="${CSS.escape(ch)}"]`).forEach(c => {
+    c.querySelector('.chk').checked = true;
+    c.classList.add('selected');
+  });
+  updateSummary();
+}
+
+function selectTabGreen(ch) {
+  document.querySelectorAll(`.card[data-ch="${CSS.escape(ch)}"]`).forEach(c => {
+    const ok = c.dataset.grade === 'green';
+    c.querySelector('.chk').checked = ok;
+    c.classList.toggle('selected', ok);
+  });
+  updateSummary();
+}
+
+function clearTab(ch) {
+  document.querySelectorAll(`.card[data-ch="${CSS.escape(ch)}"]`).forEach(c => {
+    c.querySelector('.chk').checked = false;
+    c.classList.remove('selected');
+  });
+  updateSummary();
+}
+
+function selectAllGlobal() {
+  document.querySelectorAll('.card').forEach(c => {
+    c.querySelector('.chk').checked = true;
+    c.classList.add('selected');
+  });
+  updateSummary();
+}
+
+function selectAllGreen() {
+  document.querySelectorAll('.card').forEach(c => {
+    const ok = c.dataset.grade === 'green';
+    c.querySelector('.chk').checked = ok;
+    c.classList.toggle('selected', ok);
+  });
+  updateSummary();
+}
+
+function clearAllGlobal() {
+  document.querySelectorAll('.card').forEach(c => {
+    c.querySelector('.chk').checked = false;
+    c.classList.remove('selected');
+  });
+  updateSummary();
+}
+
+function getGroupedPicks() {
+  const groups = {};
+  document.querySelectorAll('.card.selected').forEach(c => {
+    const ch = c.dataset.ch;
+    const sendName = c.dataset.send || ch;
+    if (!groups[ch]) groups[ch] = { sendName, items: [] };
+    const memo = (c.querySelector('.memo')?.value || '').trim();
+    groups[ch].items.push({
+      code: c.dataset.code,
+      title: c.dataset.title,
+      url: c.dataset.url,
+      memo
+    });
+  });
+  return groups;
+}
+
+function updateSummary() {
+  const groups = getGroupedPicks();
+  let total = 0;
+  const parts = [];
+  document.querySelectorAll('[data-sel-badge]').forEach(el => {
+    const ch = el.dataset.selBadge;
+    const cnt = groups[ch] ? groups[ch].items.length : 0;
+    el.textContent = cnt ? `✓${cnt}` : '';
+    el.classList.toggle('has', cnt > 0);
+  });
+  for (const [ch, g] of Object.entries(groups)) {
+    total += g.items.length;
+    parts.push(`${ch} ${g.items.length}`);
+  }
+  const st = document.getElementById('status');
+  st.textContent = total ? `선택: 총 ${total}건 (${parts.join(' · ')})` : '선택: 0건';
+  document.getElementById('btnSend').disabled = total === 0;
+}
+
+function buildChannelPayload(ch, g) {
+  const lines = [
+    `채널: ${g.sendName}`,
+    `[아침 자동 소재 선택 · 2026-12-14 · ${ch}]`,
+  ];
+  for (const it of g.items) {
+    let ln = `- [${it.code}] ${it.title} | ${it.url}`;
+    if (it.memo) ln += ` | 메모: ${it.memo}`;
+    lines.push(ln);
+  }
+  return lines.join('\n');
+}
+
+function buildAllCopyText() {
+  const groups = getGroupedPicks();
+  return Object.entries(groups).map(([ch, g]) => buildChannelPayload(ch, g)).join('\n\n');
+}
+
+async function copyPicked() {
+  const txt = buildAllCopyText();
+  if (!txt) return;
+  try {
+    await navigator.clipboard.writeText(txt);
+    document.getElementById('status').textContent = '📋 선택 내용을 클립보드에 복사했습니다!';
+  } catch (e) {
+    alert(txt);
+  }
+}
+
+async function sendPicked() {
+  const groups = getGroupedPicks();
+  const entries = Object.entries(groups);
+  if (!entries.length) return;
+  const btn = document.getElementById('btnSend');
+  const st = document.getElementById('status');
+  btn.disabled = true;
+  let okCount = 0;
+  for (const [ch, g] of entries) {
+    const text = buildChannelPayload(ch, g);
+    try {
+      const r = await fetch('http://127.0.0.1:8788/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+      if (r.ok) okCount++;
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  if (okCount === entries.length) {
+    st.textContent = `✅ ${okCount}개 채널 선택을 agy 우편함으로 전송 완료!`;
+    st.style.color = '#86efac';
+  } else {
+    st.textContent = `⚠️ 일부 전송 실패 (${okCount}/${entries.length}) — 복사 버튼으로 붙여넣어 주세요.`;
+    st.style.color = '#fca5a5';
+    try { await navigator.clipboard.writeText(buildAllCopyText()); } catch (_) {}
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
