@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 소재 고르기 · 2026-12-14 (실시간 핫이슈 + 웹예능 원석 11선)</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #181b24;
+    --card-sel: #1f2433;
+    --border: #2a2f3d;
+    --pink: #ff5ca8;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 20px 110px;
+    background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand { color: var(--pink); }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .summary-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill {
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    background: #1d2230; border: 1px solid var(--border); color: #d1d5db;
+  }
+  .pill strong { color: #fff; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 18px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    background: #181c27; color: #cbd5e1; border: 1px solid var(--border);
+    padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: 0.15s;
+  }
+  .tab:hover { border-color: #4b5563; color: #fff; }
+  .tab.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .bulk-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: #1f2433; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:hover { background: #293044; }
+  .btn-pink { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .btn-pink:hover { filter: brightness(1.08); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 16px;
+  }
+  .card {
+    background: var(--card); border: 2px solid var(--border); border-radius: 16px;
+    padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    transition: 0.15s; position: relative; cursor: pointer;
+  }
+  .card:hover { border-color: #4b5563; transform: translateY(-1px); }
+  .card.selected {
+    border-color: var(--pink); background: var(--card-sel);
+    box-shadow: 0 0 0 3px rgba(255, 92, 168, 0.22);
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .code-badge {
+    font-weight: 900; font-size: 13px; padding: 3px 9px; border-radius: 7px;
+    background: #2b3144; color: #fff;
+  }
+  .vac-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px; }
+  .vac-green { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+  .vac-yellow { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+  .vac-hot { background: rgba(255,92,168,0.18); color: #ff8bc2; border: 1px solid rgba(255,92,168,0.4); }
+  .vac-red { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .axis-badge {
+    font-size: 11.5px; padding: 3px 8px; border-radius: 7px;
+    background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28);
+  }
+  .chk {
+    width: 24px; height: 24px; border-radius: 7px; border: 2px solid #4b5563;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 14px; font-weight: 900; color: transparent; background: #12151d;
+  }
+  .card.selected .chk { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .title-preview {
+    background: #090b10; border: 1px solid #262b38; border-radius: 12px;
+    padding: 12px 14px; text-align: center;
+  }
+  .title-preview .l1 { color: #ffffff; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; }
+  .title-preview .l2 { color: #ff6eb4; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; margin-top: 2px; }
+  .title-preview .meta-len { font-size: 11px; color: #6b7280; margin-top: 5px; }
+  .yt-title { font-size: 14px; font-weight: 700; color: #e5e7eb; }
+  .src-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    font-size: 12px; color: var(--muted);
+  }
+  .src-link {
+    color: #38bdf8; text-decoration: none; font-weight: 700;
+    background: rgba(56,189,248,0.12); padding: 3px 9px; border-radius: 6px;
+  }
+  .src-link:hover { text-decoration: underline; background: rgba(56,189,248,0.22); }
+  .hook-box { font-size: 13px; color: #d1d5db; }
+  .quote-box {
+    background: #12151f; border-left: 3px solid var(--pink);
+    padding: 9px 12px; border-radius: 0 8px 8px 0;
+    font-size: 12.5px; color: #f9a8d4;
+  }
+  .cmts { display: flex; flex-direction: column; gap: 5px; }
+  .cmt-chip {
+    background: #141822; border: 1px solid #252b3b; border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; color: #cbd5e1;
+  }
+  .plan-box {
+    background: #12151e; border: 1px solid #242938; border-radius: 10px;
+    padding: 10px 12px; font-size: 12px; color: #cbd5e1;
+  }
+  .plan-box .plan-hd {
+    font-weight: 800; color: #fff; margin-bottom: 5px; display: flex; justify-content: space-between;
+  }
+  .plan-box ul { margin: 0; padding-left: 16px; }
+  .plan-box li { margin-bottom: 3px; }
+  .card-foot {
+    margin-top: auto; padding-top: 8px; border-top: 1px solid #232836;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .memo-input {
+    flex: 1; background: #10131b; border: 1px solid #2b3142; color: #fff;
+    border-radius: 8px; padding: 6px 9px; font-size: 12px;
+  }
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 17, 23, 0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); padding: 14px 20px; z-index: 99;
+  }
+  .dock-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .dock-status { font-size: 14px; font-weight: 700; }
+  .dock-status span { color: var(--pink); }
+  .dock-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .global-memo {
+    width: 260px; background: #181b24; border: 1px solid var(--border); color: #fff;
+    border-radius: 9px; padding: 8px 11px; font-size: 13px;
+  }
+  .toast {
+    position: fixed; top: 20px; right: 20px; z-index: 200;
+    background: #16a34a; color: #fff; font-weight: 800; font-size: 14px;
+    padding: 12px 18px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    display: none;
+  }
+  .toast.err { background: #dc2626; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="brand">돌판집</span> 소재 고르기 · 2026-12-14</h1>
+      <p class="sub">12/12~12/14 실시간 핫이슈 5선 + 대형 웹예능 12곳(54편 스캔 · 46원석) 6선 · 제목 매칭 다중 쿼리 쇼츠 빈집 실측 완료 · 기제작 64편(대기 포함) 중복 0건</p>
+      <div class="summary-pills">
+        <span class="pill">대기폴더 잔여 <strong>2편</strong> (김숙 815만 · 윤후/준수)</span>
+        <span class="pill">🔥 12/12~16 실시간 <strong>5선</strong> (R01~R05)</span>
+        <span class="pill">💎 대형 웹예능 원석 <strong>6선</strong> (G01~G06)</span>
+        <span class="pill">🟢 초강력 빈집(0~3편) <strong>1선</strong> · 🟡 비틀기 <strong>1선</strong></span>
+        <span class="pill">초기 선택 <strong>0개</strong> (원하는 카드만 클릭!)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" data-filter="all">전체 (11)</button>
+      <button class="tab" data-filter="green">🟢 초강력 빈집 (1)</button>
+      <button class="tab" data-filter="realtime">🔥 실시간 핫이슈 (5)</button>
+      <button class="tab" data-filter="gem">💎 웹예능 원석 (6)</button>
+      <button class="tab" data-filter="money">💰 돈·고백</button>
+      <button class="tab" data-filter="hierarchy">👑 배려·서열·할리우드</button>
+      <button class="tab" data-filter="music">🎤 무대·라이브</button>
+      <button class="tab" data-filter="conflict">🔥 반전·공감·밈</button>
+    </div>
+    <div class="bulk-btns">
+      <button class="btn" id="btnSelectAll">☑️ 한꺼번에 모두 고르기</button>
+      <button class="btn" id="btnClearAll">☐ 전체 해제</button>
+    </div>
+  </div>
+
+  <div class="grid" id="cardGrid"></div>
+</div>
+
+<div class="dock">
+  <div class="dock-inner">
+    <div class="dock-status">선택됨: <span id="selCount">0</span>편 <span id="selCodes" style="color:#9ca3af;font-weight:500;font-size:13px;margin-left:6px;"></span></div>
+    <div class="dock-actions">
+      <button class="btn btn-sm" id="btnSelectAll2">☑️ 모두 고르기</button>
+      <button class="btn btn-sm" id="btnClearAll2">☐ 전체 해제</button>
+      <input class="global-memo" id="globalMemo" type="text" placeholder="추가 지시사항 (선택 입력)">
+      <button class="btn btn-pink" id="btnSendSelected">🚀 선택한 소재 agy로 바로 전송</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CARDS = [{"code": "R01", "track": "realtime", "axis": "music", "axis_label": "🎤 무대·개사 반전", "channel": "2026 뮤직뱅크 글로벌 페스티벌 재팬 (12/12)", "date": "2026-12-12 (D+2 폭주)", "views": "경민 직캠 96.4만 + 전체 45.7만 + X 2천만뷰", "video_id": "kIGXwPG7kqA", "start_s": 0, "time_range": "직캠 핵심 개사 구간", "line1": "베스티 13년 전 곡", "line2": "개사해 2천만 폭발", "yt_title": "13년 전 베스티 '연애의 조건' 가사 딱 한 줄 바꿔 X 2천만 뷰 터진 투어스 무대", "hook_summary": "12/12 일본 뮤뱅 재팬에서 투어스(신유·도훈·영재·경민)가 13년 전 베스티 원곡 '난 그런 남자가 좋더라'를 '그런 남자 여기 있잖아'로 남성 시점 반전 개사! 원곡자 베스티 해령 직접 공유 반응 + 경민 안경 벗기 컷 폭발!", "quote": "원곡: “여잔 나밖에 모르는, 난 그런 남자가 좋더라” ➔ 투어스 개사: “여자는 너밖에 모른다, 그런 남자 여기 있잖아!” (도훈 라방: “이 무대에 투어스 2~3년이 걸렸다는 마음으로 준비했다”)", "comments": ["X(트위터) 직캠·클립 조회수 1,400만~2,000만 뷰 돌파 · 경민 직캠 단독 96.4만 뷰", "원곡 가수 베스티 해령 SNS 직접 공유 호응 + '연하남의 악마' 입덕 반응 폭발"], "plan": ["0~5초 [O1 원음]: 투어스 '그런 남자 여기 있잖아' 개사 하이라이트 + 경민 안경 벗기 컷 선타격", "6~20초 [N1 혜리 나레 + 2-Source]: 2013년 베스티 원곡 가사 vs 2026년 투어스 반전 개사 1:1 비교 + 오피스룩·리본춤 디테일", "21~33초 [O2 결정타 + 2-Source]: 원곡자 베스티 해령 직접 공유 반응 + 도훈 라방 '2~3년 걸렸다' 각오 교차", "34~39초 [N2 엔딩]: 13년 만에 역주행 불붙은 원곡까지 재조명 — '원곡 vs 커버' 댓글 토론 유도"], "format_tag": "S1 무대·반전형 + 2-Source 비교", "vacancy_tier": "hot", "vacancy_badge": "🔥 실시간 폭주 · 동일각도 52편 (11시간 전 44만뷰 폭주 · X 2천만)", "exact_shorts": 52, "broad_shorts": 52}, {"code": "R02", "track": "realtime", "axis": "hierarchy", "axis_label": "👑 대배우 인성·배려", "channel": "요정재형 (요정식탁 · 12/13 어제 신작!)", "date": "2026-12-13 (어제 D+1)", "views": "31.5만뷰 (24h)", "video_id": "YyZRQEnbvY0", "start_s": 0, "time_range": "초반 갈비찜 + 23:30 90년대 썰", "line1": "초대받은 대배우가", "line2": "새벽 7시 갈비찜 대령", "yt_title": "밥 얻어먹으러 나온 대배우 염정아가 스태프 먹이려고 아침 7시부터 해온 것", "hook_summary": "어제(12/13) 공개된 요정재형 신작! 음식 대접받는 게스트로 초대받아 놓고 스태프들까지 다 먹이려고 아침 7시부터 핏물 빼서 직접 갈비찜·총각김치를 싸 온 요정식탁 사상 최초의 게스트 염정아!", "quote": "염정아 90년대 비하인드(23:30): “거절을 못 하세요, 결국 다 해야 돼요. ‘네가 뭔데 이걸 거절하냐’ 그때는 거절이 없었어요.” / 후배 질문엔(52:45): “함부로 조언은 안 해요. 밥 먹고 영화 보며 먼저 들어줘요.”", "comments": ["“본인이 음식 대접받는 게스트로 나오는 컨텐츠에 스텝들까지 먹이려고 아침 7시부터 핏물빼고 갈비찜 해오는 대배우를 누가 안좋아해요”", "“역대 미스코리아 중에 배우로써 영화, 드라마 모두 성공한 손에 꼽는 염정아!”"], "plan": ["0~5초 [O1 원음]: 요정식탁 최초로 게스트가 직접 싸 온 대형 갈비찜·김치 등장 + 정재형 놀란 반응 선타격", "6~20초 [N1 혜리 나레 + 2-Source]: 《삼시세끼》 대용량 큰손 일화 2-Source 연결 + 스태프 전원 몫까지 새벽 7시부터 준비한 정성", "21~34초 [O2 결정타 + 베댓 카드]: “후배들한테 함부로 조언 안 해요” 대선배 태도 + 실제 최상단 베댓 카드", "35~40초 [N2 엔딩]: 35년 롱런 대배우의 진짜 품격 — 훈훈 공감 댓글 유도"], "format_tag": "S1 예능·토크형 (원음 65%)", "vacancy_tier": "green", "vacancy_badge": "🟢 초강력 빈집 · 동일각도 3편 (갈비찜 각도 0편 · 어제 D+1)", "exact_shorts": 3, "broad_shorts": 7}, {"code": "R03", "track": "realtime", "axis": "conflict", "axis_label": "🔥 카리스마·심리전", "channel": "MBC 신인감독 김연경2 (12/13 어제 본방)", "date": "2026-12-13 (어제 본방)", "views": "공식 클립 15.9만 + 12.7만 (24h)", "video_id": "HjouZk7Chmg", "start_s": 0, "time_range": "10회 실수 직후 웃음 + 비디오 미팅", "line1": "치명적 실수했는데", "line2": "화 대신 웃은 김연경", "yt_title": "선수 치명적 실수에 화 대신 웃음 터뜨린 김연경, 당사자가 '더 무서웠다' 고백한 이유", "hook_summary": "어제(12/13) 방송된 MBC 《신인감독 김연경2》 10회! 프로팀 현대건설전 중 선수가 상대가 뛰지도 않았는데 혼자 점프해 실점하자, 버럭 화내는 대신 허탈한 '웃음'을 터뜨린 김연경 → 선수 '화낼 때보다 웃으실 때가 더 무서웠다'!", "quote": "김연경: “배유나 선수만 보면 되는 건데 점프도 안 했는데 혼자 점프를 뛰더라. 어이가 없어서 웃긴 거다.” / 인쿠시: “감독님이 화내실 때보다 웃으실 때가 더 무서웠다.”", "comments": ["직장 상사·선배가 화 안 내고 허탈하게 웃을 때가 진짜 제일 무섭다는 100% 공감 포인트", "어제 본방 직후 비디오 미팅 클립(12.7만)·김윤하 활약(15.9만) 조회수 급상승 중"], "plan": ["0~5초 [O1 원음]: 경기 중 치명적 실수 직후 화 안 내고 헛웃음 터뜨리는 김연경 클로즈업 선타격", "6~20초 [N1 혜리 나레 + 2-Source]: 평소 '식빵언니' 호통 이미지 vs 이번 10회 어이없어 웃어버린 온도차 대비 + 실수 장면 리플레이", "21~33초 [O2 결정타]: 인쿠시 인터뷰 “웃으실 때가 더 무서웠다” + 비디오 미팅 팩폭 원음", "34~39초 [N2 엔딩]: “화내는 상사 vs 웃는 상사, 뭐가 더 무섭나요?” 직장인 공감 댓글 전쟁 유도"], "format_tag": "S1 예능·토크형 + 직장인 공감", "vacancy_tier": "hot", "vacancy_badge": "🔥 실시간 폭주 · 동일각도 26편 (어제 본방 D+1)", "exact_shorts": 26, "broad_shorts": 72}, {"code": "R04", "track": "realtime", "axis": "conflict", "axis_label": "✨ 레전드 복귀·폭소", "channel": "MBC 놀면 뭐하니? ('95 서울가요제 · 12/12 본방)", "date": "2026-12-12 (D+2)", "views": "본선 99.9만 + 김희선 13.3만 (시청률 7.0%)", "video_id": "dgjORNUeOLU", "start_s": 0, "time_range": "김희선 95년 MC 등장 + 이경규 심사", "line1": "28년 만의 김희선", "line2": "이경규 사우나 심사", "yt_title": "올해 최고 시청률 찍은 95 서울가요제, 50세 김희선 파격 변신에 이경규 사우나 심사 폭소", "hook_summary": "12/12 방영분으로 올해 프로그램 자체 최고 시청률(7.0%) 경신! 28년 만에 가요 MC로 돌아온 50세 김희선의 왕리본·호피 미니스커트 95년 재현 + 심사위원 이경규의 '원곡 가수랑 사우나에서 만나 점수 줬다' 황당 심사 기준!", "quote": "김희선 95년 원조 트렌드세터 왕리본·호피룩 완벽 소화 + 이경규 심사평: 가창력 대신 “원곡 가수랑 사우나에서 만났다” 사심 100% 심사 고백에 스튜디오 초토화!", "comments": ["본선 무대 공식 영상 하루 만에 99.9만 뷰 돌파 · 올해 자체 최고 시청률 7.0% 기록", "90년대 황금기 향수 + 김희선 방부제 비주얼 + 이경규 예능감 3박자 조합"], "plan": ["0~5초 [O1 원음]: 왕리본+호피룩으로 28년 만에 가요 MC 등판한 김희선 + 유재석 감탄 리액션 선타격", "6~20초 [N1 혜리 나레 + 2-Source]: 1995년 실제 《인기가요》 MC 시절 김희선 vs 2026년 50세 현재 모습 1:1 교차 비교", "21~33초 [O2 반전 원음]: 분위기 정점 찍어놓더니 심사위원 이경규 “사우나에서 만나서 점수 줬다” 황당 심사평 컷", "34~39초 [N2 엔딩]: 30년 세월이 무색한 조합 — 90년대 추억 댓글 폭발 유도"], "format_tag": "S1 예능·토크형 + 95년 2-Source 대비", "vacancy_tier": "hot", "vacancy_badge": "🔥 실시간 폭주 · 동일각도 43편 (올해 최고 시청률 7.0%)", "exact_shorts": 43, "broad_shorts": 47}, {"code": "R05", "track": "realtime", "axis": "hierarchy", "axis_label": "🎬 할리우드·D-2 선점", "channel": "tvN 유 퀴즈 온 더 블럭 (EP.373 예고 · 12/16 본방)", "date": "2026-12-16 본방 (D-2!)", "views": "예고 11.8만뷰 (개봉일 본방)", "video_id": "NB0ME-9DNWE", "start_s": 0, "time_range": "00:00~00:55 어벤져스 예고", "line1": "캡틴·토르 유퀴즈 등판", "line2": "어벤져스 내한 대미", "yt_title": "결국 유재석 앞까지 왔다! 12월 16일 어벤져스 개봉일 맞춰 유퀴즈 뜬 캡틴·토르 투샷", "hook_summary": "모레(12/16) 《어벤져스: 둠스데이》 개봉일 당일 본방 D-2 선점! 한국 예능 최초로 크리스 에반스(캡틴 아메리카) × 크리스 헴스워스(토르) 동반 유퀴즈 출격 + 유재석과 손하트 쓰리샷 공개!", "quote": "앞서 15년 만에 첫 내한해 단청 묠니르·KBS 기상캐스터까지 휩쓴 토르(돌판집 기제작 대박)에 이어, 이번엔 캡틴 아메리카와 함께 유재석 앞에서 내한 마지막 공식 스케줄 장식!", "comments": ["12/16(수) 영화 개봉일 + 유퀴즈 본방 동시 폭발 D-2 선점 골든타임", "돌판집 기존 토르 내한 2편 시청자층 그대로 연결되는 후속 화제성"], "plan": ["0~5초 [O1 원음]: 유퀴즈 세트장에 나란히 앉아 유재석과 웃는 캡틴·토르 예고 결정 컷 선타격", "6~20초 [N1 혜리 나레 + 2-Source]: KBS 기상캐스터·에픽하이까지 찍고 결국 유퀴즈까지 섭렵한 역대급 한국 홍보 일정 정리", "21~33초 [O2 예고 원음]: 유재석 특유 친화력에 빵 터지는 두 할리우드 스타 + 손하트 쓰리샷", "34~39초 [N2 엔딩]: 12월 16일 개봉일 본방 예고 — “어벤져스 보러 갈 사람?” 기대 댓글 유도"], "format_tag": "S2 이슈·선점형 (D-2 타이밍)", "vacancy_tier": "hot", "vacancy_badge": "🔥 실시간 폭주 · 동일각도 18편 (12/16 본방 D-2 선점)", "exact_shorts": 18, "broad_shorts": 52}, {"code": "G01", "track": "gem", "axis": "money", "axis_label": "💰 돈 120억·갈등 고백", "channel": "짠한형 신동엽 (EP.173 스윙스·딘딘·매드클라운)", "date": "2026-11-30", "views": "237.8만뷰", "video_id": "kSRjgFD613M", "start_s": 1425, "time_range": "23:45~24:30", "line1": "잘나가던 스윙스", "line2": "120억 빚 고백 충격", "yt_title": "아티스트 8명 나가고 120억 빌린 투자까지 다 망해가던 시절, 스윙스가 숨겼던 속사정", "hook_summary": "237만 뷰 짠한형 속 최고 화력 '돈+갈등' 40초 원석! 겉으로는 신인 데리고 잘나가는 대표처럼 보였지만, 실제로는 핵심 아티스트 8명이 2년 만에 다 나가고 120억 빌려 투자한 사업까지 다 무너져가던 시절 최초 고백!", "quote": "“원래 돈 잘 벌어주던 아티스트 8명이 2년 내로 다 나간 거예요. 120억이라는 거액을 빌려서 투자했는데 다 망해 가고 있었어요. 제가 너무 자만했고 안 똑똑하게 썼죠. 근데 얘(딘딘)는 그걸 모르고 그냥 잘돼 보였나 봐요.”", "comments": ["“딘딘이 지능이 ㅈㄴ높다는게 느껴지는 회차네 ㅋㅋ 이번 편 조회수 잘 나오면 딘딘 지분이 99프로”", "“매드클라운 12년 전 스태프 알바 비 맞을 때 우산 씌워준 미담”까지 화제 폭발한 회차"], "plan": ["0~6초 [O1 원음]: 스윙스 “120억이라는 거액을 빌려서 투자했는데 다 망해 가고 있었어요” 0.0초 선타격", "7~20초 [N1 혜리 나레 + 2-Source]: 힙합 레이블 전성기 화려한 이미지 vs 2년 만에 8명 이탈·120억 차입 위기 2-Source 대비", "21~34초 [O2 결정타]: 속사정 모르고 오해했던 딘딘과의 13년 티격태격 + “제가 너무 자만했다” 솔직 인정", "35~40초 [N2 엔딩]: 화려한 겉모습 뒤에 숨은 120억의 무게 — 사업·인간관계 공감 댓글 유도"], "format_tag": "S1 예능·토크형 (돈·갈등 35.1점)", "vacancy_tier": "red", "vacancy_badge": "⚡ 고화력 차별화 · 동일각도 35편 (기존 37만·14만 검증)", "exact_shorts": 35, "broad_shorts": 57}, {"code": "G02", "track": "gem", "axis": "hierarchy", "axis_label": "👑 배려·관계 반전", "channel": "채널십오야 (우리지금떠Na 2화 · 12/11 신작)", "date": "2026-12-11 (D+3)", "views": "205.0만뷰", "video_id": "vTbdr7zMEOg", "start_s": 540, "time_range": "09:00~09:45", "line1": "광수 두고 간 도경수", "line2": "스태프 전원 따라감", "yt_title": "이광수 쇼핑 1시간 기다려주던 도경수가 버리고 맥줏집 가자 스태프 전원 따라간 결말ㅋㅋ", "hook_summary": "12/11 공개 3일 만에 205만 뷰 폭발 중인 《우리지금떠Na》 2화! 쇼핑 1시간 묵묵히 기다려주던 착한 동생 도경수가 여행 최초 단독 행동으로 옆 맥줏집 직행 → 나영석 PD와 제작진 전원 경수 따라가 광수 혼자 낙동강 오리알!", "quote": "자막: [광수 놔두고 냅다 움직이는 경수] / [경수가 맥줏집으로 향하자 우르르 따라가는 제작진] / [어쩌다 보니 이곳엔 광수와 담당 피디만 남았다] / 도경수: “다 같이 생맥주 한 잔씩 할까요?”", "comments": ["“도경수 같은 남친과 이광수 같은 친구와 나영석 같은 아버지가 필요함”", "“어려서 엑소로 데뷔해서 주변에서 다 챙겨주는 삶 살았을텐데 맛집도 알고 길도 잘 찾고 쇼핑 1시간 기다려주고 현실에 단단하게 발 디디고 사는 게 신기”"], "plan": ["0~5초 [O1 원음]: 이광수 두고 냅다 맥줏집으로 걸어가는 도경수 + 우르르 따라가는 나영석·제작진 선타격", "6~20초 [N1 혜리 나레 + 2-Source]: 평소 형 쇼핑 1시간도 군말 없이 기다리고 맛집·동선 다 챙기는 도경수의 '반전 일탈' 대비", "21~34초 [O2 결정타 + 베댓 카드]: “다 같이 생맥주 한 잔씩 할까요?” 신난 도경수 vs 혼자 남은 이광수 + 실제 최상단 베댓 카드", "35~40초 [N2 엔딩]: “여행 메이트로 도경수 vs 이광수?” 친구 태그·댓글 폭발 유도"], "format_tag": "S1 예능·토크형 (원음 65%)", "vacancy_tier": "yellow", "vacancy_badge": "🟡 빈집 비틀기 · 동일각도 4편 (12/11 신작 · 205만뷰)", "exact_shorts": 4, "broad_shorts": 50}, {"code": "G03", "track": "gem", "axis": "music", "axis_label": "🎤 본업존잘·상식파괴", "channel": "노빠꾸탁재훈 (시즌4 EP.55 거미)", "date": "2026-11-25", "views": "81.3만뷰", "video_id": "3R9EJwgOHtg", "start_s": 930, "time_range": "15:30~16:15", "line1": "노래 포기하라더니", "line2": "무반주로 찢은 거미", "yt_title": "노래는 타고나야 된다며 포기시키라던 거미, 무반주 한 소절에 유튜브가 공중파 된 순간", "hook_summary": "81만 뷰 노빠꾸탁재훈 거미 편! 탁재훈이 '노래 트레이닝해도 안 되냐' 묻자 '어느 선까진 되는데 귀찮아서 타고나야 된다고 포기시키는 게 낫다'며 폭소 → 직후 무반주 라이브 한 소절로 유튜브 촬영장을 공중파 음악방송으로 바꿔버림!", "quote": "탁재훈: “트레이닝해도 안 되냐 하니까 안 된대요, 무조건 타고나야 된다” / 거미: “어느 선까지는 돼요 진짜로. 귀찮아서 그랬어요! 그냥 포기시키는 게 나아요!”", "comments": ["“와 무반주로 노래하는데 뭔 ㅋㅋㅋㅋ 악기야??? 대박이다 진심 .. 목소리가 그냥 악기야 ㄷㄷ”", "“진짜 거미나오니까 갑자기 공중파 같고 퀄리티가 확 올라간 느낌 ㅎㅎㅎ”"], "plan": ["0~6초 [O1 원음]: 거미 “어느 선까지는 돼요, 귀찮아서 그랬어요. 그냥 포기시키는 게 나아요!” 폭소 선타격", "7~19초 [N1 혜리 나레 + 2-Source]: 탁재훈 매운맛 토크 받아치던 예능 모드 → 1초 만에 본업 보컬 본좌로 전환되는 온도차 설명", "20~34초 [O2 결정타 + 베댓 카드]: 거미 무반주 라이브 핵심 한 소절 원음(BGM 0%) + 베댓(“목소리가 그냥 악기야”)", "35~40초 [N2 엔딩]: “타고난 재능 vs 피나는 연습, 노래는 어느 쪽?” 토론 댓글 유도"], "format_tag": "S1 예능·라이브 반전형", "vacancy_tier": "red", "vacancy_badge": "⚡ 고화력 차별화 · 동일각도 33편 (81.3만뷰 원석)", "exact_shorts": 33, "broad_shorts": 38}, {"code": "G04", "track": "gem", "axis": "conflict", "axis_label": "💪 피지컬 반전·밈", "channel": "MBC 라디오스타 (에이티즈 최산 · 12/09 본방)", "date": "2026-12-09 (주말 밈 폭발)", "views": "선공개 105.0만 + 본편 42.3만뷰", "video_id": "6hdU3fVJafg", "start_s": 0, "time_range": "턱걸이 리본 풀기 챌린지", "line1": "52kg 최산 3년 후", "line2": "턱걸이 리본 풀기", "yt_title": "데뷔 초 52kg이던 에이티즈 최산, 라디오스타 첫 출연에 턱걸이하며 입으로 리본 푼 결말", "hook_summary": "12/9 방영 이후 주말 내내 숏폼 밈으로 105만 뷰 폭발! 데뷔 초 52kg 마른 체형에서 3년 피나는 가슴·어깨 운동으로 완벽한 피지컬을 만든 최산이, 라스 첫 출연부터 턱걸이하며 입으로 빨간 리본 풀기로 스튜디오 초토화!", "quote": "데뷔 초 52kg 마른 체형 → 3년간 가슴·어깨 집중 운동으로 '북부대공' 피지컬 완성 + 턱걸이 자세로 입으로 리본 풀기에 김소현·MC 전원 경악!", "comments": ["선공개 단독 105만 뷰 + 본편 하이라이트 42.3만 뷰 돌파 · 동시간대 시청률 1위 견인", "“김소현 남편까지 번호 찾게 만든 남자… 라스 첫 출연 다음 날 반응 폭발”"], "plan": ["0~5초 [O1 원음]: 라디오스타 스튜디오에서 턱걸이하며 입으로 빨간 리본 푸는 최산 + MC 비명 선타격", "6~20초 [N1 혜리 나레 + 2-Source]: 2018년 데뷔 초 52kg 마른 시절 vs 3년 운동 후 현재 피지컬 1:1 비포·애프터 교차", "21~34초 [O2 결정타]: 스튜디오 MC·게스트 김소현·심진화 실시간 경악 리액션 컷", "35~40초 [N2 엔딩]: “52kg에서 저게 3년 만에 가능하다고?” 운동 자극 댓글 유도"], "format_tag": "S1 예능·비포애프터 대비형", "vacancy_tier": "red", "vacancy_badge": "⚡ 고화력 차별화 · 동일각도 41편 (4일 전 61만뷰 검증)", "exact_shorts": 41, "broad_shorts": 65}, {"code": "G05", "track": "gem", "axis": "conflict", "axis_label": "🏸 57연승·인성 실화", "channel": "요정재형 (안세영 · 124.5만뷰 + 12/13 57연승 마감)", "date": "2026-11-29 (12/13 검색 재폭발)", "views": "124.5만뷰", "video_id": "6TX_czg7X1Y", "start_s": 3135, "time_range": "52:15~53:00", "line1": "57연승 안세영", "line2": "제주 휴가 2km 실화", "yt_title": "57연승 대기록 마감한 24살 안세영, 엄마가 포기하라던 결승 고백과 제주도 휴가 목격담", "hook_summary": "어제(12/13) 57연승 대기록이 마감되며 검색량이 다시 치솟은 타이밍! 아시안게임 결승 부상 속 '엄마가 포기해도 된다고 했지만 들었어도 계속 뛰었을 것' 고백 + 베댓 속 제주도 휴가 2km 걸어온 동호회 목격담 2-Source 결합!", "quote": "“엄마가 ‘포기해도 돼’라고 하신 걸 시합에 몰입해서 못 들었어요. 근데 들었어도 계속 했을 것 같아요. 아시안게임은 4년 뒤에나 돌아오니까 포기할 수 없었어요.”", "comments": ["“제주도로 휴가 잠깐 왔는데 새벽에 우리 동호회 와서 민턴 침.. 숙소랑 2km 넘는데 차 없이 걸어오고 태워준다니 이것도 다 운동이라고 거절하심 ㄷㄷ”", "“24살에 이미 한국 스포츠 역사상 최고의 업적, 인성도 강단도 대단하다”"], "plan": ["0~6초 [O1 원음]: 안세영 “엄마가 포기해도 된다고 했는데 들었어도 계속 했을 것 같아요” 선타격", "7~20초 [N1 혜리 나레 + 2-Source]: 어제(12/13) 57연승이라는 비현실적 기록을 세운 24살 월드 넘버원의 집념 + 무릎 부상 투혼", "21~34초 [N2 + 실제 베댓 카드]: 요정재형 댓글창을 뒤집은 제주도 동호회 실화 목격담(휴가 새벽 2km 도보 이동) 원문 그대로 공개", "35~40초 [N3 엔딩]: 57연승이 끝이 아니라 시작인 이유 — 응원 댓글 폭발 유도"], "format_tag": "S2 시점연계·베댓실화형", "vacancy_tier": "red", "vacancy_badge": "⚡ 고화력 차별화 · 동일각도 14편 (12/13 57연승 마감 연계)", "exact_shorts": 14, "broad_shorts": 64}, {"code": "G06", "track": "gem", "axis": "conflict", "axis_label": "😂 세대공감·억울 폭소", "channel": "노빠꾸탁재훈 (시즌4 EP.56 아유미)", "date": "2026-12-02", "views": "141.3만뷰", "video_id": "hY0UNBkJU3c", "start_s": 480, "time_range": "08:00~08:45", "line1": "발음 욕먹던 아유미", "line2": "잘해도 억울한 이유", "yt_title": "예전엔 발음 못한다고 욕먹더니, 20년 만에 다시 부른 '큐티하니' 댓글 보고 억울해진 아유미ㅋㅋ", "hook_summary": "141만 뷰 노빠꾸탁재훈 아유미 편! 20년 만에 '큐티하니'를 다시 불렀는데 정작 댓글에 '발음이 너무 좋아져서 별로다, 온돈이라고 해야 되는데 엉덩이라고 했다'가 달려 억울함 폭발한 원조 미나미!", "quote": "“어떤 댓글에 ‘발음이 너무 좋아져서 별로다’, 예전엔 ‘온돈이’라고 해야 되는데 ‘엉덩이’라고 했다는 거예요! 그동안은 발음 못한다고 욕먹었는데 너무 억울해요!”", "comments": ["“진심으로 지금이 더 이쁘다 어렸을땐 귀여웠는데 지금은 그냥 미녀다”", "2006년 원조 '온돈이가 작고 이쁜 나같은 여자' × 2026년 정확해진 발음 1:1 비교 킬포인트"], "plan": ["0~6초 [O1 원음]: 아유미 “댓글에 ‘발음이 너무 좋아져서 별로다’라는 거예요! 그동안은 못한다고 욕먹었는데!” 선타격", "7~20초 [N1 혜리 나레 + 2-Source]: 2006년 레전드 ‘온돈이가 작고 이쁜’ 원곡 구간 vs 20년 만에 또박또박 부른 최신 버전 비교", "21~33초 [O2 결정타]: 탁재훈 “예전 그 맛이 없다, 온돈이라고 해야 되는데” 깐족 티키타카", "34~39초 [N2 엔딩]: “원조 ‘온돈이’ 감성 vs 완벽 발음, 어느 쪽?” 추억 댓글 유도"], "format_tag": "S1 예능·토크형 (원음 65%)", "vacancy_tier": "red", "vacancy_badge": "⚡ 고화력 차별화 · 동일각도 35편 (141.3만뷰 원석)", "exact_shorts": 35, "broad_shorts": 45}];
+
+const selected = new Set(); // 영구 규칙: 초기 상태 무조건 0개 선택
+const memos = {};
+let currentFilter = "all";
+
+function showToast(msg, isErr) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast" + (isErr ? " err" : "");
+  el.style.display = "block";
+  setTimeout(() => { el.style.display = "none"; }, 3200);
+}
+
+function matchFilter(c, f) {
+  if (f === "all") return true;
+  if (f === "green") return c.vacancy_tier === "green";
+  if (f === "realtime") return c.track === "realtime";
+  if (f === "gem") return c.track === "gem";
+  if (f === "yellow") return c.vacancy_tier === "yellow" || c.vacancy_tier === "green";
+  return c.axis === f;
+}
+
+function updateDock() {
+  const list = CARDS.filter(c => selected.has(c.code));
+  document.getElementById("selCount").textContent = String(list.length);
+  document.getElementById("selCodes").textContent = list.length ? "(" + list.map(c => c.code).join(", ") + ")" : "";
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function render() {
+  const grid = document.getElementById("cardGrid");
+  const visible = CARDS.filter(c => matchFilter(c, currentFilter));
+  grid.innerHTML = visible.map(c => {
+    const isSel = selected.has(c.code);
+    const vacCls = c.vacancy_tier === "green" ? "vac-green" : (c.vacancy_tier === "yellow" ? "vac-yellow" : (c.vacancy_tier === "hot" ? "vac-hot" : "vac-red"));
+    const jumpUrl = "https://www.youtube.com/watch?v=" + c.video_id + (c.start_s > 0 ? "&t=" + c.start_s + "s" : "");
+    const cmtHtml = c.comments.map(t => `<div class="cmt-chip">💬 ${esc(t)}</div>`).join("");
+    const planHtml = c.plan.map(p => `<li>${esc(p)}</li>`).join("");
+    const l1Len = c.line1.length, l2Len = c.line2.length;
+    return `
+      <div class="card ${isSel ? "selected" : ""}" data-code="${c.code}">
+        <div class="card-top">
+          <div class="badges">
+            <span class="code-badge">${c.code}</span>
+            <span class="vac-badge ${vacCls}">${esc(c.vacancy_badge)}</span>
+            <span class="axis-badge">${esc(c.axis_label)}</span>
+          </div>
+          <div class="chk">${isSel ? "✓" : ""}</div>
+        </div>
+
+        <div class="title-preview">
+          <div class="l1">${esc(c.line1)}</div>
+          <div class="l2">${esc(c.line2)}</div>
+          <div class="meta-len">상단 2줄 규격 통과 (${l1Len}자 + ${l2Len}자 = ${l1Len + l2Len}자 / ≤22자)</div>
+        </div>
+
+        <div class="yt-title">📌 ${esc(c.yt_title)}</div>
+
+        <div class="src-row">
+          <span>📺 ${esc(c.channel)} · ${esc(c.date)} · <strong>${esc(c.views)}</strong></span>
+          <a class="src-link" href="${jumpUrl}" target="_blank" onclick="event.stopPropagation()">▶ 원본 바로 보기 (${esc(c.time_range)})</a>
+        </div>
+
+        <div class="hook-box">${esc(c.hook_summary)}</div>
+        <div class="quote-box">${esc(c.quote)}</div>
+        <div class="cmts">${cmtHtml}</div>
+
+        <div class="plan-box">
+          <div class="plan-hd"><span>🎬 돌판집 40초 YPP 안전 설계</span><span style="color:#ff8bc2;">${esc(c.format_tag)}</span></div>
+          <ul>${planHtml}</ul>
+        </div>
+
+        <div class="card-foot" onclick="event.stopPropagation()">
+          <input class="memo-input" type="text" placeholder="이 편 수정/각도 메모..." value="${esc(memos[c.code] || "")}" data-memo="${c.code}">
+          <button class="btn btn-sm btn-pink" data-send-one="${c.code}">이 편만 바로 전송</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".card").forEach(el => {
+    el.addEventListener("click", () => {
+      const code = el.dataset.code;
+      if (selected.has(code)) selected.delete(code);
+      else selected.add(code);
+      render();
+      updateDock();
+    });
+  });
+
+  grid.querySelectorAll("input[data-memo]").forEach(inp => {
+    inp.addEventListener("input", e => {
+      memos[e.target.dataset.memo] = e.target.value;
+    });
+  });
+
+  grid.querySelectorAll("button[data-send-one]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const c = CARDS.find(x => x.code === btn.dataset.sendOne);
+      if (c) sendPicks([c]);
+    });
+  });
+}
+
+async function sendPicks(list) {
+  if (!list.length) {
+    showToast("먼저 제작할 소재 카드를 1개 이상 골라주세요!", true);
+    return;
+  }
+  const gMemo = document.getElementById("globalMemo").value.trim();
+  const lines = [
+    "채널: 돌판집",
+    "요청: 선택한 소재 기획·제작 진행 (" + list.length + "편)",
+    ""
+  ];
+  list.forEach(c => {
+    const m = (memos[c.code] || "").trim();
+    const url = "https://www.youtube.com/watch?v=" + c.video_id + (c.start_s > 0 ? "&t=" + c.start_s + "s" : "");
+    lines.push("- [" + c.code + "] " + c.line1 + " / " + c.line2 + " | " + c.yt_title + " | " + url + (m ? " | 메모: " + m : ""));
+  });
+  if (gMemo) {
+    lines.push("");
+    lines.push("전체 메모: " + gMemo);
+  }
+  const payload = { text: lines.join("\n") };
+  try {
+    const res = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    showToast("✅ 돌판집 " + list.length + "편 agy로 전송 완료! (" + list.map(c => c.code).join(", ") + ")", false);
+  } catch (err) {
+    showToast("❌ 전송 실패 (" + err.message + ") — 8788 서버를 확인하세요", true);
+  }
+}
+
+document.getElementById("filterTabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  currentFilter = btn.dataset.filter;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
+  render();
+});
+
+function selectVisible() {
+  CARDS.filter(c => matchFilter(c, currentFilter)).forEach(c => selected.add(c.code));
+  render(); updateDock();
+}
+function clearAll() {
+  selected.clear();
+  render(); updateDock();
+}
+
+document.getElementById("btnSelectAll").addEventListener("click", selectVisible);
+document.getElementById("btnSelectAll2").addEventListener("click", selectVisible);
+document.getElementById("btnClearAll").addEventListener("click", clearAll);
+document.getElementById("btnClearAll2").addEventListener("click", clearAll);
+document.getElementById("btnSendSelected").addEventListener("click", () => {
+  sendPicks(CARDS.filter(c => selected.has(c.code)));
+});
+
+render();
+updateDock();
+
+</script>
+</body>
+</html>
