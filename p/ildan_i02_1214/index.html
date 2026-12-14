@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>일단드루와 [I02] 완성 확인 보드 (2026-12-14)</title>
+<style>
+  :root {
+    --bg:#0b0f17; --card:#131a27; --card2:#1a2335; --border:#27344d;
+    --text:#eaf0f8; --muted:#9aa7be; --gold:#facc15; --green:#34d399;
+    --blue:#38bdf8; --red:#f87171;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; line-height:1.6; padding-bottom:115px; }
+  .hero { background:linear-gradient(135deg,#0f172a,#172554 55%,#0c4a6e); border-bottom:1px solid var(--border); padding:24px; }
+  .hero-in { max-width:1240px; margin:0 auto; }
+  .hero h1 { font-size:23px; font-weight:900; margin-bottom:6px; }
+  .hero p { color:#cbd5e1; font-size:13.5px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+  .pill { font-size:12px; font-weight:800; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--green); border:1px solid rgba(52,211,153,0.4); }
+  .pill.gold { background:rgba(250,204,21,0.16); color:var(--gold); border-color:rgba(250,204,21,0.45); }
+  .pill.blue { background:rgba(56,189,248,0.16); color:var(--blue); border-color:rgba(56,189,248,0.4); }
+
+  .wrap { max-width:1240px; margin:18px auto; padding:0 20px; display:flex; flex-direction:column; gap:20px; }
+  .top-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:13px 18px; }
+  .bulk-btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn-all { background:rgba(56,189,248,0.16); color:var(--blue); border:1px solid rgba(56,189,248,0.45); padding:9px 15px; border-radius:9px; font-weight:800; font-size:13.5px; cursor:pointer; }
+  .btn-none { background:rgba(148,163,184,0.14); color:#cbd5e1; border:1px solid #334155; padding:9px 15px; border-radius:9px; font-weight:700; font-size:13.5px; cursor:pointer; }
+
+  .ep-card { background:var(--card); border:2px solid var(--border); border-radius:18px; padding:22px; transition:border-color .15s, box-shadow .15s; }
+  .ep-card.st-like { border-color:var(--green); box-shadow:0 0 0 3px rgba(52,211,153,0.22); }
+  .ep-card.st-fix { border-color:var(--gold); box-shadow:0 0 0 3px rgba(250,204,21,0.22); }
+  .ep-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px; }
+  .ep-actions { display:flex; gap:9px; flex-wrap:wrap; }
+  .ep-actions button { padding:10px 18px; border-radius:10px; border:1px solid var(--border); background:var(--card2); color:#cbd5e1; font-size:14.5px; font-weight:800; cursor:pointer; }
+  .ep-card.st-like .btn-like { background:#059669; border-color:var(--green); color:#fff; }
+  .ep-card.st-fix .btn-fix { background:#b45309; border-color:var(--gold); color:#fff; }
+  .ep-title { font-size:20px; font-weight:900; color:#fff; margin:6px 0 8px; line-height:1.4; }
+  .ep-desc { font-size:13.5px; color:var(--muted); margin-bottom:14px; }
+
+  .media-grid { display:grid; grid-template-columns:1.55fr 1fr; gap:16px; align-items:start; }
+  @media (max-width:960px) { .media-grid { grid-template-columns:1fr; } }
+  video { width:100%; border-radius:12px; background:#000; border:1px solid var(--border); display:block; aspect-ratio:16/9; }
+  .thumb-box { background:#0d1320; border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .thumb-box h4 { font-size:13.5px; color:var(--gold); margin-bottom:8px; }
+  .thumb-box img { width:100%; border-radius:9px; display:block; aspect-ratio:16/9; object-fit:cover; cursor:zoom-in; }
+  .thumb-box small { display:block; color:var(--muted); font-size:12px; margin-top:7px; }
+
+  .jump-bar { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+  .jbtn { background:var(--card2); color:#e2e8f0; border:1px solid var(--border); padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .jbtn:hover { border-color:var(--gold); color:var(--gold); }
+
+  .sec-title { font-size:13.5px; font-weight:800; color:var(--gold); margin:18px 0 8px; }
+  .clips-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:9px; }
+  .clip-item { background:#0d1320; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:12.5px; cursor:pointer; }
+  .clip-item:hover { border-color:var(--blue); }
+  .clip-item b { color:var(--blue); display:block; margin-bottom:3px; }
+
+  .lang-tbl { width:100%; border-collapse:collapse; font-size:12.5px; background:#0d1320; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .lang-tbl th, .lang-tbl td { border-bottom:1px solid #1e2a40; padding:7px 10px; text-align:left; }
+  .lang-tbl th { background:#141e30; color:var(--muted); }
+  .lang-tbl .lc { white-space:nowrap; font-weight:800; color:#bae6fd; }
+  .lang-tbl .ok { white-space:nowrap; color:var(--green); font-weight:800; }
+
+  .memo { width:100%; margin-top:14px; padding:11px 14px; border-radius:10px; border:1px solid var(--border); background:#0d1320; color:#fff; font-size:13.5px; }
+  .footer-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(15,23,42,0.96); backdrop-filter:blur(8px); border-top:1px solid var(--border); padding:14px 20px; display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; z-index:99; }
+  #selCount { font-size:15px; font-weight:800; color:var(--gold); }
+  #sendBtn { padding:12px 28px; border-radius:11px; border:none; background:#10b981; color:#06281e; font-size:15.5px; font-weight:900; cursor:pointer; }
+  #sendBtn:disabled { background:#334155; color:#94a3b8; cursor:not-allowed; }
+  #statusMsg { font-size:13.5px; font-weight:800; color:var(--green); }
+  .lb { position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+  .lb img { max-width:96vw; max-height:94vh; border-radius:10px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="lb" id="lb" onclick="this.style.display='none'"><img id="lbImg" src="" /></div>
+
+<div class="hero">
+  <div class="hero-in">
+    <h1>🎬 일단드루와 [I02] 롱폼 본편 완성 확인 보드 (2026-12-14)</h1>
+    <p>승인 썸네일 <strong>B안</strong> 패키징 완료 · Wonwoo 1.02x (`-18.2 dBFS` 평탄화 · Whisper 추임새 0건) · 공식 무BGM 원음 3클립 · 렌더 앞단 사전장면표 전수 대조 후 GPU(`h264_nvenc`) 1회 렌더 완료 · 글로벌 14개국어(`.langs.json` + 14 `.srt`) 완비 (초기 0개 선택 · 대기폴더 미투입)</p>
+    <div class="badges">
+      <span class="pill blue">1080p 30fps · 9분 08초 (547.88s) · 513.3 MB</span>
+      <span class="pill gold">Wonwoo 1.02x · -18.2 dBFS · Whisper 추임새 0건</span>
+      <span class="pill">공식 무BGM 원음 3클립 · 마지막 자막 쾅!</span>
+      <span class="pill">글로벌 14개국어 진짜 원어 번역 (14/14 · 한글 0건)</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="top-bar">
+    <div class="bulk-btns">
+      <button type="button" class="btn-all" onclick="selectAllLike()">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn-none" onclick="clearAll()">☐ 전체 해제</button>
+    </div>
+    <span style="font-size:13px;color:var(--muted);">영상과 승인 썸네일 B안을 확인하신 뒤 <b>👍 좋아</b>(전송 시 대기폴더 자동 배포) 또는 <b>✏️ 수정 요청</b>을 눌러 전송해 주세요.</span>
+  </div>
+
+  <section class="ep-card" id="card_I02" data-code="I02" data-status="">
+    <div class="ep-head">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <span class="pill blue">I02 · 일단드루와 롱폼</span>
+        <span class="pill">9분 08초 · 538,242,249B</span>
+        <span class="pill gold">승인 썸네일 B안 패키징 완료</span>
+      </div>
+      <div class="ep-actions">
+        <button type="button" class="btn-like" onclick="setStatus('좋아')">👍 좋아 (대기폴더 자동 배포)</button>
+        <button type="button" class="btn-fix" onclick="setStatus('수정')">✏️ 수정 요청</button>
+      </div>
+    </div>
+
+    <div class="ep-title">치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐… 미국·유럽이 믿지 못한 한국 치안의 정체</div>
+    <div class="ep-desc">파일: <code>C:\Users\pcom\Desktop\볼케이노작업\쓸모왕\쓸모왕작업\20261214_i02_korea_safety\[일단드루와] 치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐 미국 유럽이 믿지 못한 한국 치안의 정체.mp4</code> · 패키지: <code>.mp4</code> + <code>.txt</code> + <code>.jpg</code>(B안) + <code>.langs.json</code> + 14개 <code>.srt</code> + <code>.ko.srt</code> (총 19파일)</div>
+
+    <div class="media-grid">
+      <div>
+        <video id="vid_I02" controls preload="metadata" poster="./assets/img_01.jpg">
+          <source src="file:///C:/Users/pcom/Desktop/볼케이노작업/쓸모왕/쓸모왕작업/20261214_i02_korea_safety/[일단드루와] 치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐 미국 유럽이 믿지 못한 한국 치안의 정체.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="thumb-box">
+        <h4>🖼️ 최종 승인 썸네일 (B안 · 클릭하면 확대)</h4>
+        <img src="./assets/img_01.jpg" alt="I02 승인 썸네일 B안" onclick="openLightbox(this.src)" />
+        <small>전남 순천 문틈 지폐 실사 + 실제 손글씨 안내문 빨간 화살표 직결 · <code>C:\Users\pcom\Desktop\볼케이노작업\쓸모왕\쓸모왕작업\20261214_i02_korea_safety\[일단드루와] 치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐 미국 유럽이 믿지 못한 한국 치안의 정체.jpg</code></small>
+      </div>
+    </div>
+
+    <div class="sec-title">⏩ 챕터별 바로 재생 (클릭 시 해당 시점으로 점프)</div>
+    <div class="jump-bar">
+      <button type="button" class="jbtn" onclick="seek(0.0)">▶ 00:00 닫힌 유리문 안쪽 바닥에 쌓인 지폐와 미</button><button type="button" class="jbtn" onclick="seek(47.4)">▶ 00:47 하루 96만 뷰, 전남 순천 1,000원</button><button type="button" class="jbtn" onclick="seek(129.6)">▶ 02:10 한국 카페 노트북·밤골목·택배에 놀라는 </button><button type="button" class="jbtn" onclick="seek(174.3)">▶ 02:54 연 67조 털리는 미국 마트, 치약까지 </button><button type="button" class="jbtn" onclick="seek(314.7)">▶ 05:15 유럽 소매치기 지수 1·2위(이탈리아·프</button><button type="button" class="jbtn" onclick="seek(351.3)">▶ 05:51 한국 치안의 두 기둥: 공공 CCTV 2</button><button type="button" class="jbtn" onclick="seek(447.4)">▶ 07:27 무인점포 절도 1.1만 건의 균열, 그리</button>
+    </div>
+
+    <div class="sec-title">🎙️ 공식 무BGM 원음 3클립 (전량 직접 청취 · 마침표 완결 · 원음 구간 BGM 0%)</div>
+    <div class="clips-grid">
+      <div class="clip-item" onclick="seek(21.1)"><b>🎙️ 공식 무BGM 원음 #1 (00:21~00:29 · 7.8s)</b><span>미국 약국과 마트들이 판매 상품 대부분을 자물쇠로 잠그고 있습니다. / 치약과 보습제 같은 일상 생필품까지 모두 포함해서요.</span></div><div class="clip-item" onclick="seek(254.1)"><b>🎙️ 공식 무BGM 원음 #2 (04:14~04:21 · 7.0s)</b><span>저 작은 빨간 호출 버튼을 누르면 직원이 좀 더 빨리 와야 하는데, / 10분, 15분, 심지어 20분씩이나 기다릴 때도 있습니다.</span></div><div class="clip-item" onclick="seek(274.3)"><b>🎙️ 공식 무BGM 원음 #3 (04:34~04:44 · 9.4s)</b><span>기업 변호사이자 분석가와 직접 인터뷰해 보니, / 물건이 잠겨 있으면 손님 3명 중 1명도 안 되는 사람만 직원을 불러서 산다고 합니다.</span></div>
+    </div>
+
+    <div class="sec-title">🌍 글로벌 14개국어 다국어 패키징 요약 (.langs.json + 14 .srt · 쇼츠업로더 자동 등록 지원)</div>
+    <table class="lang-tbl">
+      <thead><tr><th>언어</th><th>번역 유튜브 제목</th><th>SRT 검증</th></tr></thead>
+      <tbody>
+        <tr><td class="lc">🇺🇸 영어 (en)</td><td>The United States where even toothpaste is locked up vs. bills piled up in the door of an ow...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇯🇵 일본어 (ja)</td><td>...アメリカ・ヨーロッパが信じられない韓国治安の正体</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇹🇼 번체 (zh-Hant)</td><td>連牙膏都被鎖起來的美國 vs 無主韓服店門口堆滿鈔票…美歐都不敢相信的韓國保全身份</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇨🇳 간체 (zh-Hans)</td><td>连牙膏都被锁起来的美国 vs 无主韩服店门口堆满钞票……美欧都不敢相信的韩国保安身份</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇪🇸 스페인어 (es)</td><td>Estados Unidos, donde hasta la pasta de dientes está guardada bajo llave frente a los billet...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇧🇷 포르투갈어 (pt-BR)</td><td>Os Estados Unidos onde até a pasta de dente está trancada versus contas empilhadas na porta...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇫🇷 프랑스어 (fr)</td><td>Les États-Unis, où même le dentifrice est enfermé, alors que les billets s&#x27;entassent dans la...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇩🇪 독일어 (de)</td><td>Die Vereinigten Staaten, in denen sogar Zahnpasta eingesperrt ist, vs. Geldscheine, die in d...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇻🇳 베트남어 (vi)</td><td>Nước Mỹ nơi ngay cả kem đánh răng cũng bị nhốt và những tờ tiền chất đống trước cửa một cửa...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇹🇭 태국어 (th)</td><td>สหรัฐอเมริกาที่แม้แต่ยาสีฟันยังถูกขังอยู่ กับ บิลกองอยู่ในประตูร้านขายเสื้อผ้าเกาหลีที่ไม่มี...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇮🇩 인도네시아어 (id)</td><td>Amerika Serikat yang bahkan pasta gigi dikurung vs. tagihan menumpuk di pintu toko pakaian K...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇷🇺 러시아어 (ru)</td><td>Соединенные Штаты, где даже зубная паста заперта, а не купюры, сваленные в двери бесхозного...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇮🇳 힌디어 (hi)</td><td>संयुक्त राज्य अमेरिका जहां टूथपेस्ट भी बंद है बनाम बिना स्वामित्व वाले कोरियाई कपड़ों की दुक...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr><tr><td class="lc">🇸🇦 아랍어 (ar)</td><td>الولايات المتحدة حيث حتى معجون الأسنان محبوس مقابل الفواتير المتراكمة في باب متجر ملابس كوري...</td><td class="ok">✅ SRT 131큐 · 한글 0건</td></tr>
+      </tbody>
+    </table>
+
+    <input class="memo" id="memo_I02" placeholder="수정 요청 시 구체적인 타임코드·수정 사항을 적어 주세요 (좋아 선택 시 비워 두셔도 됩니다)" />
+  </section>
+</div>
+
+<div class="footer-bar">
+  <span id="selCount">선택됨: 0개</span>
+  <button type="button" id="sendBtn" onclick="sendChoice()" disabled>🚀 선택 결과 전송</button>
+  <span id="statusMsg"></span>
+</div>
+
+<script>
+const ITEM = {
+  channel: "일단드루와",
+  code: "I02",
+  title: "치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐… 미국·유럽이 믿지 못한 한국 치안의 정체",
+  mp4: "C:\\Users\\pcom\\Desktop\\볼케이노작업\\쓸모왕\\쓸모왕작업\\20261214_i02_korea_safety\\[일단드루와] 치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐 미국 유럽이 믿지 못한 한국 치안의 정체.mp4",
+  txt: "C:\\Users\\pcom\\Desktop\\볼케이노작업\\쓸모왕\\쓸모왕작업\\20261214_i02_korea_safety\\[일단드루와] 치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐 미국 유럽이 믿지 못한 한국 치안의 정체.txt"
+};
+
+function seek(sec) {
+  const v = document.getElementById('vid_I02');
+  if (!v) return;
+  v.currentTime = sec;
+  v.play().catch(() => {});
+}
+
+function openLightbox(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lb').style.display = 'flex';
+}
+
+function updateUI() {
+  const card = document.getElementById('card_I02');
+  const st = card.dataset.status || '';
+  card.classList.toggle('st-like', st === '좋아');
+  card.classList.toggle('st-fix', st === '수정');
+  const cnt = st ? 1 : 0;
+  document.getElementById('selCount').textContent = `선택됨: ${cnt}개`;
+  document.getElementById('sendBtn').disabled = (cnt === 0);
+}
+
+function setStatus(st) {
+  const card = document.getElementById('card_I02');
+  card.dataset.status = (card.dataset.status === st) ? '' : st;
+  updateUI();
+}
+
+function selectAllLike() {
+  document.getElementById('card_I02').dataset.status = '좋아';
+  updateUI();
+}
+
+function clearAll() {
+  document.getElementById('card_I02').dataset.status = '';
+  updateUI();
+}
+
+async function sendChoice() {
+  const card = document.getElementById('card_I02');
+  const st = card.dataset.status;
+  if (!st) return;
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  document.getElementById('statusMsg').textContent = '전송 중...';
+
+  const memo = (document.getElementById('memo_I02').value || '').trim();
+  const lines = [`채널: ${ITEM.channel}`];
+  if (st === '좋아') {
+    lines.push(`- [${ITEM.code}] 좋아 | ${ITEM.title} | ${ITEM.mp4} | ${ITEM.txt}`);
+  } else {
+    lines.push(`- [${ITEM.code}] 수정 | ${ITEM.title} | 메모: ${memo || '(내용 없음)'}`);
+  }
+
+  try {
+    const res = await fetch('http://127.0.0.1:8788/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: lines.join('\n') })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    document.getElementById('statusMsg').textContent = st === '좋아'
+      ? '✅ 좋아 전송 완료! (자동 대기폴더 배포 처리)'
+      : '✅ 수정 요청 전송 완료!';
+  } catch (e) {
+    document.getElementById('statusMsg').textContent = '❌ 전송 실패: ' + e.message;
+    btn.disabled = false;
+  }
+}
+
+updateUI();
+</script>
+</body>
+</html>
