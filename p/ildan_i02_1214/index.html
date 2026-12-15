@@ -70,6 +70,11 @@
   #statusMsg { font-size:13.5px; font-weight:800; color:var(--green); }
   .lb { position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
   .lb img { max-width:96vw; max-height:94vh; border-radius:10px; }
+  .done-modal { position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:2000; display:none; align-items:center; justify-content:center; padding:20px; }
+  .done-box { background:linear-gradient(135deg,#064e3b,#065f46); border:2px solid #34d399; border-radius:20px; padding:28px 34px; max-width:520px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+  .done-box h2 { font-size:24px; color:#fff; margin-bottom:10px; }
+  .done-box p { font-size:15px; color:#d1fae5; margin-bottom:18px; }
+  .done-box button { background:#34d399; color:#06281e; border:none; padding:10px 26px; border-radius:10px; font-size:15px; font-weight:900; cursor:pointer; }
 </style>
 
 <!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
@@ -170,13 +175,20 @@
 </head>
 <body>
 <div class="lb" id="lb" onclick="this.style.display='none'"><img id="lbImg" src="" /></div>
+<div class="done-modal" id="doneModal" onclick="this.style.display='none'">
+  <div class="done-box" onclick="event.stopPropagation()">
+    <h2 id="doneTitle">✅ 전송 완료!</h2>
+    <p id="doneBody">선택 결과가 AGY에 정상 접수되었습니다.</p>
+    <button type="button" onclick="document.getElementById('doneModal').style.display='none'">확인</button>
+  </div>
+</div>
 
 <div class="hero">
   <div class="hero-in">
     <h1>🎬 일단드루와 [I02] 롱폼 본편 완성 확인 보드 (2026-12-14)</h1>
     <p>승인 썸네일 <strong>B안</strong> 패키징 완료 · Wonwoo 1.02x (`-18.2 dBFS` 평탄화 · Whisper 추임새 0건) · 공식 무BGM 원음 3클립 · 렌더 앞단 사전장면표 전수 대조 후 GPU(`h264_nvenc`) 1회 렌더 완료 · 글로벌 14개국어(`.langs.json` + 14 `.srt`) 완비 (초기 0개 선택 · 대기폴더 미투입)</p>
     <div class="badges">
-      <span class="pill blue">1080p 30fps · 9분 08초 (547.88s) · 513.3 MB</span>
+      <span class="pill blue">1080p 30fps · 8분 57초 (537.2s) · 433.6 MB</span>
       <span class="pill gold">Wonwoo 1.02x · -18.2 dBFS · Whisper 추임새 0건</span>
       <span class="pill">공식 무BGM 원음 3클립 · 마지막 자막 쾅!</span>
       <span class="pill">글로벌 14개국어 진짜 원어 번역 (14/14 · 한글 0건)</span>
@@ -185,6 +197,12 @@
 </div>
 
 <div class="wrap">
+  <div style="background:linear-gradient(135deg,#0f291e,#11322a);border:2px solid #34d399;border-radius:14px;padding:15px 18px;font-size:14px;color:#d1fae5;">
+    <b style="color:#6ee7b7;font-size:15px;">✨ 방금 수정된 편 (2026-12-15 v3 최종 반영): <code>I02</code></b><br>
+    • <b>엔딩 나레이션 수정 (v3)</b>: <code>수천만 명의 조용한 약속입니다</code> → <b><code>나 자신과의 조용한 약속입니다</code></b> (Wonwoo 재합성·직접 청취 검증·15개국어 자막 131번 큐 동기화 완료)<br>
+    • <b>돌려막기 완전 제거 (v2)</b>: 고유 소스 <b>18개 → 53개</b> 확대 · 동일 영상/타임코드 중복 <b>0건</b> · 순천 사진 67→20회 축소 · 카페 노트북/택배 4종/밤골목/샘 리처드/유럽 3국/미국 쇠사슬·셀프계산대/CCTV·블랙박스/무인점포·10대 절도 1:1 전면 배치<br>
+    • <b>실제 AGY 수신 검증(ACK) 적용</b>: 이제 AGY 채팅창 수신 대기가 살아 있어 실제로 받아간 경우에만 완료 처리되며, 끊겨 있으면 즉시 503 오류로 솔직히 알립니다.
+  </div>
   <div class="top-bar">
     <div class="bulk-btns">
       <button type="button" class="btn-all" onclick="selectAllLike()">☑️ 한꺼번에 모두 고르기</button>
@@ -197,7 +215,7 @@
     <div class="ep-head">
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
         <span class="pill blue">I02 · 일단드루와 롱폼</span>
-        <span class="pill">9분 08초 · 538,242,249B</span>
+        <span class="pill">8분 57초 · 454,643,355B</span>
         <span class="pill gold">승인 썸네일 B안 패키징 완료</span>
       </div>
       <div class="ep-actions">
@@ -212,7 +230,7 @@
     <div class="media-grid">
       <div>
         <video id="vid_I02" controls preload="metadata" poster="./assets/img_01.jpg">
-          <source src="file:///C:/Users/pcom/Desktop/볼케이노작업/쓸모왕/쓸모왕작업/20261214_i02_korea_safety/[일단드루와] 치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐 미국 유럽이 믿지 못한 한국 치안의 정체.mp4" type="video/mp4" />
+          <source src="file:///C:/Users/pcom/Desktop/볼케이노작업/쓸모왕/쓸모왕작업/20261214_i02_korea_safety/[일단드루와] 치약까지 자물쇠로 잠근 미국 vs 주인 없는 한국 옷가게 문틈에 쌓인 지폐 미국 유럽이 믿지 못한 한국 치안의 정체.mp4?v=1215v3" type="video/mp4" />
         </video>
       </div>
       <div class="thumb-box">
@@ -319,12 +337,18 @@ async function sendChoice() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: lines.join('\n') })
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    document.getElementById('statusMsg').textContent = st === '좋아'
-      ? '✅ 좋아 전송 완료! (자동 대기폴더 배포 처리)'
-      : '✅ 수정 요청 전송 완료!';
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    const doneMsg = st === '좋아'
+      ? (data.waiter_alive ? '✅ 좋아 전송 완료! (AGY 수신 + 대기폴더 자동 배포)' : '✅ 대기폴더 자동 배포 시작됨 (⚠️ 단, AGY 채팅창은 현재 미연결)')
+      : '✅ AGY 채팅창이 수정 요청을 실제로 수신했습니다!';
+    document.getElementById('statusMsg').textContent = doneMsg;
+    document.getElementById('doneTitle').textContent = st === '좋아' ? '✅ 좋아 전송 완료!' : '✅ AGY 실제 수신 확인!';
+    document.getElementById('doneBody').textContent = doneMsg;
+    document.getElementById('doneModal').style.display = 'flex';
   } catch (e) {
-    document.getElementById('statusMsg').textContent = '❌ 전송 실패: ' + e.message;
+    document.getElementById('statusMsg').style.color = '#f87171';
+    document.getElementById('statusMsg').textContent = '❌ ' + e.message;
     btn.disabled = false;
   }
 }
