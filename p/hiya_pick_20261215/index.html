@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>히야(HIYA) 강아지 A+B 진짜 교차 2단 반전 소재고르기 (2026-12-15)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 0 96px; background:#0b1120; color:#e2e8f0; font-family:'Malgun Gothic',system-ui,sans-serif; }
+  .wrap { max-width:1360px; margin:0 auto; padding:22px 18px; }
+  .hero { background:linear-gradient(135deg,#1e293b,#0f172a); border:1px solid #334155; border-radius:16px; padding:20px 24px; margin-bottom:16px; }
+  .hero h1 { margin:0 0 8px; font-size:22px; color:#fff; }
+  .hero p { margin:0; color:#94a3b8; font-size:13.5px; line-height:1.55; }
+  .hero b { color:#fde047; }
+  .toolbar { position:sticky; top:0; z-index:40; background:#0f172aee; backdrop-filter:blur(8px); border:1px solid #334155; border-radius:12px; padding:12px 16px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+  .btn-group { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button { cursor:pointer; border:none; border-radius:8px; padding:8px 13px; font-size:13px; font-weight:700; transition:.15s; }
+  .btn-all { background:#2563eb; color:#fff; }
+  .btn-all:hover { background:#1d4ed8; }
+  .btn-rec { background:#d97706; color:#fff; }
+  .btn-rec:hover { background:#b45309; }
+  .btn-clear { background:#334155; color:#e2e8f0; }
+  .btn-clear:hover { background:#475569; }
+  .btn-filter { background:#1e293b; color:#cbd5e1; border:1px solid #475569; }
+  .btn-filter.active { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  .cards { display:flex; flex-direction:column; gap:18px; }
+  .card { background:#111827; border:2px solid #263143; border-radius:16px; padding:16px 18px; transition:.15s; }
+  .card.selected { border-color:#22c55e; background:#0f1d1b; box-shadow:0 0 0 2px #22c55e44; }
+  .card-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
+  .pick-label { display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .pick-cb { width:21px; height:21px; accent-color:#22c55e; cursor:pointer; }
+  .code-pill { background:#38bdf8; color:#082f49; font-weight:900; padding:3px 9px; border-radius:7px; font-size:13px; }
+  .cat-title { font-size:18px; font-weight:800; color:#fff; }
+  .top-badges { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .rec-tag { background:#f59e0b22; color:#fbbf24; border:1px solid #f59e0b66; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:800; }
+  .track-pill { padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .track-pill.t1 { background:#1d4ed833; color:#93c5fd; border:1px solid #3b82f666; }
+  .track-pill.t2 { background:#7c3aed33; color:#c4b5fd; border:1px solid #8b5cf666; }
+  .track-pill.t3 { background:#be123c33; color:#fda4af; border:1px solid #f43f5e66; }
+  .meta-line { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:12px; font-size:12.5px; color:#94a3b8; }
+  .src-badge { background:#1e293b; border:1px solid #334155; padding:3px 9px; border-radius:6px; color:#e2e8f0; font-weight:700; }
+  .top-prev .g2 { color:#4ade80; }
+  .strips-wrap { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+  .src-row { background:#0b1220; border:1px solid #1e293b; border-radius:10px; padding:8px 10px; }
+  .src-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; font-size:12.5px; }
+  .role-pill { font-weight:900; padding:2px 8px; border-radius:5px; font-size:11.5px; }
+  .role-a { background:#ef4444; color:#fff; }
+  .role-b { background:#10b981; color:#052e16; }
+  .role-c { background:#f59e0b; color:#451a03; }
+  .src-lbl { color:#cbd5e1; font-weight:700; }
+  .yt-link { margin-left:auto; color:#38bdf8; text-decoration:none; font-weight:700; font-size:12px; }
+  .yt-link:hover { text-decoration:underline; }
+  .strip-img { width:100%; max-width:892px; height:auto; border-radius:6px; display:block; background:#020617; }
+  .angle-box { background:#17255444; border-left:4px solid #38bdf8; padding:10px 12px; border-radius:6px; margin-bottom:10px; }
+  .angle-title { font-size:12px; font-weight:800; color:#7dd3fc; margin-bottom:4px; }
+  .angle-txt { font-size:13.5px; line-height:1.5; color:#e2e8f0; }
+  .twist-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px; margin-bottom:10px; }
+  .tw-step { background:#1e293b88; border:1px solid #334155; border-radius:8px; padding:9px 11px; font-size:12.8px; line-height:1.5; color:#cbd5e1; }
+  .tw-step b { color:#fde047; }
+  .hook-line { font-size:12.8px; color:#fca5a5; margin-bottom:6px; }
+  .yt-title-line { font-size:12.8px; color:#a7f3d0; margin-bottom:8px; }
+  .memo-input { width:100%; background:#0f172a; border:1px solid #334155; color:#fff; border-radius:8px; padding:7px 11px; font-size:12.5px; }
+  .bottom-bar { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#0f172af5; border-top:2px solid #22c55e66; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .sel-count { font-size:15px; font-weight:800; color:#fff; }
+  .sel-count span { color:#4ade80; font-size:18px; }
+  .btn-send { background:#22c55e; color:#052e16; font-size:15px; font-weight:900; padding:10px 24px; border-radius:10px; }
+  .btn-send:hover { background:#16a34a; color:#fff; }
+  .btn-send:disabled { background:#334155; color:#94a3b8; cursor:not-allowed; }
+  .status-msg { font-size:13px; font-weight:700; color:#fde047; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🐾 히야(HIYA) 재고충전 · 강아지 A+B 진짜 교차 2단 반전 소재고르기 (12쌍 · 2026-12-15)</h1>
+    <p>
+      • 오늘(12/15 08:12) 마지막 대기 편이 업로드되어 <b>현재 히야 대기폴더 0편</b> 상태입니다.<br>
+      • 아래 <b>12쌍 전부 100% 강아지 · 서로 다른 별도 2~3개 유튜브 원본(A+B+C) 교차 · 기제작 18편+보류 3편 중복 0건</b>입니다. (초기 선택 0편)<br>
+      • 원하시는 편을 고른 뒤 하단 <b>[선택 완료 → 바로 제작 시작]</b> 버튼을 누르시면 앞단 프리뷰 시트 대조 → 1회 렌더(무BGM) → 완성확인 보드로 바로 이어갑니다!
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button type="button" class="btn-all" onclick="selectAll()">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn-rec" onclick="selectRec()">⭐ 강추 9편만 고르기</button>
+      <button type="button" class="btn-clear" onclick="clearAll()">☐ 전체 해제</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-filter active" onclick="filterTrack('all', this)">전체 (12)</button>
+      <button type="button" class="btn-filter" onclick="filterTrack('t1', this)">🕒 트랙1 구조↔기적 (4)</button>
+      <button type="button" class="btn-filter" onclick="filterTrack('t2', this)">🔄 트랙2 괴짜/반전직업 (4)</button>
+      <button type="button" class="btn-filter" onclick="filterTrack('t3', this)">⚡ 트랙3 오해/난입↔진실 (4)</button>
+    </div>
+  </div>
+
+  <div class="cards" id="cards">
+    
+        <div class="card rec" data-code="H01" data-track="t1" data-rec="1" data-title="축 늘어진 새끼 물고 동물병원 뛰어든 어미 유기견">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H01">
+              <span class="code-pill">H01</span>
+              <span class="cat-title">축 늘어진 새끼 물고 동물병원 뛰어든 어미 유기견</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t1">🕒 트랙1 · 병원 CCTV ↔ 응급 기적</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">FOX 32(696만) ↔ euronews(52만) ↔ The Sun(30만)</span>
+            <span class="top-prev">상단 2줄: <b>빗속 병원 뛰어든 개</b> (11자) / <b class="g2">입 벌리자 다들 경악</b> (11자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">FOX 32 Chicago · 새끼 물고 병원 온 어미 개 CCTV (696만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=Ox3j3fkOw78" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_01.jpg" alt="H01_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">euronews · 저체온증 아기 응급 소생 현장 (52만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=4RPyFclATI4" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_02.jpg" alt="H01_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">The Sun · 형제 재회 및 모자 회복 후속 (30.7만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=hNGH0LpREPM" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_03.jpg" alt="H01_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">단순 구조 1컷이 아니라, ① 빗속 병원 CCTV에 찍힌 어미 개의 필사적 방문(FOX 32 · 696만) ↔ ② 심정지 직전 아기 강아지 응급 처치와 곁을 지키는 어미 시선(euronews · 52만) ↔ ③ 알고 보니 형제 1마리까지 함께 살아난 모자 재회(The Sun · 30.7만)까지 3개 외신 원본을 교차합니다.</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · FOX 32 · 696만]</b> 폭우가 쏟아지던 날, 이스탄불 한 동물병원 유리문 앞으로 떠돌이 어미 개 한 마리가 무언가를 입에 꼭 문 채 뛰어듦</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 B · euronews · 52만]</b> 수의사가 급히 받아 보니 저체온증으로 심장이 거의 멈춰가던 갓 태어난 아기 강아지 — 어미는 치료 내내 단 1초도 눈을 떼지 못함</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 C · The Sun · 30.7만]</b> 응급 소생 끝에 아기 심장이 다시 뛰기 시작했고, 앞서 구조됐던 형제 강아지까지 극적으로 재회하며 완치 성공!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 빗속 병원 문 앞에 아기를 내려놓는 어미 개(빨간 화살표) ➔ [영상 B] 응급 처치로 눈 뜬 아기와 재회하는 0.8초 플래시 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 빗속을 뚫고 동물병원 문 앞에 축 늘어진 새끼를 물고 뛰어든 어미 유기견의 기적 #유기견 #모성애 #동물병원 #강아지감동 #straydog #dogrescue</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card rec" data-code="H02" data-track="t1" data-rec="1" data-title="얼굴 잃었던 유기견 &#x27;포천이(우주)&#x27; 기적의 대변신">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H02">
+              <span class="code-pill">H02</span>
+              <span class="cat-title">얼굴 잃었던 유기견 &#x27;포천이(우주)&#x27; 기적의 대변신</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t1">🕒 트랙1 · SBS 본방 ↔ 최신 입양 근황</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">애니멀봐 123만(구조) ↔ SBS(피부이식) ↔ 2024 근황 19만</span>
+            <span class="top-prev">상단 2줄: <b>얼굴 잃었던 유기견</b> (10자) / <b class="g2">수술 뒤 찾아가보니</b> (10자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">애니멀봐 · 얼굴 없는 강아지 포천이 본방송 (123만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=ZkVD-KemSMk" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_04.jpg" alt="H02_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">SBS STORY · 피부이식 수술로 얼굴 되찾은 회복기 (17.2만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=TquAxuZoMQk" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_05.jpg" alt="H02_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">애니멀봐 · 포천이(우주) 최신 근황 및 새 가족 (19.8만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=JFv-tEX1COk" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_06.jpg" alt="H02_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">123만 뷰 초기 방송(A)의 충격적인 상처와 제보자 등장에서 멈추지 않고, 수차례 피부이식 대수술 회복기(B · 17.2만)와 2024년 최신 근황(C · 19.8만 · &#x27;우주&#x27;라는 새 이름으로 고글 쓰고 뛰노는 입양 일상) 3개 원본을 교차합니다.</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · 애니멀봐 · 123만]</b> 심각한 얼굴 부상으로 '얼굴 없는 강아지'라 불리며 떠돌다 구조된 유기견 '포천이' — 방송 직후 뜻밖의 제보자까지 등장</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 B · SBS STORY · 17.2만]</b> 포기하지 않은 의료진의 수차례 피부이식 대수술 끝에, 조금씩 원래의 맑은 표정과 얼굴을 되찾아 감</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 C · 애니멀봐 · 19.8만]</b> 최신 근황 공개 — '우주'라는 새 이름으로 평생 가족 품에 입양돼 고글까지 쓰고 환하게 뛰노는 대반전!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 상처로 얼굴을 들지 못하던 포천이(빨간 화살표) ➔ [영상 C] 완치 후 고글 쓰고 웃으며 뛰노는 &#x27;우주&#x27; 컷 즉시 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 얼굴 절반을 잃은 채 발견돼 모두를 울렸던 유기견 포천이가 피부이식 수술 뒤 맞은 기적 근황 #포천이 #동물농장 #유기견구조 #강아지변신 #dogrescue #miracle</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card rec" data-code="H03" data-track="t1" data-rec="1" data-title="사막 11km 헤맨 2살 아기 밤새 지킨 목장 개 &#x27;부포드&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H03">
+              <span class="code-pill">H03</span>
+              <span class="cat-title">사막 11km 헤맨 2살 아기 밤새 지킨 목장 개 &#x27;부포드&#x27;</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t1">🕒 트랙1 · 실종 수색 ↔ 113만 눈물 재회</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">NBC News(104만) ↔ 12 News(113만) ↔ Inside Edition(8만)</span>
+            <span class="top-prev">상단 2줄: <b>사막서 길 잃은 아기</b> (11자) / <b class="g2">밤새 곁을 지킨 개</b> (10자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">NBC News · 사막 11km 실종 아기 이끈 목장 개 (104만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=acEJA0xf57k" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_07.jpg" alt="H03_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">12 News · 살아 돌아온 2살 아기와 부포드 감동 재회 (113만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=_PLsZqVYZhQ" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_08.jpg" alt="H03_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">Inside Edition · 밤샘 사막 수색 &amp; 가족 증언 (8만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=IZ2R1kwWV7E" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_09.jpg" alt="H03_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">NBC News(104만 · 퓨마·코요테 서식 사막 16시간 수색)와 12 News(113만 · 기적의 아기-부포드 재회 및 스테이크 포상) 및 Inside Edition(8만) 3개 방송사를 교차해 긴박감→감동 2단 반전을 완성합니다.</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · NBC News · 104만]</b> 미국 애리조나 사막 한복판에서 2살 아기가 맨발로 집을 빠져나가 무려 11km(7마일) 야생으로 실종 — 퓨마와 코요테가 출몰하는 위험천만한 밤</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 C · Inside Edition · 8만]</b> 수색 헬기까지 동원됐지만 못 찾던 다음 날 아침, 11km 떨어진 이웃 목장 주인이 집 앞에서 아기를 발견 — 옆에는 목장 개 '부포드'가 딱 붙어 있었음!</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 B · 12 News · 113만]</b> 밤새 야생동물로부터 아기를 지키다 안전하게 주인 집 앞까지 안내한 부포드 — 다시 만난 아기와의 포옹과 특대 스테이크 포상!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 광활한 사막 수색 현장 속 목장 개 부포드(빨간 화살표) ➔ [영상 B] 아기와 감격 재회 후 스테이크 먹는 반전 컷 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 미국 애리조나 사막에서 11km나 실종된 2살 아기를 밤새 지켜 집 앞까지 데려온 목장 개 부포드 #부포드 #영웅견 #강아지감동 #실화 #herodog #dogrescue</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card" data-code="H04" data-track="t1" data-rec="0" data-title="얼음 호수 빠진 주인 → 경찰과 합동 구조한 개 &#x27;루비&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H04">
+              <span class="code-pill">H04</span>
+              <span class="cat-title">얼음 호수 빠진 주인 → 경찰과 합동 구조한 개 &#x27;루비&#x27;</span>
+            </label>
+            <div class="top-badges">
+              
+              <span class="track-pill t1">🕒 트랙1 · 빙판 바디캠 ↔ 합동 구조</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">Guardian News(9.7만 바디캠) ↔ The Independent</span>
+            <span class="top-prev">상단 2줄: <b>얼음 호수 빠진 주인</b> (11자) / <b class="g2">개에게 줄 맡긴 경찰</b> (11자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">Guardian News · 경찰-강아지 합동 빙판 구조 바디캠 (9.7만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=k0dztB6aEo4" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_10.jpg" alt="H04_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">The Independent · 로프 전달해 주인 구한 루비 보도</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=KQChVWVM_x0" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_11.jpg" alt="H04_B" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">실제 미시간 주경찰 바디캠(A · Guardian 9.7만)의 얼음판 위 위기 상황과 The Independent 보도(B)를 교차해, 경찰이 접근조차 못 하는 살얼음판 위에서 개가 직접 로프를 배달해 주인을 끌어낸 2단 반전을 보여줍니다.</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · Guardian News · 9.7만]</b> 한겨울 꽁꽁 언 미시간 호수의 살얼음이 깨지며 65세 남성이 얼음물 속에 빠짐 — 출동한 경찰도 얼음이 꺼질까 봐 다가갈 수 없는 절체절명 위기</div>
+            <div class="tw-step"><b>[1차 반전 · 기적의 아이디어]</b> 그때 경찰관이 주인 옆을 맴돌던 반려견 '루비'를 불러 목에 원반형 구조 로프를 단단히 묶어 주인 쪽으로 보냄!</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 B · The Independent]</b> 루비가 빙판 위를 망설임 없이 달려가 주인 손에 로프를 정확히 건넸고, 경찰관이 힘껏 끌어당겨 기적의 생환 성공!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 얼음물 속 주인 곁을 맴도는 루비(빨간 화살표) ➔ [영상 B] 구조 로프를 달고 빙판을 질주해 주인을 구해내는 바디캠 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 얼어붙은 호수에 주인이 빠지자 경찰관이 건넨 구조 로프를 물고 빙판 위로 달린 천재견 루비 #바디캠 #영웅견 #강아지구조 #감동실화 #herodog #icerescue</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card rec" data-code="H05" data-track="t2" data-rec="1" data-title="고글·귀마개 끼고 비행기 활주로 질주하는 보더콜리 &#x27;파이퍼&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H05">
+              <span class="code-pill">H05</span>
+              <span class="cat-title">고글·귀마개 끼고 비행기 활주로 질주하는 보더콜리 &#x27;파이퍼&#x27;</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t2">🔄 트랙2 · 고글 활주로 질주 ↔ 공식 직업</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">Great Big Story(474만) ↔ Inside Edition(13만) ↔ CBS</span>
+            <span class="top-prev">상단 2줄: <b>활주로 뛰는 고글 개</b> (11자) / <b class="g2">직업 맞히면 천재ㅋㅋ</b> (11자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">Great Big Story · 비행기 지키는 활주로 영웅 파이퍼 (474만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=-QxZv_wJ1aA" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_12.jpg" alt="H05_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">Inside Edition · 공항 정직원 보더콜리 임무 현장 (13.1만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=bL1GCjQ8Lc8" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_13.jpg" alt="H05_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">CBS Evening News · 관제탑·조종사 극찬 보도 (2.8만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=Qzf4hVT9pws" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_14.jpg" alt="H05_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">474만 뷰 Great Big Story 시네마틱 원본(A) + Inside Edition(B · 13.1만) + CBS Evening News(C) 3개 원본을 교차! &#x27;패션쇼하는 개인가?&#x27; 퀴즈 훅에서 시작해 수천 명 승객 목숨을 지키는 공식 공항 공무원 반전으로 터뜨립니다.</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · Great Big Story · 474만]</b> 굉음을 내는 여객기 바로 옆 활주로를 선글라스·귀마개·보호신발까지 풀장착하고 미친 듯이 뛰어다니는 의문의 보더콜리 '파이퍼'</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 B · Inside Edition · 13.1만]</b> 코스프레가 아니라 미국 미시간 공항의 정식 공무원! 비행기 엔진에 새가 빨려 들어가는 '버드 스트라이크'를 막으려 매일 활주로 새들을 쫓는 임무 수행 중</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 C · CBS Evening News]</b> 고글은 자외선·먼지 차단, 귀마개는 제트엔진 소음 차단용 — 파이퍼 투입 뒤 수천 마리 야생조류를 쫓아내며 공항 안전 전설로 등극!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 고글·귀마개 풀세팅한 파이퍼 클로즈업(빨간 화살표) ➔ [영상 B] 제트기 옆 활주로를 질주하며 새 떼 쫓아내는 반전 컷 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 선글라스와 귀마개를 풀장착하고 제트기 옆 활주로를 매일 질주하는 보더콜리의 놀라운 진짜 직업 #보더콜리 #공항견 #파이퍼 #반전직업 #bordercollie #airportdog</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card rec" data-code="H06" data-track="t2" data-rec="1" data-title="볼일 보러 나갔다 하프마라톤 21km 완주·7등 메달 딴 개 &#x27;루디빈&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H06">
+              <span class="code-pill">H06</span>
+              <span class="cat-title">볼일 보러 나갔다 하프마라톤 21km 완주·7등 메달 딴 개 &#x27;루디빈&#x27;</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t2">🔄 트랙2 · 마라톤 무단난입 ↔ 7등 메달</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">Inside Edition(438만) ↔ GoodNews(36만) ↔ KPRC 2</span>
+            <span class="top-prev">상단 2줄: <b>볼일 보러 나갔던 개</b> (11자) / <b class="g2">메달 걸고 귀가ㅋㅋ</b> (10자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">Inside Edition · 우연히 마라톤 뛰어 7등한 개 (438만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=YbKVEvbDBbc" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_15.jpg" alt="H06_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">That Good News Girl · 7등 메달 목에 걸고 귀가 (36.8만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=lBc0zVxTruY" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_16.jpg" alt="H06_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">KPRC 2 · 어리둥절한 주인 &amp; 대회 현장 뉴스 (2.5만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=IvFDqLdWRMk" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_17.jpg" alt="H06_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">438만 뷰 Inside Edition(A) + That Good News Girl(B · 36.8만) + KPRC 2 지역뉴스(C · 2.5만) 3개 원본 교차! &#x27;길 잃은 개가 경기장에 난입?&#x27; → 딴짓 다 하고도 1시간 32분 전체 7등 완주 메달 수여 대폭소 반전!</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · Inside Edition · 438만]</b> 미국 앨라배마 한 마을, 주인이 아침에 마당으로 잠깐 볼일 보러 내보낸 블러드하운드 '루디빈'이 감쪽같이 사라짐</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 C · KPRC 2 · 2.5만]</b> 알고 보니 집 앞 하프마라톤 출발선에 슬쩍 끼어들어 선수 165명과 함께 21km 코스를 달리기 시작함 — 중간에 시냇물 냄새 맡고 노새 구경까지 하며 딴짓!</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 B · 36.8만]</b> 그렇게 놀면서 뛰고도 1시간 32분 만에 결승선 통과, 무려 전체 7등!! 주최 측이 공식 완주 메달을 목에 걸어줘서 메달 차고 당당히 귀가ㅋㅋ</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 마라톤 선수들 사이로 당당히 질주하는 루디빈(빨간 화살표) ➔ [영상 B] 결승선에서 진짜 완주 메달 목에 건 인증 컷 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 아침에 마당으로 볼일 보러 나갔다가 하프마라톤 21km를 완주하고 7등 메달까지 따온 강아지 #루디빈 #마라톤 #강아지반전 #유쾌실화 #halfmarathon #dogstory</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card rec" data-code="H07" data-track="t2" data-rec="1" data-title="미트볼 한 개 먹고 정글 690km 끝까지 따라온 유기견 &#x27;아서&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H07">
+              <span class="code-pill">H07</span>
+              <span class="cat-title">미트볼 한 개 먹고 정글 690km 끝까지 따라온 유기견 &#x27;아서&#x27;</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t2">🔄 트랙2 · 정글 690km 동행 ↔ 스웨덴 입양</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">TrendingVideos(230만) ↔ 5 News(41만) ↔ ESPN/BBC</span>
+            <span class="top-prev">상단 2줄: <b>미트볼 하나 얻어먹고</b> (11자) / <b class="g2">690km 따라온 개</b> (11자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">정글 레이스 현장 · 팀을 끝까지 따른 아서 (230만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=jXWJGhWPuzk" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_18.jpg" alt="H07_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">5 News · 430마일(690km) 정글 완주 보도 (41.8만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=O8F6eNKp-jg" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_19.jpg" alt="H07_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">ESPN · 스웨덴 입양 &amp; 가족이 된 아서 다큐 (19.8만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=42WVC9ppwUg" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_20.jpg" alt="H07_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">할리우드 영화 &lt;아서 더 킹&gt; 실제 원본! 정글 레이스 밀착 원본(A · 230만) + 영국 5 News 보도(B · 41.8만) + ESPN/BBC 스웨덴 입양 후속(C · 19.8만+9.2만) 3개 소스를 교차해 압도적 서사를 구현합니다.</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · 230만]</b> 에콰도르 아마존 690km 익스트림 레이스 도중, 굶주린 상처투성이 떠돌이 개 한 마리가 다가오자 스웨덴 팀 주장이 미트볼 한 조각을 건넴</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 B · 5 News · 41.8만]</b> 그 한 입의 온기를 잊지 못한 개는 진흙탕·정글을 뚫고 팀을 끝까지 따라옴 — 카약 강 건너기에서 포기할 줄 알았더니 물에 뛰어들어 헤엄쳐 쫓아와 결국 배에 태워 완주!</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 C · ESPN 19.8만 / BBC]</b> 레이스 직후 주장은 온갖 검역 절차를 뚫고 '아서'를 스웨덴 집으로 데려가 정식 가족으로 입양 — 전 세계를 울린 실화 영화의 주인공이 됨!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 진흙투성이로 선수들 뒤를 쫓는 떠돌이 아서(빨간 화살표) ➔ [영상 C] 스웨덴 새 집 침대에서 웃으며 쉬는 반전 컷 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 정글 레이스 선수가 건넨 미트볼 한 개를 먹고 690km 지옥 코스를 끝까지 따라온 떠돌이 개 아서 #아서 #유기견입양 #감동실화 #강아지충성 #arthurtheking #straydog</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card" data-code="H08" data-track="t2" data-rec="0" data-title="넥타이 매고 트럭 출근하는 마을 공식 시장님 &#x27;맥스&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H08">
+              <span class="code-pill">H08</span>
+              <span class="cat-title">넥타이 매고 트럭 출근하는 마을 공식 시장님 &#x27;맥스&#x27;</span>
+            </label>
+            <div class="top-badges">
+              
+              <span class="track-pill t2">🔄 트랙2 · 트럭 출근 ↔ 진짜 공식 시장님</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">CBS Evening News(18.3만) ↔ Mayor Max 공식(6.9만)</span>
+            <span class="top-prev">상단 2줄: <b>넥타이 매고 출근</b> (9자) / <b class="g2">투표로 뽑힌 시장ㅋㅋ</b> (11자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">CBS Evening News · 마을을 하나로 묶은 시장님 맥스 (18.3만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=7AWNu4CZhzk" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_21.jpg" alt="H08_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">Mayor Max 공식 · 시장님의 하루 공무 수행 (6.9만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=NqjIg74NlEY" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_22.jpg" alt="H08_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">CBS LA · 시장님 인터뷰 &amp; 마을 주민 반응</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=jrtkAMkjLyM" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_23.jpg" alt="H08_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">CBS Evening News 전국 보도(A · 18.3만)와 Mayor Max 공식 채널 일상(B · 6.9만) + CBS LA(C)를 교차! &#x27;귀여운 마스코트?&#x27;가 아니라 실제로 주민들이 돈을 내고 투표해 뽑은 합법적 공식 시장님+종신 취임 반전을 유쾌하게 담습니다.</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · CBS Evening News · 18.3만]</b> 미국 캘리포니아 한 산악 마을, 매일 넥타이를 정갈하게 매고 전용 픽업트럭 뒤에 타서 시내를 순찰 도는 골든리트리버 '맥스'</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 B · Mayor Max 공식 · 6.9만]</b> 알고 보니 진짜 마을 공식 시장님! 지방 정부가 없는 마을에서 주민 투표 선거를 열어 압도적 득표로 당선, 무려 종신 시장 직함까지 받음!</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 C · CBS LA]</b> 공약은 오직 '포옹과 미소' — 임기 중 부패 0건, 싸움 0건으로 전 세계 관광객이 시장님 알현하러 몰려드는 레전드 근황!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 넥타이 매고 트럭에서 주민들에게 인사하는 맥스(빨간 화살표) ➔ [영상 B] &#x27;MAYOR&#x27; 명패 달고 공식 행사 참석하는 컷 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 매일 아침 넥타이를 매고 전용 트럭으로 마을을 순찰하는 캘리포니아 공식 시장님 골든리트리버 맥스 #골든리트리버 #시장님 #반전직업 #강아지일상 #mayormax #goldenretriever</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card rec" data-code="H09" data-track="t3" data-rec="1" data-title="주인 없이 혼자 시내버스 줄 서서 타고 내리는 개 &#x27;이클립스&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H09">
+              <span class="code-pill">H09</span>
+              <span class="cat-title">주인 없이 혼자 시내버스 줄 서서 타고 내리는 개 &#x27;이클립스&#x27;</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t3">⚡ 트랙3 · 혼자 버스 탑승 ↔ 단골 천재견</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">ABC News(145만) ↔ AP통신(114만) ↔ Telegraph(13만)</span>
+            <span class="top-prev">상단 2줄: <b>혼자 버스 타는 개</b> (10자) / <b class="g2">4정거장 뒤 내린 곳</b> (11자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">ABC News · 혼자 시내버스 타는 개 이클립스 (145만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=Uh4eR8kZwHI" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_24.jpg" alt="H09_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">Associated Press · 4정거장 뒤 공원 하차 현장 (114만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=pS_8D1WZAzc" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_25.jpg" alt="H09_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">The Telegraph · 목줄 버스카드 &amp; 단골 승객 인터뷰 (13.5만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=IgVXM4B-ez0" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_26.jpg" alt="H09_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">ABC News(145만) + Associated Press(114만) + The Telegraph(13.5만) 3대 메이저 언론 교차! &#x27;주인 잃어버린 유기견인가?&#x27; 오해에서 → 성격 급해서 느릿한 주인 버리고 혼자 단골 애견공원 출근하는 버스카드 보유 단골 승객 2단 반전!</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · ABC News · 145만]</b> 미국 시애틀 한 시내버스 정류장, 주인도 없이 검은 개 한 마리가 혼자 줄을 서서 기다리더니 문이 열리자 능숙하게 버스에 올라타 창가 좌석에 앉음</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 B · AP통신 · 114만]</b> 길 잃은 유기견이 아니라 주인이 담배 피우며 느리게 나오자 성격 급한 '이클립스'가 먼저 버스를 타버린 것! 창밖을 보며 정확히 4정거장을 센 뒤 하차!</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 C · Telegraph · 13.5만]</b> 내린 곳은 바로 자기가 제일 좋아하는 단골 애견공원! 결국 주인이 목줄에 아예 버스카드까지 달아줬고, 승객 전원 사랑받는 공식 단골 승객 등극!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 혼자 버스 창가 좌석에 앉아 창밖 보는 이클립스(빨간 화살표) ➔ [영상 B] 정확히 애견공원 정류장서 뛰어내리는 반전 컷 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 주인도 없이 혼자 시내버스 정류장에 줄 서서 타고 정확히 4정거장 뒤 내려버린 천재견 이클립스 #이클립스 #천재견 #버스강아지 #반전실화 #eclipsedog #smartdog</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card rec" data-code="H10" data-track="t3" data-rec="1" data-title="갑자기 차도로 뛰어들어 달리는 트럭 막아 세운 개 &#x27;클로버&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H10">
+              <span class="code-pill">H10</span>
+              <span class="cat-title">갑자기 차도로 뛰어들어 달리는 트럭 막아 세운 개 &#x27;클로버&#x27;</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t3">⚡ 트랙3 · 차도 난입 CCTV ↔ 생명 구조</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">Inside Edition(314만) ↔ CTV News(37.9만) ↔ ABC7</span>
+            <span class="top-prev">상단 2줄: <b>달리는 차 막아선 개</b> (11자) / <b class="g2">내려다본 운전자 경악</b> (11자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">Inside Edition · 차도 뛰어들어 차 세운 클로버 CCTV (314만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=EKzUdRE0xBc" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_27.jpg" alt="H10_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">CTV News · 목숨 구한 주인·트럭 운전자 인터뷰 (37.9만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=ywmFtH0oEvo" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_28.jpg" alt="H10_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">ABC7 · 기적의 현장 재구성 &amp; 근황 (2.4만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=Q7owjhpcTbM" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_29.jpg" alt="H10_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">314만 뷰 Inside Edition(A · 집 앞 실제 CCTV) + CTV News(B · 37.9만 · 트럭 운전자 &amp; 주인 눈물 인터뷰) + ABC7(C) 3개 방송사 교차! &#x27;차도로 뛰어든 위험한 개?&#x27; 오해가 10초 만에 &#x27;발작 주인 살린 천재 영웅&#x27;으로 뒤집힙니다.</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · Inside Edition · 314만]</b> 캐나다 오타와 주택가 CCTV — 평범하게 산책하던 강아지 '클로버'가 갑자기 주인 손을 빠져나와 차도 한복판으로 뛰어듦</div>
+            <div class="tw-step"><b>[1차 반전 · 온몸으로 트럭 제지]</b> 클로버는 달리는 픽업트럭 정면을 몸으로 가로막고 꼼짝도 안 한 채 계속 길가 쪽을 돌아보며 신호를 보냄</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 B · CTV News · 37.9만]</b> 이상함을 느낀 운전자가 차를 세우고 다가가 보니, 주인이 길바닥에서 갑작스러운 발작으로 쓰러져 있었음 — 클로버 덕분에 구급차 출동, 생명 구조 성공!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 실제 CCTV 속 차도 한복판서 트럭을 가로막는 클로버(빨간 화살표) ➔ [영상 B] 살아난 주인과 클로버의 포옹+스테이크 포상 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 갑자기 목줄을 풀고 차도로 뛰어들어 달리는 트럭 앞을 몸으로 막아 세운 강아지 클로버의 진실 #클로버 #영웅견 #CCTV #강아지감동 #herodog #dogrescue</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card rec" data-code="H11" data-track="t3" data-rec="1" data-title="피자 통째로 훔쳐 달아난 떠돌이 개 → 뒤쫓아가 보니 눈물">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H11">
+              <span class="code-pill">H11</span>
+              <span class="cat-title">피자 통째로 훔쳐 달아난 떠돌이 개 → 뒤쫓아가 보니 눈물</span>
+            </label>
+            <div class="top-badges">
+              <span class="rec-tag">⭐ 강추</span>
+              <span class="track-pill t3">⚡ 트랙3 · 피자 절도 도주 ↔ 6남매 구조</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">KPIX CBS(10.3만) ↔ ABC7 News Bay Area</span>
+            <span class="top-prev">상단 2줄: <b>피자 훔쳐 뛴 유기견</b> (11자) / <b class="g2">뒤쫓아가 보니 눈물</b> (10자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">KPIX CBS News · 피자 도둑 유기견 뒤쫓아 발견한 비밀 (10.3만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=bSqSE1MeUJY" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_30.jpg" alt="H11_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">ABC7 News · 어미 개와 6남매 전원 구조 후속 보도</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=r5QX20Q_kJU" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_31.jpg" alt="H11_B" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">KPIX CBS(A · 10.3만)와 ABC7 News Bay Area(B) 두 방송사 원본 교차! &#x27;대담한 피자 도둑 유기견&#x27;에서 시작해 자기는 한 입도 안 먹고 굶주린 새끼 6마리에게 가져다 준 모성애→어미·6남매 전원 구조 대반전!</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · KPIX CBS · 10.3만]</b> 미국 캘리포니아 한 동네, 말라비틀어진 떠돌이 개 한 마리가 피자 조각을 물고 사람들이 보든 말든 전력 질주해 달아남</div>
+            <div class="tw-step"><b>[1차 반전 · 자기는 안 먹었다]</b> 배고파서 훔친 줄 알고 주민과 구조 요원이 뒤를 쫓아가 보니, 어미 개는 피자를 한 입도 먹지 않은 채 폐허 구석으로 들어감</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 B · ABC7 News]</b> 그곳엔 굶주린 갓난 강아지 6마리가 숨어 있었음 — 어미의 피자 절도 덕분에 6남매와 어미 모두 무사히 구조돼 따뜻한 보호소와 새 가족 품으로!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 피자 훔쳐 달아나다 붙잡힌 어미 유기견(빨간 화살표) ➔ [영상 B] 어미 품에 안겨 구조된 아기 강아지 6남매 컷 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 피자를 통째로 물고 전력 질주해 도망친 떠돌이 개를 뒤쫓아갔다가 발견한 6마리 새끼들의 반전 #유기견 #모성애 #피자도둑 #강아지구조 #straydog #dogrescue</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+        <div class="card" data-code="H12" data-track="t3" data-rec="0" data-title="허리케인 폭우 속 사료 포대 통째로 물고 가던 개 &#x27;오티스&#x27;">
+          <div class="card-top">
+            <label class="pick-label">
+              <input type="checkbox" class="pick-cb" value="H12">
+              <span class="code-pill">H12</span>
+              <span class="cat-title">허리케인 폭우 속 사료 포대 통째로 물고 가던 개 &#x27;오티스&#x27;</span>
+            </label>
+            <div class="top-badges">
+              
+              <span class="track-pill t3">⚡ 트랙3 · 폭우 속 사료 절도 ↔ 천재 귀가</span>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span class="src-badge">CNN(6만) ↔ TODAY(5.9만) ↔ CBS(6.3만)</span>
+            <span class="top-prev">상단 2줄: <b>태풍에 사료 훔친 개</b> (11자) / <b class="g2">주인 찾고 보니 반전</b> (11자)</span>
+          </div>
+          <div class="strips-wrap">
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-a">원본 A</span>
+                <span class="src-lbl">CNN · 폭우 속 사료 포대 문 개 전 세계 바이럴 (6만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=_vLG_dutfNg" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_32.jpg" alt="H12_A" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-b">원본 B</span>
+                <span class="src-lbl">TODAY · 사료 들고 귀가하던 오티스 진짜 정체 (5.9만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=dwPwqj7eCoM" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_33.jpg" alt="H12_B" loading="lazy">
+            </div>
+            
+            <div class="src-row">
+              <div class="src-head">
+                <span class="role-pill role-c">원본 C</span>
+                <span class="src-lbl">CBS Pittsburgh · 주인 상봉 &amp; 주민 희망 아이콘 (6.3만)</span>
+                <a class="yt-link" href="https://www.youtube.com/watch?v=jUl63z6vBWw" target="_blank" rel="noopener">▶ 유튜브 원본 열기</a>
+              </div>
+              <img class="strip-img" src="./assets/img_34.jpg" alt="H12_C" loading="lazy">
+            </div>
+            
+          </div>
+          <div class="angle-box">
+            <div class="angle-title">🎯 A↔B 교차 핵심 각도</div>
+            <div class="angle-txt">CNN(6만) + TODAY(5.9만) + CBS Pittsburgh(6.3만) 3대 방송사 교차! &#x27;재난 중 마트 사료 약탈한 유기견?&#x27; 바이럴 사진의 오해가 &#x27;폭우 뚫고 집으로 비상식량 챙겨 가던 똑똑한 반려견&#x27;으로 풀리는 유쾌+감동 반전!</div>
+          </div>
+          <div class="twist-grid">
+            <div class="tw-step"><b>[영상 A · CNN · 6만]</b> 초강력 허리케인 하비가 텍사스를 덮친 직후, 침수된 거리를 자기 얼굴만 한 대형 사료 포대 통째로 입에 물고 걸어가는 강아지 사진이 전 세계 바이럴!</div>
+            <div class="tw-step"><b>[1차 반전 · 영상 B · TODAY · 5.9만]</b> 사람들은 재난 틈타 사료를 훔친 불쌍한 유기견이라 걱정했지만, 사실 이 개는 동네 유명견 '오티스' — 폭풍우에 대피했다가 자기 밥을 직접 챙겨 집으로 귀가 중이었음!</div>
+            <div class="tw-step"><b>[2차 반전 · 영상 C · CBS · 6.3만]</b> 주인 할아버지와 무사히 상봉한 오티스 — 재난으로 침울했던 지역 주민들에게 가장 큰 웃음과 희망을 안긴 국민 영웅견 등극!</div>
+          </div>
+          <div class="hook-line">⚡ <b>0~3초 훅:</b> 0~3초: [영상 A] 폭우 속 사료 포대 통째로 물고 당당히 걷는 오티스(빨간 화살표) ➔ [영상 B] 주인 품에서 멀쩡히 웃는 인터뷰 반전 컷 교차</div>
+          <div class="yt-title-line">📝 <b>예상 제목:</b> 초강력 허리케인 폭우 속에 자기 몸만 한 사료 포대를 물고 걸어가던 강아지 오티스의 유쾌한 진실 #오티스 #허리케인 #강아지반전 #천재견 #otisdog #hurricaneharvey</div>
+          <div class="memo-row">
+            <input type="text" class="memo-input" onclick="event.stopPropagation()" placeholder="선택 메모/수정 요청이 있으면 적으세요 (예: H01 제목 더 자극적으로)">
+          </div>
+        </div>
+        
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="btn-group">
+    <div class="sel-count">선택됨: <span id="cnt">0</span>편</div>
+    <button type="button" class="btn-all" onclick="selectAll()">☑️ 모두 고르기</button>
+    <button type="button" class="btn-clear" onclick="clearAll()">☐ 해제</button>
+    <span class="status-msg" id="st"></span>
+  </div>
+  <button type="button" class="btn-send" id="sendBtn" onclick="sendPick()" disabled>🚀 선택 완료 → 바로 제작 시작</button>
+</div>
+
+<script>
+
+function updateUI() {
+  var cbs = document.querySelectorAll('.pick-cb');
+  var n = 0;
+  cbs.forEach(function(cb) {
+    var card = cb.closest('.card');
+    if (cb.checked) {
+      n++;
+      card.classList.add('selected');
+    } else {
+      card.classList.remove('selected');
+    }
+  });
+  document.getElementById('cnt').textContent = n;
+  document.getElementById('sendBtn').disabled = (n === 0);
+}
+
+document.querySelectorAll('.pick-cb').forEach(function(cb) {
+  cb.checked = false;
+  cb.addEventListener('change', updateUI);
+});
+
+function selectAll() {
+  document.querySelectorAll('.card').forEach(function(card) {
+    if (card.style.display !== 'none') {
+      card.querySelector('.pick-cb').checked = true;
+    }
+  });
+  updateUI();
+}
+
+function selectRec() {
+  document.querySelectorAll('.card').forEach(function(card) {
+    var isRec = card.getAttribute('data-rec') === '1';
+    card.querySelector('.pick-cb').checked = isRec;
+  });
+  updateUI();
+}
+
+function clearAll() {
+  document.querySelectorAll('.pick-cb').forEach(function(cb) { cb.checked = false; });
+  updateUI();
+}
+
+function filterTrack(tr, btn) {
+  document.querySelectorAll('.btn-filter').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(card) {
+    if (tr === 'all' || card.getAttribute('data-track') === tr) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+async function sendPick() {
+  var picked = [];
+  document.querySelectorAll('.card').forEach(function(card) {
+    var cb = card.querySelector('.pick-cb');
+    if (cb.checked) {
+      var code = card.getAttribute('data-code');
+      var title = card.getAttribute('data-title');
+      var memo = (card.querySelector('.memo-input').value || '').trim();
+      picked.push('- [' + code + '] ' + title + (memo ? ' | 메모: ' + memo : ''));
+    }
+  });
+  if (picked.length === 0) return;
+
+  var text = '채널: 히야\n유형: 히야 A+B 진짜 교차 2단 반전 재고충전 소재선택 (2026-12-15)\n선택 (' + picked.length + '편):\n' + picked.join('\n');
+  var st = document.getElementById('st');
+  var btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  st.textContent = '전송 중...';
+
+  try {
+    var resp = await fetch('http://127.0.0.1:8788/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text })
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    st.textContent = '✅ 전송 완료! agy 창이 즉시 제작을 시작합니다.';
+    btn.textContent = '✅ 전송 완료';
+  } catch (err) {
+    st.textContent = '❌ 전송 실패 (' + err.message + ') — agy 채팅창에 선택 번호(예: H01, H02...)를 직접 알려주세요.';
+    btn.disabled = false;
+  }
+}
+
+updateUI();
+
+</script>
+</body>
+</html>
