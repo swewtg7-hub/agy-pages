@@ -1,0 +1,2088 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>☀️ 아침 자동 소재 &amp; 8대 마인드맵 — 2026-12-17 (목) (1채널)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg:#0a0d14; --panel:#111827; --card:#141c2b; --line:#263248;
+    --text:#eef2f9; --muted:#94a3b8; --acc:#ffd644; --green:#22c55e; --red:#ef4444; --orange:#f59e0b; --blue:#38bdf8;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard","Malgun Gothic",sans-serif; line-height:1.5; padding-bottom:135px;
+  }
+  .wrap { max-width:1240px; margin:0 auto; padding:22px 16px; }
+  .hero {
+    background:linear-gradient(135deg,#111d35,#241236);
+    border:1.5px solid #6366f1; border-radius:18px; padding:18px 22px; margin-bottom:16px;
+  }
+  .hero h1 { margin:0 0 6px; font-size:23px; letter-spacing:-0.3px; }
+  .hero p { margin:0; font-size:13.5px; color:#cbd5e1; }
+  .kpi-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+  .kpi-pill {
+    background:rgba(15,23,42,.75); border:1px solid #334155; padding:5px 11px;
+    border-radius:999px; font-size:12.5px; font-weight:700; color:#e2e8f0;
+  }
+  .kpi-pill b { color:var(--acc); }
+  .inv-box {
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:12px 14px; margin-bottom:16px;
+  }
+  .inv-title { font-size:12.5px; font-weight:800; color:#cbd5e1; margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  .inv-grid { display:flex; flex-wrap:wrap; gap:6px; }
+  .inv-chip {
+    display:inline-flex; align-items:center; gap:5px; padding:5px 10px;
+    border-radius:999px; font-size:12px; border:1px solid #334155; background:#0f172a; color:#cbd5e1;
+  }
+  .inv-chip.clickable { cursor:pointer; font-family:inherit; transition:transform .12s, border-color .12s; }
+  .inv-chip.clickable:hover { transform:translateY(-1px); border-color:#ffd644; }
+  .inv-zero { background:#3b0a12; border-color:#ef4444; color:#fecaca; }
+  .inv-low { background:#3b2307; border-color:#f59e0b; color:#fde68a; }
+  .inv-ok { background:#0d2818; border-color:#15803d; color:#bbf7d0; opacity:.85; }
+  .inv-auto { background:#1e1b4b; border-color:#6366f1; color:#c7d2fe; opacity:.85; }
+  .inv-paused { background:#1f2430; border-color:#64748b; color:#94a3b8; opacity:.78; }
+  .global-toolbar {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    gap:8px; margin-bottom:14px;
+  }
+  .btn-group { display:flex; flex-wrap:wrap; gap:7px; }
+  button { cursor:pointer; border:none; border-radius:10px; font-family:inherit; font-weight:700; transition:all .14s; }
+  .btn-all { background:#22c55e; color:#052e16; padding:8px 13px; font-size:12.5px; }
+  .btn-green { background:#0ea5e9; color:#082f49; padding:8px 13px; font-size:12.5px; }
+  .btn-none { background:#273044; color:#e2e8f0; padding:8px 13px; font-size:12.5px; }
+  .tabs-bar {
+    display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px;
+    padding:8px; background:#0f1624; border:1px solid var(--line); border-radius:14px;
+  }
+  .tab-btn {
+    display:inline-flex; align-items:center; gap:6px;
+    background:#172033; color:#cbd5e1; border:1.5px solid #28354f;
+    padding:8px 12px; font-size:13px; border-radius:10px;
+  }
+  .tab-btn:hover { border-color:#64748b; color:#fff; }
+  .tab-btn.active {
+    background:linear-gradient(135deg,#1e3a8a,#312e81); color:#fff;
+    border-color:#60a5fa; box-shadow:0 0 0 2px rgba(96,165,250,.22);
+  }
+  .tab-mm { font-size:10.5px; background:#581c87; color:#e9d5ff; padding:1px 6px; border-radius:999px; }
+  .tab-cnt { font-size:11px; background:rgba(0,0,0,.35); padding:1px 6px; border-radius:999px; color:#e2e8f0; }
+  .tab-stock { font-size:11px; padding:1px 6px; border-radius:999px; font-weight:800; }
+  .st-zero { background:#dc2626; color:#fff; }
+  .st-low { background:#d97706; color:#fff; }
+  .tab-sel-cnt {
+    display:none; font-size:11px; background:#22c55e; color:#052e16;
+    padding:1px 7px; border-radius:999px; font-weight:900;
+  }
+  .tab-sel-cnt.has { display:inline-block; }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .ch-head {
+    background:var(--panel); border:1px solid #334155; border-radius:14px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .ch-head-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .ch-head h2 { margin:0; font-size:19px; display:flex; align-items:center; gap:8px; }
+  .fmt-chip { font-size:12px; background:#1e293b; color:#93c5fd; padding:2px 8px; border-radius:999px; }
+  .ch-pills { display:flex; flex-wrap:wrap; gap:6px; font-size:12px; font-weight:700; }
+  .pill-timely { background:#451a03; color:#fdba74; border:1px solid #f97316; padding:3px 9px; border-radius:999px; }
+  .pill-normal { background:#1e293b; color:#cbd5e1; border:1px solid #475569; padding:3px 9px; border-radius:999px; }
+  .pill-stock { background:#3b0a12; color:#fca5a5; border:1px solid #ef4444; padding:3px 9px; border-radius:999px; }
+  .pill-last { background:#0f172a; color:#94a3b8; border:1px solid #334155; padding:3px 9px; border-radius:999px; }
+  .ch-reminder {
+    margin-top:8px; background:#0b1220; border-left:3.5px solid #38bdf8;
+    padding:7px 11px; border-radius:6px; font-size:12.5px; color:#bae6fd;
+  }
+  .tab-toolbar { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+  .btn-tab-all { background:#16a34a; color:#fff; padding:6px 11px; font-size:12px; }
+  .btn-tab-green { background:#0284c7; color:#fff; padding:6px 11px; font-size:12px; }
+  .btn-tab-none { background:#334155; color:#e2e8f0; padding:6px 11px; font-size:12px; }
+
+  /* 8대 관점 마인드맵 UI */
+  .mm-section {
+    background:#0d1220; border:1.5px solid #4f46e5; border-radius:16px;
+    padding:16px; margin-bottom:20px;
+  }
+  .mm-header h3 { margin:0 0 4px; font-size:17px; color:#ffd644; }
+  .mm-header p { margin:0 0 12px; font-size:13px; color:#cbd5e1; }
+  .mm-iss-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .mm-iss-btn {
+    display:inline-flex; align-items:center; gap:7px; padding:8px 13px;
+    background:#172033; color:#cbd5e1; border:1.5px solid #334155; font-size:12.5px; border-radius:10px;
+  }
+  .mm-iss-btn.active {
+    background:linear-gradient(135deg,#312e81,#4c1d95); color:#fff; border-color:#a78bfa;
+  }
+  .mm-rank { background:#ffd644; color:#111; font-size:11px; padding:1px 6px; border-radius:6px; font-weight:900; }
+  .mm-gcnt { font-size:11px; color:#86efac; }
+  .mm-issue-pane { display:none; }
+  .mm-issue-pane.active { display:block; }
+  .map-box {
+    background:#090d16; border:1.5px solid #263148; border-radius:16px;
+    padding:14px; margin-bottom:16px; overflow-x:auto;
+  }
+  .map-title { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .map-title h3 { margin:0 0 2px; font-size:15.5px; color:#fff; }
+  .mm-meta { font-size:12px; color:#94a3b8; }
+  svg.mindmap { width:100%; height:auto; min-width:880px; display:block; }
+  .mm-node:hover rect { filter:brightness(1.22); stroke-width:3.5; }
+  .shift-grid { display:grid; grid-template-columns:1fr 1.6fr; gap:10px; margin-bottom:9px; }
+  @media(max-width:760px){ .shift-grid { grid-template-columns:1fr; } }
+  .shift-old { background:#18141a; border:1px solid #3d2430; border-radius:9px; padding:9px 11px; font-size:12.5px; color:#cbd5e1; }
+  .shift-new { background:#111a29; border:1px solid #2a3750; border-left:4px solid #ffd644; border-radius:9px; padding:9px 11px; font-size:13px; color:#f8fafc; font-weight:600; }
+  .sh-lbl { font-size:11px; font-weight:800; margin-bottom:3px; color:#f87171; }
+  .kw-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px; }
+  .kw-chip { font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:#0d1320; border:1px solid #334155; color:#e2e8f0; }
+  .card.flash { box-shadow:0 0 0 3px var(--acc-c, #ffd644), 0 0 26px rgba(255,214,68,.28); transform:scale(1.006); }
+  .sub-sec-hd {
+    font-size:14.5px; font-weight:800; color:#cbd5e1; margin:18px 0 10px;
+    padding:8px 12px; background:#111827; border:1px solid #263248; border-radius:10px;
+  }
+
+  /* 공통 카드 */
+  .card {
+    background:var(--card); border:1.5px solid var(--line); border-radius:15px;
+    padding:16px 18px; margin-bottom:12px; cursor:pointer;
+    transition:border-color .14s, box-shadow .14s, background .14s, transform .14s;
+  }
+  .card:hover { border-color:#475569; }
+  .card.selected {
+    border-color:var(--green); box-shadow:0 0 0 2px rgba(34,197,94,.28);
+    background:#10221f;
+  }
+  .head-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .badges { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .chk { width:19px; height:19px; accent-color:#22c55e; cursor:pointer; }
+  .badge { font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+  .b-code { background:#ffd644; color:#111; }
+  .b-green { background:#14532d; color:#86efac; border:1px solid #22c55e; }
+  .b-yellow { background:#422006; color:#fde047; border:1px solid #eab308; }
+  .b-red { background:#450a0a; color:#fca5a5; border:1px solid #ef4444; }
+  .b-src { background:#1e293b; color:#93c5fd; }
+  .b-fresh { background:#1f1635; color:#d8b4fe; }
+  .links { display:flex; gap:10px; flex-wrap:wrap; }
+  .src-link { color:#7dd3fc; font-size:12.5px; text-decoration:none; font-weight:700; }
+  .src-link:hover { text-decoration:underline; }
+  .yt-link { color:#fca5a5; }
+  .ttl { margin:4px 0 8px; font-size:17px; color:#fff; }
+  .title2-box {
+    display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+    background:#090d14; border:1px solid #263046; border-radius:9px;
+    padding:6px 11px; margin-bottom:8px; font-size:13.5px;
+  }
+  .t2-label { font-size:11px; font-weight:800; color:#94a3b8; background:#1e293b; padding:2px 7px; border-radius:5px; }
+  .t2-y { color:#effe1e; font-weight:900; }
+  .t2-sep { color:#475569; }
+  .t2-w { color:#ffffff; font-weight:900; }
+  .t2-len { font-size:11.5px; color:#94a3b8; margin-left:auto; }
+  .ko-box {
+    background:#171c2e; border-left:3.5px solid #a78bfa; padding:7px 11px;
+    border-radius:6px; font-size:13px; color:#e9d5ff; margin-bottom:8px;
+  }
+  .metrics {
+    background:#0d1320; border:1px solid #1e293b; border-radius:8px;
+    padding:6px 11px; font-size:12.5px; color:#cbd5e1; margin-bottom:8px;
+  }
+  .hook-box {
+    background:#182032; border-left:3.5px solid #ffd644;
+    padding:8px 11px; border-radius:6px; font-size:13px; color:#f8fafc; margin-bottom:8px;
+  }
+  .facts { margin:0 0 9px; padding-left:18px; font-size:12.5px; color:#cbd5e1; }
+  .facts li { margin-bottom:2px; }
+  .memo {
+    width:100%; background:#0c111b; border:1px solid #2c3850; color:#fff;
+    border-radius:8px; padding:7px 10px; font-size:12.5px; font-family:inherit;
+  }
+  .empty-all, .empty-tab {
+    background:var(--panel); border:1px dashed #334155; border-radius:14px;
+    padding:28px; text-align:center; color:#cbd5e1;
+  }
+  .sticky {
+    position:fixed; left:0; right:0; bottom:0;
+    background:rgba(10,13,20,.97); backdrop-filter:blur(8px);
+    border-top:1px solid #2c3954; padding:11px 16px; z-index:99;
+  }
+  .sticky-in {
+    max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap;
+    justify-content:space-between; align-items:center; gap:10px;
+  }
+  .sticky-left { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .btn-send {
+    background:linear-gradient(135deg,#ffd644,#f59e0b); color:#111;
+    padding:11px 22px; font-size:14.5px; border-radius:11px; font-weight:900;
+  }
+  .btn-send:disabled { opacity:.5; cursor:not-allowed; }
+  .btn-copy { background:#1e293b; color:#e2e8f0; border:1px solid #475569; padding:10px 14px; font-size:13px; }
+  #status { font-size:13px; font-weight:700; color:#93c5fd; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🍈 올때메로나 오늘(12/17) 긴급 소재 고르기 · 11선 + TOP 3 8대 마인드맵</h1>
+    <p>매일 오전 07:00 전체 등록 채널 재고를 자동 스캔해 <b>유효 재고 1편 이하</b> 채널만 각 채널 정통 소싱처(볼케이노맵 · 네이버 댓글폭발 랭킹 · 네이트 연예 실시간 · 웹예능 12곳 원석 · 히야 소재함)로 채굴했습니다. <b>올때메로나·돌판집은 단순 요약 탈피 8대 관점 방사형 마인드맵</b>이 기본 전개됩니다.</p>
+    <div class="kpi-row">
+      <span class="kpi-pill">생성 시각: <b>2026-12-17T07:56:31</b></span>
+      <span class="kpi-pill">자동 발굴 채널: <b>1곳</b> (시의성 1 · 일반 0)</span>
+      <span class="kpi-pill">원석 후보: <b>11개</b> (🟢 초빈집 <b>9개</b>)</span>
+      <span class="kpi-pill">🧠 8대 마인드맵 각도: <b>24개</b></span>
+    </div>
+  </div>
+
+  <div class="inv-box">
+    <div class="inv-title">
+      <span>📦 전체 채널 재고 현황 (등록 1채널 · 0~1편 칩 클릭 시 해당 탭 이동)</span>
+      <span style="color:#94a3b8;">🔥 시의성 5채널: 올때메로나 · 돌판집 · 정치파도 · DailyTwist · 일단드루와</span>
+    </div>
+    <div class="inv-grid">
+      <button type="button" class="inv-chip inv-zero clickable" onclick="switchTab('올때메로나')" title="클릭하여 올때메로나 소재 탭으로 이동"><span class="t-dot">🔥</span><b>올때메로나</b> <span>🚨 0편</span></button>
+    </div>
+  </div>
+
+  <div class="global-toolbar">
+    <div class="btn-group">
+      <button type="button" class="btn-all" onclick="selectAllGlobal()">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn-green" onclick="selectAllGreen()">🟢 전 탭 초빈집만 고르기</button>
+      <button type="button" class="btn-none" onclick="clearAllGlobal()">☐ 전체 해제</button>
+    </div>
+    <span style="font-size:12.5px;color:#94a3b8;">초기 상태 0개 선택 · 선택한 원석/마인드맵 관점은 채널별 agy 우편함으로 자동 분류 전송됩니다.</span>
+  </div>
+
+  <div class="tabs-bar">
+    <button type="button" class="tab-btn active" data-tab="올때메로나" onclick="switchTab('올때메로나')">🔥 올때메로나 <span class="tab-mm">🧠8관점</span><span class="tab-cnt">11선</span><span class="tab-stock st-zero">0편</span><span class="tab-sel-cnt" data-sel-badge="올때메로나"></span></button>
+  </div>
+
+  
+            <section class="tab-panel active" data-panel="올때메로나">
+              <div class="ch-head">
+                <div class="ch-head-top">
+                  <h2>🔥 올때메로나 <span class="fmt-chip">쇼츠</span></h2>
+                  <div class="ch-pills">
+                    <span class="pill-timely">🔥 시의성 최우선 (정통 소싱 + 8대 마인드맵)</span>
+                    <span class="pill-stock">📦 대기 0 + 예약 2 = 유효 0편</span>
+                    <span class="pill-last">최근 업로드: 2026-12-16</span>
+                  </div>
+                </div>
+                <div class="ch-reminder">📌 <b>채널 핵심 규격:</b> 🚨 오늘(12/17)·내일(12/18) 올라갈 일반 편 0편 (고려인 후속 2편은 12/19·12/22 3일 텀 예약 중) · Fenrir 동일 짧은말투 + 100% 실사/캡처(열전사 영수증 폐기)</div>
+                <div class="tab-toolbar">
+                  <button type="button" class="btn-tab-all" onclick="selectTabAll('올때메로나')">☑️ 이 탭(올때메로나) 모두 고르기</button>
+                  <button type="button" class="btn-tab-green" onclick="selectTabGreen('올때메로나')">🟢 이 탭 초빈집만</button>
+                  <button type="button" class="btn-tab-none" onclick="clearTab('올때메로나')">☐ 이 탭 해제</button>
+                </div>
+              </div>
+              
+    <div class="mm-section">
+      <div class="mm-header">
+        <div>
+          <h3>🗺️ 단순 요약 탈피! 8대 관점 방사형 마인드맵 (핵심 이슈 TOP 3 × 8관점)</h3>
+          <p>남들이 다 하는 표면 요약 대신, 오늘 불붙은 핵심 이슈에서 <b>8가지 전혀 다른 빈집 관점</b>을 골라 제작하세요.</p>
+        </div>
+      </div>
+      <div class="mm-iss-tabs">
+        <button type="button" class="mm-iss-btn active" data-mm-ch="올때메로나" data-mm-id="merona_issue_1" onclick="switchMindmap('올때메로나', 'merona_issue_1')"><span class="mm-rank">TOP 1</span> [단독] 화면 고장에 &quot;휴대전화 내비 쓰세요&quot;…&#x27;… <span class="mm-gcnt">🟢8</span></button><button type="button" class="mm-iss-btn" data-mm-ch="올때메로나" data-mm-id="merona_issue_2" onclick="switchMindmap('올때메로나', 'merona_issue_2')"><span class="mm-rank">TOP 2</span> 코인 2억 빚 94% 탕감, 1200만원만 갚으면… <span class="mm-gcnt">🟢3</span></button><button type="button" class="mm-iss-btn" data-mm-ch="올때메로나" data-mm-id="merona_issue_3" onclick="switchMindmap('올때메로나', 'merona_issue_3')"><span class="mm-rank">TOP 3</span> &#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채워…1… <span class="mm-gcnt">🟢8</span></button>
+      </div>
+      
+        <div class="mm-issue-pane active" data-mm-pane="merona_issue_1" data-mm-ch="올때메로나">
+          <div class="map-box">
+            <div class="map-title">
+              <div>
+                <h3>🧠 TOP 1 핵심 원석 마인드맵: [단독] 화면 고장에 &quot;휴대전화 내비 쓰세요&quot;…&#x27;가성비&#x27; BYD의 민낯</h3>
+                <span class="mm-meta">🔥 네이버 댓글폭발 · JTBC 단독 · 오늘 · 12/17 · 실제 연관검색어 7개 결합 · 🟢 초빈집 관점 8/8개</span>
+              </div>
+              <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원석 출처 열기</a>
+            </div>
+            <svg class="mindmap" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 600 380 Q 411 320 206 255" stroke="#ef4444" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 529 247 451 103" stroke="#f59e0b" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 688 252 784 113" stroke="#eab308" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 796 332 1009 279" stroke="#10b981" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 789 440 994 505" stroke="#a855f7" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 671 513 749 657" stroke="#ec4899" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 512 508 416 647" stroke="#38bdf8" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 404 428 191 481" stroke="#f43f5e" stroke-width="3.2" fill="none" opacity="0.68"/>
+              
+            <g class="mm-node" onclick="focusMMCard('merona_issue_1_B1')" style="cursor:pointer;">
+              <rect x="88" y="208" width="236" height="94" rx="16" fill="#2b1215" stroke="#ef4444" stroke-width="2.4"/>
+              <text x="102" y="236" fill="#ef4444" font-size="13.5" font-weight="800">🕵️ [B1] 내부자·현장 배신 🟢</text>
+              <text x="102" y="260" fill="#f8fafc" font-size="12.5" font-weight="700">직원·관계자 속내·공정성 분노</text>
+              <text x="102" y="284" fill="#94a3b8" font-size="10.8">화면고장 · 비디오폰 화면수리 · 내부자 폭로</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_1_B2')" style="cursor:pointer;">
+              <rect x="333" y="56" width="236" height="94" rx="16" fill="#2b1f0d" stroke="#f59e0b" stroke-width="2.4"/>
+              <text x="347" y="84" fill="#f59e0b" font-size="13.5" font-weight="800">💸 [B2] 돈·원가·시급 역산 🟢</text>
+              <text x="347" y="108" fill="#f8fafc" font-size="12.5" font-weight="700">실제 마진·손해액·세금 숫자 …</text>
+              <text x="347" y="132" fill="#94a3b8" font-size="10.8">tv수리법 · 블랙박스화면고장 · 원가 역산</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_1_B3')" style="cursor:pointer;">
+              <rect x="666" y="66" width="236" height="94" rx="16" fill="#26230d" stroke="#eab308" stroke-width="2.4"/>
+              <text x="680" y="94" fill="#eab308" font-size="13.5" font-weight="800">🏢 [B3] 본사·주체의 진짜 속내 🟢</text>
+              <text x="680" y="118" fill="#f8fafc" font-size="12.5" font-weight="700">왜 안 막았나·숨은 비즈니스 …</text>
+              <text x="680" y="142" fill="#94a3b8" font-size="10.8">티비 액정 파손 수리 · 티비액정수리 · 본…</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_1_B4')" style="cursor:pointer;">
+              <rect x="891" y="232" width="236" height="94" rx="16" fill="#0e261f" stroke="#10b981" stroke-width="2.4"/>
+              <text x="905" y="260" fill="#10b981" font-size="13.5" font-weight="800">⚖️ [B4] 해외 평행우주 법정 🟢</text>
+              <text x="905" y="284" fill="#f8fafc" font-size="12.5" font-weight="700">한국 솜방망이 vs 미·유럽·…</text>
+              <text x="905" y="308" fill="#94a3b8" font-size="10.8">티비액정파손 · 현행법 사각지대 · 솜방망이…</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_1_B5')" style="cursor:pointer;">
+              <rect x="876" y="458" width="236" height="94" rx="16" fill="#211230" stroke="#a855f7" stroke-width="2.4"/>
+              <text x="890" y="486" fill="#a855f7" font-size="13.5" font-weight="800">🧠 [B5] 비관심자 심리 해부 🟢</text>
+              <text x="890" y="510" fill="#f8fafc" font-size="12.5" font-weight="700">왜 다들 여기 미치고 분노하는가</text>
+              <text x="890" y="534" fill="#94a3b8" font-size="10.8">집단 심리 · 불황형 소비 · 포모 증후군</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_1_B6')" style="cursor:pointer;">
+              <rect x="631" y="610" width="236" height="94" rx="16" fill="#2b1223" stroke="#ec4899" stroke-width="2.4"/>
+              <text x="645" y="638" fill="#ec4899" font-size="13.5" font-weight="800">🔄 [B6] 과거 데자뷔·3개월 뒤 🟢</text>
+              <text x="645" y="662" fill="#f8fafc" font-size="12.5" font-weight="700">몇 년 전 똑같은 사건의 실제…</text>
+              <text x="645" y="686" fill="#94a3b8" font-size="10.8">과거 데자뷔 · 3개월 뒤 결말 · 거품 붕괴</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_1_B7')" style="cursor:pointer;">
+              <rect x="298" y="600" width="236" height="94" rx="16" fill="#0f2233" stroke="#38bdf8" stroke-width="2.4"/>
+              <text x="312" y="628" fill="#38bdf8" font-size="13.5" font-weight="800">🌏 [B7] 해외 역반응·조롱 🟢</text>
+              <text x="312" y="652" fill="#f8fafc" font-size="12.5" font-weight="700">일본·미국·외신이 본 한국 이슈</text>
+              <text x="312" y="676" fill="#94a3b8" font-size="10.8">야후재팬 반응 · 레딧 해외반응 · 외신 보도</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_1_B8')" style="cursor:pointer;">
+              <rect x="73" y="434" width="236" height="94" rx="16" fill="#2e101c" stroke="#f43f5e" stroke-width="2.4"/>
+              <text x="87" y="462" fill="#f43f5e" font-size="13.5" font-weight="800">💣 [B8] 예고된 2차 파장 🟢</text>
+              <text x="87" y="486" fill="#f8fafc" font-size="12.5" font-weight="700">진짜 본게임·다음 주 터질 후…</text>
+              <text x="87" y="510" fill="#94a3b8" font-size="10.8">2차 후폭풍 · 후속 조치 · 규제 강화 예고</text>
+            </g>
+            
+              <g class="mm-center">
+                <ellipse cx="600" cy="380" rx="130" ry="76" fill="#131926" stroke="#ffd644" stroke-width="4"/>
+                <text x="600" y="356" text-anchor="middle" fill="#ffd644" font-size="14" font-weight="900">🔥 핵심 이슈 원석 TOP 1</text>
+                <text x="600" y="384" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="900">화면 고장에</text>
+                <text x="600" y="408" text-anchor="middle" fill="#cbd5e1" font-size="11.5">[단독] 화면 고장에 &quot;휴대전화 내비 …</text>
+                <text x="600" y="428" text-anchor="middle" fill="#38bdf8" font-size="11">▲ 가지 클릭 → 아래 관점 카드 이동</text>
+              </g>
+            </svg>
+          </div>
+          <div class="mm-cards-grid">
+            
+            <div class="card mm-card" id="mmcard-merona_issue_1_B1" style="--acc-c:#ef4444;"
+                 data-cid="merona_issue_1_B1" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M1-B1" data-grade="green"
+                 data-title="[내부자·현장 배신] 화면 고장에 내부 실 — 현장 직원 폭로전 (화면 고장에)"
+                 data-url="https://n.news.naver.com/article/437/0000525929"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#ef4444;color:#0b0e14;">M1-B1</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #ef4444;color:#ef4444;">🕵️ 내부자·현장 배신</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%99%94%EB%A9%B4%20%EA%B3%A0%EC%9E%A5%EC%97%90%20%EC%A7%81%EC%9B%90" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">화면 고장에 내부 실</span><span class="t2-sep">/</span><span class="t2-w">현장 직원 폭로전</span>
+                <span class="t2-len">11자 · 9자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>[단독] 화면 고장에 &quot;휴대전화 내비 쓰세요… 논란이 터졌다는 단순 사건 요약</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#ef4444;">
+                  <div class="sh-lbl" style="color:#ef4444;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>손님·시민만 바보? 현장 내부자·관계자 시선에서 드러난 공정성 배신 포인트!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#ef444455;">#화면고장</span><span class="kw-chip" style="border-color:#ef444455;">#비디오폰 화면수리</span><span class="kw-chip" style="border-color:#ef444455;">#내부자 폭로</span><span class="kw-chip" style="border-color:#ef444455;">#현장 직원 증언</span><span class="kw-chip" style="border-color:#ef444455;">#공정성 논란</span><span class="kw-chip" style="border-color:#ef444455;">#본사 신고 폭주</span><span class="kw-chip" style="border-color:#ef444455;">#일반인 배신감</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 단순 비판 대신 &#x27;내부자 특혜·현장 직원의 진짜 피해&#x27; 구도로 댓글 공정성 분노 폭발 (실사 캡처 중심)</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_1_B2" style="--acc-c:#f59e0b;"
+                 data-cid="merona_issue_1_B2" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M1-B2" data-grade="green"
+                 data-title="[돈·원가·시급 역산] 화면 고장에 진짜 얼 — 원가·세금 역산 충격 (화면 고장에)"
+                 data-url="https://n.news.naver.com/article/437/0000525929"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#f59e0b;color:#0b0e14;">M1-B2</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #f59e0b;color:#f59e0b;">💸 돈·원가·시급 역산</span>
+                  <span class="badge b-green">🟢 초빈집 (1편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%99%94%EB%A9%B4%20%EA%B3%A0%EC%9E%A5%EC%97%90%20%EA%B0%80%EA%B2%A9" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">화면 고장에 진짜 얼</span><span class="t2-sep">/</span><span class="t2-w">원가·세금 역산 충격</span>
+                <span class="t2-len">11자 · 11자 (합 22자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>[단독] 화면 고장에 &quot;휴대전화 내비 쓰세요… 때문에 손해/폭리가 났다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#f59e0b;">
+                  <div class="sh-lbl" style="color:#f59e0b;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>실제 원가·최저시급·세금 추징액까지 숫자로 까보니 전혀 다른 계산 결과가!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#f59e0b55;">#tv수리법</span><span class="kw-chip" style="border-color:#f59e0b55;">#블랙박스화면고장</span><span class="kw-chip" style="border-color:#f59e0b55;">#원가 역산</span><span class="kw-chip" style="border-color:#f59e0b55;">#실제 수익 계산</span><span class="kw-chip" style="border-color:#f59e0b55;">#최저시급 비교</span><span class="kw-chip" style="border-color:#f59e0b55;">#국세청 과세</span><span class="kw-chip" style="border-color:#f59e0b55;">#소비자 손해액</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 실제 금액·원가·과태료 수치를 1초 만에 비교 정산해 시청자 &#x27;돈 감각&#x27; 직격 (열전사 영수증 미사용·실사 캡처)</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_1_B3" style="--acc-c:#eab308;"
+                 data-cid="merona_issue_1_B3" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M1-B3" data-grade="green"
+                 data-title="[본사·주체의 진짜 속내] 알고도 안 막았나? — 화면 고장에 본사의 (화면 고장에)"
+                 data-url="https://n.news.naver.com/article/437/0000525929"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#eab308;color:#0b0e14;">M1-B3</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #eab308;color:#eab308;">🏢 본사·주체의 진짜 속내</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%99%94%EB%A9%B4%20%EA%B3%A0%EC%9E%A5%EC%97%90%20%EB%B3%B8%EC%82%AC" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">알고도 안 막았나?</span><span class="t2-sep">/</span><span class="t2-w">화면 고장에 본사의</span>
+                <span class="t2-len">10자 · 10자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>관리 소홀로 이번 [단독] 화면 고장에 &quot;휴대전화 내비 쓰세요… 문제가 생겼다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#eab308;">
+                  <div class="sh-lbl" style="color:#eab308;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>뻔히 알면서도 왜 미리 안 막았을까? 논란 뒤에 숨겨진 기업·주체의 진짜 이득 계산!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#eab30855;">#티비 액정 파손 수리</span><span class="kw-chip" style="border-color:#eab30855;">#티비액정수리</span><span class="kw-chip" style="border-color:#eab30855;">#본사 입장문</span><span class="kw-chip" style="border-color:#eab30855;">#숨은 수익구조</span><span class="kw-chip" style="border-color:#eab30855;">#노이즈 마케팅</span><span class="kw-chip" style="border-color:#eab30855;">#공짜 바이럴</span><span class="kw-chip" style="border-color:#eab30855;">#책임 회피</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> &#x27;실수가 아니라 계산된 구조&#x27;라는 반전 시각 제시 — 본사 이익 vs 현장·소비자 독박 대비</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_1_B4" style="--acc-c:#10b981;"
+                 data-cid="merona_issue_1_B4" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M1-B4" data-grade="green"
+                 data-title="[해외 평행우주 법정] 한국은 무죄 끝? — 해외였으면 벌금폭탄 (화면 고장에)"
+                 data-url="https://n.news.naver.com/article/437/0000525929"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#10b981;color:#0b0e14;">M1-B4</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #10b981;color:#10b981;">⚖️ 해외 평행우주 법정</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%99%94%EB%A9%B4%20%EA%B3%A0%EC%9E%A5%EC%97%90%20%EC%B2%98%EB%B2%8C" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">한국은 무죄 끝?</span><span class="t2-sep">/</span><span class="t2-w">해외였으면 벌금폭탄</span>
+                <span class="t2-len">9자 · 10자 (합 19자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>한국에서 [단독] 화면 고장에 &quot;휴대전화 내비 쓰세요… 때문에 욕을 먹고 있다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#10b981;">
+                  <div class="sh-lbl" style="color:#10b981;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>한국에선 무죄·과태료 끝? 미국·유럽·일본 법정에 세웠으면 징역·천만 원대 벌금!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#10b98155;">#티비액정파손</span><span class="kw-chip" style="border-color:#10b98155;">#현행법 사각지대</span><span class="kw-chip" style="border-color:#10b98155;">#솜방망이 처벌</span><span class="kw-chip" style="border-color:#10b98155;">#미국 징벌적 배상</span><span class="kw-chip" style="border-color:#10b98155;">#유럽 규제법</span><span class="kw-chip" style="border-color:#10b98155;">#일본 처벌 기준</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 시안 A 해외 실물 규정서·판례 대조 — 한국 법 사각지대 vs 해외 강경 처벌 1:1 정면 비교</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_1_B5" style="--acc-c:#a855f7;"
+                 data-cid="merona_issue_1_B5" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M1-B5" data-grade="green"
+                 data-title="[비관심자 심리 해부] 다들 왜 이럴까? — 화면 고장에 숨은 심 (화면 고장에)"
+                 data-url="https://n.news.naver.com/article/437/0000525929"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#a855f7;color:#0b0e14;">M1-B5</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #a855f7;color:#a855f7;">🧠 비관심자 심리 해부</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%99%94%EB%A9%B4%20%EA%B3%A0%EC%9E%A5%EC%97%90%20%EC%9D%B4%EC%9C%A0" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">다들 왜 이럴까?</span><span class="t2-sep">/</span><span class="t2-w">화면 고장에 숨은 심</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>사람들이 [단독] 화면 고장에 &quot;휴대전화 내비 쓰세요…에 몰려서 난리가 났다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#a855f7;">
+                  <div class="sh-lbl" style="color:#a855f7;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이 분야 전혀 관심 없던 사람도 1초 만에 고개 끄덕이는 한국 사회 집단 심리·불황 소비의 실체!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#a855f755;">#집단 심리</span><span class="kw-chip" style="border-color:#a855f755;">#불황형 소비</span><span class="kw-chip" style="border-color:#a855f755;">#포모 증후군</span><span class="kw-chip" style="border-color:#a855f755;">#상대적 박탈감</span><span class="kw-chip" style="border-color:#a855f755;">#현실 고증</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> &#x27;그냥 유난 아냐?&#x27;로 시작 → 2030·직장인 현실(불황·FOMO·박탈감)로 뒤집는 비관심자 1초 훅</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_1_B6" style="--acc-c:#ec4899;"
+                 data-cid="merona_issue_1_B6" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M1-B6" data-grade="green"
+                 data-title="[과거 데자뷔·3개월 뒤] 과거 사건 복붙? — 3개월 뒤 실제 결말 (화면 고장에)"
+                 data-url="https://n.news.naver.com/article/437/0000525929"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#ec4899;color:#0b0e14;">M1-B6</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #ec4899;color:#ec4899;">🔄 과거 데자뷔·3개월 뒤</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%99%94%EB%A9%B4%20%EA%B3%A0%EC%9E%A5%EC%97%90%20%EA%B2%B0%EB%A7%90" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">과거 사건 복붙?</span><span class="t2-sep">/</span><span class="t2-w">3개월 뒤 실제 결말</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>이번에 처음으로 [단독] 화면 고장에 &quot;휴대전화 내비 쓰세요… 대란이 터졌다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#ec4899;">
+                  <div class="sh-lbl" style="color:#ec4899;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이미 3~4년 전 똑같이 터졌던 사건 복붙! 그때 난리 쳤던 사람들 3개월 뒤 결말은?</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#ec489955;">#과거 데자뷔</span><span class="kw-chip" style="border-color:#ec489955;">#3개월 뒤 결말</span><span class="kw-chip" style="border-color:#ec489955;">#거품 붕괴</span><span class="kw-chip" style="border-color:#ec489955;">#반복되는 패턴</span><span class="kw-chip" style="border-color:#ec489955;">#뒤늦은 후회</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 과거 유사 대란/논란 타임라인 3컷 교차 → &#x27;이번에도 3개월 뒤 똑같이 끝날 이유&#x27; 펀치</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_1_B7" style="--acc-c:#38bdf8;"
+                 data-cid="merona_issue_1_B7" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M1-B7" data-grade="green"
+                 data-title="[해외 역반응·조롱] 해외까지 퍼졌다? — 외신·일본 반응 충격 (화면 고장에)"
+                 data-url="https://n.news.naver.com/article/437/0000525929"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#38bdf8;color:#0b0e14;">M1-B7</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #38bdf8;color:#38bdf8;">🌏 해외 역반응·조롱</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%99%94%EB%A9%B4%20%EA%B3%A0%EC%9E%A5%EC%97%90%20%ED%95%B4%EC%99%B8%EB%B0%98%EC%9D%91" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">해외까지 퍼졌다?</span><span class="t2-sep">/</span><span class="t2-w">외신·일본 반응 충격</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>국내 커뮤니티에서만 [단독] 화면 고장에 &quot;휴대전화 내비 쓰세요… 갑론을박 중</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#38bdf8;">
+                  <div class="sh-lbl" style="color:#38bdf8;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이 소식이 야후재팬·레딧에 퍼지자 터진 의외의 해외 조롱과 자존심 충돌!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#38bdf855;">#야후재팬 반응</span><span class="kw-chip" style="border-color:#38bdf855;">#레딧 해외반응</span><span class="kw-chip" style="border-color:#38bdf855;">#외신 보도</span><span class="kw-chip" style="border-color:#38bdf855;">#국제적 시선</span><span class="kw-chip" style="border-color:#38bdf855;">#한국 vs 해외</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 실제 외신·야후재팬·레딧 반응 캡처 투입 — 국내 시선과 완전히 다른 외부 시선으로 화력 증폭</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_1_B8" style="--acc-c:#f43f5e;"
+                 data-cid="merona_issue_1_B8" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M1-B8" data-grade="green"
+                 data-title="[예고된 2차 파장] 진짜는 이제 시작 — 화면 고장에 2차 후 (화면 고장에)"
+                 data-url="https://n.news.naver.com/article/437/0000525929"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#f43f5e;color:#0b0e14;">M1-B8</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #f43f5e;color:#f43f5e;">💣 예고된 2차 파장</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%99%94%EB%A9%B4%20%EA%B3%A0%EC%9E%A5%EC%97%90%20%EA%B7%BC%ED%99%A9" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">진짜는 이제 시작</span><span class="t2-sep">/</span><span class="t2-w">화면 고장에 2차 후</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>[단독] 화면 고장에 &quot;휴대전화 내비 쓰세요… 논란은 이제 일단락됐다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#f43f5e;">
+                  <div class="sh-lbl" style="color:#f43f5e;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>지금까지는 예고편! 조만간 터질 2차 변수·규제 강화·후속 일정이 진짜 본게임!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#f43f5e55;">#2차 후폭풍</span><span class="kw-chip" style="border-color:#f43f5e55;">#후속 조치</span><span class="kw-chip" style="border-color:#f43f5e55;">#규제 강화 예고</span><span class="kw-chip" style="border-color:#f43f5e55;">#소비자 대처</span><span class="kw-chip" style="border-color:#f43f5e55;">#진짜 본게임</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 사건 끝이 아니라 &#x27;다가오는 D-day·후속 조치·소비자 대처법&#x27;으로 저장·공유 유도</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="mm-issue-pane" data-mm-pane="merona_issue_2" data-mm-ch="올때메로나">
+          <div class="map-box">
+            <div class="map-title">
+              <div>
+                <h3>🧠 TOP 2 핵심 원석 마인드맵: 코인 2억 빚 94% 탕감, 1200만원만 갚으면 끝…&quot;빚투 안 하면 바보&quot;</h3>
+                <span class="mm-meta">🔥 네이트 사회랭킹 · 댓글폭발 · 오늘 · 12/17 · 실제 연관검색어 5개 결합 · 🟢 초빈집 관점 3/8개</span>
+              </div>
+              <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원석 출처 열기</a>
+            </div>
+            <svg class="mindmap" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 600 380 Q 411 320 206 255" stroke="#ef4444" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 529 247 451 103" stroke="#f59e0b" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 688 252 784 113" stroke="#eab308" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 796 332 1009 279" stroke="#10b981" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 789 440 994 505" stroke="#a855f7" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 671 513 749 657" stroke="#ec4899" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 512 508 416 647" stroke="#38bdf8" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 404 428 191 481" stroke="#f43f5e" stroke-width="3.2" fill="none" opacity="0.68"/>
+              
+            <g class="mm-node" onclick="focusMMCard('merona_issue_2_B1')" style="cursor:pointer;">
+              <rect x="88" y="208" width="236" height="94" rx="16" fill="#2b1215" stroke="#ef4444" stroke-width="2.4"/>
+              <text x="102" y="236" fill="#ef4444" font-size="13.5" font-weight="800">🕵️ [B1] 내부자·현장 배신 🟡</text>
+              <text x="102" y="260" fill="#f8fafc" font-size="12.5" font-weight="700">직원·관계자 속내·공정성 분노</text>
+              <text x="102" y="284" fill="#94a3b8" font-size="10.8">코인 2억 · 코인회사 · 내부자 폭로</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_2_B2')" style="cursor:pointer;">
+              <rect x="333" y="56" width="236" height="94" rx="16" fill="#2b1f0d" stroke="#f59e0b" stroke-width="2.4"/>
+              <text x="347" y="84" fill="#f59e0b" font-size="13.5" font-weight="800">💸 [B2] 돈·원가·시급 역산 🟢</text>
+              <text x="347" y="108" fill="#f8fafc" font-size="12.5" font-weight="700">실제 마진·손해액·세금 숫자 …</text>
+              <text x="347" y="132" fill="#94a3b8" font-size="10.8">비트코인 2억 · 코인 5억 신고 · 원가 …</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_2_B3')" style="cursor:pointer;">
+              <rect x="666" y="66" width="236" height="94" rx="16" fill="#26230d" stroke="#eab308" stroke-width="2.4"/>
+              <text x="680" y="94" fill="#eab308" font-size="13.5" font-weight="800">🏢 [B3] 본사·주체의 진짜 속내 🟢</text>
+              <text x="680" y="118" fill="#f8fafc" font-size="12.5" font-weight="700">왜 안 막았나·숨은 비즈니스 …</text>
+              <text x="680" y="142" fill="#94a3b8" font-size="10.8">승냥이 코인 2억 · 본사 입장문 · 숨은 …</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_2_B4')" style="cursor:pointer;">
+              <rect x="891" y="232" width="236" height="94" rx="16" fill="#0e261f" stroke="#10b981" stroke-width="2.4"/>
+              <text x="905" y="260" fill="#10b981" font-size="13.5" font-weight="800">⚖️ [B4] 해외 평행우주 법정 🔴</text>
+              <text x="905" y="284" fill="#f8fafc" font-size="12.5" font-weight="700">한국 솜방망이 vs 미·유럽·…</text>
+              <text x="905" y="308" fill="#94a3b8" font-size="10.8">현행법 사각지대 · 솜방망이 처벌 · 미국 …</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_2_B5')" style="cursor:pointer;">
+              <rect x="876" y="458" width="236" height="94" rx="16" fill="#211230" stroke="#a855f7" stroke-width="2.4"/>
+              <text x="890" y="486" fill="#a855f7" font-size="13.5" font-weight="800">🧠 [B5] 비관심자 심리 해부 🟡</text>
+              <text x="890" y="510" fill="#f8fafc" font-size="12.5" font-weight="700">왜 다들 여기 미치고 분노하는가</text>
+              <text x="890" y="534" fill="#94a3b8" font-size="10.8">집단 심리 · 불황형 소비 · 포모 증후군</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_2_B6')" style="cursor:pointer;">
+              <rect x="631" y="610" width="236" height="94" rx="16" fill="#2b1223" stroke="#ec4899" stroke-width="2.4"/>
+              <text x="645" y="638" fill="#ec4899" font-size="13.5" font-weight="800">🔄 [B6] 과거 데자뷔·3개월 뒤 🟡</text>
+              <text x="645" y="662" fill="#f8fafc" font-size="12.5" font-weight="700">몇 년 전 똑같은 사건의 실제…</text>
+              <text x="645" y="686" fill="#94a3b8" font-size="10.8">과거 데자뷔 · 3개월 뒤 결말 · 거품 붕괴</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_2_B7')" style="cursor:pointer;">
+              <rect x="298" y="600" width="236" height="94" rx="16" fill="#0f2233" stroke="#38bdf8" stroke-width="2.4"/>
+              <text x="312" y="628" fill="#38bdf8" font-size="13.5" font-weight="800">🌏 [B7] 해외 역반응·조롱 🟢</text>
+              <text x="312" y="652" fill="#f8fafc" font-size="12.5" font-weight="700">일본·미국·외신이 본 한국 이슈</text>
+              <text x="312" y="676" fill="#94a3b8" font-size="10.8">야후재팬 반응 · 레딧 해외반응 · 외신 보도</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_2_B8')" style="cursor:pointer;">
+              <rect x="73" y="434" width="236" height="94" rx="16" fill="#2e101c" stroke="#f43f5e" stroke-width="2.4"/>
+              <text x="87" y="462" fill="#f43f5e" font-size="13.5" font-weight="800">💣 [B8] 예고된 2차 파장 🟡</text>
+              <text x="87" y="486" fill="#f8fafc" font-size="12.5" font-weight="700">진짜 본게임·다음 주 터질 후…</text>
+              <text x="87" y="510" fill="#94a3b8" font-size="10.8">2차 후폭풍 · 후속 조치 · 규제 강화 예고</text>
+            </g>
+            
+              <g class="mm-center">
+                <ellipse cx="600" cy="380" rx="130" ry="76" fill="#131926" stroke="#ffd644" stroke-width="4"/>
+                <text x="600" y="356" text-anchor="middle" fill="#ffd644" font-size="14" font-weight="900">🔥 핵심 이슈 원석 TOP 2</text>
+                <text x="600" y="384" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="900">코인 2억</text>
+                <text x="600" y="408" text-anchor="middle" fill="#cbd5e1" font-size="11.5">코인 2억 빚 94% 탕감, 1200만…</text>
+                <text x="600" y="428" text-anchor="middle" fill="#38bdf8" font-size="11">▲ 가지 클릭 → 아래 관점 카드 이동</text>
+              </g>
+            </svg>
+          </div>
+          <div class="mm-cards-grid">
+            
+            <div class="card mm-card" id="mmcard-merona_issue_2_B1" style="--acc-c:#ef4444;"
+                 data-cid="merona_issue_2_B1" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M2-B1" data-grade="yellow"
+                 data-title="[내부자·현장 배신] 코인 2억 내부 실태 — 현장 직원 폭로전 (코인 2억)"
+                 data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#ef4444;color:#0b0e14;">M2-B1</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #ef4444;color:#ef4444;">🕵️ 내부자·현장 배신</span>
+                  <span class="badge b-yellow">🟡 진입가능 (5편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%202%EC%96%B5%20%EC%A7%81%EC%9B%90" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">코인 2억 내부 실태</span><span class="t2-sep">/</span><span class="t2-w">현장 직원 폭로전</span>
+                <span class="t2-len">11자 · 9자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>코인 2억 빚 94% 탕감, 1200만원만 … 논란이 터졌다는 단순 사건 요약</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#ef4444;">
+                  <div class="sh-lbl" style="color:#ef4444;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>손님·시민만 바보? 현장 내부자·관계자 시선에서 드러난 공정성 배신 포인트!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#ef444455;">#코인 2억</span><span class="kw-chip" style="border-color:#ef444455;">#코인회사</span><span class="kw-chip" style="border-color:#ef444455;">#내부자 폭로</span><span class="kw-chip" style="border-color:#ef444455;">#현장 직원 증언</span><span class="kw-chip" style="border-color:#ef444455;">#공정성 논란</span><span class="kw-chip" style="border-color:#ef444455;">#본사 신고 폭주</span><span class="kw-chip" style="border-color:#ef444455;">#일반인 배신감</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 단순 비판 대신 &#x27;내부자 특혜·현장 직원의 진짜 피해&#x27; 구도로 댓글 공정성 분노 폭발 (실사 캡처 중심)</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_2_B2" style="--acc-c:#f59e0b;"
+                 data-cid="merona_issue_2_B2" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M2-B2" data-grade="green"
+                 data-title="[돈·원가·시급 역산] 코인 2억 진짜 얼마 — 원가·세금 역산 충격 (코인 2억)"
+                 data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#f59e0b;color:#0b0e14;">M2-B2</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #f59e0b;color:#f59e0b;">💸 돈·원가·시급 역산</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%202%EC%96%B5%20%EA%B0%80%EA%B2%A9" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">코인 2억 진짜 얼마</span><span class="t2-sep">/</span><span class="t2-w">원가·세금 역산 충격</span>
+                <span class="t2-len">11자 · 11자 (합 22자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>코인 2억 빚 94% 탕감, 1200만원만 … 때문에 손해/폭리가 났다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#f59e0b;">
+                  <div class="sh-lbl" style="color:#f59e0b;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>실제 원가·최저시급·세금 추징액까지 숫자로 까보니 전혀 다른 계산 결과가!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#f59e0b55;">#비트코인 2억</span><span class="kw-chip" style="border-color:#f59e0b55;">#코인 5억 신고</span><span class="kw-chip" style="border-color:#f59e0b55;">#원가 역산</span><span class="kw-chip" style="border-color:#f59e0b55;">#실제 수익 계산</span><span class="kw-chip" style="border-color:#f59e0b55;">#최저시급 비교</span><span class="kw-chip" style="border-color:#f59e0b55;">#국세청 과세</span><span class="kw-chip" style="border-color:#f59e0b55;">#소비자 손해액</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 실제 금액·원가·과태료 수치를 1초 만에 비교 정산해 시청자 &#x27;돈 감각&#x27; 직격 (열전사 영수증 미사용·실사 캡처)</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_2_B3" style="--acc-c:#eab308;"
+                 data-cid="merona_issue_2_B3" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M2-B3" data-grade="green"
+                 data-title="[본사·주체의 진짜 속내] 알고도 안 막았나? — 코인 2억 본사의 속 (코인 2억)"
+                 data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#eab308;color:#0b0e14;">M2-B3</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #eab308;color:#eab308;">🏢 본사·주체의 진짜 속내</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%202%EC%96%B5%20%EB%B3%B8%EC%82%AC" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">알고도 안 막았나?</span><span class="t2-sep">/</span><span class="t2-w">코인 2억 본사의 속</span>
+                <span class="t2-len">10자 · 11자 (합 21자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>관리 소홀로 이번 코인 2억 빚 94% 탕감, 1200만원만 … 문제가 생겼다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#eab308;">
+                  <div class="sh-lbl" style="color:#eab308;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>뻔히 알면서도 왜 미리 안 막았을까? 논란 뒤에 숨겨진 기업·주체의 진짜 이득 계산!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#eab30855;">#승냥이 코인 2억</span><span class="kw-chip" style="border-color:#eab30855;">#본사 입장문</span><span class="kw-chip" style="border-color:#eab30855;">#숨은 수익구조</span><span class="kw-chip" style="border-color:#eab30855;">#노이즈 마케팅</span><span class="kw-chip" style="border-color:#eab30855;">#공짜 바이럴</span><span class="kw-chip" style="border-color:#eab30855;">#책임 회피</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> &#x27;실수가 아니라 계산된 구조&#x27;라는 반전 시각 제시 — 본사 이익 vs 현장·소비자 독박 대비</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_2_B4" style="--acc-c:#10b981;"
+                 data-cid="merona_issue_2_B4" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M2-B4" data-grade="red"
+                 data-title="[해외 평행우주 법정] 한국은 무죄 끝? — 해외였으면 벌금폭탄 (코인 2억)"
+                 data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#10b981;color:#0b0e14;">M2-B4</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #10b981;color:#10b981;">⚖️ 해외 평행우주 법정</span>
+                  <span class="badge b-red">🔴 경쟁많음 (11편+)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%202%EC%96%B5%20%EC%B2%98%EB%B2%8C" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">한국은 무죄 끝?</span><span class="t2-sep">/</span><span class="t2-w">해외였으면 벌금폭탄</span>
+                <span class="t2-len">9자 · 10자 (합 19자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>한국에서 코인 2억 빚 94% 탕감, 1200만원만 … 때문에 욕을 먹고 있다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#10b981;">
+                  <div class="sh-lbl" style="color:#10b981;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>한국에선 무죄·과태료 끝? 미국·유럽·일본 법정에 세웠으면 징역·천만 원대 벌금!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#10b98155;">#현행법 사각지대</span><span class="kw-chip" style="border-color:#10b98155;">#솜방망이 처벌</span><span class="kw-chip" style="border-color:#10b98155;">#미국 징벌적 배상</span><span class="kw-chip" style="border-color:#10b98155;">#유럽 규제법</span><span class="kw-chip" style="border-color:#10b98155;">#일본 처벌 기준</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 시안 A 해외 실물 규정서·판례 대조 — 한국 법 사각지대 vs 해외 강경 처벌 1:1 정면 비교</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_2_B5" style="--acc-c:#a855f7;"
+                 data-cid="merona_issue_2_B5" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M2-B5" data-grade="yellow"
+                 data-title="[비관심자 심리 해부] 다들 왜 이럴까? — 코인 2억 숨은 심리 (코인 2억)"
+                 data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#a855f7;color:#0b0e14;">M2-B5</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #a855f7;color:#a855f7;">🧠 비관심자 심리 해부</span>
+                  <span class="badge b-yellow">🟡 진입가능 (7편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%202%EC%96%B5%20%EC%9D%B4%EC%9C%A0" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">다들 왜 이럴까?</span><span class="t2-sep">/</span><span class="t2-w">코인 2억 숨은 심리</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>사람들이 코인 2억 빚 94% 탕감, 1200만원만 …에 몰려서 난리가 났다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#a855f7;">
+                  <div class="sh-lbl" style="color:#a855f7;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이 분야 전혀 관심 없던 사람도 1초 만에 고개 끄덕이는 한국 사회 집단 심리·불황 소비의 실체!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#a855f755;">#집단 심리</span><span class="kw-chip" style="border-color:#a855f755;">#불황형 소비</span><span class="kw-chip" style="border-color:#a855f755;">#포모 증후군</span><span class="kw-chip" style="border-color:#a855f755;">#상대적 박탈감</span><span class="kw-chip" style="border-color:#a855f755;">#현실 고증</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> &#x27;그냥 유난 아냐?&#x27;로 시작 → 2030·직장인 현실(불황·FOMO·박탈감)로 뒤집는 비관심자 1초 훅</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_2_B6" style="--acc-c:#ec4899;"
+                 data-cid="merona_issue_2_B6" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M2-B6" data-grade="yellow"
+                 data-title="[과거 데자뷔·3개월 뒤] 과거 사건 복붙? — 3개월 뒤 실제 결말 (코인 2억)"
+                 data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#ec4899;color:#0b0e14;">M2-B6</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #ec4899;color:#ec4899;">🔄 과거 데자뷔·3개월 뒤</span>
+                  <span class="badge b-yellow">🟡 진입가능 (7편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%202%EC%96%B5%20%EA%B2%B0%EB%A7%90" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">과거 사건 복붙?</span><span class="t2-sep">/</span><span class="t2-w">3개월 뒤 실제 결말</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>이번에 처음으로 코인 2억 빚 94% 탕감, 1200만원만 … 대란이 터졌다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#ec4899;">
+                  <div class="sh-lbl" style="color:#ec4899;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이미 3~4년 전 똑같이 터졌던 사건 복붙! 그때 난리 쳤던 사람들 3개월 뒤 결말은?</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#ec489955;">#과거 데자뷔</span><span class="kw-chip" style="border-color:#ec489955;">#3개월 뒤 결말</span><span class="kw-chip" style="border-color:#ec489955;">#거품 붕괴</span><span class="kw-chip" style="border-color:#ec489955;">#반복되는 패턴</span><span class="kw-chip" style="border-color:#ec489955;">#뒤늦은 후회</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 과거 유사 대란/논란 타임라인 3컷 교차 → &#x27;이번에도 3개월 뒤 똑같이 끝날 이유&#x27; 펀치</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_2_B7" style="--acc-c:#38bdf8;"
+                 data-cid="merona_issue_2_B7" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M2-B7" data-grade="green"
+                 data-title="[해외 역반응·조롱] 해외까지 퍼졌다? — 외신·일본 반응 충격 (코인 2억)"
+                 data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#38bdf8;color:#0b0e14;">M2-B7</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #38bdf8;color:#38bdf8;">🌏 해외 역반응·조롱</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%202%EC%96%B5%20%ED%95%B4%EC%99%B8%EB%B0%98%EC%9D%91" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">해외까지 퍼졌다?</span><span class="t2-sep">/</span><span class="t2-w">외신·일본 반응 충격</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>국내 커뮤니티에서만 코인 2억 빚 94% 탕감, 1200만원만 … 갑론을박 중</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#38bdf8;">
+                  <div class="sh-lbl" style="color:#38bdf8;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이 소식이 야후재팬·레딧에 퍼지자 터진 의외의 해외 조롱과 자존심 충돌!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#38bdf855;">#야후재팬 반응</span><span class="kw-chip" style="border-color:#38bdf855;">#레딧 해외반응</span><span class="kw-chip" style="border-color:#38bdf855;">#외신 보도</span><span class="kw-chip" style="border-color:#38bdf855;">#국제적 시선</span><span class="kw-chip" style="border-color:#38bdf855;">#한국 vs 해외</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 실제 외신·야후재팬·레딧 반응 캡처 투입 — 국내 시선과 완전히 다른 외부 시선으로 화력 증폭</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_2_B8" style="--acc-c:#f43f5e;"
+                 data-cid="merona_issue_2_B8" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M2-B8" data-grade="yellow"
+                 data-title="[예고된 2차 파장] 진짜는 이제 시작 — 코인 2억 2차 후폭 (코인 2억)"
+                 data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#f43f5e;color:#0b0e14;">M2-B8</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #f43f5e;color:#f43f5e;">💣 예고된 2차 파장</span>
+                  <span class="badge b-yellow">🟡 진입가능 (7편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%202%EC%96%B5%20%EA%B7%BC%ED%99%A9" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">진짜는 이제 시작</span><span class="t2-sep">/</span><span class="t2-w">코인 2억 2차 후폭</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>코인 2억 빚 94% 탕감, 1200만원만 … 논란은 이제 일단락됐다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#f43f5e;">
+                  <div class="sh-lbl" style="color:#f43f5e;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>지금까지는 예고편! 조만간 터질 2차 변수·규제 강화·후속 일정이 진짜 본게임!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#f43f5e55;">#2차 후폭풍</span><span class="kw-chip" style="border-color:#f43f5e55;">#후속 조치</span><span class="kw-chip" style="border-color:#f43f5e55;">#규제 강화 예고</span><span class="kw-chip" style="border-color:#f43f5e55;">#소비자 대처</span><span class="kw-chip" style="border-color:#f43f5e55;">#진짜 본게임</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 사건 끝이 아니라 &#x27;다가오는 D-day·후속 조치·소비자 대처법&#x27;으로 저장·공유 유도</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="mm-issue-pane" data-mm-pane="merona_issue_3" data-mm-ch="올때메로나">
+          <div class="map-box">
+            <div class="map-title">
+              <div>
+                <h3>🧠 TOP 3 핵심 원석 마인드맵: &#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채워…1심, 선고유예 &#x27;선처&#x27;</h3>
+                <span class="mm-meta">🔥 네이트 사회랭킹 · 오늘 속보 · 오늘 · 12/17 · 실제 연관검색어 6개 결합 · 🟢 초빈집 관점 8/8개</span>
+              </div>
+              <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원석 출처 열기</a>
+            </div>
+            <svg class="mindmap" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 600 380 Q 411 320 206 255" stroke="#ef4444" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 529 247 451 103" stroke="#f59e0b" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 688 252 784 113" stroke="#eab308" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 796 332 1009 279" stroke="#10b981" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 789 440 994 505" stroke="#a855f7" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 671 513 749 657" stroke="#ec4899" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 512 508 416 647" stroke="#38bdf8" stroke-width="3.2" fill="none" opacity="0.68"/><path d="M 600 380 Q 404 428 191 481" stroke="#f43f5e" stroke-width="3.2" fill="none" opacity="0.68"/>
+              
+            <g class="mm-node" onclick="focusMMCard('merona_issue_3_B1')" style="cursor:pointer;">
+              <rect x="88" y="208" width="236" height="94" rx="16" fill="#2b1215" stroke="#ef4444" stroke-width="2.4"/>
+              <text x="102" y="236" fill="#ef4444" font-size="13.5" font-weight="800">🕵️ [B1] 내부자·현장 배신 🟢</text>
+              <text x="102" y="260" fill="#f8fafc" font-size="12.5" font-weight="700">직원·관계자 속내·공정성 분노</text>
+              <text x="102" y="284" fill="#94a3b8" font-size="10.8">이중주차 연락두절 · 주말 연락두절 · 내부…</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_3_B2')" style="cursor:pointer;">
+              <rect x="333" y="56" width="236" height="94" rx="16" fill="#2b1f0d" stroke="#f59e0b" stroke-width="2.4"/>
+              <text x="347" y="84" fill="#f59e0b" font-size="13.5" font-weight="800">💸 [B2] 돈·원가·시급 역산 🟢</text>
+              <text x="347" y="108" fill="#f8fafc" font-size="12.5" font-weight="700">실제 마진·손해액·세금 숫자 …</text>
+              <text x="347" y="132" fill="#94a3b8" font-size="10.8">교통사고 가해자 연락두절 · 주차문제 해결방…</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_3_B3')" style="cursor:pointer;">
+              <rect x="666" y="66" width="236" height="94" rx="16" fill="#26230d" stroke="#eab308" stroke-width="2.4"/>
+              <text x="680" y="94" fill="#eab308" font-size="13.5" font-weight="800">🏢 [B3] 본사·주체의 진짜 속내 🟢</text>
+              <text x="680" y="118" fill="#f8fafc" font-size="12.5" font-weight="700">왜 안 막았나·숨은 비즈니스 …</text>
+              <text x="680" y="142" fill="#94a3b8" font-size="10.8">연락이 끊겼을때 · 이중주차 민사소송 · 본…</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_3_B4')" style="cursor:pointer;">
+              <rect x="891" y="232" width="236" height="94" rx="16" fill="#0e261f" stroke="#10b981" stroke-width="2.4"/>
+              <text x="905" y="260" fill="#10b981" font-size="13.5" font-weight="800">⚖️ [B4] 해외 평행우주 법정 🟢</text>
+              <text x="905" y="284" fill="#f8fafc" font-size="12.5" font-weight="700">한국 솜방망이 vs 미·유럽·…</text>
+              <text x="905" y="308" fill="#94a3b8" font-size="10.8">현행법 사각지대 · 솜방망이 처벌 · 미국 …</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_3_B5')" style="cursor:pointer;">
+              <rect x="876" y="458" width="236" height="94" rx="16" fill="#211230" stroke="#a855f7" stroke-width="2.4"/>
+              <text x="890" y="486" fill="#a855f7" font-size="13.5" font-weight="800">🧠 [B5] 비관심자 심리 해부 🟢</text>
+              <text x="890" y="510" fill="#f8fafc" font-size="12.5" font-weight="700">왜 다들 여기 미치고 분노하는가</text>
+              <text x="890" y="534" fill="#94a3b8" font-size="10.8">집단 심리 · 불황형 소비 · 포모 증후군</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_3_B6')" style="cursor:pointer;">
+              <rect x="631" y="610" width="236" height="94" rx="16" fill="#2b1223" stroke="#ec4899" stroke-width="2.4"/>
+              <text x="645" y="638" fill="#ec4899" font-size="13.5" font-weight="800">🔄 [B6] 과거 데자뷔·3개월 뒤 🟢</text>
+              <text x="645" y="662" fill="#f8fafc" font-size="12.5" font-weight="700">몇 년 전 똑같은 사건의 실제…</text>
+              <text x="645" y="686" fill="#94a3b8" font-size="10.8">과거 데자뷔 · 3개월 뒤 결말 · 거품 붕괴</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_3_B7')" style="cursor:pointer;">
+              <rect x="298" y="600" width="236" height="94" rx="16" fill="#0f2233" stroke="#38bdf8" stroke-width="2.4"/>
+              <text x="312" y="628" fill="#38bdf8" font-size="13.5" font-weight="800">🌏 [B7] 해외 역반응·조롱 🟢</text>
+              <text x="312" y="652" fill="#f8fafc" font-size="12.5" font-weight="700">일본·미국·외신이 본 한국 이슈</text>
+              <text x="312" y="676" fill="#94a3b8" font-size="10.8">야후재팬 반응 · 레딧 해외반응 · 외신 보도</text>
+            </g>
+            
+            <g class="mm-node" onclick="focusMMCard('merona_issue_3_B8')" style="cursor:pointer;">
+              <rect x="73" y="434" width="236" height="94" rx="16" fill="#2e101c" stroke="#f43f5e" stroke-width="2.4"/>
+              <text x="87" y="462" fill="#f43f5e" font-size="13.5" font-weight="800">💣 [B8] 예고된 2차 파장 🟢</text>
+              <text x="87" y="486" fill="#f8fafc" font-size="12.5" font-weight="700">진짜 본게임·다음 주 터질 후…</text>
+              <text x="87" y="510" fill="#94a3b8" font-size="10.8">2차 후폭풍 · 후속 조치 · 규제 강화 예고</text>
+            </g>
+            
+              <g class="mm-center">
+                <ellipse cx="600" cy="380" rx="130" ry="76" fill="#131926" stroke="#ffd644" stroke-width="4"/>
+                <text x="600" y="356" text-anchor="middle" fill="#ffd644" font-size="14" font-weight="900">🔥 핵심 이슈 원석 TOP 3</text>
+                <text x="600" y="384" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="900">연락두절 이중주차</text>
+                <text x="600" y="408" text-anchor="middle" fill="#cbd5e1" font-size="11.5">&#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물…</text>
+                <text x="600" y="428" text-anchor="middle" fill="#38bdf8" font-size="11">▲ 가지 클릭 → 아래 관점 카드 이동</text>
+              </g>
+            </svg>
+          </div>
+          <div class="mm-cards-grid">
+            
+            <div class="card mm-card" id="mmcard-merona_issue_3_B1" style="--acc-c:#ef4444;"
+                 data-cid="merona_issue_3_B1" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M3-B1" data-grade="green"
+                 data-title="[내부자·현장 배신] 연락두절 내부 실태? — 현장 직원 폭로전 (연락두절 이중주차)"
+                 data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#ef4444;color:#0b0e14;">M3-B1</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #ef4444;color:#ef4444;">🕵️ 내부자·현장 배신</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EB%9D%BD%EB%91%90%EC%A0%88%20%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%EC%A7%81%EC%9B%90" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">연락두절 내부 실태?</span><span class="t2-sep">/</span><span class="t2-w">현장 직원 폭로전</span>
+                <span class="t2-len">11자 · 9자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>&#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채… 논란이 터졌다는 단순 사건 요약</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#ef4444;">
+                  <div class="sh-lbl" style="color:#ef4444;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>손님·시민만 바보? 현장 내부자·관계자 시선에서 드러난 공정성 배신 포인트!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#ef444455;">#이중주차 연락두절</span><span class="kw-chip" style="border-color:#ef444455;">#주말 연락두절</span><span class="kw-chip" style="border-color:#ef444455;">#내부자 폭로</span><span class="kw-chip" style="border-color:#ef444455;">#현장 직원 증언</span><span class="kw-chip" style="border-color:#ef444455;">#공정성 논란</span><span class="kw-chip" style="border-color:#ef444455;">#본사 신고 폭주</span><span class="kw-chip" style="border-color:#ef444455;">#일반인 배신감</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 단순 비판 대신 &#x27;내부자 특혜·현장 직원의 진짜 피해&#x27; 구도로 댓글 공정성 분노 폭발 (실사 캡처 중심)</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_3_B2" style="--acc-c:#f59e0b;"
+                 data-cid="merona_issue_3_B2" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M3-B2" data-grade="green"
+                 data-title="[돈·원가·시급 역산] 연락두절 진짜 얼마? — 원가·세금 역산 충격 (연락두절 이중주차)"
+                 data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#f59e0b;color:#0b0e14;">M3-B2</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #f59e0b;color:#f59e0b;">💸 돈·원가·시급 역산</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EB%9D%BD%EB%91%90%EC%A0%88%20%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%EA%B0%80%EA%B2%A9" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">연락두절 진짜 얼마?</span><span class="t2-sep">/</span><span class="t2-w">원가·세금 역산 충격</span>
+                <span class="t2-len">11자 · 11자 (합 22자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>&#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채… 때문에 손해/폭리가 났다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#f59e0b;">
+                  <div class="sh-lbl" style="color:#f59e0b;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>실제 원가·최저시급·세금 추징액까지 숫자로 까보니 전혀 다른 계산 결과가!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#f59e0b55;">#교통사고 가해자 연락두절</span><span class="kw-chip" style="border-color:#f59e0b55;">#주차문제 해결방법</span><span class="kw-chip" style="border-color:#f59e0b55;">#원가 역산</span><span class="kw-chip" style="border-color:#f59e0b55;">#실제 수익 계산</span><span class="kw-chip" style="border-color:#f59e0b55;">#최저시급 비교</span><span class="kw-chip" style="border-color:#f59e0b55;">#국세청 과세</span><span class="kw-chip" style="border-color:#f59e0b55;">#소비자 손해액</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 실제 금액·원가·과태료 수치를 1초 만에 비교 정산해 시청자 &#x27;돈 감각&#x27; 직격 (열전사 영수증 미사용·실사 캡처)</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_3_B3" style="--acc-c:#eab308;"
+                 data-cid="merona_issue_3_B3" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M3-B3" data-grade="green"
+                 data-title="[본사·주체의 진짜 속내] 알고도 안 막았나? — 연락두절 본사의 속내 (연락두절 이중주차)"
+                 data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#eab308;color:#0b0e14;">M3-B3</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #eab308;color:#eab308;">🏢 본사·주체의 진짜 속내</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EB%9D%BD%EB%91%90%EC%A0%88%20%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%EB%B3%B8%EC%82%AC" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">알고도 안 막았나?</span><span class="t2-sep">/</span><span class="t2-w">연락두절 본사의 속내</span>
+                <span class="t2-len">10자 · 11자 (합 21자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>관리 소홀로 이번 &#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채… 문제가 생겼다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#eab308;">
+                  <div class="sh-lbl" style="color:#eab308;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>뻔히 알면서도 왜 미리 안 막았을까? 논란 뒤에 숨겨진 기업·주체의 진짜 이득 계산!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#eab30855;">#연락이 끊겼을때</span><span class="kw-chip" style="border-color:#eab30855;">#이중주차 민사소송</span><span class="kw-chip" style="border-color:#eab30855;">#본사 입장문</span><span class="kw-chip" style="border-color:#eab30855;">#숨은 수익구조</span><span class="kw-chip" style="border-color:#eab30855;">#노이즈 마케팅</span><span class="kw-chip" style="border-color:#eab30855;">#공짜 바이럴</span><span class="kw-chip" style="border-color:#eab30855;">#책임 회피</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> &#x27;실수가 아니라 계산된 구조&#x27;라는 반전 시각 제시 — 본사 이익 vs 현장·소비자 독박 대비</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_3_B4" style="--acc-c:#10b981;"
+                 data-cid="merona_issue_3_B4" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M3-B4" data-grade="green"
+                 data-title="[해외 평행우주 법정] 한국은 무죄 끝? — 해외였으면 벌금폭탄 (연락두절 이중주차)"
+                 data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#10b981;color:#0b0e14;">M3-B4</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #10b981;color:#10b981;">⚖️ 해외 평행우주 법정</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EB%9D%BD%EB%91%90%EC%A0%88%20%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%EC%B2%98%EB%B2%8C" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">한국은 무죄 끝?</span><span class="t2-sep">/</span><span class="t2-w">해외였으면 벌금폭탄</span>
+                <span class="t2-len">9자 · 10자 (합 19자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>한국에서 &#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채… 때문에 욕을 먹고 있다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#10b981;">
+                  <div class="sh-lbl" style="color:#10b981;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>한국에선 무죄·과태료 끝? 미국·유럽·일본 법정에 세웠으면 징역·천만 원대 벌금!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#10b98155;">#현행법 사각지대</span><span class="kw-chip" style="border-color:#10b98155;">#솜방망이 처벌</span><span class="kw-chip" style="border-color:#10b98155;">#미국 징벌적 배상</span><span class="kw-chip" style="border-color:#10b98155;">#유럽 규제법</span><span class="kw-chip" style="border-color:#10b98155;">#일본 처벌 기준</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 시안 A 해외 실물 규정서·판례 대조 — 한국 법 사각지대 vs 해외 강경 처벌 1:1 정면 비교</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_3_B5" style="--acc-c:#a855f7;"
+                 data-cid="merona_issue_3_B5" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M3-B5" data-grade="green"
+                 data-title="[비관심자 심리 해부] 다들 왜 이럴까? — 연락두절 숨은 심리 (연락두절 이중주차)"
+                 data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#a855f7;color:#0b0e14;">M3-B5</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #a855f7;color:#a855f7;">🧠 비관심자 심리 해부</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EB%9D%BD%EB%91%90%EC%A0%88%20%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%EC%9D%B4%EC%9C%A0" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">다들 왜 이럴까?</span><span class="t2-sep">/</span><span class="t2-w">연락두절 숨은 심리</span>
+                <span class="t2-len">9자 · 10자 (합 19자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>사람들이 &#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채…에 몰려서 난리가 났다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#a855f7;">
+                  <div class="sh-lbl" style="color:#a855f7;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이 분야 전혀 관심 없던 사람도 1초 만에 고개 끄덕이는 한국 사회 집단 심리·불황 소비의 실체!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#a855f755;">#집단 심리</span><span class="kw-chip" style="border-color:#a855f755;">#불황형 소비</span><span class="kw-chip" style="border-color:#a855f755;">#포모 증후군</span><span class="kw-chip" style="border-color:#a855f755;">#상대적 박탈감</span><span class="kw-chip" style="border-color:#a855f755;">#현실 고증</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> &#x27;그냥 유난 아냐?&#x27;로 시작 → 2030·직장인 현실(불황·FOMO·박탈감)로 뒤집는 비관심자 1초 훅</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_3_B6" style="--acc-c:#ec4899;"
+                 data-cid="merona_issue_3_B6" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M3-B6" data-grade="green"
+                 data-title="[과거 데자뷔·3개월 뒤] 과거 사건 복붙? — 3개월 뒤 실제 결말 (연락두절 이중주차)"
+                 data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#ec4899;color:#0b0e14;">M3-B6</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #ec4899;color:#ec4899;">🔄 과거 데자뷔·3개월 뒤</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EB%9D%BD%EB%91%90%EC%A0%88%20%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%EA%B2%B0%EB%A7%90" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">과거 사건 복붙?</span><span class="t2-sep">/</span><span class="t2-w">3개월 뒤 실제 결말</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>이번에 처음으로 &#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채… 대란이 터졌다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#ec4899;">
+                  <div class="sh-lbl" style="color:#ec4899;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이미 3~4년 전 똑같이 터졌던 사건 복붙! 그때 난리 쳤던 사람들 3개월 뒤 결말은?</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#ec489955;">#과거 데자뷔</span><span class="kw-chip" style="border-color:#ec489955;">#3개월 뒤 결말</span><span class="kw-chip" style="border-color:#ec489955;">#거품 붕괴</span><span class="kw-chip" style="border-color:#ec489955;">#반복되는 패턴</span><span class="kw-chip" style="border-color:#ec489955;">#뒤늦은 후회</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 과거 유사 대란/논란 타임라인 3컷 교차 → &#x27;이번에도 3개월 뒤 똑같이 끝날 이유&#x27; 펀치</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_3_B7" style="--acc-c:#38bdf8;"
+                 data-cid="merona_issue_3_B7" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M3-B7" data-grade="green"
+                 data-title="[해외 역반응·조롱] 해외까지 퍼졌다? — 외신·일본 반응 충격 (연락두절 이중주차)"
+                 data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#38bdf8;color:#0b0e14;">M3-B7</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #38bdf8;color:#38bdf8;">🌏 해외 역반응·조롱</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EB%9D%BD%EB%91%90%EC%A0%88%20%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%ED%95%B4%EC%99%B8%EB%B0%98%EC%9D%91" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">해외까지 퍼졌다?</span><span class="t2-sep">/</span><span class="t2-w">외신·일본 반응 충격</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>국내 커뮤니티에서만 &#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채… 갑론을박 중</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#38bdf8;">
+                  <div class="sh-lbl" style="color:#38bdf8;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>이 소식이 야후재팬·레딧에 퍼지자 터진 의외의 해외 조롱과 자존심 충돌!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#38bdf855;">#야후재팬 반응</span><span class="kw-chip" style="border-color:#38bdf855;">#레딧 해외반응</span><span class="kw-chip" style="border-color:#38bdf855;">#외신 보도</span><span class="kw-chip" style="border-color:#38bdf855;">#국제적 시선</span><span class="kw-chip" style="border-color:#38bdf855;">#한국 vs 해외</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 실제 외신·야후재팬·레딧 반응 캡처 투입 — 국내 시선과 완전히 다른 외부 시선으로 화력 증폭</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+            <div class="card mm-card" id="mmcard-merona_issue_3_B8" style="--acc-c:#f43f5e;"
+                 data-cid="merona_issue_3_B8" data-ch="올때메로나" data-send="올때메로나"
+                 data-code="M3-B8" data-grade="green"
+                 data-title="[예고된 2차 파장] 진짜는 이제 시작 — 연락두절 2차 후폭풍 (연락두절 이중주차)"
+                 data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                 onclick="toggleCard(event, this)">
+              <div class="head-row">
+                <div class="badges">
+                  <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                  <span class="badge" style="background:#f43f5e;color:#0b0e14;">M3-B8</span>
+                  <span class="badge" style="background:#0d111a;border:1px solid #f43f5e;color:#f43f5e;">💣 예고된 2차 파장</span>
+                  <span class="badge b-green">🟢 초빈집 (0편)</span>
+                </div>
+                <div class="links" onclick="event.stopPropagation()">
+                  <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원문 기사/영상</a>
+                  <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EB%9D%BD%EB%91%90%EC%A0%88%20%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%EA%B7%BC%ED%99%A9" target="_blank" rel="noopener">🔍 이 관점 경쟁 확인</a>
+                </div>
+              </div>
+              <div class="title2-box">
+                <span class="t2-label">2줄 타이틀</span>
+                <span class="t2-y">진짜는 이제 시작</span><span class="t2-sep">/</span><span class="t2-w">연락두절 2차 후폭풍</span>
+                <span class="t2-len">9자 · 11자 (합 20자)</span>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-old">
+                  <div class="sh-lbl">❌ 기존 단순 사건 요약 (레드오션)</div>
+                  <div>&#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채… 논란은 이제 일단락됐다</div>
+                </div>
+                <div class="shift-new" style="border-left-color:#f43f5e;">
+                  <div class="sh-lbl" style="color:#f43f5e;">✨ 관점 전환 (비관심자 클릭 트리거)</div>
+                  <div>지금까지는 예고편! 조만간 터질 2차 변수·규제 강화·후속 일정이 진짜 본게임!</div>
+                </div>
+              </div>
+              <div class="kw-row"><span class="kw-chip" style="border-color:#f43f5e55;">#2차 후폭풍</span><span class="kw-chip" style="border-color:#f43f5e55;">#후속 조치</span><span class="kw-chip" style="border-color:#f43f5e55;">#규제 강화 예고</span><span class="kw-chip" style="border-color:#f43f5e55;">#소비자 대처</span><span class="kw-chip" style="border-color:#f43f5e55;">#진짜 본게임</span></div>
+              <div class="hook-box">🎯 <b>연출·편집 각도:</b> 사건 끝이 아니라 &#x27;다가오는 D-day·후속 조치·소비자 대처법&#x27;으로 저장·공유 유도</div>
+              <input type="text" class="memo" placeholder="이 관점으로 제작할 때 추가 주문·메모 (선택)"
+                     onclick="event.stopPropagation()" oninput="updateSummary()">
+            </div>
+            
+          </div>
+        </div>
+        
+    </div>
+    
+              <div class="sub-sec-hd">📋 전체 실시간 원석 후보 (11선 · 직접 원석 고르기용)</div>
+              <div class="cards-wrap">
+                
+                <div class="card" data-cid="올때메로나__M01" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M01" data-grade="green"
+                     data-title="리콜 업뎃했더니 내비 먹통, &quot;폰 내비 쓰세요&quot; BYD 결말"
+                     data-url="https://n.news.naver.com/article/437/0000525929"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M01</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔥 네이버 댓글폭발 · JTBC 단독</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://n.news.naver.com/article/437/0000525929" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=BYD%20%EB%82%B4%EB%B9%84" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">[단독] 화면 고장에 &quot;휴대전화 내비 쓰세요&quot;…&#x27;가성비&#x27; BYD의 민낯</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">중국 전기차 내비 먹통</span><span class="t2-sep">/</span><span class="t2-w">폰 내비 쓰라는 본사</span><span class="t2-len">12자 · 11자 (합 23자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.7/5 · 🔥 갑질·공정성 분노 · 쇼츠 3쿼리 합 0편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 중국 전기차 내비 먹통, 폰 내비 쓰라는 본사? 계기판 오류 리콜 소프트웨어 업뎃 후 내비 먹통→대전 가는데 청주에 지도 멈춤→BYD 측 &#x27;휴대폰 내비 쓰라&#x27; 안내에 차주 3,400명 카페 집단행동 돌입</div>
+                  <ul class="facts"><li>JTBC 단독 보도 · 계기판 오류 리콜 SW 업데이트 직후 내비게이션 먹통·신차도 발생</li><li>BYD 측 &#x27;휴대폰 내비게이션 쓰라&#x27; 안내 → 회원 3,400명 차주 카페 간담회 항의 서면 발송</li><li>댓글 화력 포인트: &#x27;중국 가성비차 vs 국산차 A/S&#x27; 갑론을박 100% 보장 · 유튜브 쇼츠 3쿼리 합 0편 초빈집</li><li>다중쿼리 쇼츠 실측(BYD 내비:0 / BYD 휴대폰:0 / BYD 먹통:0) · 합 0편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M02" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M02" data-grade="green"
+                     data-title="코인 2억 빚 94% 탕감, 3년 1200만원만 갚는 개인회생 논란"
+                     data-url="https://news.nate.com/view/20261217n01615?mid=n1006"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M02</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔥 네이트 사회랭킹 · 댓글폭발</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://news.nate.com/view/20261217n01615?mid=n1006" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%BD%94%EC%9D%B8%2094%25%20%ED%83%95%EA%B0%90" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">코인 2억 빚 94% 탕감, 1200만원만 갚으면 끝…&quot;빚투 안 하면 바보&quot;</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">코인 빚 94% 탕감</span><span class="t2-sep">/</span><span class="t2-w">1200만원 갚으면 끝</span><span class="t2-len">11자 · 12자 (합 23자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.6/5 · ⚖️ 찬반 갑론을박 · 쇼츠 3쿼리 합 0편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 코인 빚 2억 94% 탕감, 1200만원만 갚으면 끝? 서울회생법원 변제계획 공고문 확산 — 코인 2억+ 빚진 신청자가 원금 6.14%만 36개월 변제(93.86% 면책) 인가받자 &#x27;운이 진짜 좋았다&#x27; 글까지 퍼지며 형평성 분노 폭발</div>
+                  <ul class="facts"><li>서울회생법원 인가결정 공고문 실물 공개: 원금 6.14% 36개월 변제·나머지 93.86% 면책</li><li>1억 빌려준 금융권은 600만 원, 3천만 원 빌려준 지인은 180만 원만 돌려받는 구조 지적</li><li>댓글 화력 포인트: &#x27;성실 상환자만 호구&#x27; vs &#x27;제도상 재기 기회&#x27; 찬반 대격돌 · 쇼츠 3쿼리 합 0편 초빈집</li><li>다중쿼리 쇼츠 실측(코인 94% 탕감:0 / 코인 2억 개인회생:0 / 코인 1200만원 탕감:0) · 합 0편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M03" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M03" data-grade="green"
+                     data-title="연락두절 이중주차 바퀴에 자물쇠 18시간, 1심 선고유예 결말"
+                     data-url="https://news.nate.com/view/20261217n02212?mid=n1006"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M03</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔥 네이트 사회랭킹 · 오늘 속보</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://news.nate.com/view/20261217n02212?mid=n1006" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%9D%B4%EC%A4%91%EC%A3%BC%EC%B0%A8%20%EC%9E%90%EB%AC%BC%EC%87%A0" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">&#x27;연락두절&#x27; 이중주차 차량 바퀴에 자물쇠 채워…1심, 선고유예 &#x27;선처&#x27;</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">이중주차 바퀴 자물쇠</span><span class="t2-sep">/</span><span class="t2-w">1심 선고유예 결말</span><span class="t2-len">11자 · 10자 (합 21자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.5/5 · ⚖️ 찬반 갑론을박 · 쇼츠 3쿼리 합 0편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 이중주차 바퀴 자물쇠, 1심 선고유예 선처 결말? 중랑구 아파트 상가 주차장서 연락두절 이중주차 차 바퀴에 77세 관리인이 자전거 자물쇠를 18시간 채워 재물손괴 기소→서울북부지법 벌금 50만 원 &#x27;선고유예&#x27; 사실상 선처</div>
+                  <ul class="facts"><li>서울북부지법 1심: 재물손괴 기소 77세 상가 관리인에게 벌금 50만 원 선고유예(2년 뒤 면소)</li><li>오후 10시 26분~다음날 오후 4시 9분 약 18시간 자전거용 자물쇠 체결·차주 경찰 2회 신고</li><li>댓글 화력 포인트: &#x27;참교육 사이다 선처&#x27; vs &#x27;사적제재 금지&#x27; 갑론을박 폭발 · 쇼츠 3쿼리 합 0편 초빈집</li><li>다중쿼리 쇼츠 실측(이중주차 자물쇠:0 / 이중주차 선고유예:0 / 바퀴 자물쇠:0) · 합 0편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M04" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M04" data-grade="green"
+                     data-title="주식 수익 15.4% 세금 대신 손실 평생 공제, 금투세 보완안 논란"
+                     data-url="https://n.news.naver.com/article/011/0004693486"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M04</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔥 네이버 댓글폭발 · 내돈직격</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://n.news.naver.com/article/011/0004693486" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%A3%BC%EC%8B%9D%2015.4%25%20%EC%96%91%EB%8F%84%EC%84%B8" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">“주식으로 이득 보면 15.4% 양도세… 손실은 평생 이월공제”</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">주식 수익 15% 세금</span><span class="t2-sep">/</span><span class="t2-w">손실은 평생 공제</span><span class="t2-len">12자 · 9자 (합 21자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.4/5 · 💸 내돈·생활 직격 · 쇼츠 3쿼리 합 0편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 주식 수익 15.4% 세금, 손실은 평생 이월공제? 국회미래연구원이 16일 기존 금투세 22% 대신 15.4% 양도세·기본공제 5천만 원·배당 손익합산·증권거래세 전면 폐지·손실 무제한 이월공제 개선안을 제언하며 개미 투자자 갑론을박 점화</div>
+                  <ul class="facts"><li>12/16 국회미래연구원 보고서: 3억 이하 15.4%(기존 금투세 22% 하향) + 5천만 원 공제 + 거래세 폐지</li><li>핵심 당근: 투자 손실 발생 시 기한 제한 없는 &#x27;평생 이월공제&#x27; + 배당소득 손익 합산</li><li>댓글 화력 포인트: &#x27;거래세 폐지+평생공제면 찬성&#x27; vs &#x27;결국 금투세 부활 꼼수&#x27; 격돌 · 쇼츠 0편 초빈집</li><li>다중쿼리 쇼츠 실측(주식 15.4% 양도세:0 / 주식 평생 이월공제:0 / 금투세 보완 15.4%:0) · 합 0편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M05" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M05" data-grade="green"
+                     data-title="이상적 남편 연봉 8143만·자산 4억, 2026 결혼 조건표 현실"
+                     data-url="https://n.news.naver.com/article/018/0006426637"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M05</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔥 네이버 댓글폭발 · 남녀갑론을박</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://n.news.naver.com/article/018/0006426637" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EB%93%80%EC%98%A4%20%EC%97%B0%EB%B4%89%208%EC%B2%9C" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">&quot;연봉 8천, 자산 4억, 키 178cm 남편 원해요&quot;…이상적인 배우자 조건은</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">연봉 8천 자산 4억</span><span class="t2-sep">/</span><span class="t2-w">2026 이상적 남편</span><span class="t2-len">11자 · 11자 (합 22자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.3/5 · ⚖️ 찬반 갑론을박 · 쇼츠 3쿼리 합 0편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 연봉 8천 자산 4억 남편, 2026 이상적 배우자? 듀오가 25~44세 미혼남녀 2천 명 조사한 결과 이상적 남편은 연봉 8,143만 원·자산 4억 533만 원·178.4cm, 아내는 연봉 6,177만 원·자산 2억 5,019만 원·163.1cm로 나타나 현실성 논쟁 폭발</div>
+                  <ul class="facts"><li>12/16 듀오 전국 25~44세 미혼남녀 2,000명 조사: 남녀 모두 선호 직업 1위 &#x27;일반 사무직&#x27;</li><li>남편: 178.4cm · 연소득 8,143만 원 · 자산 4억 533만 원 / 아내: 163.1cm · 연소득 6,177만 원 · 자산 2억 5,019만 원</li><li>댓글 화력 포인트: &#x27;상위 몇 % 유니콘 찾냐&#x27; vs &#x27;물가·집값 보면 저래야 결혼&#x27; · 쇼츠 0편 초빈집</li><li>다중쿼리 쇼츠 실측(듀오 연봉 8천:0 / 이상적 배우자 178:0 / 2026 배우자 조건:0) · 합 0편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M06" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M06" data-grade="green"
+                     data-title="13억 계좌서 10억 증발, -54% 인증 개미가 밝힌 FOMO의 대가"
+                     data-url="https://n.news.naver.com/article/021/0002840594"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M06</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔥 네이버 댓글폭발 · MBC 실화탐사대</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://n.news.naver.com/article/021/0002840594" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=13%EC%96%B5%20%EA%B3%84%EC%A2%8C%2010%EC%96%B5" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">[인증]“13억 계좌서 10억이 녹았어요”</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">13억서 10억 녹았다</span><span class="t2-sep">/</span><span class="t2-w">개미 FOMO 결말</span><span class="t2-len">12자 · 10자 (합 22자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.2/5 · 💸 내돈·생활 직격 · 쇼츠 3쿼리 합 0편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 13억 계좌 10억 증발, 초보 개미 FOMO 결말? MBC 실화탐사대서 공개된 실제 계좌 — 7년 차 투자자는 상반기 13억 계좌서 10억이 녹았고, 또 다른 초보 투자자는 10억 2천만 원 매입 후 -54.59% 손실 인증하며 고위험 상품 책임 공방 확산</div>
+                  <ul class="facts"><li>MBC &#x27;실화탐사대&#x27; 실제 계좌 캡처 공개: 13억 → 10억 손실 / 10억 2천만 원 매입 -54.59%</li><li>전문가 지적: 남들 다 번다는 FOMO(소외 공포) + 지난 5월 고위험 금융상품 도입 후유증</li><li>댓글 화력 포인트: &#x27;투자 책임은 본인&#x27; vs &#x27;고위험 상품 판 제도 문제&#x27; · 쇼츠 0편 초빈집</li><li>다중쿼리 쇼츠 실측(13억 계좌 10억:0 / 실화탐사대 주식 10억:0 / 계좌 10억 녹았:0) · 합 0편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M07" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M07" data-grade="green"
+                     data-title="94세 의사·38세 아내 둘째 계획, 돈 노렸다던 비난 뒤 파산 반전"
+                     data-url="https://n.news.naver.com/article/421/0009349401"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M07</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">🔥 네이버 댓글폭발 · 해외반전실화</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://n.news.naver.com/article/421/0009349401" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=94%EC%84%B8%20%EC%9D%98%EC%82%AC%2038%EC%84%B8" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">94세 의사와 아들 낳은 38세 여성…&quot;돈 때문에 결혼? 남편 파산 상태였다&quot;</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">94세·38세 부부</span><span class="t2-sep">/</span><span class="t2-w">둘째 계획 파산 반전</span><span class="t2-len">10자 · 11자 (합 21자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.2/5 · 🤯 황당·반전 실화 · 쇼츠 3쿼리 합 0편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 94세 남편 38세 아내, 둘째 계획 파산 반전? 호주 56세 나이 차 부부가 아들에 이어 둘째 출산 계획을 밝히자 &#x27;유산 노렸다&#x27;·&#x27;아이에겐 잔인하다&#x27; 비난 폭주→아내가 &#x27;결혼 당시 남편은 파산 상태였다&#x27; 반박하며 윤리 갑론을박 폭발</div>
+                  <ul class="facts"><li>호주 멜버른 94세 노화방지 전문의 × 38세 아내(26세·82세 만나 2014년 결혼, 12년째 유지)</li><li>재산 노렸다는 편견 정면 반박(&#x27;결혼 당시 파산 상태&#x27;) + 둘째 출산 계획 발표로 아동 복지 논쟁</li><li>주의: 낯선 외국인 풀네임 생략(&#x27;호주 94세 의사·38세 아내&#x27;로 전개) · 쇼츠 0편 초빈집</li><li>다중쿼리 쇼츠 실측(94세 의사 38세:0 / 56세 차이 부부:0 / 94세 파산:0) · 합 0편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M08" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M08" data-grade="yellow"
+                     data-title="조건 빼고 내서 답 맞힌 학생만 소환? 연세대 AI 함정 문제 논란"
+                     data-url="https://news.nate.com/view/20261217n01984?mid=n1006"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M08</span>
+                      <span class="badge b-yellow">🟡 진입가능 (10편)</span>
+                      <span class="badge b-src">🔥 네이트 사회랭킹 · 캠퍼스 갑론을박</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://news.nate.com/view/20261217n01984?mid=n1006" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EC%97%B0%EC%84%B8%EB%8C%80%20AI%20%ED%95%A8%EC%A0%95" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">&quot;답 맞힌 학생들 다시 풀게 해&quot;…연세대 &#x27;AI 함정 문제&#x27; 진실은</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">답 맞힌 애만 불렀다</span><span class="t2-sep">/</span><span class="t2-w">연세대 AI 함정 논란</span><span class="t2-len">11자 · 12자 (합 23자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.1/5 · 🔥 갑질·공정성 분노 · 쇼츠 3쿼리 합 10편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 답 맞힌 애만 불러냈다, 연세대 AI 함정 논란? 15일 연세대 1학년 공학화학 기말고사서 전자 질량값 없이 푸는 문제가 나오자 &#x27;맞힌 애들만 불러 재검증했다&#x27; 에타 글이 확산→학교 측은 &#x27;AI 판별 의도 없었다&#x27; 해명하며 대학 AI 단속 논쟁 가열</div>
+                  <ul class="facts"><li>12/15 연세대 1학년 &#x27;공학화학 및 실험(2)&#x27; 기말고사: 전자 질량(9.11×10⁻³¹kg) 미제시 출제</li><li>에브리타임 &#x27;맞힌 학생 호출해 다시 풀게 했다&#x27; 확산 vs 학교 측 &#x27;AI 판별 의도 아님&#x27; 해명</li><li>댓글 화력 포인트: &#x27;교수 기발하다&#x27; vs &#x27;외워서 푼 학생만 의심받는 건 억울&#x27; · 경쟁 10편(진입가능)</li><li>다중쿼리 쇼츠 실측(연세대 AI 함정:2 / 연세대 답 맞힌 학생:5 / 연세대 AI 문제:3) · 합 10편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M09" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M09" data-grade="yellow"
+                     data-title="배달 오토바이 금지 이어 집회 금지 공문, 강남 청담동 아파트 갈등"
+                     data-url="https://n.news.naver.com/article/081/0003709596"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M09</span>
+                      <span class="badge b-yellow">🟡 진입가능 (8편)</span>
+                      <span class="badge b-src">🔥 네이버 댓글폭발 · 강남 배달갈등</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://n.news.naver.com/article/081/0003709596" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%EA%B0%95%EB%82%A8%20%EB%B0%B0%EB%8B%AC%20%EC%98%A4%ED%86%A0%EB%B0%94%EC%9D%B4%20%EA%B8%88%EC%A7%80" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">오토바이 금지, 집회도 안 돼… 배달라이더만 찍어 장벽 높였다</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">배달 금지 집회 금지</span><span class="t2-sep">/</span><span class="t2-w">강남 아파트 맞불 공문</span><span class="t2-len">11자 · 12자 (합 23자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.1/5 · 🔥 갑질·공정성 분노 · 쇼츠 3쿼리 합 8편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 배달 금지 집회도 금지, 강남 아파트 맞불 공문? 강남 청담동 고급아파트가 4월부터 배달 오토바이 출입을 막아 도보 배달을 강요한 데 이어, 50대 라이더 분신 시도·인권위 진정엔 입주자대표가 &#x27;집회 금지&#x27; 공문으로 맞불 (※ 다산 택배편과 같은 출입통제 결·신규 사건)</div>
+                  <ul class="facts"><li>12/16 강남 청담동 아파트 현장 보도: 단지 밖 주차 후 도보 배달 강요 · 차별 아파트 44% 강남3구 집중</li><li>50대 배달노동자 분신 시도 + 라이더유니온 인권위 진정 vs 입주자대표 &#x27;집회 금지&#x27; 공문 맞불</li><li>※ 참고: 12/15 &#x27;다산 택배차&#x27; 편과 유사 카테고리(출입통제)이므로 원하실 때만 선택 · 경쟁 8편</li><li>다중쿼리 쇼츠 실측(강남 배달 오토바이 금지:3 / 청담동 배달 금지:3 / 배달라이더 집회 금지:2) · 합 8편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M10" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M10" data-grade="green"
+                     data-title="30세 미만 순자산 22% 급감, 50대는 집 사려 퇴직연금 9365만원 깼다"
+                     data-url="https://n.news.naver.com/article/421/0009349500"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M10</span>
+                      <span class="badge b-green">🟢 초빈집 (0편)</span>
+                      <span class="badge b-src">📰 네이버 많이본 · 내돈직격</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://n.news.naver.com/article/421/0009349500" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=50%EB%8C%80%20%ED%87%B4%EC%A7%81%EC%97%B0%EA%B8%88%201%EC%96%B5" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">청년은 집 못 사고 50대는 퇴직연금 1억 깼다…집값에 꼬인 생애주기</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">50대 퇴직연금 깼다</span><span class="t2-sep">/</span><span class="t2-w">집값에 꼬인 생애주기</span><span class="t2-len">11자 · 11자 (합 22자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 4.0/5 · 💸 내돈·생활 직격 · 쇼츠 3쿼리 합 0편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 50대 퇴직연금 1억 깼다, 집값에 꼬인 생애주기? 집값 장벽에 30세 미만 순자산은 22% 급감하고 무주택 신혼부부 절반 이상은 무자녀로 버티는 사이, 은퇴 앞둔 50대는 집을 사려 노후자금인 퇴직연금을 평균 9,365만 원씩 깨고 있는 현실 공개</div>
+                  <ul class="facts"><li>30세 미만 순자산 22% 급감 · 무주택 신혼부부 절반 이상 무자녀 통계</li><li>주택 구입 위해 퇴직연금 중도 인출한 50대 1인당 평균 9,365만 원 — 은퇴 앞두고 노후자금 동원</li><li>댓글 화력 포인트: 세대 공통 내돈·집값 공감 폭발 · 유튜브 쇼츠 3쿼리 합 0편 초빈집</li><li>다중쿼리 쇼츠 실측(50대 퇴직연금 1억:0 / 퇴직연금 9365만원:0 / 30세 미만 순자산:0) · 합 0편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+                <div class="card" data-cid="올때메로나__M11" data-ch="올때메로나" data-send="올때메로나"
+                     data-code="M11" data-grade="green"
+                     data-title="폭력 시위에 한미일 관광객 발길 뚝, 파리 고급 호텔 예약 52% 추락"
+                     data-url="https://n.news.naver.com/article/081/0003709575"
+                     onclick="toggleCard(event, this)">
+                  <div class="head-row">
+                    <div class="badges">
+                      <input type="checkbox" class="chk" onclick="event.stopPropagation(); syncCard(this.closest('.card'));">
+                      <span class="badge b-code">M11</span>
+                      <span class="badge b-green">🟢 초빈집 (2편)</span>
+                      <span class="badge b-src">🔥 네이버 댓글폭발 · 해외여행 직격</span>
+                      <span class="badge b-fresh">⏱ 오늘 · 12/17</span>
+                    </div>
+                    <div class="links" onclick="event.stopPropagation()">
+                      <a class="src-link" href="https://n.news.naver.com/article/081/0003709575" target="_blank" rel="noopener">🔗 원본 보기</a>
+                      <a class="src-link yt-link" href="https://www.youtube.com/results?search_query=%ED%8C%8C%EB%A6%AC%20%EC%8B%9C%EC%9C%84%20%ED%98%B8%ED%85%94" target="_blank" rel="noopener">🔍 유튜브 경쟁 확인</a>
+                    </div>
+                  </div>
+                  <h3 class="ttl">한국인들 “무서워서 안가요”…대참사 벌어졌다는 ‘이 나라’ 대체 무슨 일? [월드픽]</h3>
+                  <div class="title2-box"><span class="t2-label">2줄 타이틀 초안</span><span class="t2-y">한국인 안 가는 파리</span><span class="t2-sep">/</span><span class="t2-w">고급 호텔 예약 반토막</span><span class="t2-len">11자 · 12자 (합 23자)</span></div>
+                  
+                  <div class="metrics">📊 <b>데이터:</b> 🔥 화력 3.9/5 · 🤯 황당·반전 실화 · 쇼츠 3쿼리 합 2편</div>
+                  <div class="hook-box">🎯 <b>추천 훅·각도:</b> 한국인들 안 간다는 파리, 고급 호텔 예약 반토막? 프랑스 전국 파업·폭력 시위가 길어지며 파리 고급 호텔 11월 예약률이 52%(전년비 -12%p)로 급락하고 식당 매출까지 타격 — 현지 조사기관이 &#x27;안전에 민감한 한·미·일 관광객이 방문을 꺼린다&#x27; 분석</div>
+                  <ul class="facts"><li>12/15 르몽드·MKG 조사: 파리 호텔 투숙률 10월→11월 연속 하락(전년비 -6%p), 고급 호텔 52%(-12%p)</li><li>현지 업계 분석: &#x27;특히 치안·안전에 민감한 한국·미국·일본 관광객 방문 기피 직격탄&#x27;</li><li>댓글 화력 포인트: &#x27;파리 소매치기·시위 겪어보니 두 번 안 감&#x27; 경험담 댓글 쇄도 · 쇼츠 합 2편 초빈집</li><li>다중쿼리 쇼츠 실측(파리 시위 호텔:1 / 파리 관광객 급감:0 / 프랑스 시위 여행:1) · 합 2편</li></ul>
+                  <input type="text" class="memo" placeholder="이 소재에 대한 추가 지시/메모 (선택)"
+                         onclick="event.stopPropagation()" oninput="updateSummary()">
+                </div>
+                
+              </div>
+            </section>
+            
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <div class="sticky-left">
+      <button type="button" class="btn-all" onclick="selectAllGlobal()">☑️ 모두 고르기</button>
+      <button type="button" class="btn-none" onclick="clearAllGlobal()">☐ 전체 해제</button>
+      <span id="status">선택: 0건 (초기 상태 0개 선택)</span>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-copy" onclick="copyPicked()">📋 선택 내용 복사</button>
+      <button type="button" class="btn-send" id="btnSend" onclick="sendPicked()" disabled>🚀 선택한 소재 agy로 보내기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(ch) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ch));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === ch));
+}
+
+function switchMindmap(chKey, iid) {
+  document.querySelectorAll(`.mm-iss-btn[data-mm-ch="${CSS.escape(chKey)}"]`).forEach(b => {
+    b.classList.toggle('active', b.dataset.mmId === iid);
+  });
+  document.querySelectorAll(`.mm-issue-pane[data-mm-ch="${CSS.escape(chKey)}"]`).forEach(p => {
+    p.classList.toggle('active', p.dataset.mmPane === iid);
+  });
+}
+
+function focusMMCard(bid) {
+  const el = document.getElementById('mmcard-' + bid);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1400);
+}
+
+function syncCard(card) {
+  const chk = card.querySelector('.chk');
+  card.classList.toggle('selected', chk.checked);
+  updateSummary();
+}
+
+function toggleCard(e, card) {
+  if (e.target.closest('a, input, button')) return;
+  const chk = card.querySelector('.chk');
+  chk.checked = !chk.checked;
+  syncCard(card);
+}
+
+function selectTabAll(ch) {
+  document.querySelectorAll(`.tab-panel[data-panel="${CSS.escape(ch)}"] .card`).forEach(c => {
+    if (c.closest('.mm-issue-pane') && !c.closest('.mm-issue-pane.active')) return;
+    c.querySelector('.chk').checked = true;
+    c.classList.add('selected');
+  });
+  updateSummary();
+}
+
+function selectTabGreen(ch) {
+  document.querySelectorAll(`.tab-panel[data-panel="${CSS.escape(ch)}"] .card`).forEach(c => {
+    if (c.closest('.mm-issue-pane') && !c.closest('.mm-issue-pane.active')) return;
+    const ok = c.dataset.grade === 'green';
+    c.querySelector('.chk').checked = ok;
+    c.classList.toggle('selected', ok);
+  });
+  updateSummary();
+}
+
+function clearTab(ch) {
+  document.querySelectorAll(`.tab-panel[data-panel="${CSS.escape(ch)}"] .card`).forEach(c => {
+    c.querySelector('.chk').checked = false;
+    c.classList.remove('selected');
+  });
+  updateSummary();
+}
+
+function selectAllGlobal() {
+  document.querySelectorAll('.card').forEach(c => {
+    if (c.closest('.mm-issue-pane') && !c.closest('.mm-issue-pane.active')) return;
+    c.querySelector('.chk').checked = true;
+    c.classList.add('selected');
+  });
+  updateSummary();
+}
+
+function selectAllGreen() {
+  document.querySelectorAll('.card').forEach(c => {
+    if (c.closest('.mm-issue-pane') && !c.closest('.mm-issue-pane.active')) return;
+    const ok = c.dataset.grade === 'green';
+    c.querySelector('.chk').checked = ok;
+    c.classList.toggle('selected', ok);
+  });
+  updateSummary();
+}
+
+function clearAllGlobal() {
+  document.querySelectorAll('.card').forEach(c => {
+    c.querySelector('.chk').checked = false;
+    c.classList.remove('selected');
+  });
+  updateSummary();
+}
+
+function getGroupedPicks() {
+  const groups = {};
+  document.querySelectorAll('.card.selected').forEach(c => {
+    const ch = c.dataset.ch;
+    const sendName = c.dataset.send || ch;
+    if (!groups[ch]) groups[ch] = { sendName, items: [] };
+    const memo = (c.querySelector('.memo')?.value || '').trim();
+    groups[ch].items.push({
+      code: c.dataset.code,
+      title: c.dataset.title,
+      url: c.dataset.url,
+      memo
+    });
+  });
+  return groups;
+}
+
+function updateSummary() {
+  const groups = getGroupedPicks();
+  let total = 0;
+  const parts = [];
+  document.querySelectorAll('[data-sel-badge]').forEach(el => {
+    const ch = el.dataset.selBadge;
+    const cnt = groups[ch] ? groups[ch].items.length : 0;
+    el.textContent = cnt ? `✓${cnt}` : '';
+    el.classList.toggle('has', cnt > 0);
+  });
+  for (const [ch, g] of Object.entries(groups)) {
+    total += g.items.length;
+    parts.push(`${ch} ${g.items.length}`);
+  }
+  const st = document.getElementById('status');
+  st.textContent = total ? `선택: 총 ${total}건 (${parts.join(' · ')})` : '선택: 0건';
+  document.getElementById('btnSend').disabled = total === 0;
+}
+
+function buildChannelPayload(ch, g) {
+  const lines = [
+    `채널: ${g.sendName}`,
+    `[아침 자동 소재·관점 선택 · 2026-12-17 · ${ch}]`,
+  ];
+  for (const it of g.items) {
+    let ln = `- [${it.code}] ${it.title} | ${it.url}`;
+    if (it.memo) ln += ` | 메모: ${it.memo}`;
+    lines.push(ln);
+  }
+  return lines.join('\n');
+}
+
+function buildAllCopyText() {
+  const groups = getGroupedPicks();
+  return Object.entries(groups).map(([ch, g]) => buildChannelPayload(ch, g)).join('\n\n');
+}
+
+async function copyPicked() {
+  const txt = buildAllCopyText();
+  if (!txt) return;
+  try {
+    await navigator.clipboard.writeText(txt);
+    document.getElementById('status').textContent = '📋 선택 내용을 클립보드에 복사했습니다!';
+  } catch (e) {
+    document.getElementById('status').textContent = '⚠️ 클립보드 자동 복사 권한 없음 — 전송 버튼을 눌러주세요.';
+  }
+}
+
+async function sendPicked() {
+  const groups = getGroupedPicks();
+  const entries = Object.entries(groups);
+  if (!entries.length) return;
+  const btn = document.getElementById('btnSend');
+  const st = document.getElementById('status');
+  btn.disabled = true;
+  let okCount = 0;
+  for (const [ch, g] of entries) {
+    const text = buildChannelPayload(ch, g);
+    try {
+      const r = await fetch('http://127.0.0.1:8788/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+      if (r.ok) okCount++;
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  if (okCount === entries.length) {
+    st.textContent = `✅ ${okCount}개 채널 선택을 agy 우편함으로 전송 완료!`;
+    st.style.color = '#86efac';
+  } else {
+    st.textContent = `⚠️ 일부 전송 실패 (${okCount}/${entries.length}) — 복사 버튼으로 붙여넣어 주세요.`;
+    st.style.color = '#fca5a5';
+    try { await navigator.clipboard.writeText(buildAllCopyText()); } catch (_) {}
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
