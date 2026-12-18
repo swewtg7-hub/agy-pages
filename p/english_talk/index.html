@@ -1090,10 +1090,11 @@
         <div class="section-label">
           <span>1. 난이도 선택</span>
         </div>
-        <div class="seg-row" id="levelRow">
-          <button class="seg-btn" data-level="beginner">초급<small>천천히 · 쉬운 단어</small></button>
-          <button class="seg-btn selected" data-level="intermediate">중급<small>자연스러운 일상 속도</small></button>
-          <button class="seg-btn" data-level="advanced">고급<small>원어민 속도 · 심화</small></button>
+        <div class="seg-row two" id="levelRow">
+          <button class="seg-btn emerald" data-level="starter">🐣 왕초보<small>5~8단어 아주 쉽게 · 천천히</small></button>
+          <button class="seg-btn" data-level="beginner">🌱 초급<small>짧고 쉬운 일상 영어</small></button>
+          <button class="seg-btn selected" data-level="intermediate">🌿 중급<small>자연스러운 일상 속도</small></button>
+          <button class="seg-btn" data-level="advanced">🔥 고급<small>원어민 속도 · 심화</small></button>
         </div>
 
         <div class="section-label">
@@ -1153,6 +1154,7 @@
       <div class="call-bottom">
         <div class="quick-row">
           <button class="quick-btn highlight" id="btnHint">💡 뭐라고 말하지?</button>
+          <button class="quick-btn" id="btnAutoTransToggle">🇰🇷 자동해석</button>
           <button class="quick-btn" id="btnSlower">🐢 천천히</button>
           <button class="quick-btn" id="btnTextToggle">💬 텍스트로 말하기</button>
         </div>
@@ -1395,7 +1397,8 @@
         discoveredLiveModels: [],
         discoveredCoachModels: [],
         autoCoach: true,
-        autoGreet: true
+        autoGreet: true,
+        autoTranslate: true
       };
 
       const state = {
@@ -1532,6 +1535,12 @@
         return list[0];
       }
 
+      function getSpeechRate() {
+        if (state.freeSlowerActive) return 0.72;
+        const map = { starter: 0.78, beginner: 0.85, intermediate: 0.96, advanced: 1.04 };
+        return map[state.settings.level] || 0.96;
+      }
+
       function speakEn(text, customRate) {
         if (!text || !("speechSynthesis" in window)) return;
         try {
@@ -1540,7 +1549,7 @@
           u.lang = "en-US";
           const v = pickSelectedTtsVoice();
           if (v) u.voice = v;
-          u.rate = customRate || (state.settings.level === "beginner" ? 0.88 : 1.0);
+          u.rate = customRate || getSpeechRate();
           window.speechSynthesis.speak(u);
         } catch (_) {}
       }
@@ -1920,10 +1929,15 @@
         const topicText = custom ? `Custom user topic/situation: ${custom}` : sc.prompt;
 
         const levelRules = {
-          beginner: "User level is BEGINNER. Speak clearly and slightly slowly, using simple everyday vocabulary and short sentences. If the user struggles or speaks Korean, briefly help in friendly Korean (1 short sentence) and gently encourage them in easy English.",
+          starter: "User level is ABSOLUTE BEGINNER (CEFR A1, Korean learner). STRICT RULES: Use ONLY super basic, everyday words (middle-school level). Reply with ONLY 1 or 2 VERY SHORT sentences (5 to 8 words per sentence max). NO idioms, NO complex grammar, NO long explanations. Ask ONE super simple yes/no or easy choice question (e.g. 'Do you like coffee or tea?'). If the user speaks Korean or gets stuck, warmly help in 1 short sentence and guide them with a super easy English phrase.",
+          beginner: "User level is BEGINNER (CEFR A2). Use simple everyday vocabulary and short, clear sentences (max 2 short sentences, under 12 words each). Avoid idioms or hard words. End with one easy, friendly question.",
           intermediate: "User level is INTERMEDIATE. Speak at a natural conversational pace with practical everyday expressions and phrasal verbs.",
           advanced: "User level is ADVANCED. Speak at full native speed with natural idioms, nuanced vocabulary, and engaging follow-up questions."
         }[state.settings.level] || "";
+
+        const conciseRule = (state.settings.level === "starter" || state.settings.level === "beginner")
+          ? "- STRICTLY keep your reply ultra short (1 to 2 very simple sentences) and end with one easy question."
+          : "- Keep each response concise (2 to 3 natural sentences) so it feels like a real back-and-forth phone call, and end with one engaging question.";
 
         const resume = state.resumeContext
           ? `\nPrevious conversation summary to continue naturally: ${state.resumeContext}`
@@ -1934,7 +1948,7 @@
           topicText,
           levelRules,
           "IMPORTANT RULES:",
-          "- Keep each response concise (2 to 3 natural sentences) so it feels like a real back-and-forth phone call, and end with one engaging question.",
+          conciseRule,
           "- Focus on keeping the conversation flowing naturally; do NOT lecture on grammar unless the user explicitly asks.",
           "- Do not use markdown formatting, asterisks, or emojis in your spoken response.",
           resume
@@ -2413,7 +2427,7 @@
 
         const transBtn = g.querySelector(".btn-trans");
         const transBox = g.querySelector(".bubble-trans");
-        transBtn.onclick = async () => {
+        const fetchTranslation = async (silent = false) => {
           if (msg.ko) {
             transBox.style.display = transBox.style.display === "none" ? "block" : "none";
             return;
@@ -2426,13 +2440,19 @@
             );
             msg.ko = out.ko || "";
             transBox.textContent = msg.ko;
-            transBox.style.display = "block";
+            transBox.style.display = msg.ko ? "block" : "none";
             transBtn.textContent = "🇰🇷 해석";
+            scrollToBottom();
           } catch (_) {
             transBtn.textContent = "🇰🇷 해석";
-            showToast("번역 요청에 실패했어요.", true);
+            if (!silent) showToast("번역 요청에 실패했어요.", true);
           }
         };
+        transBtn.onclick = () => fetchTranslation(false);
+
+        if (state.settings.autoTranslate && !msg.ko && !state.maskSubtitles) {
+          fetchTranslation(true);
+        }
       }
 
       async function runLiveCoachForTurn(msg, slotEl) {
@@ -2704,9 +2724,7 @@
         if (!clean || !("speechSynthesis" in window) || !state.inCall) return;
 
         state.freeAiSpeaking = true;
-        const rate = state.freeSlowerActive
-          ? 0.80
-          : (state.settings.level === "beginner" ? 0.88 : (state.settings.level === "advanced" ? 1.05 : 0.98));
+        const rate = getSpeechRate();
 
         let finished = false;
         const onDone = () => {
@@ -2979,7 +2997,8 @@
         const sc = SCENARIOS.find((s) => s.id === state.settings.scenarioId) || SCENARIOS[0];
         const titleLabel = (state.settings.customTopic || "").trim() || sc.title;
         $("topTitle").textContent = titleLabel;
-        $("topSub").textContent = `🆓 무료 모드 · ${{ beginner: "초급", intermediate: "중급", advanced: "고급" }[state.settings.level]}`;
+        $("topSub").textContent = `🆓 무료 모드 · ${{ starter: "왕초보", beginner: "초급", intermediate: "중급", advanced: "고급" }[state.settings.level] || "초급"}`;
+        updateAutoTransUi();
 
         const pttOn = isPttActive();
         $("ctrlHandsfree").style.display = pttOn ? "none" : "flex";
@@ -3083,7 +3102,8 @@
         const sc = SCENARIOS.find((s) => s.id === state.settings.scenarioId) || SCENARIOS[0];
         const titleLabel = (state.settings.customTopic || "").trim() || sc.title;
         $("topTitle").textContent = titleLabel;
-        $("topSub").textContent = `${state.settings.voice} · ${{ beginner: "초급", intermediate: "중급", advanced: "고급" }[state.settings.level]}`;
+        $("topSub").textContent = `${state.settings.voice} · ${{ starter: "왕초보", beginner: "초급", intermediate: "중급", advanced: "고급" }[state.settings.level] || "초급"}`;
+        updateAutoTransUi();
 
         $("ctrlHandsfree").style.display = state.settings.mode === "handsfree" ? "flex" : "none";
         $("ctrlPtt").style.display = state.settings.mode === "ptt" ? "flex" : "none";
@@ -3484,6 +3504,14 @@
         $(id).classList.remove("open");
       }
 
+      function updateAutoTransUi() {
+        const b = $("btnAutoTransToggle");
+        if (!b) return;
+        const on = Boolean(state.settings.autoTranslate);
+        b.classList.toggle("highlight", on);
+        b.textContent = on ? "🇰🇷 자동해석 ON" : "🇰🇷 자동해석 OFF";
+      }
+
       function updateMuteUi() {
         const b = $("btnMute");
         b.classList.toggle("muted", state.muted);
@@ -3520,6 +3548,9 @@
       document.querySelectorAll("#levelRow .seg-btn").forEach((btn) => {
         btn.onclick = () => {
           state.settings.level = btn.dataset.level;
+          if (btn.dataset.level === "starter" || btn.dataset.level === "beginner") {
+            state.settings.autoTranslate = true;
+          }
           saveSettings();
           renderHome();
         };
@@ -3763,12 +3794,18 @@
       };
 
       $("btnHint").onclick = openHintSheet;
+      $("btnAutoTransToggle").onclick = () => {
+        state.settings.autoTranslate = !state.settings.autoTranslate;
+        saveSettings();
+        updateAutoTransUi();
+        showToast(state.settings.autoTranslate ? "🇰🇷 한국어 자동 해석을 켰어요" : "한국어 자동 해석을 껐어요");
+      };
       $("btnSlower").onclick = () => {
         if (state.settings.engine === "free") {
           state.freeSlowerActive = !state.freeSlowerActive;
           addSystemPill(state.freeSlowerActive
-            ? "🐢 천천히 말하기 모드를 켰어요 (속도 0.8x)"
-            : "🐇 기본 말하기 속도로 돌아왔어요");
+            ? "🐢 아주 천천히 말하기 모드를 켰어요 (속도 0.72x)"
+            : "🐇 선택한 난이도 기본 속도로 돌아왔어요");
           return;
         }
         if (sendClientText("Please speak a bit more slowly and clearly from now on.")) {
