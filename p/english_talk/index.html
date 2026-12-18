@@ -1073,10 +1073,18 @@
     <section class="view active" id="viewHome">
       <div class="home-scroll">
         <div class="key-banner" id="keyBanner">
-          <div class="key-banner-text">
-            <strong>Gemini API 키</strong>를 한 번만 입력하면 바로 전화처럼 실시간 영어 회화를 시작할 수 있어요.
+          <div class="key-banner-text" id="keyBannerText">
+            카드 등록 없이 <strong>Groq 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요.
           </div>
           <button class="key-banner-btn" id="btnBannerSetup">키 입력</button>
+        </div>
+
+        <div class="section-label">
+          <span>0. 회화 엔진 (언제든 전환 가능)</span>
+        </div>
+        <div class="seg-row two" id="engineRow">
+          <button class="seg-btn emerald selected" data-engine="free">🆓 무료 모드<small>카드 불필요 · Groq</small></button>
+          <button class="seg-btn" data-engine="gemini">💎 초실시간 모드<small>Gemini Live · 결제 필요</small></button>
         </div>
 
         <div class="section-label">
@@ -1171,34 +1179,66 @@
   <div class="modal-backdrop" id="modalSettings">
     <div class="sheet">
       <div class="sheet-head">
-        <div class="sheet-title">⚙️ 설정 &amp; Gemini API 키</div>
+        <div class="sheet-title">⚙️ 설정 &amp; API 키</div>
         <button class="sheet-close" data-close="modalSettings">✕</button>
       </div>
       <div class="sheet-body">
-        <div class="field">
-          <label for="inputApiKey">Gemini API 키 (내 기기 브라우저에만 저장됨)</label>
-          <div class="input-row">
-            <input type="password" id="inputApiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
-            <button class="btn-secondary" id="btnToggleKeyVis" type="button">보기</button>
+        <div id="secGroqSettings" style="padding:12px;border-radius:14px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.28);margin-bottom:14px;">
+          <div style="font-size:13.5px;font-weight:800;color:#34d399;margin-bottom:10px;">🆓 무료 모드 (Groq · 카드 등록 불필요)</div>
+          <div class="field">
+            <label for="inputGroqKey">Groq API 키 (내 기기 브라우저에만 저장됨)</label>
+            <div class="input-row">
+              <input type="password" id="inputGroqKey" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+              <button class="btn-secondary" id="btnToggleGroqVis" type="button">보기</button>
+            </div>
+            <p class="muted-note" style="margin:6px 0 0">
+              키가 없다면 <a class="inline-link" href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq Console</a>에서 구글 로그인 후 <strong>Create API Key</strong>를 눌러 무료 발급받으세요.
+            </p>
           </div>
-          <p class="muted-note" style="margin:6px 0 0">
-            키가 없다면 <a class="inline-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료/개인 키를 발급받아 붙여넣으세요. 외부 서버로 전송되지 않습니다.
-          </p>
+          <div class="field">
+            <button class="btn-primary" id="btnTestGroqModels" type="button" style="background:linear-gradient(135deg,#10b981,#059669);color:#032219;">🔍 무료 키 테스트 &amp; 모델 감지</button>
+            <div id="groqTestResult" class="muted-note" style="margin-top:8px"></div>
+          </div>
+          <div class="field">
+            <label for="selectGroqModel">무료 대화·코치 모델 (Groq)</label>
+            <select id="selectGroqModel"></select>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>음성인식(STT) 방식</label>
+            <div class="seg-row two" id="sttModeRow">
+              <button class="seg-btn emerald selected" data-stt="browser" type="button">⚡ 브라우저 실시간<small>추천 · 말하면 자동 인식</small></button>
+              <button class="seg-btn emerald" data-stt="whisper" type="button">🎯 Whisper 고정밀<small>눌러서 말하기 · 초정확</small></button>
+            </div>
+          </div>
         </div>
 
-        <div class="field">
-          <button class="btn-primary" id="btnTestModels" type="button">🔍 키 테스트 &amp; 실시간 모델 자동 감지</button>
-          <div id="modelTestResult" class="muted-note" style="margin-top:8px"></div>
-        </div>
+        <div id="secGeminiSettings" style="padding:12px;border-radius:14px;background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.25);margin-bottom:14px;">
+          <div style="font-size:13.5px;font-weight:800;color:#a5b4fc;margin-bottom:10px;">💎 초실시간 모드 (Gemini Live · 유료 크레딧 필요)</div>
+          <div class="field">
+            <label for="inputApiKey">Gemini API 키 (내 기기 브라우저에만 저장됨)</label>
+            <div class="input-row">
+              <input type="password" id="inputApiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+              <button class="btn-secondary" id="btnToggleKeyVis" type="button">보기</button>
+            </div>
+            <p class="muted-note" style="margin:6px 0 0">
+              <a class="inline-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 발급받은 키를 넣으세요.
+            </p>
+          </div>
 
-        <div class="field">
-          <label for="selectLiveModel">실시간 음성 모델 (Live API)</label>
-          <select id="selectLiveModel"></select>
-        </div>
+          <div class="field">
+            <button class="btn-primary" id="btnTestModels" type="button">🔍 Gemini 키 테스트 &amp; 모델 감지</button>
+            <div id="modelTestResult" class="muted-note" style="margin-top:8px"></div>
+          </div>
 
-        <div class="field">
-          <label for="selectCoachModel">문장 교정·힌트 코치 모델</label>
-          <select id="selectCoachModel"></select>
+          <div class="field">
+            <label for="selectLiveModel">실시간 음성 모델 (Live API)</label>
+            <select id="selectLiveModel"></select>
+          </div>
+
+          <div class="field" style="margin-bottom:0">
+            <label for="selectCoachModel">Gemini 코치 모델</label>
+            <select id="selectCoachModel"></select>
+          </div>
         </div>
 
         <div class="field">
@@ -1299,6 +1339,12 @@
         "models/gemini-2.0-flash"
       ];
 
+      const FALLBACK_GROQ_MODELS = [
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant",
+        "meta-llama/llama-4-scout-17b-16e-instruct"
+      ];
+
       const VOICES = [
         { id: "Aoede", name: "Aoede", desc: "밝은 여성" },
         { id: "Kore", name: "Kore", desc: "차분한 여성" },
@@ -1320,6 +1366,12 @@
       ];
 
       const DEFAULT_SETTINGS = {
+        engine: "free",
+        groqApiKey: "",
+        groqModel: FALLBACK_GROQ_MODELS[0],
+        discoveredGroqModels: [],
+        freeSttMode: "browser",
+        freeVoiceName: "",
         apiKey: "",
         level: "intermediate",
         mode: "handsfree",
@@ -1355,7 +1407,19 @@
         pendingAiEl: null,
         resumeContext: "",
         historyTab: "history",
-        callEnding: false
+        callEnding: false,
+        freeAiThinking: false,
+        freeAiSpeaking: false,
+        freeListening: false,
+        freeRec: null,
+        freeRecIntentionalStop: false,
+        freeRecAbortDiscard: false,
+        freeTtsTimer: null,
+        freeRestartTimer: null,
+        freeSlowerActive: false,
+        freeWhisperRec: null,
+        freeWhisperChunks: [],
+        freeWhisperStream: null
       };
 
       // Audio runtime
@@ -1428,19 +1492,71 @@
           .replace(/'/g, "&#39;");
       }
 
-      function speakEn(text) {
+      function getEnglishTtsVoices() {
+        if (!("speechSynthesis" in window)) return [];
+        const all = window.speechSynthesis.getVoices() || [];
+        const en = all.filter((v) => /^en[-_]/i.test(v.lang));
+        en.sort((a, b) => {
+          const score = (v) => {
+            let s = 0;
+            if (/^en[-_]US$/i.test(v.lang)) s += 40;
+            if (/^en[-_]GB$/i.test(v.lang)) s += 20;
+            if (/google|natural|samantha|ava|aria|jenny|daniel|karen/i.test(v.name)) s += 25;
+            if (!v.localService) s += 10;
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        return en.slice(0, 8);
+      }
+
+      function pickSelectedTtsVoice() {
+        const list = getEnglishTtsVoices();
+        if (!list.length) return null;
+        if (state.settings.freeVoiceName) {
+          const found = list.find((v) => v.name === state.settings.freeVoiceName);
+          if (found) return found;
+        }
+        return list[0];
+      }
+
+      function speakEn(text, customRate) {
         if (!text || !("speechSynthesis" in window)) return;
         try {
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
           u.lang = "en-US";
-          u.rate = state.settings.level === "beginner" ? 0.88 : 1.0;
+          const v = pickSelectedTtsVoice();
+          if (v) u.voice = v;
+          u.rate = customRate || (state.settings.level === "beginner" ? 0.88 : 1.0);
           window.speechSynthesis.speak(u);
         } catch (_) {}
       }
 
+      function hasSpeechRecognition() {
+        return Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+      }
+
+      function effectiveFreeStt() {
+        if (state.settings.freeSttMode === "whisper") return "whisper";
+        return hasSpeechRecognition() ? "browser" : "whisper";
+      }
+
+      function isPttActive() {
+        if (state.settings.mode === "ptt") return true;
+        return state.settings.engine === "free" && effectiveFreeStt() === "whisper";
+      }
+
       // Render Home UI
       function renderHome() {
+        const isFree = state.settings.engine === "free";
+
+        // Engine
+        document.querySelectorAll("#engineRow .seg-btn").forEach((btn) => {
+          const on = btn.dataset.engine === state.settings.engine;
+          btn.classList.toggle("selected", on);
+          btn.classList.toggle("emerald", btn.dataset.engine === "free");
+        });
         // Level
         document.querySelectorAll("#levelRow .seg-btn").forEach((btn) => {
           btn.classList.toggle("selected", btn.dataset.level === state.settings.level);
@@ -1452,17 +1568,38 @@
         // Voices
         const vs = $("voiceStrip");
         vs.innerHTML = "";
-        VOICES.forEach((v) => {
-          const b = document.createElement("button");
-          b.className = "voice-chip" + (state.settings.voice === v.id ? " selected" : "");
-          b.innerHTML = `<strong>${v.name}</strong><span>${v.desc}</span>`;
-          b.onclick = () => {
-            state.settings.voice = v.id;
-            saveSettings();
-            renderHome();
-          };
-          vs.appendChild(b);
-        });
+        if (isFree) {
+          const ttsList = getEnglishTtsVoices();
+          const opts = [{ name: "", label: "자동 영어 음성", desc: "기기 기본 추천" }];
+          ttsList.forEach((v) => {
+            const shortName = v.name.replace(/Microsoft |Google |English |United States|United Kingdom/gi, "").trim() || v.name;
+            opts.push({ name: v.name, label: shortName.slice(0, 18), desc: v.lang });
+          });
+          opts.forEach((o) => {
+            const b = document.createElement("button");
+            b.className = "voice-chip" + ((state.settings.freeVoiceName || "") === o.name ? " selected" : "");
+            b.innerHTML = `<strong>${escapeHtml(o.label)}</strong><span>${escapeHtml(o.desc)}</span>`;
+            b.onclick = () => {
+              state.settings.freeVoiceName = o.name;
+              saveSettings();
+              renderHome();
+              speakEn("Hi! Ready to practice English?");
+            };
+            vs.appendChild(b);
+          });
+        } else {
+          VOICES.forEach((v) => {
+            const b = document.createElement("button");
+            b.className = "voice-chip" + (state.settings.voice === v.id ? " selected" : "");
+            b.innerHTML = `<strong>${v.name}</strong><span>${v.desc}</span>`;
+            b.onclick = () => {
+              state.settings.voice = v.id;
+              saveSettings();
+              renderHome();
+            };
+            vs.appendChild(b);
+          });
+        }
         // Scenarios
         const sg = $("scenarioGrid");
         sg.innerHTML = "";
@@ -1480,14 +1617,35 @@
         $("customTopicInput").value = state.settings.customTopic || "";
 
         // Key status
-        const hasKey = Boolean((state.settings.apiKey || "").trim());
+        const hasKey = isFree
+          ? Boolean((state.settings.groqApiKey || "").trim())
+          : Boolean((state.settings.apiKey || "").trim());
         $("keyBanner").style.display = hasKey ? "none" : "flex";
+        $("keyBannerText").innerHTML = isFree
+          ? "카드 등록 없이 <strong>Groq 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요."
+          : "<strong>Gemini API 키</strong>를 한 번만 입력하면 초실시간 전화 영어 회화를 시작할 수 있어요.";
         const ks = $("btnKeyStatus");
         ks.className = "pill-status " + (hasKey ? "ok" : "warn");
-        ks.textContent = hasKey ? "🔑 연결 준비" : "🔑 키 필요";
+        ks.textContent = hasKey ? (isFree ? "🆓 무료 준비" : "🔑 연결 준비") : "🔑 키 필요";
       }
 
       function populateModelSelects() {
+        const groqList = (state.settings.discoveredGroqModels && state.settings.discoveredGroqModels.length)
+          ? state.settings.discoveredGroqModels
+          : FALLBACK_GROQ_MODELS;
+        const sg = $("selectGroqModel");
+        if (sg) {
+          sg.innerHTML = "";
+          const groqMerged = Array.from(new Set([state.settings.groqModel, ...groqList].filter(Boolean)));
+          groqMerged.forEach((m) => {
+            const opt = document.createElement("option");
+            opt.value = m;
+            opt.textContent = m;
+            sg.appendChild(opt);
+          });
+          sg.value = state.settings.groqModel || groqMerged[0];
+        }
+
         const liveList = (state.settings.discoveredLiveModels && state.settings.discoveredLiveModels.length)
           ? state.settings.discoveredLiveModels
           : FALLBACK_LIVE_MODELS;
@@ -1516,6 +1674,63 @@
           sc.appendChild(opt);
         });
         sc.value = state.settings.coachModel || coachMerged[0];
+      }
+
+      async function discoverGroqModels(groqKey) {
+        const res = await fetch("https://api.groq.com/openai/v1/models", {
+          headers: { "Authorization": `Bearer ${groqKey}` }
+        });
+        if (!res.ok) {
+          let detail = "";
+          try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
+          throw new Error(detail || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const models = Array.isArray(data.data) ? data.data : [];
+        const chat = models
+          .map((m) => m.id)
+          .filter((id) => id && !/whisper|tts|guard|safeguard|orpheus/i.test(id));
+        chat.sort((a, b) => {
+          const score = (n) => {
+            if (n === "llama-3.3-70b-versatile") return 100;
+            if (n.includes("llama-4")) return 90;
+            if (n === "llama-3.1-8b-instant") return 80;
+            if (n.includes("qwen")) return 70;
+            if (n.includes("llama")) return 60;
+            return 10;
+          };
+          return score(b) - score(a);
+        });
+        return chat;
+      }
+
+      async function callGroqChat(messages, opts = {}) {
+        const groqKey = (state.settings.groqApiKey || "").trim();
+        if (!groqKey) throw new Error("Groq API 키 없음");
+        const body = {
+          model: state.settings.groqModel || FALLBACK_GROQ_MODELS[0],
+          messages,
+          temperature: opts.temperature ?? 0.65,
+          max_tokens: opts.maxTokens ?? 220
+        };
+        if (opts.json) {
+          body.response_format = { type: "json_object" };
+        }
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${groqKey}`
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          let detail = "";
+          try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
+          throw new Error(detail || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        return data?.choices?.[0]?.message?.content || "";
       }
 
       async function discoverModels(apiKey) {
@@ -1566,9 +1781,21 @@
         return { live, coach };
       }
 
-      // Gemini REST Coach helper
+      // Unified Coach helper (Groq free mode or Gemini REST)
       async function callCoachJson(promptText, temperature = 0.3) {
+        const groqKey = (state.settings.groqApiKey || "").trim();
         const apiKey = (state.settings.apiKey || "").trim();
+        const useGroq = (state.settings.engine === "free" && groqKey) || (!apiKey && groqKey);
+
+        if (useGroq) {
+          const raw = await callGroqChat([
+            { role: "system", content: "You must reply with valid JSON only. No markdown code fences." },
+            { role: "user", content: promptText }
+          ], { temperature, maxTokens: 700, json: true });
+          const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+          return JSON.parse(cleaned || "{}");
+        }
+
         if (!apiKey) throw new Error("API 키 없음");
         const model = ensureModelsPrefix(state.settings.coachModel || FALLBACK_COACH_MODELS[0]);
         const url = `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -1867,9 +2094,18 @@
           ctx.clearRect(0, 0, w, h);
 
           let level = 0;
-          const aiTalking = Date.now() < audio.aiSpeakingUntil;
+          const isFree = state.settings.engine === "free";
+          const aiTalking = isFree ? state.freeAiSpeaking : (Date.now() < audio.aiSpeakingUntil);
 
-          if (aiTalking && audio.outAnalyser && audio.outFreqData) {
+          if (isFree) {
+            if (aiTalking) {
+              level = 0.28 + Math.abs(Math.sin(phase * 2.4)) * 0.42;
+            } else if (state.freeAiThinking) {
+              level = 0.14 + Math.abs(Math.sin(phase * 1.4)) * 0.18;
+            } else if (state.freeListening || state.pttHolding) {
+              level = 0.22 + Math.abs(Math.sin(phase * 2.1)) * 0.32;
+            }
+          } else if (aiTalking && audio.outAnalyser && audio.outFreqData) {
             audio.outAnalyser.getByteFrequencyData(audio.outFreqData);
             let sum = 0;
             for (let i = 0; i < audio.outFreqData.length; i++) sum += audio.outFreqData[i];
@@ -1884,7 +2120,9 @@
           const cx = w / 2;
           const cy = h / 2;
           const baseR = 24 + Math.sin(phase) * 1.6 + level * 14;
-          const color = aiTalking ? "99, 102, 241" : (state.connected ? "16, 185, 129" : "148, 163, 184");
+          const color = aiTalking
+            ? "99, 102, 241"
+            : (isFree && state.freeAiThinking ? "245, 158, 11" : (state.connected ? "16, 185, 129" : "148, 163, 184"));
 
           // Outer glow
           const grad = ctx.createRadialGradient(cx, cy, baseR * 0.3, cx, cy, baseR + 18);
@@ -1910,10 +2148,15 @@
 
           // Dynamic status text
           if (state.connected) {
-            if (aiTalking) {
-              $("callStateText").textContent = `${state.settings.voice} 말하는 중...`;
-              $("callSubText").textContent = state.settings.mode === "handsfree" ? "언제든 말해서 끼어들 수 있어요" : "다 들은 뒤 버튼을 눌러 말하세요";
-            } else if (state.settings.mode === "ptt") {
+            const pttOn = isPttActive();
+            if (isFree && state.freeAiThinking) {
+              $("callStateText").textContent = "답변 생각 중...";
+              $("callSubText").textContent = "잠시만 기다려 주세요";
+            } else if (aiTalking) {
+              const speakerLabel = isFree ? "AI 파트너" : state.settings.voice;
+              $("callStateText").textContent = `${speakerLabel} 말하는 중...`;
+              $("callSubText").textContent = pttOn ? "다 들은 뒤 버튼을 눌러 말하세요" : (isFree ? "말이 끝나면 자동으로 다시 들어요" : "언제든 말해서 끼어들 수 있어요");
+            } else if (pttOn) {
               $("callStateText").textContent = state.pttHolding ? "듣고 있어요..." : "버튼을 눌러 말하세요";
               $("callSubText").textContent = state.pttHolding ? "말을 마치면 버튼에서 손을 떼세요" : "주변 소음이 차단된 상태예요";
             } else if (state.muted) {
@@ -2319,8 +2562,368 @@
         return true;
       }
 
+      // Free Mode (Groq + Web Speech / Whisper) Engine
+      function stopFreeListening(discard = false) {
+        clearTimeout(state.freeRestartTimer);
+        state.freeRecIntentionalStop = true;
+        state.freeRecAbortDiscard = discard;
+        if (state.freeRec) {
+          try {
+            if (discard) state.freeRec.abort();
+            else state.freeRec.stop();
+          } catch (_) {}
+        }
+      }
+
+      function stopFreeTts() {
+        clearTimeout(state.freeTtsTimer);
+        state.freeAiSpeaking = false;
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (_) {}
+      }
+
+      function teardownFreeCall() {
+        stopFreeListening(true);
+        stopFreeTts();
+        if (state.freeWhisperRec && state.freeWhisperRec.state !== "inactive") {
+          try { state.freeWhisperRec.stop(); } catch (_) {}
+        }
+        state.freeWhisperRec = null;
+        state.freeWhisperChunks = [];
+        try {
+          if (state.freeWhisperStream) {
+            state.freeWhisperStream.getTracks().forEach((t) => t.stop());
+          }
+        } catch (_) {}
+        state.freeWhisperStream = null;
+        state.freeAiThinking = false;
+        state.freeListening = false;
+      }
+
+      function speakFreeAi(text) {
+        stopFreeListening(true);
+        stopFreeTts();
+        const clean = (text || "").trim();
+        if (!clean || !("speechSynthesis" in window) || !state.inCall) return;
+
+        state.freeAiSpeaking = true;
+        const rate = state.freeSlowerActive
+          ? 0.80
+          : (state.settings.level === "beginner" ? 0.88 : (state.settings.level === "advanced" ? 1.05 : 0.98));
+
+        let finished = false;
+        const onDone = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(state.freeTtsTimer);
+          state.freeAiSpeaking = false;
+          if (state.inCall && !state.callEnding && !isPttActive() && !state.muted) {
+            clearTimeout(state.freeRestartTimer);
+            state.freeRestartTimer = setTimeout(() => startFreeListening(), 350);
+          }
+        };
+
+        try {
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = "en-US";
+          const v = pickSelectedTtsVoice();
+          if (v) u.voice = v;
+          u.rate = rate;
+          u.onend = onDone;
+          u.onerror = onDone;
+          state.freeTtsTimer = setTimeout(onDone, Math.max(4500, clean.length * 105));
+          window.speechSynthesis.speak(u);
+        } catch (_) {
+          onDone();
+        }
+      }
+
+      async function requestFreeAiReply(userText, isInternalPrompt = false) {
+        if (!state.inCall || state.callEnding) return;
+        stopFreeListening(true);
+        state.freeAiThinking = true;
+        $("reconnectBar").classList.remove("show");
+
+        try {
+          const sys = buildSystemPrompt() + (state.freeSlowerActive ? "\nSpeak extra slowly and use shorter, simpler sentences." : "");
+          const historyMsgs = state.messages.slice(-16).map((m) => ({
+            role: m.role === "ai" ? "assistant" : "user",
+            content: m.text
+          }));
+          const payloadMsgs = [{ role: "system", content: sys }, ...historyMsgs];
+          if (isInternalPrompt && userText) {
+            payloadMsgs.push({ role: "user", content: userText });
+          }
+
+          const replyText = (await callGroqChat(payloadMsgs, { temperature: 0.7, maxTokens: 180 })).trim();
+          state.freeAiThinking = false;
+          if (!state.inCall || state.callEnding) return;
+          if (!replyText) throw new Error("빈 응답");
+
+          const msg = {
+            id: "a_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            role: "ai",
+            text: replyText,
+            ts: Date.now(),
+            ko: ""
+          };
+          state.messages.push(msg);
+
+          const g = document.createElement("div");
+          g.className = "msg-group ai";
+          renderFinalAiGroup(g, msg);
+          $("chatScroll").appendChild(g);
+          scrollToBottom();
+
+          speakFreeAi(replyText);
+        } catch (err) {
+          state.freeAiThinking = false;
+          if (!state.inCall || state.callEnding) return;
+          $("reconnectMsg").textContent = "응답 오류: " + err.message;
+          $("reconnectBar").classList.add("show");
+        }
+      }
+
+      function startFreeListening() {
+        if (!state.inCall || state.callEnding || state.muted || state.freeAiSpeaking || state.freeAiThinking) return;
+        if (state.freeRec) return;
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return;
+
+        const rec = new SR();
+        rec.lang = "en-US";
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+
+        state.freeRec = rec;
+        state.freeListening = true;
+        state.freeRecIntentionalStop = false;
+        state.freeRecAbortDiscard = false;
+
+        let heardText = "";
+        let fatalErr = false;
+
+        rec.onresult = (ev) => {
+          let buf = "";
+          for (let i = 0; i < ev.results.length; i++) {
+            buf += ev.results[i][0].transcript;
+          }
+          heardText = buf.trim();
+          if (heardText) {
+            state.pendingUserText = heardText;
+            updateStreamingBubble("user", heardText);
+          }
+        };
+
+        rec.onerror = (ev) => {
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            fatalErr = true;
+            showToast("마이크 권한이 차단되었어요. 주소창 왼쪽 아이콘 → 권한 → 마이크 허용을 확인해 주세요.", true);
+            state.muted = true;
+            updateMuteUi();
+          }
+        };
+
+        rec.onend = () => {
+          state.freeRec = null;
+          state.freeListening = false;
+          if (state.callEnding || !state.inCall) {
+            if (state.pendingUserEl) { state.pendingUserEl.remove(); state.pendingUserEl = null; }
+            state.pendingUserText = "";
+            return;
+          }
+          const finalTxt = (heardText || state.pendingUserText || "").trim();
+          if (finalTxt && !state.freeRecAbortDiscard) {
+            state.pendingUserText = finalTxt;
+            commitUserTurn();
+            requestFreeAiReply(finalTxt, false);
+          } else {
+            if (state.pendingUserEl) { state.pendingUserEl.remove(); state.pendingUserEl = null; }
+            state.pendingUserText = "";
+            if (!fatalErr && !state.freeRecIntentionalStop && !isPttActive() && !state.muted && !state.freeAiSpeaking && !state.freeAiThinking) {
+              clearTimeout(state.freeRestartTimer);
+              state.freeRestartTimer = setTimeout(() => startFreeListening(), 450);
+            }
+          }
+        };
+
+        try {
+          rec.start();
+        } catch (_) {
+          state.freeRec = null;
+          state.freeListening = false;
+        }
+      }
+
+      async function startWhisperRecord() {
+        if (!state.freeWhisperStream) {
+          try {
+            state.freeWhisperStream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            });
+          } catch (err) {
+            showToast("마이크 권한을 허용해 주세요: " + err.message, true);
+            return;
+          }
+        }
+        state.freeWhisperChunks = [];
+        try {
+          const mr = new MediaRecorder(state.freeWhisperStream);
+          state.freeWhisperRec = mr;
+          mr.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) state.freeWhisperChunks.push(e.data);
+          };
+          mr.onstop = async () => {
+            const chunks = state.freeWhisperChunks;
+            state.freeWhisperChunks = [];
+            if (!chunks.length || !state.inCall || state.callEnding) return;
+            const blob = new Blob(chunks, { type: mr.mimeType || "audio/webm" });
+            if (blob.size < 800) return;
+
+            const groqKey = (state.settings.groqApiKey || "").trim();
+            if (!groqKey) return;
+            state.freeAiThinking = true;
+            try {
+              const fd = new FormData();
+              fd.append("file", blob, "speech.webm");
+              fd.append("model", "whisper-large-v3-turbo");
+              fd.append("language", "en");
+              const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${groqKey}` },
+                body: fd
+              });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const data = await res.json();
+              const txt = (data.text || "").trim();
+              if (!txt) {
+                state.freeAiThinking = false;
+                showToast("음성이 잘 들리지 않았어요. 다시 말해 주세요.");
+                return;
+              }
+              state.pendingUserText = txt;
+              updateStreamingBubble("user", txt);
+              commitUserTurn();
+              await requestFreeAiReply(txt, false);
+            } catch (err) {
+              state.freeAiThinking = false;
+              showToast("음성 인식 오류: " + err.message, true);
+            }
+          };
+          mr.start();
+        } catch (err) {
+          showToast("녹음을 시작할 수 없어요: " + err.message, true);
+        }
+      }
+
+      function stopWhisperRecordAndSend() {
+        if (state.freeWhisperRec && state.freeWhisperRec.state === "recording") {
+          try { state.freeWhisperRec.stop(); } catch (_) {}
+        }
+      }
+
+      async function startFreeCall() {
+        const groqKey = (state.settings.groqApiKey || "").trim();
+        if (!groqKey) {
+          showToast("먼저 Groq 무료 API 키를 입력해 주세요!", true);
+          openModal("modalSettings");
+          return;
+        }
+
+        // Synchronous TTS unlock inside tap handler for iOS/Android
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance("");
+            u.volume = 0;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (_) {}
+
+        const useWhisper = effectiveFreeStt() === "whisper";
+        if (useWhisper) {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showToast("이 브라우저에서는 마이크를 사용할 수 없어요 (HTTPS 필요).", true);
+            return;
+          }
+          try {
+            state.freeWhisperStream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            });
+          } catch (err) {
+            showToast("마이크 권한을 허용해 주세요: " + err.message, true);
+            return;
+          }
+        }
+
+        state.inCall = true;
+        state.callEnding = false;
+        state.connected = true;
+        state.muted = false;
+        state.pttHolding = false;
+        state.freeSlowerActive = false;
+        state.freeAiThinking = false;
+        state.freeAiSpeaking = false;
+        state.messages = [];
+        state.pendingUserText = "";
+        state.pendingAiText = "";
+        state.pendingUserEl = null;
+        state.pendingAiEl = null;
+        state.callStartMs = Date.now();
+
+        $("viewHome").classList.remove("active");
+        $("viewCall").classList.add("active");
+        $("btnMaskToggle").style.display = "inline-flex";
+        $("btnHistoryOpen").style.display = "none";
+        $("btnKeyStatus").style.display = "none";
+        $("reconnectBar").classList.remove("show");
+
+        const sc = SCENARIOS.find((s) => s.id === state.settings.scenarioId) || SCENARIOS[0];
+        const titleLabel = (state.settings.customTopic || "").trim() || sc.title;
+        $("topTitle").textContent = titleLabel;
+        $("topSub").textContent = `🆓 무료 모드 · ${{ beginner: "초급", intermediate: "중급", advanced: "고급" }[state.settings.level]}`;
+
+        const pttOn = isPttActive();
+        $("ctrlHandsfree").style.display = pttOn ? "none" : "flex";
+        $("ctrlPtt").style.display = pttOn ? "flex" : "none";
+        updateMuteUi();
+
+        $("chatScroll").innerHTML = "";
+        addSystemPill(`${titleLabel} 무료 세션을 시작합니다`);
+        if (useWhisper && state.settings.mode === "handsfree") {
+          addSystemPill("🎯 Whisper 고정밀 모드: 아래 버튼을 꾹 누르고 말한 뒤 떼세요");
+        }
+
+        clearInterval(state.timerInterval);
+        $("callTimer").textContent = "00:00";
+        state.timerInterval = setInterval(() => {
+          const sec = Math.floor((Date.now() - state.callStartMs) / 1000);
+          const m = String(Math.floor(sec / 60)).padStart(2, "0");
+          const s = String(sec % 60).padStart(2, "0");
+          $("callTimer").textContent = `${m}:${s}`;
+        }, 1000);
+
+        startOrbLoop();
+
+        if (state.resumeContext) {
+          const ctxMsg = "We are continuing our previous conversation. Briefly welcome me back and ask one natural follow-up question.";
+          state.resumeContext = "";
+          requestFreeAiReply(ctxMsg, true);
+        } else if (state.settings.autoGreet) {
+          requestFreeAiReply("Start our English conversation now with a warm, natural greeting and a short opening question matching the scenario.", true);
+        } else if (!pttOn) {
+          startFreeListening();
+        }
+      }
+
       // Start & End Call
       async function startCall() {
+        if (state.settings.engine === "free") {
+          return startFreeCall();
+        }
+
         const apiKey = (state.settings.apiKey || "").trim();
         if (!apiKey) {
           showToast("먼저 Gemini API 키를 입력해 주세요!", true);
@@ -2432,6 +3035,8 @@
         commitUserTurn();
         commitAiTurn();
 
+        teardownFreeCall();
+
         try {
           if (state.ws && state.ws.readyState < 2) state.ws.close();
         } catch (_) {}
@@ -2456,7 +3061,7 @@
           const entry = {
             id: "h_" + Date.now(),
             title: titleLabel,
-            voice: state.settings.voice,
+            voice: state.settings.engine === "free" ? "무료모드" : state.settings.voice,
             level: state.settings.level,
             durSec,
             ts: Date.now(),
@@ -2609,6 +3214,34 @@
       function sendUserTextTurn(text) {
         const clean = (text || "").trim();
         if (!clean) return;
+        if (state.settings.engine === "free") {
+          if (!state.inCall) {
+            showToast("통화 시작 후 사용할 수 있어요.", true);
+            return;
+          }
+          stopFreeListening(true);
+          stopFreeTts();
+          const msg = {
+            id: "u_" + Date.now(),
+            role: "user",
+            text: clean,
+            ts: Date.now(),
+            coach: null
+          };
+          state.messages.push(msg);
+          const g = document.createElement("div");
+          g.className = "msg-group user";
+          g.innerHTML = `<div class="bubble"><div class="bubble-text">${escapeHtml(clean)}</div></div>`;
+          if (state.settings.autoCoach && clean.split(/\s+/).length >= 2) {
+            const slot = document.createElement("div");
+            g.appendChild(slot);
+            runLiveCoachForTurn(msg, slot);
+          }
+          $("chatScroll").appendChild(g);
+          scrollToBottom();
+          requestFreeAiReply(clean, false);
+          return;
+        }
         if (!sendClientText(clean)) {
           showToast("연결이 되어 있지 않아요.", true);
           return;
@@ -2734,7 +3367,13 @@
       // Modals
       function openModal(id) {
         if (id === "modalSettings") {
+          $("inputGroqKey").value = state.settings.groqApiKey || "";
           $("inputApiKey").value = state.settings.apiKey || "";
+          document.querySelectorAll("#sttModeRow .seg-btn").forEach((b) => {
+            b.classList.toggle("selected", b.dataset.stt === (state.settings.freeSttMode || "browser"));
+          });
+          $("secGroqSettings").style.borderColor = state.settings.engine === "free" ? "rgba(16,185,129,0.75)" : "rgba(16,185,129,0.22)";
+          $("secGeminiSettings").style.borderColor = state.settings.engine === "gemini" ? "rgba(99,102,241,0.75)" : "rgba(99,102,241,0.2)";
           $("btnToggleAutoCoach").classList.toggle("selected", state.settings.autoCoach);
           $("btnToggleAutoCoach").querySelector("small").textContent = state.settings.autoCoach ? "켜짐" : "꺼짐";
           $("btnToggleAutoGreet").classList.toggle("selected", state.settings.autoGreet);
@@ -2765,6 +3404,23 @@
         };
       });
 
+      document.querySelectorAll("#engineRow .seg-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.settings.engine = btn.dataset.engine;
+          saveSettings();
+          renderHome();
+        };
+      });
+
+      document.querySelectorAll("#sttModeRow .seg-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.settings.freeSttMode = btn.dataset.stt;
+          document.querySelectorAll("#sttModeRow .seg-btn").forEach((b) => {
+            b.classList.toggle("selected", b.dataset.stt === state.settings.freeSttMode);
+          });
+        };
+      });
+
       document.querySelectorAll("#levelRow .seg-btn").forEach((btn) => {
         btn.onclick = () => {
           state.settings.level = btn.dataset.level;
@@ -2790,6 +3446,41 @@
       $("btnBannerSetup").onclick = () => openModal("modalSettings");
       $("btnSettingsOpen").onclick = () => openModal("modalSettings");
       $("btnHistoryOpen").onclick = () => openModal("modalHistory");
+
+      $("btnToggleGroqVis").onclick = () => {
+        const inp = $("inputGroqKey");
+        const isPw = inp.type === "password";
+        inp.type = isPw ? "text" : "password";
+        $("btnToggleGroqVis").textContent = isPw ? "숨김" : "보기";
+      };
+
+      $("btnTestGroqModels").onclick = async () => {
+        const key = $("inputGroqKey").value.trim();
+        const resEl = $("groqTestResult");
+        if (!key) {
+          resEl.textContent = "먼저 Groq API 키를 입력해 주세요.";
+          resEl.style.color = "#fca5a5";
+          return;
+        }
+        resEl.textContent = "⏳ Groq 무료 모델을 확인하는 중...";
+        resEl.style.color = "#94a3b8";
+        try {
+          const list = await discoverGroqModels(key);
+          state.settings.groqApiKey = key;
+          if (list.length) {
+            state.settings.discoveredGroqModels = list;
+            state.settings.groqModel = list[0];
+          }
+          saveSettings();
+          populateModelSelects();
+          renderHome();
+          resEl.textContent = `✅ 무료 키 정상 연결! 사용 가능 모델 ${list.length}개 감지됨`;
+          resEl.style.color = "#34d399";
+        } catch (err) {
+          resEl.textContent = "❌ 키 확인 실패: " + err.message;
+          resEl.style.color = "#fca5a5";
+        }
+      };
 
       $("btnToggleKeyVis").onclick = () => {
         const inp = $("inputApiKey");
@@ -2845,6 +3536,11 @@
       };
 
       $("btnSaveSettings").onclick = async () => {
+        const groqKey = $("inputGroqKey").value.trim();
+        const groqChanged = groqKey && groqKey !== state.settings.groqApiKey;
+        state.settings.groqApiKey = groqKey;
+        state.settings.groqModel = $("selectGroqModel").value || state.settings.groqModel;
+
         const key = $("inputApiKey").value.trim();
         const keyChanged = key && key !== state.settings.apiKey;
         state.settings.apiKey = key;
@@ -2854,6 +3550,16 @@
         renderHome();
         closeModal("modalSettings");
         showToast("설정을 저장했어요!");
+        if (groqChanged && (!state.settings.discoveredGroqModels || !state.settings.discoveredGroqModels.length)) {
+          try {
+            const list = await discoverGroqModels(groqKey);
+            if (list.length) {
+              state.settings.discoveredGroqModels = list;
+              state.settings.groqModel = list[0];
+              saveSettings();
+            }
+          } catch (_) {}
+        }
         if (keyChanged && (!state.settings.discoveredLiveModels || !state.settings.discoveredLiveModels.length)) {
           try {
             const { live, coach } = await discoverModels(key);
@@ -2875,6 +3581,12 @@
       $("btnEndCallPTT").onclick = () => endCall(false);
 
       $("btnReconnect").onclick = () => {
+        if (state.settings.engine === "free") {
+          $("reconnectBar").classList.remove("show");
+          const lastUser = [...state.messages].reverse().find((m) => m.role === "user");
+          requestFreeAiReply(lastUser ? lastUser.text : "Please continue our conversation.", !lastUser);
+          return;
+        }
         if (state.messages.length) {
           const tail = state.messages.slice(-4).map((m) => `${m.role === "ai" ? "Tutor" : "User"}: ${m.text}`).join(" | ");
           state.resumeContext = `Continue previous call. Recent lines: ${tail}`;
@@ -2885,7 +3597,12 @@
 
       $("btnMute").onclick = () => {
         state.muted = !state.muted;
-        if (state.muted) flushMicBuffer();
+        if (state.settings.engine === "free") {
+          if (state.muted) stopFreeListening(true);
+          else startFreeListening();
+        } else if (state.muted) {
+          flushMicBuffer();
+        }
         updateMuteUi();
       };
 
@@ -2894,10 +3611,19 @@
       function pttStart(e) {
         if (e) e.preventDefault();
         if (!state.connected || state.pttHolding) return;
-        stopAllAiAudio();
         state.pttHolding = true;
         pttBtn.classList.add("holding");
         pttBtn.textContent = "🎙️ 듣는 중... (떼면 전송)";
+        if (state.settings.engine === "free") {
+          stopFreeTts();
+          if (effectiveFreeStt() === "whisper") {
+            startWhisperRecord();
+          } else {
+            startFreeListening();
+          }
+          return;
+        }
+        stopAllAiAudio();
       }
       function pttEnd(e) {
         if (e) e.preventDefault();
@@ -2905,6 +3631,14 @@
         state.pttHolding = false;
         pttBtn.classList.remove("holding");
         pttBtn.textContent = "👇 꾹 눌러서 말하기";
+        if (state.settings.engine === "free") {
+          if (effectiveFreeStt() === "whisper") {
+            stopWhisperRecordAndSend();
+          } else {
+            stopFreeListening(false);
+          }
+          return;
+        }
         flushMicBuffer();
         if (state.ws && state.ws.readyState === WebSocket.OPEN) {
           state.ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
@@ -2929,6 +3663,13 @@
 
       $("btnHint").onclick = openHintSheet;
       $("btnSlower").onclick = () => {
+        if (state.settings.engine === "free") {
+          state.freeSlowerActive = !state.freeSlowerActive;
+          addSystemPill(state.freeSlowerActive
+            ? "🐢 천천히 말하기 모드를 켰어요 (속도 0.8x)"
+            : "🐇 기본 말하기 속도로 돌아왔어요");
+          return;
+        }
         if (sendClientText("Please speak a bit more slowly and clearly from now on.")) {
           addSystemPill("🐢 조금 더 천천히 말해 달라고 요청했어요");
         } else {
@@ -2997,6 +3738,11 @@
       };
 
       // Boot
+      if ("speechSynthesis" in window && window.speechSynthesis.addEventListener) {
+        window.speechSynthesis.addEventListener("voiceschanged", () => {
+          if (!state.inCall) renderHome();
+        });
+      }
       renderHome();
       populateModelSelects();
     })();
