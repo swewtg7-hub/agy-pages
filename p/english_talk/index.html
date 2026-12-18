@@ -1074,7 +1074,7 @@
       <div class="home-scroll">
         <div class="key-banner" id="keyBanner">
           <div class="key-banner-text" id="keyBannerText">
-            카드 등록 없이 <strong>Groq 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요.
+            카드 등록 없이 <strong>OpenRouter / Groq 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요.
           </div>
           <button class="key-banner-btn" id="btnBannerSetup">키 입력</button>
         </div>
@@ -1083,7 +1083,7 @@
           <span>0. 회화 엔진 (언제든 전환 가능)</span>
         </div>
         <div class="seg-row two" id="engineRow">
-          <button class="seg-btn emerald selected" data-engine="free">🆓 무료 모드<small>카드 불필요 · Groq</small></button>
+          <button class="seg-btn emerald selected" data-engine="free">🆓 무료 모드<small>카드 불필요 · 무료 API</small></button>
           <button class="seg-btn" data-engine="gemini">💎 초실시간 모드<small>Gemini Live · 결제 필요</small></button>
         </div>
 
@@ -1184,15 +1184,16 @@
       </div>
       <div class="sheet-body">
         <div id="secGroqSettings" style="padding:12px;border-radius:14px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.28);margin-bottom:14px;">
-          <div style="font-size:13.5px;font-weight:800;color:#34d399;margin-bottom:10px;">🆓 무료 모드 (Groq · 카드 등록 불필요)</div>
+          <div style="font-size:13.5px;font-weight:800;color:#34d399;margin-bottom:10px;">🆓 무료 모드 (OpenRouter / Groq · 카드 등록 불필요)</div>
           <div class="field">
-            <label for="inputGroqKey">Groq API 키 (내 기기 브라우저에만 저장됨)</label>
+            <label for="inputGroqKey">무료 API 키 — OpenRouter 또는 Groq (내 기기 브라우저에만 저장)</label>
             <div class="input-row">
-              <input type="password" id="inputGroqKey" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+              <input type="password" id="inputGroqKey" placeholder="sk-or-... 또는 gsk_..." autocomplete="off" spellcheck="false">
               <button class="btn-secondary" id="btnToggleGroqVis" type="button">보기</button>
             </div>
             <p class="muted-note" style="margin:6px 0 0">
-              키가 없다면 <a class="inline-link" href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq Console</a>에서 구글 로그인 후 <strong>Create API Key</strong>를 눌러 무료 발급받으세요.
+              • <a class="inline-link" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">OpenRouter (추천 · 가입 간편)</a>: 구글 로그인 → Create API Key<br>
+              • <a class="inline-link" href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq Console</a>: 이미 키가 있다면 그대로 사용 가능
             </p>
           </div>
           <div class="field">
@@ -1200,14 +1201,14 @@
             <div id="groqTestResult" class="muted-note" style="margin-top:8px"></div>
           </div>
           <div class="field">
-            <label for="selectGroqModel">무료 대화·코치 모델 (Groq)</label>
+            <label for="selectGroqModel">무료 대화·코치 모델</label>
             <select id="selectGroqModel"></select>
           </div>
           <div class="field" style="margin-bottom:0">
             <label>음성인식(STT) 방식</label>
             <div class="seg-row two" id="sttModeRow">
               <button class="seg-btn emerald selected" data-stt="browser" type="button">⚡ 브라우저 실시간<small>추천 · 말하면 자동 인식</small></button>
-              <button class="seg-btn emerald" data-stt="whisper" type="button">🎯 Whisper 고정밀<small>눌러서 말하기 · 초정확</small></button>
+              <button class="seg-btn emerald" data-stt="whisper" type="button">🎯 Whisper 고정밀<small>Groq 키 전용 · 눌러 말하기</small></button>
             </div>
           </div>
         </div>
@@ -1344,6 +1345,17 @@
         "llama-3.1-8b-instant",
         "meta-llama/llama-4-scout-17b-16e-instruct"
       ];
+
+      const FALLBACK_OPENROUTER_MODELS = [
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free",
+        "openrouter/free",
+        "nvidia/nemotron-3.5-lightning:free"
+      ];
+
+      function detectFreeProvider(key) {
+        return String(key || "").trim().startsWith("sk-or-") ? "openrouter" : "groq";
+      }
 
       const VOICES = [
         { id: "Aoede", name: "Aoede", desc: "밝은 여성" },
@@ -1538,6 +1550,7 @@
       }
 
       function effectiveFreeStt() {
+        if (detectFreeProvider(state.settings.groqApiKey) === "openrouter") return "browser";
         if (state.settings.freeSttMode === "whisper") return "whisper";
         return hasSpeechRecognition() ? "browser" : "whisper";
       }
@@ -1622,7 +1635,7 @@
           : Boolean((state.settings.apiKey || "").trim());
         $("keyBanner").style.display = hasKey ? "none" : "flex";
         $("keyBannerText").innerHTML = isFree
-          ? "카드 등록 없이 <strong>Groq 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요."
+          ? "카드 등록 없이 <strong>OpenRouter / Groq 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요."
           : "<strong>Gemini API 키</strong>를 한 번만 입력하면 초실시간 전화 영어 회화를 시작할 수 있어요.";
         const ks = $("btnKeyStatus");
         ks.className = "pill-status " + (hasKey ? "ok" : "warn");
@@ -1630,20 +1643,25 @@
       }
 
       function populateModelSelects() {
-        const groqList = (state.settings.discoveredGroqModels && state.settings.discoveredGroqModels.length)
-          ? state.settings.discoveredGroqModels
-          : FALLBACK_GROQ_MODELS;
+        const freeKey = ($("inputGroqKey") && $("inputGroqKey").value.trim()) || state.settings.groqApiKey || "";
+        const isOr = detectFreeProvider(freeKey) === "openrouter";
+        const defaultFreeList = isOr ? FALLBACK_OPENROUTER_MODELS : FALLBACK_GROQ_MODELS;
+        const discovered = Array.isArray(state.settings.discoveredGroqModels) ? state.settings.discoveredGroqModels : [];
+        const matchedDiscovered = discovered.filter((m) => isOr ? (m.endsWith(":free") || m === "openrouter/free") : (!m.endsWith(":free") && m !== "openrouter/free"));
+        const freeList = matchedDiscovered.length ? matchedDiscovered : defaultFreeList;
         const sg = $("selectGroqModel");
         if (sg) {
           sg.innerHTML = "";
-          const groqMerged = Array.from(new Set([state.settings.groqModel, ...groqList].filter(Boolean)));
+          const current = state.settings.groqModel;
+          const keepCurrent = current && (isOr ? (current.endsWith(":free") || current === "openrouter/free") : (!current.endsWith(":free") && current !== "openrouter/free"));
+          const groqMerged = Array.from(new Set([...(keepCurrent ? [current] : []), ...freeList].filter(Boolean)));
           groqMerged.forEach((m) => {
             const opt = document.createElement("option");
             opt.value = m;
             opt.textContent = m;
             sg.appendChild(opt);
           });
-          sg.value = state.settings.groqModel || groqMerged[0];
+          sg.value = (keepCurrent ? current : groqMerged[0]) || groqMerged[0];
         }
 
         const liveList = (state.settings.discoveredLiveModels && state.settings.discoveredLiveModels.length)
@@ -1676,9 +1694,41 @@
         sc.value = state.settings.coachModel || coachMerged[0];
       }
 
-      async function discoverGroqModels(groqKey) {
+      async function discoverGroqModels(freeKey) {
+        const key = String(freeKey || "").trim();
+        if (detectFreeProvider(key) === "openrouter") {
+          const authRes = await fetch("https://openrouter.ai/api/v1/auth/key", {
+            headers: { "Authorization": `Bearer ${key}` }
+          });
+          if (!authRes.ok) {
+            let detail = "";
+            try { detail = (await authRes.json())?.error?.message || ""; } catch (_) {}
+            throw new Error(detail || `HTTP ${authRes.status}`);
+          }
+          const modRes = await fetch("https://openrouter.ai/api/v1/models");
+          if (!modRes.ok) return [...FALLBACK_OPENROUTER_MODELS];
+          const modData = await modRes.json();
+          const list = Array.isArray(modData.data) ? modData.data : [];
+          const freeModels = list
+            .map((m) => m.id)
+            .filter((id) => id && (id.endsWith(":free") || id === "openrouter/free") && !/lyria|image|audio|tts|whisper/i.test(id));
+          freeModels.sort((a, b) => {
+            const score = (n) => {
+              if (n === "google/gemma-4-26b-a4b-it:free") return 100;
+              if (n === "google/gemma-4-31b-it:free") return 95;
+              if (n === "openrouter/free") return 90;
+              if (n.includes("gemma")) return 80;
+              if (n.includes("llama")) return 75;
+              if (n.includes("nemotron-3.5-lightning")) return 70;
+              return 20;
+            };
+            return score(b) - score(a);
+          });
+          return freeModels.length ? freeModels : [...FALLBACK_OPENROUTER_MODELS];
+        }
+
         const res = await fetch("https://api.groq.com/openai/v1/models", {
-          headers: { "Authorization": `Bearer ${groqKey}` }
+          headers: { "Authorization": `Bearer ${key}` }
         });
         if (!res.ok) {
           let detail = "";
@@ -1705,10 +1755,46 @@
       }
 
       async function callGroqChat(messages, opts = {}) {
-        const groqKey = (state.settings.groqApiKey || "").trim();
-        if (!groqKey) throw new Error("Groq API 키 없음");
+        const freeKey = (state.settings.groqApiKey || "").trim();
+        if (!freeKey) throw new Error("무료 API 키 없음");
+
+        if (detectFreeProvider(freeKey) === "openrouter") {
+          const configured = state.settings.groqModel || "";
+          let model = (configured.endsWith(":free") || configured === "openrouter/free")
+            ? configured
+            : FALLBACK_OPENROUTER_MODELS[0];
+
+          const runOr = async (m) => fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${freeKey}`,
+              "HTTP-Referer": "https://swewtg7-hub.github.io/agy-pages/p/english_talk/",
+              "X-Title": "SpeakFlow"
+            },
+            body: JSON.stringify({
+              model: m,
+              messages,
+              temperature: opts.temperature ?? 0.65,
+              max_tokens: opts.maxTokens ?? 220
+            })
+          });
+
+          let res = await runOr(model);
+          if (!res.ok && [404, 429, 502, 503].includes(res.status) && model !== "openrouter/free") {
+            res = await runOr("openrouter/free");
+          }
+          if (!res.ok) {
+            let detail = "";
+            try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
+            throw new Error(detail || `HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          return data?.choices?.[0]?.message?.content || "";
+        }
+
         const body = {
-          model: state.settings.groqModel || FALLBACK_GROQ_MODELS[0],
+          model: (state.settings.groqModel && !state.settings.groqModel.includes("/")) ? state.settings.groqModel : FALLBACK_GROQ_MODELS[0],
           messages,
           temperature: opts.temperature ?? 0.65,
           max_tokens: opts.maxTokens ?? 220
@@ -1720,7 +1806,7 @@
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${groqKey}`
+            "Authorization": `Bearer ${freeKey}`
           },
           body: JSON.stringify(body)
         });
@@ -1781,19 +1867,29 @@
         return { live, coach };
       }
 
-      // Unified Coach helper (Groq free mode or Gemini REST)
+      function extractJsonObject(raw) {
+        const s = String(raw || "").replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        try { return JSON.parse(s || "{}"); } catch (_) {}
+        const first = s.indexOf("{");
+        const last = s.lastIndexOf("}");
+        if (first >= 0 && last > first) {
+          return JSON.parse(s.slice(first, last + 1));
+        }
+        throw new Error("JSON 파싱 실패");
+      }
+
+      // Unified Coach helper (OpenRouter/Groq free mode or Gemini REST)
       async function callCoachJson(promptText, temperature = 0.3) {
         const groqKey = (state.settings.groqApiKey || "").trim();
         const apiKey = (state.settings.apiKey || "").trim();
-        const useGroq = (state.settings.engine === "free" && groqKey) || (!apiKey && groqKey);
+        const useFree = (state.settings.engine === "free" && groqKey) || (!apiKey && groqKey);
 
-        if (useGroq) {
+        if (useFree) {
           const raw = await callGroqChat([
-            { role: "system", content: "You must reply with valid JSON only. No markdown code fences." },
+            { role: "system", content: "You must reply with a single valid JSON object only. No markdown code fences, no extra explanation." },
             { role: "user", content: promptText }
           ], { temperature, maxTokens: 700, json: true });
-          const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-          return JSON.parse(cleaned || "{}");
+          return extractJsonObject(raw);
         }
 
         if (!apiKey) throw new Error("API 키 없음");
@@ -3458,11 +3554,12 @@
         const key = $("inputGroqKey").value.trim();
         const resEl = $("groqTestResult");
         if (!key) {
-          resEl.textContent = "먼저 Groq API 키를 입력해 주세요.";
+          resEl.textContent = "먼저 OpenRouter 또는 Groq API 키를 입력해 주세요.";
           resEl.style.color = "#fca5a5";
           return;
         }
-        resEl.textContent = "⏳ Groq 무료 모델을 확인하는 중...";
+        const provLabel = detectFreeProvider(key) === "openrouter" ? "OpenRouter" : "Groq";
+        resEl.textContent = `⏳ ${provLabel} 무료 모델을 확인하는 중...`;
         resEl.style.color = "#94a3b8";
         try {
           const list = await discoverGroqModels(key);
@@ -3474,7 +3571,7 @@
           saveSettings();
           populateModelSelects();
           renderHome();
-          resEl.textContent = `✅ 무료 키 정상 연결! 사용 가능 모델 ${list.length}개 감지됨`;
+          resEl.textContent = `✅ ${provLabel} 무료 키 정상 연결! 사용 가능 모델 ${list.length}개 감지됨`;
           resEl.style.color = "#34d399";
         } catch (err) {
           resEl.textContent = "❌ 키 확인 실패: " + err.message;
@@ -3535,6 +3632,10 @@
         }
       };
 
+      $("inputGroqKey").oninput = () => {
+        populateModelSelects();
+      };
+
       $("btnSaveSettings").onclick = async () => {
         const groqKey = $("inputGroqKey").value.trim();
         const groqChanged = groqKey && groqKey !== state.settings.groqApiKey;
@@ -3550,7 +3651,7 @@
         renderHome();
         closeModal("modalSettings");
         showToast("설정을 저장했어요!");
-        if (groqChanged && (!state.settings.discoveredGroqModels || !state.settings.discoveredGroqModels.length)) {
+        if (groqChanged) {
           try {
             const list = await discoverGroqModels(groqKey);
             if (list.length) {
