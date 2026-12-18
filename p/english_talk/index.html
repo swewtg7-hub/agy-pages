@@ -723,6 +723,32 @@
       color: #fecaca;
     }
 
+    .btn-speak-en {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      color: #a7f3d0;
+      font-size: 13.5px;
+      padding: 0 8px;
+    }
+    .btn-speak-en.listening {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #032219;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-speak-ko {
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.48);
+      color: #c7d2fe;
+      font-size: 13.5px;
+      padding: 0 8px;
+    }
+    .btn-speak-ko.listening {
+      background: linear-gradient(135deg, var(--indigo), #4f46e5);
+      color: #fff;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.28);
+    }
+
     /* Modals / Bottom Sheets */
     .modal-backdrop {
       position: fixed;
@@ -1058,7 +1084,7 @@
         <div class="brand-dot">🎙️</div>
         <div style="min-width:0">
           <div class="brand-title" id="topTitle">SpeakFlow</div>
-          <span class="brand-sub" id="topSub">모바일 실시간 영어 프리토킹 · v2.3</span>
+          <span class="brand-sub" id="topSub">모바일 실시간 영어 프리토킹 · v2.4</span>
         </div>
       </div>
       <div class="top-actions">
@@ -1100,9 +1126,10 @@
         <div class="section-label">
           <span>2. 통화 방식 (상황에 맞게 선택)</span>
         </div>
-        <div class="seg-row two" id="modeRow">
-          <button class="seg-btn emerald selected" data-mode="handsfree">🎙️ 핸즈프리<small>전화처럼 편하게 말하기</small></button>
-          <button class="seg-btn emerald" data-mode="ptt">👇 눌러서 말하기<small>지하철·카페 등 시끄러운 곳</small></button>
+        <div class="seg-row" id="modeRow">
+          <button class="seg-btn emerald selected" data-mode="tap">👆 눌러 말하기<small>추천 · 생각 후 탭</small></button>
+          <button class="seg-btn emerald" data-mode="handsfree">🎙️ 자동 연속<small>AI 끝나면 자동</small></button>
+          <button class="seg-btn emerald" data-mode="ptt">👇 꾹 누르기<small>시끄러운 곳</small></button>
         </div>
 
         <div class="section-label">
@@ -1155,13 +1182,20 @@
         <div class="quick-row">
           <button class="quick-btn highlight" id="btnHint">💡 뭐라고 말하지?</button>
           <button class="quick-btn" id="btnAutoTransToggle">🇰🇷 자동해석</button>
+          <button class="quick-btn" id="btnQuickKo">🇰🇷 한국어→영어</button>
           <button class="quick-btn" id="btnSlower">🐢 천천히</button>
           <button class="quick-btn" id="btnTextToggle">💬 텍스트로 말하기</button>
         </div>
 
         <div class="text-input-bar" id="textInputBar">
-          <input type="text" id="textChatInput" placeholder="영어로 입력해 보세요 (예: Could you repeat that?)">
+          <input type="text" id="textChatInput" placeholder="영어나 한국어로 입력해 보세요">
           <button class="text-send-btn" id="btnSendText">전송</button>
+        </div>
+
+        <div class="ctrl-row" id="ctrlTap" style="display:none;gap:7px">
+          <button class="ctrl-btn btn-speak-en" id="btnSpeakEn" style="flex:1.25">🇺🇸 영어로 말하기</button>
+          <button class="ctrl-btn btn-speak-ko" id="btnSpeakKo" style="flex:1.15">🇰🇷 한국어→영어</button>
+          <button class="ctrl-btn btn-end" id="btnEndCallTap" style="flex:0.65">🔴 종료</button>
         </div>
 
         <div class="ctrl-row" id="ctrlHandsfree">
@@ -1388,7 +1422,8 @@
         freeVoiceName: "",
         apiKey: "",
         level: "intermediate",
-        mode: "handsfree",
+        mode: "tap",
+        settingsVersion: 24,
         voice: "Aoede",
         scenarioId: "free",
         customTopic: "",
@@ -1433,10 +1468,18 @@
         freeRestartTimer: null,
         freeSlowerActive: false,
         freeRetryCount: 0,
+        freeListenLang: "en-US",
         freeWhisperRec: null,
         freeWhisperChunks: [],
         freeWhisperStream: null
       };
+
+      // One-time v2.4 migration so existing users get "tap" mode by default
+      if ((state.settings.settingsVersion || 0) < 24) {
+        state.settings.mode = "tap";
+        state.settings.settingsVersion = 24;
+        try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings)); } catch (_) {}
+      }
 
       // Audio runtime
       const audio = {
@@ -2283,16 +2326,28 @@
           // Dynamic status text
           if (state.connected) {
             const pttOn = isPttActive();
+            const isTap = state.settings.mode === "tap" && !pttOn;
             if (isFree && state.freeAiThinking) {
               $("callStateText").textContent = "답변 생각 중...";
               $("callSubText").textContent = "잠시만 기다려 주세요";
             } else if (aiTalking) {
               const speakerLabel = isFree ? "AI 파트너" : state.settings.voice;
               $("callStateText").textContent = `${speakerLabel} 말하는 중...`;
-              $("callSubText").textContent = pttOn ? "다 들은 뒤 버튼을 눌러 말하세요" : (isFree ? "말이 끝나면 자동으로 다시 들어요" : "언제든 말해서 끼어들 수 있어요");
+              $("callSubText").textContent = isTap
+                ? "다 들은 뒤 천천히 문장을 생각해 보세요"
+                : (pttOn ? "다 들은 뒤 버튼을 눌러 말하세요" : (isFree ? "말이 끝나면 자동으로 다시 들어요" : "언제든 말해서 끼어들 수 있어요"));
             } else if (pttOn) {
               $("callStateText").textContent = state.pttHolding ? "듣고 있어요..." : "버튼을 눌러 말하세요";
               $("callSubText").textContent = state.pttHolding ? "말을 마치면 버튼에서 손을 떼세요" : "주변 소음이 차단된 상태예요";
+            } else if (isTap) {
+              const activeTapMic = isFree ? state.freeListening : !state.muted;
+              if (activeTapMic) {
+                $("callStateText").textContent = state.freeListenLang === "ko-KR" ? "🇰🇷 한국어로 듣고 있어요..." : "🇺🇸 영어로 듣고 있어요...";
+                $("callSubText").textContent = "말을 마치면 자동으로 전송돼요 (또는 버튼 다시 탭)";
+              } else {
+                $("callStateText").textContent = "💭 문장을 생각해 보세요";
+                $("callSubText").textContent = "준비되면 [영어로 말하기] 또는 [한국어→영어] 탭";
+              }
             } else if (state.muted) {
               $("callStateText").textContent = "마이크 음소거됨";
               $("callSubText").textContent = isFree ? "아래 [말하기 시작]을 눌러 다시 말하세요" : "마이크를 켜거나 텍스트로 말해보세요";
@@ -2366,7 +2421,7 @@
         scrollToBottom();
       }
 
-      function commitUserTurn() {
+      function commitUserTurn(forceKorean = false) {
         const text = (state.pendingUserText || "").trim();
         const el = state.pendingUserEl;
         state.pendingUserText = "";
@@ -2388,7 +2443,13 @@
           const b = el.querySelector(".bubble");
           b.classList.remove("streaming");
           b.querySelector(".bubble-text").textContent = text;
-          if (state.settings.autoCoach && text.split(/\s+/).length >= 2) {
+          const isKo = forceKorean || /[가-힣]/.test(text);
+          if (isKo) {
+            const coachSlot = document.createElement("div");
+            coachSlot.className = "coach-slot";
+            el.appendChild(coachSlot);
+            runKoreanToEnglishCoach(msg, coachSlot);
+          } else if (state.settings.autoCoach && text.split(/\s+/).length >= 2) {
             const coachSlot = document.createElement("div");
             coachSlot.className = "coach-slot";
             el.appendChild(coachSlot);
@@ -2480,6 +2541,68 @@
         if (state.settings.autoTranslate && !msg.ko && !state.maskSubtitles) {
           fetchTranslation(true);
         }
+      }
+
+      async function runKoreanToEnglishCoach(msg, slotEl) {
+        try {
+          const recent = state.messages
+            .slice(-5, -1)
+            .map((m) => `${m.role === "ai" ? "Tutor" : "Learner"}: ${m.text}`)
+            .join("\n");
+
+          const levelNote = (state.settings.level === "starter" || state.settings.level === "beginner")
+            ? "Keep 'easy' very short (5 to 8 basic words) so a beginner can say it right away."
+            : "Keep 'easy' clear and natural.";
+
+          const prompt = [
+            "The Korean learner couldn't think of the English sentence and said it in Korean.",
+            recent ? `Recent English conversation context:\n${recent}` : "",
+            `Learner said in Korean: "${msg.text}"`,
+            levelNote,
+            'Return strict JSON: {"easy": string, "native": string, "tipKo": string}',
+            "- easy: very simple everyday English sentence expressing what they meant.",
+            "- native: natural native-speaker way to say it in this conversation.",
+            "- tipKo: 1 friendly Korean sentence explaining the key phrase."
+          ].filter(Boolean).join("\n");
+
+          const res = await callCoachJson(prompt, 0.25);
+          msg.coach = res;
+
+          const card = document.createElement("div");
+          card.className = "coach-card";
+          const easy = res.easy || "";
+          const nat = res.native || "";
+          const tip = res.tipKo || "";
+
+          let html = `<div class="coach-row"><span class="coach-tag" style="color:#a5b4fc">🇰🇷→🇺🇸 영어로 이렇게 말해 보세요!</span></div>`;
+          if (easy) {
+            html += `<div class="coach-row"><span class="coach-tag" style="color:#34d399">🟢 쉬운 영어:</span><span style="color:#ecfdf5;font-weight:700">${escapeHtml(easy)}</span></div>`;
+          }
+          if (nat && nat.toLowerCase() !== easy.toLowerCase()) {
+            html += `<div class="coach-row"><span class="coach-tag" style="color:#93c5fd">🔵 원어민:</span><span class="coach-native">${escapeHtml(nat)}</span></div>`;
+          }
+          if (tip) {
+            html += `<div class="coach-row coach-tip">${escapeHtml(tip)}</div>`;
+          }
+          const best = easy || nat;
+          html += `<div class="bubble-tools" style="margin-top:6px">`;
+          if (easy) html += `<button class="mini-chip btn-ko-easy">🔊 쉬운 영어 듣기</button>`;
+          if (nat && nat.toLowerCase() !== easy.toLowerCase()) html += `<button class="mini-chip btn-ko-nat">🔊 원어민 듣기</button>`;
+          if (best) html += `<button class="mini-chip btn-ko-save">⭐ 표현장 저장</button>`;
+          html += `</div>`;
+
+          card.innerHTML = html;
+          const bEasy = card.querySelector(".btn-ko-easy");
+          if (bEasy) bEasy.onclick = () => speakEn(easy);
+          const bNat = card.querySelector(".btn-ko-nat");
+          if (bNat) bNat.onclick = () => speakEn(nat);
+          const bSave = card.querySelector(".btn-ko-save");
+          if (bSave) bSave.onclick = () => addToVocab(best, msg.text + (tip ? " — " + tip : ""));
+
+          slotEl.innerHTML = "";
+          slotEl.appendChild(card);
+          scrollToBottom();
+        } catch (_) {}
       }
 
       async function runLiveCoachForTurn(msg, slotEl) {
@@ -2759,9 +2882,10 @@
           finished = true;
           clearTimeout(state.freeTtsTimer);
           state.freeAiSpeaking = false;
-          if (state.inCall && !state.callEnding && !isPttActive() && !state.muted) {
+          updateMuteUi();
+          if (state.inCall && !state.callEnding && state.settings.mode === "handsfree" && !isPttActive() && !state.muted) {
             clearTimeout(state.freeRestartTimer);
-            state.freeRestartTimer = setTimeout(() => startFreeListening(), 350);
+            state.freeRestartTimer = setTimeout(() => startFreeListening("en-US"), 350);
           }
         };
 
@@ -2823,21 +2947,36 @@
           if (!state.inCall || state.callEnding) return;
           $("reconnectMsg").textContent = "응답 오류: " + err.message;
           $("reconnectBar").classList.add("show");
-          if (!isPttActive() && !state.muted) {
+          if (state.settings.mode === "handsfree" && !isPttActive() && !state.muted) {
             clearTimeout(state.freeRestartTimer);
-            state.freeRestartTimer = setTimeout(() => startFreeListening(), 400);
+            state.freeRestartTimer = setTimeout(() => startFreeListening("en-US"), 400);
           }
         }
       }
 
-      function startFreeListening() {
-        if (!state.inCall || state.callEnding || state.muted || state.freeAiSpeaking || state.freeAiThinking) return;
+      function sendFreeTurnAfterCommit(finalTxt, isKo) {
+        if (isKo) {
+          const prompt = `[The learner answered in Korean: "${finalTxt}". Understand what they meant, warmly respond in natural English matching their level, and ask one simple follow-up question.]`;
+          requestFreeAiReply(prompt, true);
+        } else {
+          requestFreeAiReply(finalTxt, false);
+        }
+      }
+
+      function startFreeListening(lang = "en-US") {
+        if (!state.inCall || state.callEnding || state.freeAiThinking) return;
+        if (state.settings.mode === "handsfree" && state.muted) return;
         if (state.freeRec) return;
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) return;
+        if (!SR) {
+          showToast("이 브라우저는 음성인식을 지원하지 않아 아래 [텍스트로 말하기]를 이용해 주세요.", true);
+          return;
+        }
 
+        stopFreeTts();
+        state.freeListenLang = lang;
         const rec = new SR();
-        rec.lang = "en-US";
+        rec.lang = lang;
         rec.interimResults = true;
         rec.continuous = false;
         rec.maxAlternatives = 1;
@@ -2886,19 +3025,27 @@
             return;
           }
           const finalTxt = (heardText || state.pendingUserText || "").trim();
+          const isKo = (lang === "ko-KR") || /[가-힣]/.test(finalTxt);
+
           if (finalTxt && !state.freeRecAbortDiscard) {
             state.freeRetryCount = 0;
             state.pendingUserText = finalTxt;
-            commitUserTurn();
-            requestFreeAiReply(finalTxt, false);
+            commitUserTurn(isKo);
+            if (state.settings.engine === "free") {
+              sendFreeTurnAfterCommit(finalTxt, isKo);
+            } else if (isKo) {
+              sendClientText(`[The learner answered in Korean: "${finalTxt}". Understand what they meant, warmly respond in natural English matching their level, and ask one simple follow-up question.]`);
+            } else {
+              sendClientText(finalTxt);
+            }
           } else {
             if (state.pendingUserEl) { state.pendingUserEl.remove(); state.pendingUserEl = null; }
             state.pendingUserText = "";
-            if (!fatalErr && !state.freeRecIntentionalStop && !isPttActive() && !state.muted && !state.freeAiSpeaking && !state.freeAiThinking) {
+            if (!fatalErr && !state.freeRecIntentionalStop && state.settings.mode === "handsfree" && !isPttActive() && !state.muted && !state.freeAiSpeaking && !state.freeAiThinking) {
               if ((state.freeRetryCount || 0) < 2) {
                 state.freeRetryCount = (state.freeRetryCount || 0) + 1;
                 clearTimeout(state.freeRestartTimer);
-                state.freeRestartTimer = setTimeout(() => startFreeListening(), 450);
+                state.freeRestartTimer = setTimeout(() => startFreeListening("en-US"), 450);
               }
             }
           }
@@ -3044,13 +3191,12 @@
         updateAutoTransUi();
 
         const pttOn = isPttActive();
-        $("ctrlHandsfree").style.display = pttOn ? "none" : "flex";
-        $("ctrlPtt").style.display = pttOn ? "flex" : "none";
+        applyCallControlBar(pttOn);
         updateMuteUi();
 
         $("chatScroll").innerHTML = "";
         addSystemPill(`${titleLabel} 무료 세션을 시작합니다`);
-        if (useWhisper && state.settings.mode === "handsfree") {
+        if (useWhisper && state.settings.mode !== "ptt") {
           addSystemPill("🎯 Whisper 고정밀 모드: 아래 버튼을 꾹 누르고 말한 뒤 떼세요");
         }
 
@@ -3071,9 +3217,15 @@
           requestFreeAiReply(ctxMsg, true);
         } else if (state.settings.autoGreet) {
           requestFreeAiReply("Start our English conversation now with a warm, natural greeting and a short opening question matching the scenario.", true);
-        } else if (!pttOn) {
-          startFreeListening();
+        } else if (state.settings.mode === "handsfree" && !pttOn) {
+          startFreeListening("en-US");
         }
+      }
+
+      function applyCallControlBar(pttOn) {
+        $("ctrlPtt").style.display = pttOn ? "flex" : "none";
+        $("ctrlTap").style.display = (!pttOn && state.settings.mode === "tap") ? "flex" : "none";
+        $("ctrlHandsfree").style.display = (!pttOn && state.settings.mode === "handsfree") ? "flex" : "none";
       }
 
       // Start & End Call
@@ -3127,7 +3279,7 @@
         state.inCall = true;
         state.callEnding = false;
         state.connected = false;
-        state.muted = false;
+        state.muted = (state.settings.mode === "tap");
         state.pttHolding = false;
         state.messages = [];
         state.pendingUserText = "";
@@ -3148,8 +3300,7 @@
         $("topSub").textContent = `${state.settings.voice} · ${{ starter: "왕초보", beginner: "초급", intermediate: "중급", advanced: "고급" }[state.settings.level] || "초급"}`;
         updateAutoTransUi();
 
-        $("ctrlHandsfree").style.display = state.settings.mode === "handsfree" ? "flex" : "none";
-        $("ctrlPtt").style.display = state.settings.mode === "ptt" ? "flex" : "none";
+        applyCallControlBar(state.settings.mode === "ptt");
         updateMuteUi();
 
         $("chatScroll").innerHTML = "";
@@ -3213,7 +3364,7 @@
         $("btnHistoryOpen").style.display = "inline-flex";
         $("btnKeyStatus").style.display = "inline-flex";
         $("topTitle").textContent = "SpeakFlow";
-        $("topSub").textContent = "모바일 실시간 영어 프리토킹 · v2.3";
+        $("topSub").textContent = "모바일 실시간 영어 프리토킹 · v2.4";
         $("textInputBar").classList.remove("show");
 
         if (!skipReport && state.messages.length >= 2) {
@@ -3373,6 +3524,7 @@
       function sendUserTextTurn(text) {
         const clean = (text || "").trim();
         if (!clean) return;
+        const isKo = /[가-힣]/.test(clean);
         if (state.settings.engine === "free") {
           if (!state.inCall) {
             showToast("통화 시작 후 사용할 수 있어요.", true);
@@ -3391,17 +3543,24 @@
           const g = document.createElement("div");
           g.className = "msg-group user";
           g.innerHTML = `<div class="bubble"><div class="bubble-text">${escapeHtml(clean)}</div></div>`;
-          if (state.settings.autoCoach && clean.split(/\s+/).length >= 2) {
+          if (isKo) {
+            const slot = document.createElement("div");
+            g.appendChild(slot);
+            runKoreanToEnglishCoach(msg, slot);
+          } else if (state.settings.autoCoach && clean.split(/\s+/).length >= 2) {
             const slot = document.createElement("div");
             g.appendChild(slot);
             runLiveCoachForTurn(msg, slot);
           }
           $("chatScroll").appendChild(g);
           scrollToBottom();
-          requestFreeAiReply(clean, false);
+          sendFreeTurnAfterCommit(clean, isKo);
           return;
         }
-        if (!sendClientText(clean)) {
+        const aiPayload = isKo
+          ? `[The learner answered in Korean: "${clean}". Understand what they meant, warmly respond in natural English matching their level, and ask one simple follow-up question.]`
+          : clean;
+        if (!sendClientText(aiPayload)) {
           showToast("연결이 되어 있지 않아요.", true);
           return;
         }
@@ -3417,7 +3576,11 @@
         const g = document.createElement("div");
         g.className = "msg-group user";
         g.innerHTML = `<div class="bubble"><div class="bubble-text">${escapeHtml(clean)}</div></div>`;
-        if (state.settings.autoCoach && clean.split(/\s+/).length >= 2) {
+        if (isKo) {
+          const slot = document.createElement("div");
+          g.appendChild(slot);
+          runKoreanToEnglishCoach(msg, slot);
+        } else if (state.settings.autoCoach && clean.split(/\s+/).length >= 2) {
           const slot = document.createElement("div");
           g.appendChild(slot);
           runLiveCoachForTurn(msg, slot);
@@ -3560,10 +3723,30 @@
         if (state.settings.engine === "free" && !isPttActive()) {
           b.classList.toggle("muted", !state.freeListening);
           b.textContent = state.freeListening ? "🎙️ 듣는 중 (일시정지)" : "🎙️ 말하기 시작";
-          return;
+        } else {
+          b.classList.toggle("muted", state.muted);
+          b.textContent = state.muted ? "🔇 음소거됨" : "🎙️ 마이크 켜짐";
         }
-        b.classList.toggle("muted", state.muted);
-        b.textContent = state.muted ? "🔇 음소거됨" : "🎙️ 마이크 켜짐";
+
+        const bEn = $("btnSpeakEn");
+        const bKo = $("btnSpeakKo");
+        if (bEn && bKo) {
+          if (state.settings.engine === "free") {
+            const enOn = state.freeListening && state.freeListenLang !== "ko-KR";
+            const koOn = state.freeListening && state.freeListenLang === "ko-KR";
+            bEn.classList.toggle("listening", enOn);
+            bKo.classList.toggle("listening", koOn);
+            bEn.textContent = enOn ? "⏹️ 영어 듣는 중..." : "🇺🇸 영어로 말하기";
+            bKo.textContent = koOn ? "⏹️ 한국어 듣는 중..." : "🇰🇷 한국어→영어";
+          } else {
+            const enOn = !state.muted && !state.freeListening;
+            const koOn = state.freeListening && state.freeListenLang === "ko-KR";
+            bEn.classList.toggle("listening", enOn);
+            bKo.classList.toggle("listening", koOn);
+            bEn.textContent = enOn ? "⏹️ 말 다 했어요 (전송)" : "🇺🇸 영어로 말하기";
+            bKo.textContent = koOn ? "⏹️ 한국어 듣는 중..." : "🇰🇷 한국어→영어";
+          }
+        }
       }
 
       // Event Bindings
@@ -3757,8 +3940,58 @@
       };
 
       $("btnStartCall").onclick = startCall;
+      $("btnEndCallTap").onclick = () => endCall(false);
       $("btnEndCallHF").onclick = () => endCall(false);
       $("btnEndCallPTT").onclick = () => endCall(false);
+
+      function handleSpeakToggle(lang) {
+        if (!state.inCall) return;
+        if (state.settings.engine === "free") {
+          if (state.freeListening && state.freeListenLang === lang) {
+            stopFreeListening(false);
+            return;
+          }
+          if (state.freeListening) {
+            stopFreeListening(true);
+            setTimeout(() => startFreeListening(lang), 120);
+            return;
+          }
+          state.muted = false;
+          state.freeRetryCount = 0;
+          startFreeListening(lang);
+          return;
+        }
+        // Gemini Live tap mode
+        if (lang === "ko-KR") {
+          state.muted = true;
+          flushMicBuffer();
+          stopAllAiAudio();
+          if (state.freeListening) {
+            stopFreeListening(false);
+          } else {
+            startFreeListening("ko-KR");
+          }
+          updateMuteUi();
+          return;
+        }
+        if (state.freeListening) stopFreeListening(true);
+        if (state.muted) {
+          stopAllAiAudio();
+          state.muted = false;
+        } else {
+          state.muted = true;
+          flushMicBuffer();
+          if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+            state.ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
+            state.lastSentMs = Date.now();
+          }
+        }
+        updateMuteUi();
+      }
+
+      $("btnSpeakEn").onclick = () => handleSpeakToggle("en-US");
+      $("btnSpeakKo").onclick = () => handleSpeakToggle("ko-KR");
+      $("btnQuickKo").onclick = () => handleSpeakToggle("ko-KR");
 
       $("btnReconnect").onclick = () => {
         if (state.settings.engine === "free") {
@@ -3796,10 +4029,14 @@
 
       document.querySelector(".orb-card").onclick = () => {
         if (state.inCall && state.settings.engine === "free" && !isPttActive()) {
+          if (state.settings.mode === "tap") {
+            handleSpeakToggle(state.freeListening ? state.freeListenLang : "en-US");
+            return;
+          }
           state.muted = false;
           state.freeRetryCount = 0;
           stopFreeTts();
-          if (!state.freeListening) startFreeListening();
+          if (!state.freeListening) startFreeListening("en-US");
           updateMuteUi();
         }
       };
