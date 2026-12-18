@@ -1084,7 +1084,7 @@
         <div class="brand-dot">🎙️</div>
         <div style="min-width:0">
           <div class="brand-title" id="topTitle">SpeakFlow</div>
-          <span class="brand-sub" id="topSub">모바일 실시간 영어 프리토킹 · v2.5</span>
+          <span class="brand-sub" id="topSub">모바일 실시간 영어 프리토킹 · v2.6</span>
         </div>
       </div>
       <div class="top-actions">
@@ -1221,16 +1221,16 @@
       </div>
       <div class="sheet-body">
         <div id="secGroqSettings" style="padding:12px;border-radius:14px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.28);margin-bottom:14px;">
-          <div style="font-size:13.5px;font-weight:800;color:#34d399;margin-bottom:10px;">🆓 무료 모드 (OpenRouter / Groq · 카드 등록 불필요)</div>
+          <div style="font-size:13.5px;font-weight:800;color:#34d399;margin-bottom:10px;">🆓 무료 모드 (Cerebras · OpenRouter · Groq · 카드 불필요)</div>
           <div class="field">
-            <label for="inputGroqKey">무료 API 키 — OpenRouter 또는 Groq (내 기기 브라우저에만 저장)</label>
+            <label for="inputGroqKey">무료 API 키 — Cerebras / OpenRouter / Groq (내 기기만 저장)</label>
             <div class="input-row">
-              <input type="password" id="inputGroqKey" placeholder="sk-or-... 또는 gsk_..." autocomplete="off" spellcheck="false">
+              <input type="password" id="inputGroqKey" placeholder="csk-... / sk-or-... / gsk_..." autocomplete="off" spellcheck="false">
               <button class="btn-secondary" id="btnToggleGroqVis" type="button">보기</button>
             </div>
             <p class="muted-note" style="margin:6px 0 0">
-              • <a class="inline-link" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">OpenRouter (추천 · 가입 간편)</a>: 구글 로그인 → Create API Key<br>
-              • <a class="inline-link" href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq Console</a>: 이미 키가 있다면 그대로 사용 가능
+              • <a class="inline-link" href="https://cloud.cerebras.ai/" target="_blank" rel="noopener">Cerebras Cloud (강력 추천 · 하루 14,400회 무료)</a>: 구글 로그인 → API Keys → Create API Key<br>
+              • <a class="inline-link" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">OpenRouter</a> (하루 50회) · <a class="inline-link" href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq Console</a> 키도 그대로 지원
             </p>
           </div>
           <div class="field">
@@ -1384,14 +1384,23 @@
       ];
 
       const FALLBACK_OPENROUTER_MODELS = [
-        "google/gemma-4-26b-a4b-it:free",
-        "google/gemma-4-31b-it:free",
         "openrouter/free",
-        "nvidia/nemotron-3.5-lightning:free"
+        "google/gemma-4-26b-a4b-it:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "google/gemma-4-31b-it:free"
+      ];
+
+      const FALLBACK_CEREBRAS_MODELS = [
+        "llama-3.3-70b",
+        "llama3.1-8b",
+        "qwen-3-32b"
       ];
 
       function detectFreeProvider(key) {
-        return String(key || "").trim().startsWith("sk-or-") ? "openrouter" : "groq";
+        const k = String(key || "").trim();
+        if (k.startsWith("sk-or-")) return "openrouter";
+        if (k.startsWith("csk-")) return "cerebras";
+        return "groq";
       }
 
       const VOICES = [
@@ -1424,7 +1433,7 @@
         apiKey: "",
         level: "intermediate",
         mode: "tap",
-        settingsVersion: 24,
+        settingsVersion: 26,
         voice: "Aoede",
         scenarioId: "free",
         customTopic: "",
@@ -1475,10 +1484,10 @@
         freeWhisperStream: null
       };
 
-      // One-time v2.4 migration so existing users get "tap" mode by default
-      if ((state.settings.settingsVersion || 0) < 24) {
+      // One-time v2.6 migration so existing users get "tap" mode by default
+      if ((state.settings.settingsVersion || 0) < 26) {
         state.settings.mode = "tap";
-        state.settings.settingsVersion = 24;
+        state.settings.settingsVersion = 26;
         try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings)); } catch (_) {}
       }
 
@@ -1604,7 +1613,7 @@
       }
 
       function effectiveFreeStt() {
-        if (detectFreeProvider(state.settings.groqApiKey) === "openrouter") return "browser";
+        if (detectFreeProvider(state.settings.groqApiKey) !== "groq") return "browser";
         if (state.settings.freeSttMode === "whisper") return "whisper";
         return hasSpeechRecognition() ? "browser" : "whisper";
       }
@@ -1689,25 +1698,34 @@
           : Boolean((state.settings.apiKey || "").trim());
         $("keyBanner").style.display = hasKey ? "none" : "flex";
         $("keyBannerText").innerHTML = isFree
-          ? "카드 등록 없이 <strong>OpenRouter / Groq 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요."
+          ? "카드 등록 없이 <strong>Cerebras / OpenRouter 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요."
           : "<strong>Gemini API 키</strong>를 한 번만 입력하면 초실시간 전화 영어 회화를 시작할 수 있어요.";
         const ks = $("btnKeyStatus");
         ks.className = "pill-status " + (hasKey ? "ok" : "warn");
         ks.textContent = hasKey ? (isFree ? "🆓 무료 준비" : "🔑 연결 준비") : "🔑 키 필요";
       }
 
+      function isModelForProvider(m, prov) {
+        if (!m) return false;
+        if (prov === "openrouter") return m.endsWith(":free") || m === "openrouter/free";
+        if (prov === "cerebras") return !m.includes("/") && !m.includes("versatile") && !m.includes("instant");
+        return !m.endsWith(":free") && m !== "openrouter/free";
+      }
+
       function populateModelSelects() {
         const freeKey = ($("inputGroqKey") && $("inputGroqKey").value.trim()) || state.settings.groqApiKey || "";
-        const isOr = detectFreeProvider(freeKey) === "openrouter";
-        const defaultFreeList = isOr ? FALLBACK_OPENROUTER_MODELS : FALLBACK_GROQ_MODELS;
+        const prov = detectFreeProvider(freeKey);
+        const defaultFreeList = prov === "openrouter"
+          ? FALLBACK_OPENROUTER_MODELS
+          : (prov === "cerebras" ? FALLBACK_CEREBRAS_MODELS : FALLBACK_GROQ_MODELS);
         const discovered = Array.isArray(state.settings.discoveredGroqModels) ? state.settings.discoveredGroqModels : [];
-        const matchedDiscovered = discovered.filter((m) => isOr ? (m.endsWith(":free") || m === "openrouter/free") : (!m.endsWith(":free") && m !== "openrouter/free"));
+        const matchedDiscovered = discovered.filter((m) => isModelForProvider(m, prov));
         const freeList = matchedDiscovered.length ? matchedDiscovered : defaultFreeList;
         const sg = $("selectGroqModel");
         if (sg) {
           sg.innerHTML = "";
           const current = state.settings.groqModel;
-          const keepCurrent = current && (isOr ? (current.endsWith(":free") || current === "openrouter/free") : (!current.endsWith(":free") && current !== "openrouter/free"));
+          const keepCurrent = isModelForProvider(current, prov);
           const groqMerged = Array.from(new Set([...(keepCurrent ? [current] : []), ...freeList].filter(Boolean)));
           groqMerged.forEach((m) => {
             const opt = document.createElement("option");
@@ -1750,7 +1768,34 @@
 
       async function discoverGroqModels(freeKey) {
         const key = String(freeKey || "").trim();
-        if (detectFreeProvider(key) === "openrouter") {
+        const prov = detectFreeProvider(key);
+
+        if (prov === "cerebras") {
+          const res = await fetch("https://api.cerebras.ai/v1/models", {
+            headers: { "Authorization": `Bearer ${key}` }
+          });
+          if (!res.ok) {
+            let detail = "";
+            try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
+            throw new Error(detail || `HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          const models = Array.isArray(data.data) ? data.data : [];
+          const list = models.map((m) => m.id).filter(Boolean);
+          list.sort((a, b) => {
+            const score = (n) => {
+              if (n === "llama-3.3-70b") return 100;
+              if (n.includes("70b")) return 95;
+              if (n.includes("qwen-3-32b")) return 90;
+              if (n === "llama3.1-8b") return 85;
+              return 20;
+            };
+            return score(b) - score(a);
+          });
+          return list.length ? list : [...FALLBACK_CEREBRAS_MODELS];
+        }
+
+        if (prov === "openrouter") {
           const authRes = await fetch("https://openrouter.ai/api/v1/auth/key", {
             headers: { "Authorization": `Bearer ${key}` }
           });
@@ -1815,8 +1860,42 @@
       async function callGroqChat(messages, opts = {}) {
         const freeKey = (state.settings.groqApiKey || "").trim();
         if (!freeKey) throw new Error("무료 API 키 없음");
+        const prov = detectFreeProvider(freeKey);
 
-        if (detectFreeProvider(freeKey) === "openrouter") {
+        if (prov === "cerebras") {
+          const configured = state.settings.groqModel || "";
+          const model = isModelForProvider(configured, "cerebras") ? configured : FALLBACK_CEREBRAS_MODELS[0];
+          const runCb = async (useJson) => {
+            const body = {
+              model,
+              messages,
+              temperature: opts.temperature ?? 0.65,
+              max_tokens: Math.max(opts.maxTokens ?? 300, 700)
+            };
+            if (useJson) body.response_format = { type: "json_object" };
+            return fetch("https://api.cerebras.ai/v1/chat/completions", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${freeKey}`
+              },
+              body: JSON.stringify(body)
+            });
+          };
+          let res = await runCb(Boolean(opts.json));
+          if (!res.ok && opts.json && res.status === 400) {
+            res = await runCb(false);
+          }
+          if (!res.ok) {
+            let detail = "";
+            try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
+            throw new Error(detail || `HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          return stripThinkTags(data?.choices?.[0]?.message?.content || "");
+        }
+
+        if (prov === "openrouter") {
           const configured = state.settings.groqModel || "";
           const primary = (configured.endsWith(":free") || configured === "openrouter/free")
             ? configured
@@ -2422,14 +2501,20 @@
         scrollToBottom();
       }
 
-      function commitUserTurn(forceKorean = false) {
+      function commitUserTurn(forceKorean = false, deferCoach = false) {
         const text = (state.pendingUserText || "").trim();
         const el = state.pendingUserEl;
         state.pendingUserText = "";
         state.pendingUserEl = null;
         if (!text) {
           if (el) el.remove();
-          return;
+          return null;
+        }
+        // Guard against duplicate consecutive speech commits within 3s
+        const prev = state.messages[state.messages.length - 1];
+        if (prev && prev.role === "user" && prev.text === text && (Date.now() - prev.ts) < 3000) {
+          if (el) el.remove();
+          return null;
         }
         const msg = {
           id: "u_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -2440,24 +2525,24 @@
         };
         state.messages.push(msg);
 
+        const isKo = forceKorean || /[가-힣]/.test(text);
+        let coachSlot = null;
         if (el) {
           const b = el.querySelector(".bubble");
           b.classList.remove("streaming");
           b.querySelector(".bubble-text").textContent = text;
-          const isKo = forceKorean || /[가-힣]/.test(text);
-          if (isKo) {
-            const coachSlot = document.createElement("div");
+          if (isKo || (state.settings.autoCoach && text.split(/\s+/).length >= 2)) {
+            coachSlot = document.createElement("div");
             coachSlot.className = "coach-slot";
             el.appendChild(coachSlot);
-            runKoreanToEnglishCoach(msg, coachSlot);
-          } else if (state.settings.autoCoach && text.split(/\s+/).length >= 2) {
-            const coachSlot = document.createElement("div");
-            coachSlot.className = "coach-slot";
-            el.appendChild(coachSlot);
-            runLiveCoachForTurn(msg, coachSlot);
+            if (!deferCoach) {
+              if (isKo) runKoreanToEnglishCoach(msg, coachSlot);
+              else runLiveCoachForTurn(msg, coachSlot);
+            }
           }
         }
         scrollToBottom();
+        return { msg, coachSlot, isKo };
       }
 
       function commitAiTurn() {
@@ -2544,6 +2629,65 @@
         }
       }
 
+      function renderCoachCard(msg, slotEl, res, isKo) {
+        if (!slotEl || !res) return;
+        msg.coach = res;
+        const card = document.createElement("div");
+
+        if (isKo) {
+          card.className = "coach-card";
+          const easy = res.easy || "";
+          const nat = res.native || "";
+          const tip = res.tipKo || "";
+          let html = `<div class="coach-row"><span class="coach-tag" style="color:#a5b4fc">🇰🇷→🇺🇸 영어로 이렇게 말해 보세요!</span></div>`;
+          if (easy) html += `<div class="coach-row"><span class="coach-tag" style="color:#34d399">🟢 쉬운 영어:</span><span style="color:#ecfdf5;font-weight:700">${escapeHtml(easy)}</span></div>`;
+          if (nat && nat.toLowerCase() !== easy.toLowerCase()) html += `<div class="coach-row"><span class="coach-tag" style="color:#93c5fd">🔵 원어민:</span><span class="coach-native">${escapeHtml(nat)}</span></div>`;
+          if (tip) html += `<div class="coach-row coach-tip">${escapeHtml(tip)}</div>`;
+          const best = easy || nat;
+          html += `<div class="bubble-tools" style="margin-top:6px">`;
+          if (easy) html += `<button class="mini-chip btn-ko-easy">🔊 쉬운 영어 듣기</button>`;
+          if (nat && nat.toLowerCase() !== easy.toLowerCase()) html += `<button class="mini-chip btn-ko-nat">🔊 원어민 듣기</button>`;
+          if (best) html += `<button class="mini-chip btn-ko-save">⭐ 표현장 저장</button>`;
+          html += `</div>`;
+          card.innerHTML = html;
+          const bEasy = card.querySelector(".btn-ko-easy");
+          if (bEasy) bEasy.onclick = () => speakEn(easy);
+          const bNat = card.querySelector(".btn-ko-nat");
+          if (bNat) bNat.onclick = () => speakEn(nat);
+          const bSave = card.querySelector(".btn-ko-save");
+          if (bSave) bSave.onclick = () => addToVocab(best, msg.text + (tip ? " — " + tip : ""));
+        } else {
+          const isNat = Boolean(res.isNatural);
+          card.className = "coach-card" + (isNat ? " good" : "");
+          let html = "";
+          if (isNat) {
+            html += `<div class="coach-row"><span class="coach-tag" style="color:#34d399">✨ 자연스러운 표현이에요!</span></div>`;
+            if (res.native && res.native.toLowerCase() !== msg.text.toLowerCase()) {
+              html += `<div class="coach-row"><span class="coach-tag" style="color:#93c5fd">💬 원어민 느낌:</span><span class="coach-native">${escapeHtml(res.native)}</span></div>`;
+            }
+          } else {
+            if (res.corrected) html += `<div class="coach-row"><span class="coach-tag" style="color:#fbbf24">✏️ 교정:</span><span class="coach-corrected">${escapeHtml(res.corrected)}</span></div>`;
+            if (res.native) html += `<div class="coach-row"><span class="coach-tag" style="color:#93c5fd">💬 원어민 표현:</span><span class="coach-native">${escapeHtml(res.native)}</span></div>`;
+          }
+          if (res.tipKo) html += `<div class="coach-row coach-tip">${escapeHtml(res.tipKo)}</div>`;
+          const bestPhrase = res.native || res.corrected;
+          if (bestPhrase) {
+            html += `<div class="bubble-tools" style="margin-top:6px">
+              <button class="mini-chip btn-coach-play">🔊 듣기</button>
+              <button class="mini-chip btn-coach-save">⭐ 표현장 저장</button>
+            </div>`;
+          }
+          card.innerHTML = html;
+          if (bestPhrase) {
+            card.querySelector(".btn-coach-play").onclick = () => speakEn(bestPhrase);
+            card.querySelector(".btn-coach-save").onclick = () => addToVocab(bestPhrase, res.tipKo || msg.text);
+          }
+        }
+        slotEl.innerHTML = "";
+        slotEl.appendChild(card);
+        scrollToBottom();
+      }
+
       async function runKoreanToEnglishCoach(msg, slotEl) {
         try {
           const recent = state.messages
@@ -2567,42 +2711,7 @@
           ].filter(Boolean).join("\n");
 
           const res = await callCoachJson(prompt, 0.25);
-          msg.coach = res;
-
-          const card = document.createElement("div");
-          card.className = "coach-card";
-          const easy = res.easy || "";
-          const nat = res.native || "";
-          const tip = res.tipKo || "";
-
-          let html = `<div class="coach-row"><span class="coach-tag" style="color:#a5b4fc">🇰🇷→🇺🇸 영어로 이렇게 말해 보세요!</span></div>`;
-          if (easy) {
-            html += `<div class="coach-row"><span class="coach-tag" style="color:#34d399">🟢 쉬운 영어:</span><span style="color:#ecfdf5;font-weight:700">${escapeHtml(easy)}</span></div>`;
-          }
-          if (nat && nat.toLowerCase() !== easy.toLowerCase()) {
-            html += `<div class="coach-row"><span class="coach-tag" style="color:#93c5fd">🔵 원어민:</span><span class="coach-native">${escapeHtml(nat)}</span></div>`;
-          }
-          if (tip) {
-            html += `<div class="coach-row coach-tip">${escapeHtml(tip)}</div>`;
-          }
-          const best = easy || nat;
-          html += `<div class="bubble-tools" style="margin-top:6px">`;
-          if (easy) html += `<button class="mini-chip btn-ko-easy">🔊 쉬운 영어 듣기</button>`;
-          if (nat && nat.toLowerCase() !== easy.toLowerCase()) html += `<button class="mini-chip btn-ko-nat">🔊 원어민 듣기</button>`;
-          if (best) html += `<button class="mini-chip btn-ko-save">⭐ 표현장 저장</button>`;
-          html += `</div>`;
-
-          card.innerHTML = html;
-          const bEasy = card.querySelector(".btn-ko-easy");
-          if (bEasy) bEasy.onclick = () => speakEn(easy);
-          const bNat = card.querySelector(".btn-ko-nat");
-          if (bNat) bNat.onclick = () => speakEn(nat);
-          const bSave = card.querySelector(".btn-ko-save");
-          if (bSave) bSave.onclick = () => addToVocab(best, msg.text + (tip ? " — " + tip : ""));
-
-          slotEl.innerHTML = "";
-          slotEl.appendChild(card);
-          scrollToBottom();
+          renderCoachCard(msg, slotEl, res, true);
         } catch (_) {}
       }
 
@@ -2626,49 +2735,8 @@
           ].filter(Boolean).join("\n");
 
           const res = await callCoachJson(prompt, 0.2);
-          msg.coach = res;
-
-          const isNat = Boolean(res.isNatural);
-          const card = document.createElement("div");
-          card.className = "coach-card" + (isNat ? " good" : "");
-
-          let html = "";
-          if (isNat) {
-            html += `<div class="coach-row"><span class="coach-tag" style="color:#34d399">✨ 자연스러운 표현이에요!</span></div>`;
-            if (res.native && res.native.toLowerCase() !== msg.text.toLowerCase()) {
-              html += `<div class="coach-row"><span class="coach-tag" style="color:#93c5fd">💬 원어민 느낌:</span><span class="coach-native">${escapeHtml(res.native)}</span></div>`;
-            }
-          } else {
-            if (res.corrected) {
-              html += `<div class="coach-row"><span class="coach-tag" style="color:#fbbf24">✏️ 교정:</span><span class="coach-corrected">${escapeHtml(res.corrected)}</span></div>`;
-            }
-            if (res.native) {
-              html += `<div class="coach-row"><span class="coach-tag" style="color:#93c5fd">💬 원어민 표현:</span><span class="coach-native">${escapeHtml(res.native)}</span></div>`;
-            }
-          }
-          if (res.tipKo) {
-            html += `<div class="coach-row coach-tip">${escapeHtml(res.tipKo)}</div>`;
-          }
-
-          const bestPhrase = res.native || res.corrected;
-          if (bestPhrase) {
-            html += `<div class="bubble-tools" style="margin-top:6px">
-              <button class="mini-chip btn-coach-play">🔊 듣기</button>
-              <button class="mini-chip btn-coach-save">⭐ 표현장 저장</button>
-            </div>`;
-          }
-
-          card.innerHTML = html;
-          if (bestPhrase) {
-            card.querySelector(".btn-coach-play").onclick = () => speakEn(bestPhrase);
-            card.querySelector(".btn-coach-save").onclick = () => addToVocab(bestPhrase, res.tipKo || msg.text);
-          }
-          slotEl.innerHTML = "";
-          slotEl.appendChild(card);
-          scrollToBottom();
-        } catch (_) {
-          // Silently ignore background coach errors so call stays smooth
-        }
+          renderCoachCard(msg, slotEl, res, false);
+        } catch (_) {}
       }
 
       function addToVocab(en, ko) {
@@ -2905,34 +2973,74 @@
         }
       }
 
-      async function requestFreeAiReply(userText, isInternalPrompt = false) {
+      async function requestFreeAiReply(userText, isInternalPrompt = false, coachCtx = null) {
         if (!state.inCall || state.callEnding) return;
         stopFreeListening(true);
         state.freeAiThinking = true;
         $("reconnectBar").classList.remove("show");
 
         try {
-          const sys = buildSystemPrompt() + (state.freeSlowerActive ? "\nSpeak extra slowly and use shorter, simpler sentences." : "");
+          const wantCoach = Boolean(coachCtx && coachCtx.coachSlot);
+          const isKo = Boolean(coachCtx && coachCtx.isKo);
+          const wantKoTrans = Boolean(state.settings.autoTranslate && !state.maskSubtitles);
+
+          let formatSpec = 'Return ONLY one valid JSON object (no markdown): {"reply": "your English response", "replyKo": "natural Korean translation of reply"}';
+          if (wantCoach && isKo) {
+            formatSpec = [
+              `The learner said in Korean: "${coachCtx.msg.text}". Understand what they meant, reply warmly in English matching their level, and ask 1 simple follow-up question.`,
+              'Return ONLY one valid JSON object (no markdown): {"reply": "your English response", "replyKo": "natural Korean translation of reply", "coach": {"easy": "very simple English sentence for what learner meant", "native": "natural native English sentence", "tipKo": "1 friendly Korean tip"}}'
+            ].join("\n");
+          } else if (wantCoach && !isKo) {
+            formatSpec = [
+              `Also evaluate the learner's latest English line: "${coachCtx.msg.text}".`,
+              'Return ONLY one valid JSON object (no markdown): {"reply": "your English response", "replyKo": "natural Korean translation of reply", "coach": {"isNatural": true, "corrected": "", "native": "", "tipKo": "1 short Korean tip or praise"}}'
+            ].join("\n");
+          } else if (!wantKoTrans) {
+            formatSpec = 'Return ONLY one valid JSON object (no markdown): {"reply": "your English response", "replyKo": ""}';
+          }
+
+          const sys = buildSystemPrompt()
+            + (state.freeSlowerActive ? "\nSpeak extra slowly and use shorter, simpler sentences." : "")
+            + "\n\n" + formatSpec;
+
           const historyMsgs = state.messages.slice(-16).map((m) => ({
             role: m.role === "ai" ? "assistant" : "user",
             content: m.text
           }));
           const payloadMsgs = [{ role: "system", content: sys }, ...historyMsgs];
-          if (isInternalPrompt && userText) {
+          if (isInternalPrompt && userText && !wantCoach) {
             payloadMsgs.push({ role: "user", content: userText });
           }
 
-          const replyText = (await callGroqChat(payloadMsgs, { temperature: 0.7, maxTokens: 180 })).trim();
+          const raw = (await callGroqChat(payloadMsgs, { temperature: 0.65, maxTokens: 500, json: true })).trim();
           state.freeAiThinking = false;
           if (!state.inCall || state.callEnding) return;
-          if (!replyText) throw new Error("빈 응답");
+          if (!raw) throw new Error("빈 응답");
+
+          let replyText = raw;
+          let replyKo = "";
+          let coachObj = null;
+          try {
+            const parsed = extractJsonObject(raw);
+            if (parsed && typeof parsed.reply === "string" && parsed.reply.trim()) {
+              replyText = parsed.reply.trim();
+              replyKo = (parsed.replyKo || "").trim();
+              coachObj = parsed.coach || null;
+            }
+          } catch (_) {
+            // Fallback to raw text if model didn't wrap JSON cleanly
+          }
+
+          if (wantCoach && coachObj) {
+            renderCoachCard(coachCtx.msg, coachCtx.coachSlot, coachObj, isKo);
+          }
 
           const msg = {
             id: "a_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
             role: "ai",
             text: replyText,
             ts: Date.now(),
-            ko: ""
+            ko: replyKo
           };
           state.messages.push(msg);
 
@@ -2955,13 +3063,9 @@
         }
       }
 
-      function sendFreeTurnAfterCommit(finalTxt, isKo) {
-        if (isKo) {
-          const prompt = `[The learner answered in Korean: "${finalTxt}". Understand what they meant, warmly respond in natural English matching their level, and ask one simple follow-up question.]`;
-          requestFreeAiReply(prompt, true);
-        } else {
-          requestFreeAiReply(finalTxt, false);
-        }
+      function sendFreeTurnAfterCommit(finalTxt, isKo, committed) {
+        if (!committed) return;
+        requestFreeAiReply(finalTxt, isKo, committed);
       }
 
       function startFreeListening(lang = "en-US") {
@@ -3031,9 +3135,10 @@
           if (finalTxt && !state.freeRecAbortDiscard) {
             state.freeRetryCount = 0;
             state.pendingUserText = finalTxt;
-            commitUserTurn(isKo);
+            const committed = commitUserTurn(isKo, state.settings.engine === "free");
+            if (!committed) return;
             if (state.settings.engine === "free") {
-              sendFreeTurnAfterCommit(finalTxt, isKo);
+              sendFreeTurnAfterCommit(finalTxt, isKo, committed);
             } else if (isKo) {
               sendClientText(`[The learner answered in Korean: "${finalTxt}". Understand what they meant, warmly respond in natural English matching their level, and ask one simple follow-up question.]`);
             } else {
@@ -3109,8 +3214,8 @@
               }
               state.pendingUserText = txt;
               updateStreamingBubble("user", txt);
-              commitUserTurn();
-              await requestFreeAiReply(txt, false);
+              const committed = commitUserTurn(false, true);
+              if (committed) await requestFreeAiReply(txt, false, committed);
             } catch (err) {
               state.freeAiThinking = false;
               showToast("음성 인식 오류: " + err.message, true);
@@ -3368,7 +3473,7 @@
         $("btnHistoryOpen").style.display = "inline-flex";
         $("btnKeyStatus").style.display = "inline-flex";
         $("topTitle").textContent = "SpeakFlow";
-        $("topSub").textContent = "모바일 실시간 영어 프리토킹 · v2.5";
+        $("topSub").textContent = "모바일 실시간 영어 프리토킹 · v2.6";
         $("textInputBar").classList.remove("show");
 
         if (!skipReport && state.messages.length >= 2) {
@@ -3536,6 +3641,10 @@
           }
           stopFreeListening(true);
           stopFreeTts();
+          const prev = state.messages[state.messages.length - 1];
+          if (prev && prev.role === "user" && prev.text === clean && (Date.now() - prev.ts) < 3000) {
+            return;
+          }
           const msg = {
             id: "u_" + Date.now(),
             role: "user",
@@ -3547,18 +3656,15 @@
           const g = document.createElement("div");
           g.className = "msg-group user";
           g.innerHTML = `<div class="bubble"><div class="bubble-text">${escapeHtml(clean)}</div></div>`;
-          if (isKo) {
-            const slot = document.createElement("div");
-            g.appendChild(slot);
-            runKoreanToEnglishCoach(msg, slot);
-          } else if (state.settings.autoCoach && clean.split(/\s+/).length >= 2) {
-            const slot = document.createElement("div");
-            g.appendChild(slot);
-            runLiveCoachForTurn(msg, slot);
+          let coachSlot = null;
+          if (isKo || (state.settings.autoCoach && clean.split(/\s+/).length >= 2)) {
+            coachSlot = document.createElement("div");
+            coachSlot.className = "coach-slot";
+            g.appendChild(coachSlot);
           }
           $("chatScroll").appendChild(g);
           scrollToBottom();
-          sendFreeTurnAfterCommit(clean, isKo);
+          sendFreeTurnAfterCommit(clean, isKo, { msg, coachSlot, isKo });
           return;
         }
         const aiPayload = isKo
@@ -3829,7 +3935,8 @@
           resEl.style.color = "#fca5a5";
           return;
         }
-        const provLabel = detectFreeProvider(key) === "openrouter" ? "OpenRouter" : "Groq";
+        const prov = detectFreeProvider(key);
+        const provLabel = prov === "cerebras" ? "Cerebras" : (prov === "openrouter" ? "OpenRouter" : "Groq");
         resEl.textContent = `⏳ ${provLabel} 무료 모델을 확인하는 중...`;
         resEl.style.color = "#94a3b8";
         try {
