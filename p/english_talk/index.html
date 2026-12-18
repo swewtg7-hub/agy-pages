@@ -1084,7 +1084,7 @@
         <div class="brand-dot">🎙️</div>
         <div style="min-width:0">
           <div class="brand-title" id="topTitle">SpeakFlow</div>
-          <span class="brand-sub" id="topSub">모바일 실시간 영어 프리토킹 · v2.6</span>
+          <span class="brand-sub" id="topSub">모바일 실시간 영어 프리토킹 · v2.7</span>
         </div>
       </div>
       <div class="top-actions">
@@ -1109,9 +1109,10 @@
         <div class="section-label">
           <span>0. 회화 엔진 (언제든 전환 가능)</span>
         </div>
-        <div class="seg-row two" id="engineRow">
-          <button class="seg-btn emerald selected" data-engine="free">🆓 무료 모드<small>카드 불필요 · 무료 API</small></button>
-          <button class="seg-btn" data-engine="gemini">💎 초실시간 모드<small>Gemini Live · 결제 필요</small></button>
+        <div class="seg-row" id="engineRow">
+          <button class="seg-btn emerald selected" data-engine="gemini_lite">🪙 알뜰 모드<small>추천 · 10분 5원</small></button>
+          <button class="seg-btn emerald" data-engine="free">🆓 무료 모드<small>OpenRouter 등</small></button>
+          <button class="seg-btn" data-engine="gemini">💎 전화 모드<small>Live · 10분 200원</small></button>
         </div>
 
         <div class="section-label">
@@ -1251,7 +1252,7 @@
         </div>
 
         <div id="secGeminiSettings" style="padding:12px;border-radius:14px;background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.25);margin-bottom:14px;">
-          <div style="font-size:13.5px;font-weight:800;color:#a5b4fc;margin-bottom:10px;">💎 초실시간 모드 (Gemini Live · 유료 크레딧 필요)</div>
+          <div style="font-size:13.5px;font-weight:800;color:#a5b4fc;margin-bottom:10px;">🪙💎 Gemini API 키 (알뜰 모드 · 전화 모드 공용)</div>
           <div class="field">
             <label for="inputApiKey">Gemini API 키 (내 기기 브라우저에만 저장됨)</label>
             <div class="input-row">
@@ -1398,6 +1399,7 @@
 
       function detectFreeProvider(key) {
         const k = String(key || "").trim();
+        if (k.startsWith("AIza")) return "gemini_lite";
         if (k.startsWith("sk-or-")) return "openrouter";
         if (k.startsWith("csk-")) return "cerebras";
         return "groq";
@@ -1424,7 +1426,7 @@
       ];
 
       const DEFAULT_SETTINGS = {
-        engine: "free",
+        engine: "gemini_lite",
         groqApiKey: "",
         groqModel: FALLBACK_GROQ_MODELS[0],
         discoveredGroqModels: [],
@@ -1433,7 +1435,7 @@
         apiKey: "",
         level: "intermediate",
         mode: "tap",
-        settingsVersion: 26,
+        settingsVersion: 27,
         voice: "Aoede",
         scenarioId: "free",
         customTopic: "",
@@ -1484,11 +1486,25 @@
         freeWhisperStream: null
       };
 
-      // One-time v2.6 migration so existing users get "tap" mode by default
-      if ((state.settings.settingsVersion || 0) < 26) {
+      // One-time v2.7 migration
+      if ((state.settings.settingsVersion || 0) < 27) {
         state.settings.mode = "tap";
-        state.settings.settingsVersion = 26;
+        if ((state.settings.apiKey || "").trim()) {
+          state.settings.engine = "gemini_lite";
+        }
+        state.settings.settingsVersion = 27;
         try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings)); } catch (_) {}
+      }
+
+      function isTurnBasedEngine() {
+        return state.settings.engine === "free" || state.settings.engine === "gemini_lite";
+      }
+
+      function getEffectiveGeminiKey() {
+        const k = (state.settings.apiKey || "").trim();
+        if (k) return k;
+        const fk = (state.settings.groqApiKey || "").trim();
+        return fk.startsWith("AIza") ? fk : "";
       }
 
       // Audio runtime
@@ -1613,6 +1629,7 @@
       }
 
       function effectiveFreeStt() {
+        if (state.settings.engine !== "free") return "browser";
         if (detectFreeProvider(state.settings.groqApiKey) !== "groq") return "browser";
         if (state.settings.freeSttMode === "whisper") return "whisper";
         return hasSpeechRecognition() ? "browser" : "whisper";
@@ -1625,13 +1642,14 @@
 
       // Render Home UI
       function renderHome() {
-        const isFree = state.settings.engine === "free";
+        const eng = state.settings.engine;
+        const isTurnBased = isTurnBasedEngine();
 
         // Engine
         document.querySelectorAll("#engineRow .seg-btn").forEach((btn) => {
-          const on = btn.dataset.engine === state.settings.engine;
+          const on = btn.dataset.engine === eng;
           btn.classList.toggle("selected", on);
-          btn.classList.toggle("emerald", btn.dataset.engine === "free");
+          btn.classList.toggle("emerald", btn.dataset.engine !== "gemini");
         });
         // Level
         document.querySelectorAll("#levelRow .seg-btn").forEach((btn) => {
@@ -1644,7 +1662,7 @@
         // Voices
         const vs = $("voiceStrip");
         vs.innerHTML = "";
-        if (isFree) {
+        if (isTurnBased) {
           const ttsList = getEnglishTtsVoices();
           const opts = [{ name: "", label: "자동 영어 음성", desc: "기기 기본 추천" }];
           ttsList.forEach((v) => {
@@ -1693,16 +1711,18 @@
         $("customTopicInput").value = state.settings.customTopic || "";
 
         // Key status
-        const hasKey = isFree
+        const hasKey = eng === "free"
           ? Boolean((state.settings.groqApiKey || "").trim())
-          : Boolean((state.settings.apiKey || "").trim());
+          : Boolean(getEffectiveGeminiKey());
         $("keyBanner").style.display = hasKey ? "none" : "flex";
-        $("keyBannerText").innerHTML = isFree
-          ? "카드 등록 없이 <strong>Cerebras / OpenRouter 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요."
-          : "<strong>Gemini API 키</strong>를 한 번만 입력하면 초실시간 전화 영어 회화를 시작할 수 있어요.";
+        $("keyBannerText").innerHTML = eng === "gemini_lite"
+          ? "<strong>Gemini API 키</strong>만 있으면 10분당 약 5원(₩8,000으로 1년)으로 제한 없이 대화할 수 있어요."
+          : (eng === "free"
+            ? "카드 등록 없이 <strong>Cerebras / OpenRouter 무료 API 키</strong>만 넣으면 바로 영어 회화를 시작할 수 있어요."
+            : "<strong>Gemini API 키</strong>를 한 번만 입력하면 초실시간 전화 영어 회화를 시작할 수 있어요.");
         const ks = $("btnKeyStatus");
         ks.className = "pill-status " + (hasKey ? "ok" : "warn");
-        ks.textContent = hasKey ? (isFree ? "🆓 무료 준비" : "🔑 연결 준비") : "🔑 키 필요";
+        ks.textContent = hasKey ? (eng === "gemini_lite" ? "🪙 알뜰 준비" : (eng === "free" ? "🆓 무료 준비" : "🔑 전화 준비")) : "🔑 키 필요";
       }
 
       function isModelForProvider(m, prov) {
@@ -1857,10 +1877,78 @@
         return String(text || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
       }
 
+      function pickLiteGeminiModel() {
+        const list = state.settings.discoveredCoachModels || [];
+        const lite = list.find((m) => m.includes("2.5-flash-lite"));
+        if (lite) return ensureModelsPrefix(lite);
+        const coach = state.settings.coachModel || "";
+        if (coach.includes("flash-lite")) return ensureModelsPrefix(coach);
+        return "models/gemini-2.5-flash-lite";
+      }
+
+      async function callGeminiLiteChat(messages, opts = {}) {
+        const apiKey = getEffectiveGeminiKey();
+        if (!apiKey) throw new Error("Gemini API 키 없음");
+
+        const sysParts = [];
+        const contents = [];
+        for (const m of messages) {
+          if (m.role === "system") {
+            sysParts.push({ text: m.content });
+          } else {
+            contents.push({
+              role: m.role === "assistant" ? "model" : "user",
+              parts: [{ text: m.content }]
+            });
+          }
+        }
+        if (!contents.length) contents.push({ role: "user", parts: [{ text: "Hello" }] });
+
+        const primaryModel = pickLiteGeminiModel();
+        const fallbackModel = ensureModelsPrefix(state.settings.coachModel || "models/gemini-2.5-flash");
+        const candidates = Array.from(new Set([primaryModel, fallbackModel, "models/gemini-2.5-flash"]));
+
+        let lastErr = "Gemini 응답 오류";
+        for (const model of candidates) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const genCfg = {
+            temperature: opts.temperature ?? 0.65,
+            maxOutputTokens: Math.max(opts.maxTokens ?? 500, 700)
+          };
+          if (opts.json) genCfg.responseMimeType = "application/json";
+
+          const body = { contents, generationConfig: genCfg };
+          if (sysParts.length) body.systemInstruction = { parts: sysParts };
+
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) {
+            let detail = "";
+            try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
+            lastErr = detail || `HTTP ${res.status}`;
+            if (res.status === 404) continue;
+            throw new Error(lastErr);
+          }
+          const data = await res.json();
+          const txt = stripThinkTags(data?.candidates?.[0]?.content?.parts?.[0]?.text || "");
+          if (txt) return txt;
+        }
+        throw new Error(lastErr);
+      }
+
       async function callGroqChat(messages, opts = {}) {
+        if (state.settings.engine === "gemini_lite") {
+          return callGeminiLiteChat(messages, opts);
+        }
         const freeKey = (state.settings.groqApiKey || "").trim();
         if (!freeKey) throw new Error("무료 API 키 없음");
         const prov = detectFreeProvider(freeKey);
+        if (prov === "gemini_lite") {
+          return callGeminiLiteChat(messages, opts);
+        }
 
         if (prov === "cerebras") {
           const configured = state.settings.groqModel || "";
@@ -2032,10 +2120,17 @@
         throw new Error("JSON 파싱 실패");
       }
 
-      // Unified Coach helper (OpenRouter/Groq free mode or Gemini REST)
+      // Unified Coach helper (Gemini Lite / OpenRouter / Groq / Gemini Live)
       async function callCoachJson(promptText, temperature = 0.3) {
         const groqKey = (state.settings.groqApiKey || "").trim();
-        const apiKey = (state.settings.apiKey || "").trim();
+        const apiKey = getEffectiveGeminiKey();
+        if (state.settings.engine === "gemini_lite" || (state.settings.engine === "gemini" && apiKey)) {
+          const raw = await callGeminiLiteChat([
+            { role: "system", content: "You must reply with a single valid JSON object only." },
+            { role: "user", content: promptText }
+          ], { temperature, maxTokens: 700, json: true });
+          return extractJsonObject(raw);
+        }
         const useFree = (state.settings.engine === "free" && groqKey) || (!apiKey && groqKey);
 
         if (useFree) {
@@ -2047,24 +2142,11 @@
         }
 
         if (!apiKey) throw new Error("API 키 없음");
-        const model = ensureModelsPrefix(state.settings.coachModel || FALLBACK_COACH_MODELS[0]);
-        const url = `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: promptText }] }],
-            generationConfig: {
-              temperature,
-              responseMimeType: "application/json"
-            }
-          })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        return JSON.parse(cleaned);
+        const raw = await callGeminiLiteChat([
+          { role: "system", content: "You must reply with a single valid JSON object only." },
+          { role: "user", content: promptText }
+        ], { temperature, maxTokens: 700, json: true });
+        return extractJsonObject(raw);
       }
 
       // System prompt builder for Live Tutor
@@ -2349,7 +2431,7 @@
           ctx.clearRect(0, 0, w, h);
 
           let level = 0;
-          const isFree = state.settings.engine === "free";
+          const isFree = isTurnBasedEngine();
           const aiTalking = isFree ? state.freeAiSpeaking : (Date.now() < audio.aiSpeakingUntil);
 
           if (isFree) {
@@ -3135,9 +3217,10 @@
           if (finalTxt && !state.freeRecAbortDiscard) {
             state.freeRetryCount = 0;
             state.pendingUserText = finalTxt;
-            const committed = commitUserTurn(isKo, state.settings.engine === "free");
+            const turnBased = isTurnBasedEngine();
+            const committed = commitUserTurn(isKo, turnBased);
             if (!committed) return;
-            if (state.settings.engine === "free") {
+            if (turnBased) {
               sendFreeTurnAfterCommit(finalTxt, isKo, committed);
             } else if (isKo) {
               sendClientText(`[The learner answered in Korean: "${finalTxt}". Understand what they meant, warmly respond in natural English matching their level, and ask one simple follow-up question.]`);
@@ -3234,11 +3317,20 @@
       }
 
       async function startFreeCall() {
-        const groqKey = (state.settings.groqApiKey || "").trim();
-        if (!groqKey) {
-          showToast("먼저 Groq 무료 API 키를 입력해 주세요!", true);
-          openModal("modalSettings");
-          return;
+        const isLite = state.settings.engine === "gemini_lite";
+        if (isLite) {
+          if (!getEffectiveGeminiKey()) {
+            showToast("먼저 Gemini API 키를 입력해 주세요!", true);
+            openModal("modalSettings");
+            return;
+          }
+        } else {
+          const groqKey = (state.settings.groqApiKey || "").trim();
+          if (!groqKey) {
+            showToast("먼저 무료 API 키를 입력해 주세요!", true);
+            openModal("modalSettings");
+            return;
+          }
         }
 
         // Synchronous TTS unlock inside tap handler for iOS/Android
@@ -3294,7 +3386,8 @@
         const sc = SCENARIOS.find((s) => s.id === state.settings.scenarioId) || SCENARIOS[0];
         const titleLabel = (state.settings.customTopic || "").trim() || sc.title;
         $("topTitle").textContent = titleLabel;
-        $("topSub").textContent = `🆓 무료 모드 · ${{ starter: "왕초보", beginner: "초급", intermediate: "중급", advanced: "고급" }[state.settings.level] || "초급"}`;
+        const lvName = { starter: "왕초보", beginner: "초급", intermediate: "중급", advanced: "고급" }[state.settings.level] || "초급";
+        $("topSub").textContent = `${isLite ? "🪙 알뜰 모드" : "🆓 무료 모드"} · ${lvName}`;
         updateAutoTransUi();
 
         const pttOn = isPttActive();
@@ -3302,7 +3395,7 @@
         updateMuteUi();
 
         $("chatScroll").innerHTML = "";
-        addSystemPill(`${titleLabel} 무료 세션을 시작합니다`);
+        addSystemPill(`${titleLabel} ${isLite ? "알뜰" : "무료"} 세션을 시작합니다`);
         if (useWhisper && state.settings.mode !== "ptt") {
           addSystemPill("🎯 Whisper 고정밀 모드: 아래 버튼을 꾹 누르고 말한 뒤 떼세요");
         }
@@ -3337,7 +3430,7 @@
 
       // Start & End Call
       async function startCall() {
-        if (state.settings.engine === "free") {
+        if (isTurnBasedEngine()) {
           return startFreeCall();
         }
 
@@ -3473,14 +3566,14 @@
         $("btnHistoryOpen").style.display = "inline-flex";
         $("btnKeyStatus").style.display = "inline-flex";
         $("topTitle").textContent = "SpeakFlow";
-        $("topSub").textContent = "모바일 실시간 영어 프리토킹 · v2.6";
+        $("topSub").textContent = "모바일 실시간 영어 프리토킹 · v2.7";
         $("textInputBar").classList.remove("show");
 
         if (!skipReport && state.messages.length >= 2) {
           const entry = {
             id: "h_" + Date.now(),
             title: titleLabel,
-            voice: state.settings.engine === "free" ? "무료모드" : state.settings.voice,
+            voice: state.settings.engine === "gemini_lite" ? "알뜰모드" : (state.settings.engine === "free" ? "무료모드" : state.settings.voice),
             level: state.settings.level,
             durSec,
             ts: Date.now(),
@@ -3634,7 +3727,7 @@
         const clean = (text || "").trim();
         if (!clean) return;
         const isKo = /[가-힣]/.test(clean);
-        if (state.settings.engine === "free") {
+        if (isTurnBasedEngine()) {
           if (!state.inCall) {
             showToast("통화 시작 후 사용할 수 있어요.", true);
             return;
@@ -3805,7 +3898,7 @@
             b.classList.toggle("selected", b.dataset.stt === (state.settings.freeSttMode || "browser"));
           });
           $("secGroqSettings").style.borderColor = state.settings.engine === "free" ? "rgba(16,185,129,0.75)" : "rgba(16,185,129,0.22)";
-          $("secGeminiSettings").style.borderColor = state.settings.engine === "gemini" ? "rgba(99,102,241,0.75)" : "rgba(99,102,241,0.2)";
+          $("secGeminiSettings").style.borderColor = state.settings.engine !== "free" ? "rgba(99,102,241,0.85)" : "rgba(99,102,241,0.2)";
           $("btnToggleAutoCoach").classList.toggle("selected", state.settings.autoCoach);
           $("btnToggleAutoCoach").querySelector("small").textContent = state.settings.autoCoach ? "켜짐" : "꺼짐";
           $("btnToggleAutoGreet").classList.toggle("selected", state.settings.autoGreet);
@@ -3829,8 +3922,9 @@
       }
 
       function updateMuteUi() {
+        const turnBased = isTurnBasedEngine();
         const b = $("btnMute");
-        if (state.settings.engine === "free" && !isPttActive()) {
+        if (turnBased && !isPttActive()) {
           b.classList.toggle("muted", !state.freeListening);
           b.textContent = state.freeListening ? "🎙️ 듣는 중 (일시정지)" : "🎙️ 말하기 시작";
         } else {
@@ -3841,7 +3935,7 @@
         const bEn = $("btnSpeakEn");
         const bKo = $("btnSpeakKo");
         if (bEn && bKo) {
-          if (state.settings.engine === "free") {
+          if (turnBased) {
             const enOn = state.freeListening && state.freeListenLang !== "ko-KR";
             const koOn = state.freeListening && state.freeListenLang === "ko-KR";
             bEn.classList.toggle("listening", enOn);
@@ -4062,7 +4156,7 @@
 
       function handleSpeakToggle(lang) {
         if (!state.inCall) return;
-        if (state.settings.engine === "free") {
+        if (isTurnBasedEngine()) {
           if (state.freeListening && state.freeListenLang === lang) {
             stopFreeListening(false);
             return;
@@ -4110,7 +4204,7 @@
       $("btnQuickKo").onclick = () => handleSpeakToggle("ko-KR");
 
       $("btnReconnect").onclick = () => {
-        if (state.settings.engine === "free") {
+        if (isTurnBasedEngine()) {
           $("reconnectBar").classList.remove("show");
           const lastUser = [...state.messages].reverse().find((m) => m.role === "user");
           requestFreeAiReply(lastUser ? lastUser.text : "Please continue our conversation.", !lastUser);
@@ -4125,7 +4219,7 @@
       };
 
       $("btnMute").onclick = () => {
-        if (state.settings.engine === "free" && !isPttActive()) {
+        if (isTurnBasedEngine() && !isPttActive()) {
           if (state.freeListening) {
             state.muted = true;
             stopFreeListening(true);
@@ -4144,7 +4238,7 @@
       };
 
       document.querySelector(".orb-card").onclick = () => {
-        if (state.inCall && state.settings.engine === "free" && !isPttActive()) {
+        if (state.inCall && isTurnBasedEngine() && !isPttActive()) {
           if (state.settings.mode === "tap") {
             handleSpeakToggle(state.freeListening ? state.freeListenLang : "en-US");
             return;
@@ -4165,7 +4259,7 @@
         state.pttHolding = true;
         pttBtn.classList.add("holding");
         pttBtn.textContent = "🎙️ 듣는 중... (떼면 전송)";
-        if (state.settings.engine === "free") {
+        if (isTurnBasedEngine()) {
           stopFreeTts();
           if (effectiveFreeStt() === "whisper") {
             startWhisperRecord();
@@ -4182,7 +4276,7 @@
         state.pttHolding = false;
         pttBtn.classList.remove("holding");
         pttBtn.textContent = "👇 꾹 눌러서 말하기";
-        if (state.settings.engine === "free") {
+        if (isTurnBasedEngine()) {
           if (effectiveFreeStt() === "whisper") {
             stopWhisperRecordAndSend();
           } else {
@@ -4220,7 +4314,7 @@
         showToast(state.settings.autoTranslate ? "🇰🇷 한국어 자동 해석을 켰어요" : "한국어 자동 해석을 껐어요");
       };
       $("btnSlower").onclick = () => {
-        if (state.settings.engine === "free") {
+        if (isTurnBasedEngine()) {
           state.freeSlowerActive = !state.freeSlowerActive;
           addSystemPill(state.freeSlowerActive
             ? "🐢 아주 천천히 말하기 모드를 켰어요 (속도 0.72x)"
