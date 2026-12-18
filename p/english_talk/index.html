@@ -1058,7 +1058,7 @@
         <div class="brand-dot">🎙️</div>
         <div style="min-width:0">
           <div class="brand-title" id="topTitle">SpeakFlow</div>
-          <span class="brand-sub" id="topSub">모바일 실시간 영어 프리토킹</span>
+          <span class="brand-sub" id="topSub">모바일 실시간 영어 프리토킹 · v2.3</span>
         </div>
       </div>
       <div class="top-actions">
@@ -1432,6 +1432,7 @@
         freeTtsTimer: null,
         freeRestartTimer: null,
         freeSlowerActive: false,
+        freeRetryCount: 0,
         freeWhisperRec: null,
         freeWhisperChunks: [],
         freeWhisperStream: null
@@ -1723,12 +1724,12 @@
             .filter((id) => id && (id.endsWith(":free") || id === "openrouter/free") && !/lyria|image|audio|tts|whisper/i.test(id));
           freeModels.sort((a, b) => {
             const score = (n) => {
-              if (n === "google/gemma-4-26b-a4b-it:free") return 100;
-              if (n === "google/gemma-4-31b-it:free") return 95;
-              if (n === "openrouter/free") return 90;
+              if (n === "openrouter/free") return 100;
+              if (n === "google/gemma-4-26b-a4b-it:free") return 95;
+              if (n === "nvidia/nemotron-3.5-lightning:free") return 90;
+              if (n === "google/gemma-4-31b-it:free") return 85;
               if (n.includes("gemma")) return 80;
               if (n.includes("llama")) return 75;
-              if (n.includes("nemotron-3.5-lightning")) return 70;
               return 20;
             };
             return score(b) - score(a);
@@ -1763,15 +1764,27 @@
         return chat;
       }
 
+      function stripThinkTags(text) {
+        return String(text || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+      }
+
       async function callGroqChat(messages, opts = {}) {
         const freeKey = (state.settings.groqApiKey || "").trim();
         if (!freeKey) throw new Error("무료 API 키 없음");
 
         if (detectFreeProvider(freeKey) === "openrouter") {
           const configured = state.settings.groqModel || "";
-          let model = (configured.endsWith(":free") || configured === "openrouter/free")
+          const primary = (configured.endsWith(":free") || configured === "openrouter/free")
             ? configured
-            : FALLBACK_OPENROUTER_MODELS[0];
+            : "openrouter/free";
+
+          const candidates = Array.from(new Set([
+            primary,
+            "openrouter/free",
+            "nvidia/nemotron-3.5-lightning:free",
+            "google/gemma-4-26b-a4b-it:free",
+            "google/gemma-4-31b-it:free"
+          ])).slice(0, 3);
 
           const runOr = async (m) => fetch("https://openrouter.ai/api/v1/chat/completions", {
             method: "POST",
@@ -1785,21 +1798,30 @@
               model: m,
               messages,
               temperature: opts.temperature ?? 0.65,
-              max_tokens: opts.maxTokens ?? 220
+              max_tokens: Math.max(opts.maxTokens ?? 220, 1024),
+              reasoning: { enabled: false }
             })
           });
 
-          let res = await runOr(model);
-          if (!res.ok && [404, 429, 502, 503].includes(res.status) && model !== "openrouter/free") {
-            res = await runOr("openrouter/free");
+          let lastErr = "빈 응답";
+          for (const m of candidates) {
+            try {
+              const res = await runOr(m);
+              if (!res.ok) {
+                let detail = "";
+                try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
+                lastErr = detail || `HTTP ${res.status}`;
+                continue;
+              }
+              const data = await res.json();
+              const content = stripThinkTags(data?.choices?.[0]?.message?.content || "");
+              if (content) return content;
+              lastErr = "빈 응답";
+            } catch (e) {
+              lastErr = e.message || "네트워크 오류";
+            }
           }
-          if (!res.ok) {
-            let detail = "";
-            try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
-            throw new Error(detail || `HTTP ${res.status}`);
-          }
-          const data = await res.json();
-          return data?.choices?.[0]?.message?.content || "";
+          throw new Error(lastErr);
         }
 
         const body = {
@@ -2232,7 +2254,9 @@
           const baseR = 24 + Math.sin(phase) * 1.6 + level * 14;
           const color = aiTalking
             ? "99, 102, 241"
-            : (isFree && state.freeAiThinking ? "245, 158, 11" : (state.connected ? "16, 185, 129" : "148, 163, 184"));
+            : (isFree
+              ? (state.freeAiThinking ? "245, 158, 11" : ((state.freeListening || state.pttHolding) ? "16, 185, 129" : "148, 163, 184"))
+              : (state.connected ? "16, 185, 129" : "148, 163, 184"));
 
           // Outer glow
           const grad = ctx.createRadialGradient(cx, cy, baseR * 0.3, cx, cy, baseR + 18);
@@ -2271,7 +2295,10 @@
               $("callSubText").textContent = state.pttHolding ? "말을 마치면 버튼에서 손을 떼세요" : "주변 소음이 차단된 상태예요";
             } else if (state.muted) {
               $("callStateText").textContent = "마이크 음소거됨";
-              $("callSubText").textContent = "마이크를 켜거나 텍스트로 말해보세요";
+              $("callSubText").textContent = isFree ? "아래 [말하기 시작]을 눌러 다시 말하세요" : "마이크를 켜거나 텍스트로 말해보세요";
+            } else if (isFree && !state.freeListening) {
+              $("callStateText").textContent = "말하기 대기 중";
+              $("callSubText").textContent = "아래 [말하기 시작] 또는 여기를 탭하세요";
             } else {
               $("callStateText").textContent = "듣고 있어요";
               $("callSubText").textContent = "편하게 영어로 말씀해 보세요";
@@ -2796,6 +2823,10 @@
           if (!state.inCall || state.callEnding) return;
           $("reconnectMsg").textContent = "응답 오류: " + err.message;
           $("reconnectBar").classList.add("show");
+          if (!isPttActive() && !state.muted) {
+            clearTimeout(state.freeRestartTimer);
+            state.freeRestartTimer = setTimeout(() => startFreeListening(), 400);
+          }
         }
       }
 
@@ -2815,11 +2846,13 @@
         state.freeListening = true;
         state.freeRecIntentionalStop = false;
         state.freeRecAbortDiscard = false;
+        updateMuteUi();
 
         let heardText = "";
         let fatalErr = false;
 
         rec.onresult = (ev) => {
+          state.freeRetryCount = 0;
           let buf = "";
           for (let i = 0; i < ev.results.length; i++) {
             buf += ev.results[i][0].transcript;
@@ -2837,12 +2870,16 @@
             showToast("마이크 권한이 차단되었어요. 주소창 왼쪽 아이콘 → 권한 → 마이크 허용을 확인해 주세요.", true);
             state.muted = true;
             updateMuteUi();
+          } else if (ev.error === "audio-capture" || ev.error === "aborted" || ev.error === "network") {
+            state.freeRetryCount = (state.freeRetryCount || 0) + 1;
+            if (state.freeRetryCount >= 2) fatalErr = true;
           }
         };
 
         rec.onend = () => {
           state.freeRec = null;
           state.freeListening = false;
+          updateMuteUi();
           if (state.callEnding || !state.inCall) {
             if (state.pendingUserEl) { state.pendingUserEl.remove(); state.pendingUserEl = null; }
             state.pendingUserText = "";
@@ -2850,6 +2887,7 @@
           }
           const finalTxt = (heardText || state.pendingUserText || "").trim();
           if (finalTxt && !state.freeRecAbortDiscard) {
+            state.freeRetryCount = 0;
             state.pendingUserText = finalTxt;
             commitUserTurn();
             requestFreeAiReply(finalTxt, false);
@@ -2857,8 +2895,11 @@
             if (state.pendingUserEl) { state.pendingUserEl.remove(); state.pendingUserEl = null; }
             state.pendingUserText = "";
             if (!fatalErr && !state.freeRecIntentionalStop && !isPttActive() && !state.muted && !state.freeAiSpeaking && !state.freeAiThinking) {
-              clearTimeout(state.freeRestartTimer);
-              state.freeRestartTimer = setTimeout(() => startFreeListening(), 450);
+              if ((state.freeRetryCount || 0) < 2) {
+                state.freeRetryCount = (state.freeRetryCount || 0) + 1;
+                clearTimeout(state.freeRestartTimer);
+                state.freeRestartTimer = setTimeout(() => startFreeListening(), 450);
+              }
             }
           }
         };
@@ -2868,6 +2909,7 @@
         } catch (_) {
           state.freeRec = null;
           state.freeListening = false;
+          updateMuteUi();
         }
       }
 
@@ -2978,6 +3020,7 @@
         state.muted = false;
         state.pttHolding = false;
         state.freeSlowerActive = false;
+        state.freeRetryCount = 0;
         state.freeAiThinking = false;
         state.freeAiSpeaking = false;
         state.messages = [];
@@ -3170,7 +3213,7 @@
         $("btnHistoryOpen").style.display = "inline-flex";
         $("btnKeyStatus").style.display = "inline-flex";
         $("topTitle").textContent = "SpeakFlow";
-        $("topSub").textContent = "모바일 실시간 영어 프리토킹";
+        $("topSub").textContent = "모바일 실시간 영어 프리토킹 · v2.3";
         $("textInputBar").classList.remove("show");
 
         if (!skipReport && state.messages.length >= 2) {
@@ -3514,6 +3557,11 @@
 
       function updateMuteUi() {
         const b = $("btnMute");
+        if (state.settings.engine === "free" && !isPttActive()) {
+          b.classList.toggle("muted", !state.freeListening);
+          b.textContent = state.freeListening ? "🎙️ 듣는 중 (일시정지)" : "🎙️ 말하기 시작";
+          return;
+        }
         b.classList.toggle("muted", state.muted);
         b.textContent = state.muted ? "🔇 음소거됨" : "🎙️ 마이크 켜짐";
       }
@@ -3728,14 +3776,32 @@
       };
 
       $("btnMute").onclick = () => {
-        state.muted = !state.muted;
-        if (state.settings.engine === "free") {
-          if (state.muted) stopFreeListening(true);
-          else startFreeListening();
-        } else if (state.muted) {
-          flushMicBuffer();
+        if (state.settings.engine === "free" && !isPttActive()) {
+          if (state.freeListening) {
+            state.muted = true;
+            stopFreeListening(true);
+          } else {
+            state.muted = false;
+            state.freeRetryCount = 0;
+            stopFreeTts();
+            startFreeListening();
+          }
+          updateMuteUi();
+          return;
         }
+        state.muted = !state.muted;
+        if (state.muted) flushMicBuffer();
         updateMuteUi();
+      };
+
+      document.querySelector(".orb-card").onclick = () => {
+        if (state.inCall && state.settings.engine === "free" && !isPttActive()) {
+          state.muted = false;
+          state.freeRetryCount = 0;
+          stopFreeTts();
+          if (!state.freeListening) startFreeListening();
+          updateMuteUi();
+        }
       };
 
       // PTT Touch & Pointer handling
