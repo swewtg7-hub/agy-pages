@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일단드루와 기획 검토 — 설경구 vs 톰 크루즈 (가능한 사랑 FFCC)</title>
+<style>
+  :root { --bg:#0b0f17; --card:#131a27; --line:#233047; --txt:#e8eef8; --mut:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Pretendard','Malgun Gothic','Segoe UI',sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; }
+  .wrap { max-width:1180px; margin:0 auto; padding:20px 18px 80px; }
+  .hero { background:linear-gradient(135deg,#2a1216,#121c30); border:1px solid #59252d; border-radius:16px; padding:18px 22px; margin-bottom:16px; }
+  .hero h1 { margin:6px 0 8px; font-size:21px; line-height:1.35; }
+  .warn { background:#2a1614; border:1px solid #ef4444; border-radius:12px; padding:14px 16px; margin-bottom:16px; font-size:13.5px; color:#fecaca; }
+  .warn b { color:#fff; }
+  .kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+  @media(max-width:780px) { .kpi { grid-template-columns:repeat(2,1fr); } }
+  .k { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .k .lb { font-size:11.5px; color:var(--mut); }
+  .k .vl { font-size:19px; font-weight:800; color:#facc15; margin-top:3px; }
+  .k .vl.bad { color:#f87171; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--card); border:1px solid var(--line); padding:11px 14px; border-radius:12px; margin-bottom:16px; position:sticky; top:8px; z-index:5; }
+  .btn { border:1px solid var(--line); background:#182235; color:var(--txt); padding:8px 13px; border-radius:9px; font-weight:700; cursor:pointer; font-size:13px; }
+  .btn.primary { background:#dc2626; border-color:#ef4444; color:#fff; margin-left:auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .card.selected { border-color:#facc15; box-shadow:0 0 0 2px rgba(250,204,21,.22); }
+  .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .badge { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; margin-right:6px; }
+  .b1 { background:#16a34a; color:#fff; }
+  .b2 { background:#2563eb; color:#fff; }
+  .b3 { background:#7c3aed; color:#fff; }
+  .b4 { background:#475569; color:#f1f5f9; }
+  .hd h2 { margin:6px 0 3px; font-size:18px; }
+  .pick { display:flex; align-items:center; gap:7px; background:#0f172a; border:1px solid var(--line); padding:7px 13px; border-radius:9px; cursor:pointer; font-weight:700; font-size:13px; }
+  .pick input { transform:scale(1.2); }
+  .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:8px 10px; border-bottom:1px solid #1d283b; text-align:left; }
+  th { background:#0f172a; color:#cbd5e1; white-space:nowrap; }
+  td.num { font-weight:700; color:#facc15; white-space:nowrap; }
+  a { color:#60a5fa; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .mut { color:var(--mut); font-size:12px; }
+  .st { margin:0 0 14px; padding:10px 12px; border-radius:9px; font-size:13px; display:none; background:#0f172a; border:1px solid var(--line); }
+  .st.show { display:block; }
+  textarea { width:100%; min-height:54px; margin-top:10px; border-radius:9px; border:1px solid var(--line); background:#0c121e; color:var(--txt); padding:9px; font-family:inherit; font-size:13px; }
+  .p-line { font-size:13px; color:#cbd5e1; margin:5px 0; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div style="font-size:12px;color:#fca5a5;font-weight:700;">LIVE NEWS · 2026-12-19 SIGNAL.BZ 4위 — 사전 중복·성과·빈집 검증 보드</div>
+    <h1>“설경구, 톰 크루즈 제쳤다!” (《가능한 사랑》 FFCC 남우주연상)</h1>
+    <div class="mut">원본 뉴스: 시그널 실시간 4위 (2026-12-18 발표, 플로리다영화비평가협회 남우주연상 + 최우수 국제영화상 2관왕)</div>
+  </div>
+
+  <div class="warn">
+    <b>🚨 냉정한 사전 경고 — 그대로 “할리우드가 무릎 꿇었다” 국뽕으로 가면 100% 폭망합니다!</b><br>
+    ① <b>기제작 중복</b>: 이미 일단드루와에 같은 영화 《가능한 사랑》 전도연 편(<a href="https://www.youtube.com/watch?v=PcI-ar3NALU" target="_blank">PcI-ar3NALU</a>)이 업로드돼 있습니다.<br>
+    ② <b>실제 성과 383뷰</b>: “할리우드가 완전히 무릎 꿇었다 / 한국인 첫 오스카 주연상?”으로 올린 전도연 편이 <b>단 383회</b>에 그쳤습니다. (일단드루와 4대 황금축에 없는 <b>단순 수상·찬사형</b>은 시청자가 클릭하지 않음)<br>
+    → 따라서 <b>설경구 속보로 가려면 무조건 ‘갈등·시스템·유리천장’ 1:1 대비 각도로 비틀거나, 채널을 `필름시대`/`타이탄로그`로 옮기는 것</b>을 권장합니다.
+  </div>
+
+  <div class="kpi">
+    <div class="k"><div class="lb">기제작 《가능한 사랑》 성과</div><div class="vl bad">383 뷰</div><div class="mut">PcI-ar3NALU (중복 주의)</div></div>
+    <div class="k"><div class="lb">빈집검증 6쿼리 중복제거</div><div class="vl">27편</div><div class="mut">5만+ 14편 (유튜버 12편)</div></div>
+    <div class="k"><div class="lb">기존 최다조회</div><div class="vl">232만 뷰</div><div class="mut">성시경×톰크루즈 · 이동진 125만</div></div>
+    <div class="k"><div class="lb">공식 영상 소스</div><div class="vl">확보 완료</div><div class="mut">넷플릭스/워너브라더스 4K 예고편</div></div>
+  </div>
+
+  <div class="toolbar">
+    <button type="button" class="btn" onclick="pickAll()">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" class="btn" onclick="clearAll()">☐ 전체 해제</button>
+    <span class="mut" id="cntLbl">0개 선택됨 (localStorage 자동저장)</span>
+    <button type="button" class="btn primary" onclick="sendPick()">선택 방향 AGY로 전송</button>
+  </div>
+  <div id="st" class="st"></div>
+
+  <section class="card" id="card_A">
+    <div class="hd">
+      <div>
+        <span class="badge b1">1순위 추천 · 일단드루와</span>
+        <h2>[A] 제작 시스템 1:1 역전형 — 수백억 톰 크루즈 IMAX vs 저예산 한국 영화</h2>
+        <div class="mut">적합도: ★★★★☆ (일단드루와 4대 황금축 ② 한·미 시스템 비교 + ③ 거대 아이콘 역전)</div>
+      </div>
+      <label class="pick"><input type="checkbox" class="chk" data-code="A" onchange="toggle('A',this.checked)"><span>이 방향 선택</span></label>
+    </div>
+    <p class="p-line"><b>제목안:</b> “연기 인생 최대 변신이라 밀었는데…” 톰 크루즈 《디거》 꺾은 설경구 — 할리우드 블록버스터 머니 vs 한국 작가주의가 붙자 벌어진 일</p>
+    <p class="p-line"><b>0~20초 훅:</b> “워너브라더스가 IMAX에 전액 베팅한 톰 크루즈의 인생 변신작 《디거》. 그런데 미국 비평가협회 투표함이 열리자 트로피는 정반대 — 한국에서 온 남자 설경구에게 돌아갔습니다.”</p>
+    <p class="p-line"><b>3막 구조:</b> ① 단순 ‘국뽕’ 빼고 톰 크루즈 《디거》 vs 설경구 《가능한 사랑》 제작·배급·캠페인 체급 1:1 대조 → ② 미국 평론가·BBC·가디언·레딧(r/oscarrace) 실제 찬사 vs 현실적 오스카 장벽 분석 → ③ 왜 자본력보다 ‘대본·연기 밀도’가 비평가 표심을 흔들었는지 시스템 결론.</p>
+    <textarea id="memo_A" placeholder="A 방향 메모 (선택)" oninput="save()"></textarea>
+  </section>
+
+  <section class="card" id="card_B">
+    <div class="hd">
+      <div>
+        <span class="badge b2">2순위 · 일단드루와</span>
+        <h2>[B] 오스카 유리천장·비영어권 룰 논쟁형 — “전초전은 휩쓰는데 아카데미는 왜?”</h2>
+        <div class="mut">적합도: ★★★★☆ (황금축 ③ 불공정 견제/보이지 않는 장벽 논쟁)</div>
+      </div>
+      <label class="pick"><input type="checkbox" class="chk" data-code="B" onchange="toggle('B',this.checked)"><span>이 방향 선택</span></label>
+    </div>
+    <p class="p-line"><b>제목안:</b> 베니스 은사자상·톰 크루즈까지 제쳤는데 “오스카 후보는 어렵다”? — 해외 영화 커뮤니티(r/oscarrace)가 싸우는 비영어권 주연상의 벽</p>
+    <p class="p-line"><b>0~20초 훅:</b> “전초전에서 톰 크루즈·존 말코비치·앤드루 스콧을 다 꺾었습니다. 그런데도 해외 오스카 예측 게시판에선 ‘그래도 후보는 힘들 것’이란 말이 나옵니다. 대체 왜일까요?”</p>
+    <p class="p-line"><b>3막 구조:</b> ① 설경구(FFCC)·전도연(뉴욕/고담)·이창동(베니스) 싹쓸이 팩트 → ② 아카데미 역사상 비영어권 남우주연상 벽 + 넷플릭스 캠페인 변수 → ③ 이번 99회 오스카가 진짜 판을 바꿀 수 있는지 관전 포인트.</p>
+    <textarea id="memo_B" placeholder="B 방향 메모 (선택)" oninput="save()"></textarea>
+  </section>
+
+  <section class="card" id="card_C">
+    <div class="hd">
+      <div>
+        <span class="badge b3">3순위 · 채널 전환 권장</span>
+        <h2>[C] 채널 변경: 《필름시대》 또는 《타이탄로그》로 이관 (연기 인생·명장면 해부)</h2>
+        <div class="mut">적합도: ★★★★★ (인물·연기 서사 본질에 가장 잘 맞음 · 일단드루와 중복 회피!)</div>
+      </div>
+      <label class="pick"><input type="checkbox" class="chk" data-code="C" onchange="toggle('C',this.checked)"><span>이 방향 선택</span></label>
+    </div>
+    <p class="p-line"><b>이유:</b> 이미 《가능한 사랑》을 올린 일단드루와(383뷰)에서 또 다루기보다, “《박하사탕》에서 ‘나 다시 돌아갈래!’ 외치던 배우가 27년 뒤 톰 크루즈를 꺾기까지”로 가면 <b>타이탄로그/필름시대</b> 본질과 100% 맞물립니다.</p>
+    <textarea id="memo_C" placeholder="C 방향 메모 (선택)" oninput="save()"></textarea>
+  </section>
+
+  <section class="card" id="card_PASS">
+    <div class="hd">
+      <div>
+        <span class="badge b4">보류 · 패스</span>
+        <h2>[PASS] 이 소재는 일단드루와에서 패스 (기존 383뷰 중복 위험 회피)</h2>
+        <div class="mut">대신 4대 황금축(제조/경제 역전 · 일상 대비 · 스포츠 룰 분쇄)에 맞는 더 센 속보 대기</div>
+      </div>
+      <label class="pick"><input type="checkbox" class="chk" data-code="PASS" onchange="toggle('PASS',this.checked)"><span>패스 선택</span></label>
+    </div>
+    <textarea id="memo_PASS" placeholder="패스 메모 (선택)" oninput="save()"></textarea>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:0 0 10px;font-size:15px;">📎 검증된 실제 소스 · 기존 영상 비교표</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>구분</th><th>조회수</th><th>채널/출처</th><th>제목 (클릭 이동)</th></tr></thead>
+        <tbody>
+          <tr><td>기존 일단드루와</td><td class="num">383</td><td>일단드루와</td><td><a href="https://www.youtube.com/watch?v=PcI-ar3NALU" target="_blank">“할리우드가 완전히 무릎 꿇었다” 전도연 ‘가능한 사랑’</a></td></tr>
+          <tr><td>공식 예고편</td><td class="num">2,589,781</td><td>Netflix Korea</td><td><a href="https://www.youtube.com/watch?v=W1kDOqqWNiw" target="_blank">가능한 사랑 | 공식 예고편 | 넷플릭스</a></td></tr>
+          <tr><td>공식 파이널</td><td class="num">407,613</td><td>Netflix Korea</td><td><a href="https://www.youtube.com/watch?v=_J7PWd3A2PY" target="_blank">가능한 사랑 | 파이널 예고편 | 넷플릭스</a></td></tr>
+          <tr><td>비교작 공식 예고</td><td class="num">7,441,723</td><td>Warner Bros./IMAX</td><td><a href="https://www.youtube.com/watch?v=qORTe1wW3Wg" target="_blank">DIGGER | Official Trailer (Tom Cruise)</a></td></tr>
+          <tr><td>경쟁 최다(1)</td><td class="num">2,322,775</td><td>성시경</td><td><a href="https://youtu.be/GXlfUyD3538" target="_blank">성시경의 만날텐데 | 톰 크루즈 '디거'</a></td></tr>
+          <tr><td>경쟁 최다(2)</td><td class="num">1,255,638</td><td>이동진</td><td><a href="https://youtu.be/p79OmUwOLY4" target="_blank">이창동 감독의 [가능한 사랑] 리뷰</a></td></tr>
+          <tr><td>경쟁 최다(3)</td><td class="num">294,317</td><td>설명준</td><td><a href="https://youtu.be/1iWqGJ5bbJA" target="_blank">[해외반응] 가능한 사랑 영국 평론가 충격 반전 극찬</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const LS_KEY = 'ildan_sol_vs_cruise_20261219';
+const CODES = ['A','B','C','PASS'];
+let state = { picks:{}, memos:{} };
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); state = { picks:s.picks||{}, memos:s.memos||{} }; } catch(e) {}
+  CODES.forEach(c => {
+    const chk = document.querySelector(`.chk[data-code="${c}"]`);
+    if (chk) chk.checked = !!state.picks[c];
+    document.getElementById('card_'+c)?.classList.toggle('selected', !!state.picks[c]);
+    const m = document.getElementById('memo_'+c);
+    if (m) m.value = state.memos[c] || '';
+  });
+  upd();
+}
+function save() {
+  CODES.forEach(c => { const m = document.getElementById('memo_'+c); if (m) state.memos[c] = m.value; });
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e) {}
+  upd();
+}
+function upd() {
+  const n = Object.values(state.picks).filter(Boolean).length;
+  document.getElementById('cntLbl').textContent = `${n}개 선택됨 (localStorage 자동저장)`;
+}
+function toggle(c, on) {
+  state.picks[c] = !!on;
+  document.getElementById('card_'+c)?.classList.toggle('selected', !!on);
+  save();
+}
+function pickAll() { CODES.forEach(c => toggle(c, true)); CODES.forEach(c => { const chk=document.querySelector(`.chk[data-code="${c}"]`); if(chk) chk.checked=true; }); }
+function clearAll() {
+  state = { picks:{}, memos:{} };
+  document.querySelectorAll('.chk').forEach(x => x.checked=false);
+  document.querySelectorAll('.card').forEach(x => x.classList.remove('selected'));
+  document.querySelectorAll('textarea').forEach(x => x.value='');
+  save();
+}
+function showSt(msg, ok) {
+  const st = document.getElementById('st');
+  st.textContent = msg; st.className = 'st show';
+  st.style.borderColor = ok ? '#22c55e' : '#ef4444';
+  st.style.color = ok ? '#bbf7d0' : '#fecaca';
+}
+async function sendPick() {
+  save();
+  const chosen = CODES.filter(c => state.picks[c]);
+  if (!chosen.length) { showSt('먼저 A / B / C / PASS 중 하나 이상 선택해 주세요.', false); return; }
+  const lines = chosen.map(c => `- [설경구_${c}] 선택${state.memos[c] ? ' | 메모:' + state.memos[c].trim().replace(/\n/g,' ') : ''}`);
+  const payload = '채널: 일단드루와\n' + lines.join('\n');
+  showSt('전송 중...', true);
+  try {
+    const r = await fetch('http://127.0.0.1:8788/send', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:payload}) });
+    if (r.ok) showSt('✅ 전송 완료! (' + chosen.join(', ') + ')', true);
+    else showSt('⚠️ 전송 응답 오류: ' + r.status, false);
+  } catch(e) {
+    showSt('⚠️ 로컬 전송 서버(8788) 연결 실패 — 모바일이라면 디스코드 #기타채널에 A/B/C/PASS로 답장해 주세요.', false);
+  }
+}
+load();
+</script>
+</body>
+</html>
