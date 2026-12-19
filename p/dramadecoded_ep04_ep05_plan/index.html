@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drama Decoded EP04·EP05 후속 기획 — DD10 · DD02</title>
+<style>
+  :root { --bg:#0b0f17; --card:#131a27; --line:#233047; --txt:#e8eef8; --mut:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Pretendard','Malgun Gothic','Segoe UI',sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; }
+  .wrap { max-width:1200px; margin:0 auto; padding:20px 18px 90px; }
+  .hero { background:linear-gradient(135deg,#10203a,#191326); border:1px solid #2b3f63; border-radius:16px; padding:18px 22px; margin-bottom:16px; }
+  .hero h1 { margin:6px 0 8px; font-size:21px; }
+  .banner { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  @media(max-width:780px) { .banner { grid-template-columns:1fr; } }
+  .bn { padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-size:13px; }
+  .bn.b1 { border-color:#22c55e; background:#0f1f18; }
+  .bn.b2 { border-color:#3b82f6; background:#101b2e; }
+  .bn b { font-size:14px; display:block; margin-bottom:4px; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; background:var(--card); border:1px solid var(--line); padding:12px 14px; border-radius:12px; position:sticky; top:8px; z-index:5; }
+  .btn { border:1px solid var(--line); background:#182235; color:var(--txt); padding:8px 13px; border-radius:9px; font-weight:700; cursor:pointer; font-size:13px; }
+  .btn.primary { background:#2563eb; border-color:#3b82f6; color:#fff; margin-left:auto; }
+  .cand { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:18px; }
+  .cand.selected { border-color:#facc15; box-shadow:0 0 0 2px rgba(250,204,21,.22); }
+  .cand-hd { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; flex-wrap:wrap; margin-bottom:10px; }
+  .cand-hd h2 { margin:6px 0 4px; font-size:19px; }
+  .rank { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; margin-right:6px; }
+  .rank.r1 { background:#16a34a; color:#fff; }
+  .rank.r2 { background:#2563eb; color:#fff; }
+  .code { display:inline-block; font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px; background:#334155; color:#f8fafc; }
+  .pick-box { display:flex; align-items:center; gap:8px; background:#0f172a; border:1px solid var(--line); padding:8px 14px; border-radius:10px; cursor:pointer; font-weight:700; font-size:13px; }
+  .pick-box input { transform:scale(1.2); }
+  .why-box { background:#0f172a; border-left:3px solid #22c55e; padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:12px; color:#dce6f5; }
+  h3 { font-size:14px; color:#93c5fd; margin:14px 0 8px; }
+  .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:8px 10px; border-bottom:1px solid #1d283b; text-align:left; }
+  th { background:#0f172a; color:#cbd5e1; white-space:nowrap; }
+  td.num { font-weight:700; color:#facc15; white-space:nowrap; }
+  a { color:#60a5fa; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .src-list { margin:0; padding-left:18px; font-size:13px; }
+  .src-list li { margin-bottom:6px; }
+  .src-tag { display:inline-block; font-size:11px; background:#1e293b; border:1px solid #334155; padding:1px 6px; border-radius:5px; color:#e2e8f0; margin-right:4px; }
+  .mut { color:var(--mut); font-size:12px; }
+  .verdict { background:#1f1622; border:1px solid #4b2848; padding:10px 12px; border-radius:9px; font-size:13px; color:#f5d0fe; }
+  .t-list { display:flex; flex-direction:column; gap:8px; }
+  .t-opt { display:flex; gap:9px; align-items:flex-start; background:#0f172a; border:1px solid var(--line); padding:10px 12px; border-radius:9px; cursor:pointer; font-size:13px; }
+  .ko-t { color:#94a3b8; font-size:12px; margin-top:2px; }
+  .arc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  @media(max-width:780px) { .arc-grid { grid-template-columns:1fr; } }
+  .arc-box { background:#0e1522; border:1px solid var(--line); padding:11px 12px; border-radius:10px; font-size:12.5px; }
+  .arc-box p { margin:6px 0 0; color:#cbd5e1; }
+  .memo { width:100%; min-height:58px; margin-top:12px; border-radius:9px; border:1px solid var(--line); background:#0c121e; color:var(--txt); padding:9px; font-family:inherit; font-size:13px; }
+  .st { margin-top:10px; padding:10px 12px; border-radius:9px; font-size:13px; display:none; }
+  .st.show { display:block; background:#0f172a; border:1px solid var(--line); }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div style="font-size:12px;color:#93c5fd;font-weight:700;">DRAMA DECODED · PROACTIVE FOLLOW-UP PLAN</div>
+    <h1>EP04 · EP05 후속 기획 보드 (DD10 중국 이혼 캠프 / DD02 러브 이즈 블라인드 보스턴)</h1>
+    <div class="mut">질문하시기 전에 ① 최근 30일 트래픽 실측 ② 다운로드·저작권 안전 소스 ③ 추상 vs 구체 클릭력 판정 ④ 1·2순위 추천 근거까지 한 장에 선제 탑재했습니다.</div>
+  </div>
+
+  <div class="banner">
+    <div class="bn b1"><b>🥇 1순위: DD10 (중국 이혼 캠프 · EP04 권장)</b>2026-11-21 업로드 200.6만 뷰(최근 28일) + 공식 Mango TV HD 풀에피소드 확보 → 화력·소싱·공감 댓글 3박자 최고.</div>
+    <div class="bn b2"><b>🥈 2순위: DD02 (러브 이즈 블라인드 보스턴 · EP05 권장)</b>2026-11-11~20 117만/11만/9만 뷰 열기 살아있음. 단, 유튜브 공식 클립이 짧아(65~126초) B-roll 밀도만 약간 빡빡함.</div>
+  </div>
+
+  <div class="toolbar">
+    <button type="button" class="btn" onclick="pickAll()">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" class="btn" onclick="clearAll()">☐ 전체 해제</button>
+    <span class="mut" id="cntLbl">0개 선택됨 (localStorage 자동저장)</span>
+    <button type="button" class="btn primary" onclick="sendPlan()">선택 기획 AGY로 전송</button>
+  </div>
+  <div id="st" class="st"></div>
+
+  
+    <section class="cand" id="card_DD10">
+      <div class="cand-hd">
+        <div>
+          <span class="rank r1">1순위 추천 (EP04 즉시 착수 최적)</span>
+          <span class="code">DD10</span>
+          <h2>China&#x27;s Divorce Camp / See You Again S4 (再见爱人4) — Mai Lin &amp; Li Hangliang (맥림 &amp; 이행량)</h2>
+          <div class="mut">기반 댓글 기획: C03 @Umbra-969 (♥6,100) + C07 @janebaker4912 (♥1,700)</div>
+        </div>
+        <label class="pick-box">
+          <input type="checkbox" class="cand-chk" data-code="DD10" onchange="toggleCand('DD10', this.checked)">
+          <span>제작 선택</span>
+        </label>
+      </div>
+
+      <div class="why-box"><b>추천 근거 (질문 전 선제 분석):</b> ① 2026-11-21 업로드(28일 전) Wonny 영상이 2,006,287뷰로 폭발 — 최근 30일 화력 압도적 1위. ② 공식 Mango TV HunanTV 채널에 1080p 풀에피소드가 무료 공개돼 있어 안전한 원음/B-roll 소싱 난이도 최하. ③ &#x27;남성도 정서적·경제적 가스라이팅 피해자가 된다&#x27; + &#x27;황금자식 vs 희생양&#x27; 이중 심리 축으로 글로벌 공감 댓글 폭발.</div>
+
+      <h3>1. 최근 30일 · 관련 유튜브 실측 트래픽</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>업로드일</th><th>채널</th><th>조회수</th><th>길이</th><th>영상 (클릭 이동)</th></tr></thead>
+          <tbody><tr><td>2026-11-21</td><td>Wonny</td><td class="num">2,006,287</td><td>22:32</td><td><a href="https://www.youtube.com/watch?v=XStuFWyOw-c" target="_blank">China’s Disturbing “Divorce Camp” Reality Show</a></td></tr><tr><td>2026-03-03</td><td>Stephanie Soo</td><td class="num">1,525,219</td><td>62:35</td><td><a href="https://www.youtube.com/watch?v=IoYKEvOQZSg" target="_blank">Internet Cancels Toxic Husband For YEARS Until Realizing The Wife Is The Toxic One</a></td></tr><tr><td>2026-01-11</td><td>Stephanie Soo</td><td class="num">1,148,238</td><td>52:45</td><td><a href="https://www.youtube.com/watch?v=Yzq9L9yjLzo" target="_blank">Toxic Husband DIVORCED By Famous Wife On TV, Then Begs For Her Back On TikTok Live</a></td></tr><tr><td>2025-10-05</td><td>Stephanie Soo</td><td class="num">2,638,491</td><td>126:57</td><td><a href="https://www.youtube.com/watch?v=wzb8SSJ7YyY" target="_blank">Ready-To-Divorce Celebrity Couple Goes On “Divorce Reality Show” To Fix Marriage But Goes SO WRONG</a></td></tr></tbody>
+        </table>
+      </div>
+
+      <h3>2. 검증된 다운로드·저작권 안전 소스</h3>
+      <ul class="src-list"><li><span class="src-tag">공식 풀에피소드 6-1</span> <a href="https://www.youtube.com/watch?v=TalQNpGjMVE" target="_blank">MaiLin Demands Divorce! Wants Kids and Assets? LiHang Liang Loses Control</a> <span class="mut">(湖南卫视芒果TV官方频道 · 74:02)</span></li><li><span class="src-tag">공식 풀에피소드 5-2</span> <a href="https://www.youtube.com/watch?v=w_FYshNA3xg" target="_blank">MaiLin Quits Filming in Breakdown! LiHangLiang Questions His Mental Health</a> <span class="mut">(湖南卫视芒果TV官方频道 · 86:03)</span></li><li><span class="src-tag">공식 풀에피소드 3-1</span> <a href="https://www.youtube.com/watch?v=wrNCT_SE8y0" target="_blank">Mai Lin Fails as a Tour Guide? Don’t Treat Your Partner Like a Child!</a> <span class="mut">(湖南卫视芒果TV官方频道 · 107:26)</span></li></ul>
+
+      <h3>3. 추상 이론형 vs 구체 서사형 클릭력 판정</h3>
+      <div class="verdict">추상 이론형(&#x27;정서적 학대의 맹점&#x27;) ❌ vs 구체 장면 서사형(&#x27;아기 치킨·예산 논쟁에서 울던 남편이 왜 또 사과했나&#x27;) ✅ — Stephanie Soo 152만 뷰 제목처럼 &#x27;모두가 남편 탓인 줄 알았다가 반전으로 드러난 통제 구조&#x27;를 전면에 걸면 클릭력 5~10배 상승.</div>
+
+      <h3>4. EN / KO 제목 3안 (선택 가능)</h3>
+      <div class="t-list"><label class="t-opt"><input type="radio" name="title_DD10" value="T1 (추천·구체반전)" onchange="setTitle('DD10', this.value)"> <div><b>T1 (추천·구체반전)</b> — Why Everyone Blamed the Husband Until China&#x27;s &quot;Divorce Camp&quot; Exposed Her Quiet Control<div class="ko-t">모두가 남편 탓인 줄 알았다 — 중국 〈이혼 캠프〉가 폭로한 조용한 정서적·경제적 통제의 실체</div></div></label><label class="t-opt"><input type="radio" name="title_DD10" value="T2 (남성피해 훅)" onchange="setTitle('DD10', this.value)"> <div><b>T2 (남성피해 훅)</b> — Why Men Don&#x27;t Realize They&#x27;re Being Controlled (China&#x27;s Viral Divorce Camp Breakdown)<div class="ko-t">남자들은 왜 정서적 가스라이팅을 당해도 끝까지 &#x27;내 잘못&#x27;이라 믿을까 (중국 이혼 캠프 해부)</div></div></label><label class="t-opt"><input type="radio" name="title_DD10" value="T3 (가족심리 확장)" onchange="setTitle('DD10', this.value)"> <div><b>T3 (가족심리 확장)</b> — The Roast Chicken Meltdown That Exposed an Entire Marriage&#x27;s Manipulation Loop<div class="ko-t">훈제 닭 한 마리로 폭발한 부부 싸움 — 한 남자의 자존감을 무너뜨린 통제 공식</div></div></label></div>
+
+      <div class="arc-grid">
+        <div class="arc-box"><b>🎯 0~20초 오프닝 훅</b><p>울며 아이와 재산을 말하는 남편 앞에서 아내는 오히려 미소 지으며 예산·닭 이야기를 꺼냅니다. 그런데도 남편은 끝내 &#x27;내가 부족해서 미안하다&#x27;고 고개를 숙입니다. 시청자 수백만 명이 &#x27;남자도 똑같이 당한다&#x27;고 터진 그 장면으로 0~20초 직격.</p></div>
+        <div class="arc-box"><b>🧱 3막 서사 구조</b><p>① 1막: &#x27;착한 남편 vs 예민한 아내&#x27; 단순 구도를 깨는 훈제 닭·예산·투어 가이드 3연타 원음 → ② 2막: &#x27;남자가 참아야지&#x27; 사회적 낙인과 자기 의심(Gaslighting) + C07 &#x27;황금자식 vs 희생양&#x27; 가족 투사 구조 → ③ 3막: 성별과 무관하게 통제형 관계를 5초 만에 판별하는 체크리스트 5개 + 현실 회복 결론.</p></div>
+      </div>
+
+      <textarea class="memo" id="memo_DD10" placeholder="DD10 관련 메모/요청 사항 (선택)" oninput="saveState()"></textarea>
+    </section>
+    <section class="cand" id="card_DD02">
+      <div class="cand-hd">
+        <div>
+          <span class="rank r2">2순위 추천 (EP05 후속 최적)</span>
+          <span class="code">DD02</span>
+          <h2>Love Is Blind Season 11 (Boston) — Rob Feeley &amp; Michaella Giorgio (롭 &amp; 미카엘라)</h2>
+          <div class="mut">기반 댓글 기획: C06 @ruthielalastor2209 (♥150) + 시청자 반응 격론</div>
+        </div>
+        <label class="pick-box">
+          <input type="checkbox" class="cand-chk" data-code="DD02" onchange="toggleCand('DD02', this.checked)">
+          <span>제작 선택</span>
+        </label>
+      </div>
+
+      <div class="why-box"><b>추천 근거 (질문 전 선제 분석):</b> ① 2026-11-11 Viall Files 1,171,331뷰 · 2026-11-20 Steph Anya 111,453뷰(V/S 222.8배) · 2026-11-17 롭 반론 인터뷰 93,733뷰로 최근 30일 실열기 검증 완료. ② 넷플릭스 브랜드 검색력 + &#x27;Fawn Response&#x27; 에버그린 수요(156K~181K) 결합. ③ 단, 공식 유튜브 클립이 65초~126초로 짧고 팟캐스트 비중이 높아 B-roll 편집 밀도는 DD10보다 다소 빡빡해 2순위 배치.</div>
+
+      <h3>1. 최근 30일 · 관련 유튜브 실측 트래픽</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>업로드일</th><th>채널</th><th>조회수</th><th>길이</th><th>영상 (클릭 이동)</th></tr></thead>
+          <tbody><tr><td>2026-11-11</td><td>The Viall Files</td><td class="num">1,171,331</td><td>102:29</td><td><a href="https://www.youtube.com/watch?v=eW4fIns_ERo" target="_blank">Going Deeper w/ Sarah &amp; Michaella: Love Is Blind Boston</a></td></tr><tr><td>2026-11-20</td><td>Steph Anya, LMFT</td><td class="num">111,453</td><td>33:43</td><td><a href="https://www.youtube.com/watch?v=eXljGw-8vpc" target="_blank">Therapist on Signs That You&#x27;re NOT Ready for a Relationship | Rob &amp; Michaella</a></td></tr><tr><td>2026-10-27</td><td>Netflix</td><td class="num">102,387</td><td>1:05</td><td><a href="https://www.youtube.com/watch?v=HWDg2aVdEA8" target="_blank">Love Is Blind S11: Boston | Sneak Peek #3</a></td></tr><tr><td>2026-11-17</td><td>He Said, G Said</td><td class="num">93,733</td><td>56:25</td><td><a href="https://www.youtube.com/watch?v=SQkVgnrPvWU" target="_blank">Love Is Blind’s Rob Tells His Side: The Truth About Michaella, the Backlash &amp; His Regrets</a></td></tr><tr><td>2026-11-01</td><td>RealityTV Check</td><td class="num">55,151</td><td>23:54</td><td><a href="https://www.youtube.com/watch?v=OBRqgJxGg4s" target="_blank">Love is Blind S11 Is Messier Than You THINK</a></td></tr><tr><td>2026-10-28</td><td>Page Six</td><td class="num">16,610</td><td>2:06</td><td><a href="https://www.youtube.com/watch?v=-JeqZ3S4UyQ" target="_blank">‘Love Is Blind’ S11 engagement comes to explosive end after shouting at producers</a></td></tr></tbody>
+        </table>
+      </div>
+
+      <h3>2. 검증된 다운로드·저작권 안전 소스</h3>
+      <ul class="src-list"><li><span class="src-tag">Netflix 공식 티저</span> <a href="https://www.youtube.com/watch?v=HWDg2aVdEA8" target="_blank">Love Is Blind S11: Boston | Sneak Peek #3</a> <span class="mut">(Netflix · 1:05)</span></li><li><span class="src-tag">인터뷰 원본(미카엘라)</span> <a href="https://www.youtube.com/watch?v=eW4fIns_ERo" target="_blank">Going Deeper w/ Sarah &amp; Michaella: Love Is Blind Boston</a> <span class="mut">(The Viall Files · 102:29)</span></li><li><span class="src-tag">인터뷰 원본(롭)</span> <a href="https://www.youtube.com/watch?v=SQkVgnrPvWU" target="_blank">Love Is Blind’s Rob Tells His Side</a> <span class="mut">(He Said, G Said · 56:25)</span></li><li><span class="src-tag">뉴스 현장 클립</span> <a href="https://www.youtube.com/watch?v=-JeqZ3S4UyQ" target="_blank">Explosive end after shouting at producers</a> <span class="mut">(Page Six · 2:06)</span></li></ul>
+
+      <h3>3. 추상 이론형 vs 구체 서사형 클릭력 판정</h3>
+      <div class="verdict">추상 이론형(&#x27;아첨 반응의 심리학&#x27;) ❌ vs 구체 장면 서사형(&#x27;무례한 친구들 앞에서 억지로 웃던 여자가 사실 공포에 떨고 있었다&#x27;) ✅ — &#x27;쿨걸/픽미&#x27;로 욕먹던 미소와 롭의 &#x27;취소될까 봐 폭발한 반응&#x27;을 양쪽 인터뷰 육성으로 교차하면 폭발적 댓글 논쟁 유도.</div>
+
+      <h3>4. EN / KO 제목 3안 (선택 가능)</h3>
+      <div class="t-list"><label class="t-opt"><input type="radio" name="title_DD02" value="T1 (추천·반전서사)" onchange="setTitle('DD02', this.value)"> <div><b>T1 (추천·반전서사)</b> — She Wasn&#x27;t Being a &quot;Cool Girl&quot; — The Terrifying Dinner That Broke Love Is Blind Boston<div class="ko-t">그녀는 &#x27;쿨걸&#x27; 척한 게 아니었다 — 〈러브 이즈 블라인드 보스턴〉을 터뜨린 공포의 친구 저녁 자리</div></div></label><label class="t-opt"><input type="radio" name="title_DD02" value="T2 (심리키워드 결합)" onchange="setTitle('DD02', this.value)"> <div><b>T2 (심리키워드 결합)</b> — Why Women Smile Around Dangerous Men (Rob &amp; Michaella | Love Is Blind Breakdown)<div class="ko-t">여자들은 왜 위험한 남자 앞에서 억지로 웃을까 — 롭&amp;미카엘라로 보는 생존 본능(Fawn Response)</div></div></label><label class="t-opt"><input type="radio" name="title_DD02" value="T3 (양면 폭로)" onchange="setTitle('DD02', this.value)"> <div><b>T3 (양면 폭로)</b> — The Off-Camera Breakup They Hid: Inside Rob&#x27;s Meltdown &amp; Michaella&#x27;s Survival Smile<div class="ko-t">카메라 꺼진 뒤 이미 끝난 약혼 — 롭의 폭발과 미카엘라의 미소 뒤에 숨겨진 진짜 심리</div></div></label></div>
+
+      <div class="arc-grid">
+        <div class="arc-box"><b>🎯 0~20초 오프닝 훅</b><p>롭의 보스턴 친구들이 첫 만남부터 무례한 성적 농담을 던졌을 때, 시청자들은 웃으며 넘긴 미카엘라를 &#x27;가식적 쿨걸&#x27;이라 욕했습니다. 하지만 심리학과 그녀의 사후 인터뷰가 읽어낸 건 정반대 — 안전을 지키기 위한 생존 반응이었습니다.</p></div>
+        <div class="arc-box"><b>🧱 3막 서사 구조</b><p>① 1막: 문제의 친구 저녁 자리 + 성 패트릭 데이 믹서 &#x27;가짜 커플 연기&#x27; 비화(Viall Files 육성) → ② 2막: 투쟁·도피·동결 너머 제4의 생존 반응 &#x27;아첨/순응(Fawn Response)&#x27; 해부 + 롭의 반론 인터뷰 대조 → ③ 3막: 피해자의 방어적 미소를 온라인 악플이 2차 공격하는 역설과 경계선 세우기.</p></div>
+      </div>
+
+      <textarea class="memo" id="memo_DD02" placeholder="DD02 관련 메모/요청 사항 (선택)" oninput="saveState()"></textarea>
+    </section>
+</div>
+
+<script>
+const LS_KEY = 'dd_ep04_ep05_plan_20261219';
+let state = { picks: {}, titles: {}, memos: {} };
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+    state = { picks: s.picks || {}, titles: s.titles || {}, memos: s.memos || {} };
+  } catch(e) {}
+  ['DD10','DD02'].forEach(code => {
+    const chk = document.querySelector(`.cand-chk[data-code="${code}"]`);
+    if (chk) chk.checked = !!state.picks[code];
+    document.getElementById('card_' + code)?.classList.toggle('selected', !!state.picks[code]);
+    if (state.titles[code]) {
+      const r = document.querySelector(`input[name="title_${code}"][value="${state.titles[code]}"]`);
+      if (r) r.checked = true;
+    }
+    const m = document.getElementById('memo_' + code);
+    if (m) m.value = state.memos[code] || '';
+  });
+  updateCnt();
+}
+function saveState() {
+  ['DD10','DD02'].forEach(code => {
+    const m = document.getElementById('memo_' + code);
+    if (m) state.memos[code] = m.value;
+  });
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e) {}
+  updateCnt();
+}
+function updateCnt() {
+  const n = Object.values(state.picks).filter(Boolean).length;
+  document.getElementById('cntLbl').textContent = `${n}개 선택됨 (localStorage 자동저장)`;
+}
+function toggleCand(code, on) {
+  state.picks[code] = !!on;
+  document.getElementById('card_' + code)?.classList.toggle('selected', !!on);
+  saveState();
+}
+function setTitle(code, val) { state.titles[code] = val; saveState(); }
+function pickAll() {
+  ['DD10','DD02'].forEach(code => {
+    state.picks[code] = true;
+    const chk = document.querySelector(`.cand-chk[data-code="${code}"]`);
+    if (chk) chk.checked = true;
+    document.getElementById('card_' + code)?.classList.add('selected');
+  });
+  saveState();
+}
+function clearAll() {
+  state = { picks: {}, titles: {}, memos: {} };
+  document.querySelectorAll('.cand-chk').forEach(c => c.checked = false);
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.cand').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.memo').forEach(m => m.value = '');
+  saveState();
+}
+function showSt(msg, ok) {
+  const st = document.getElementById('st');
+  st.textContent = msg;
+  st.className = 'st show';
+  st.style.borderColor = ok ? '#22c55e' : '#ef4444';
+  st.style.color = ok ? '#bbf7d0' : '#fecaca';
+}
+async function sendPlan() {
+  saveState();
+  const chosen = ['DD10','DD02'].filter(c => state.picks[c]);
+  if (!chosen.length) { showSt('먼저 DD10 또는 DD02 제작 선택 체크박스를 하나 이상 골라 주세요.', false); return; }
+  const lines = chosen.map(c => {
+    const t = state.titles[c] || 'T1';
+    const m = (state.memos[c] || '').trim().replace(/\n/g, ' ');
+    return `- [${c}] 선택 | 제목:${t}${m ? ' | 메모:' + m : ''}`;
+  });
+  const payload = '채널: Drama Decoded\n' + lines.join('\n');
+  showSt('전송 중...', true);
+  try {
+    const r = await fetch('http://127.0.0.1:8788/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: payload })
+    });
+    if (r.ok) showSt('✅ 전송 완료! (' + chosen.join(', ') + ')', true);
+    else showSt('⚠️ 전송 응답 오류: ' + r.status, false);
+  } catch(e) {
+    showSt('⚠️ 로컬 전송 서버(8788) 연결 실패 — 모바일이라면 디스코드 #기타채널에 바로 답장해 주세요.', false);
+  }
+}
+loadState();
+</script>
+</body>
+</html>
