@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소형 채널 초고배율 레이더 & 오리지널 기획 보드 (2026-12-21)</title>
+<style>
+  :root {
+    --bg:#0b0e14; --panel:#121722; --panel2:#181f2e; --border:#273147;
+    --text:#edf2ff; --muted:#95a3bd; --gold:#f0c46c; --green:#34d399;
+    --red:#fb7185; --orange:#fb923c; --blue:#60a5fa; --purple:#a78bfa;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:100px;
+  }
+  .wrap { max-width:1360px; margin:0 auto; padding:20px 18px 40px; }
+  .hero {
+    background:linear-gradient(135deg,#131b2c 0%,#1a1528 60%,#101723 100%);
+    border:1px solid rgba(240,196,108,0.28); border-radius:16px; padding:22px 24px; margin-bottom:16px;
+  }
+  .hero-pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .hpill {
+    font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px;
+    background:rgba(240,196,108,0.14); color:var(--gold); border:1px solid rgba(240,196,108,0.3);
+  }
+  .hpill.ok { background:rgba(52,211,153,0.14); color:var(--green); border-color:rgba(52,211,153,0.3); }
+  .hpill.ban { background:rgba(251,113,133,0.14); color:var(--red); border-color:rgba(251,113,133,0.3); }
+  .hero h1 { margin:0 0 8px; font-size:24px; letter-spacing:-0.4px; }
+  .hero h1 span { color:var(--gold); }
+  .hero p { margin:0; font-size:13.5px; color:var(--muted); }
+
+  .toolbar {
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:10px 14px; margin-bottom:10px;
+  }
+  .btn {
+    background:var(--panel2); color:var(--text); border:1px solid var(--border);
+    padding:7px 12px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .btn:hover { border-color:var(--gold); }
+  .ftab, .gtab {
+    background:transparent; color:var(--muted); border:1px solid var(--border);
+    padding:6px 11px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer;
+  }
+  .ftab.active { background:var(--gold); color:#141008; border-color:var(--gold); }
+  .gtab.active { background:rgba(96,165,250,0.2); color:var(--blue); border-color:var(--blue); }
+  .filter-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; align-items:center; }
+  .sel-count { margin-left:auto; font-size:13.5px; font-weight:800; color:var(--green); }
+
+  .radar-sec {
+    background:var(--panel); border:1px solid var(--border); border-radius:16px;
+    padding:18px; margin-bottom:18px;
+  }
+  .origin-box {
+    background:#0f141e; border:1px dashed #33415e; border-radius:12px; padding:12px 14px; margin-bottom:12px;
+  }
+  .origin-label { font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:8px; letter-spacing:0.2px; }
+  .origin-row { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; }
+  .thumb-link img { width:176px; height:99px; object-fit:cover; border-radius:8px; display:block; border:1px solid var(--border); }
+  .origin-info { flex:1; min-width:240px; }
+  .origin-badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; align-items:center; }
+  .vs-badge { font-size:12.5px; font-weight:900; padding:3px 9px; border-radius:6px; }
+  .vs-ultra { background:rgba(251,113,133,0.2); color:#fda4af; border:1px solid rgba(251,113,133,0.45); }
+  .vs-fire { background:rgba(251,146,60,0.2); color:#fdba74; border:1px solid rgba(251,146,60,0.45); }
+  .vs-hot { background:rgba(96,165,250,0.2); color:#93c5fd; border:1px solid rgba(96,165,250,0.45); }
+  .stat-pill { font-size:11.5px; font-weight:700; color:#cbd5e1; background:#1c2538; padding:2px 8px; border-radius:6px; }
+  .origin-title { margin:2px 0 4px; font-size:16.5px; line-height:1.35; }
+  .origin-title a { color:#e2e8f0; text-decoration:none; }
+  .origin-title a:hover { color:var(--gold); text-decoration:underline; }
+  .origin-ch { font-size:12.5px; color:var(--muted); }
+
+  .mine-grid { display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:14px; }
+  @media (max-width:900px) { .mine-grid { grid-template-columns:1fr; } }
+  .sparks-box, .kws-box {
+    background:#141b28; border:1px solid #243047; border-radius:12px; padding:12px;
+  }
+  .box-head { font-size:12.5px; font-weight:900; color:var(--gold); margin-bottom:8px; }
+  .ideas-head { color:var(--green); margin-top:4px; }
+  .spark-item { padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .spark-item:last-child { border-bottom:none; padding-bottom:0; }
+  .spark-meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:3px; font-size:11px; }
+  .tr-badge { padding:1px 6px; border-radius:4px; font-weight:800; }
+  .tr-a { background:rgba(251,113,133,0.18); color:#fda4af; }
+  .tr-b { background:rgba(96,165,250,0.18); color:#93c5fd; }
+  .sp-type { color:#cbd5e1; font-weight:700; }
+  .sp-likes { color:var(--gold); font-weight:800; }
+  .sp-score { color:var(--green); font-weight:800; margin-left:auto; }
+  .spark-txt { font-size:12.8px; color:#f1f5f9; }
+  .kw-wrap { display:flex; flex-wrap:wrap; gap:6px; }
+  .kw-chip { font-size:12px; padding:4px 9px; border-radius:999px; background:#1d273c; color:#cbd5e1; border:1px solid #2e3d5c; }
+  .muted-sm { font-size:12px; color:var(--muted); }
+
+  .ideas-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:1024px) { .ideas-grid { grid-template-columns:1fr; } }
+  .idea-card {
+    background:var(--panel2); border:2px solid var(--border); border-radius:12px; padding:13px;
+    cursor:pointer; display:flex; flex-direction:column; gap:7px; transition:border-color .15s, background .15s;
+  }
+  .idea-card:hover { border-color:#4b5d82; }
+  .idea-card.selected { border-color:var(--green); background:rgba(52,211,153,0.08); }
+  .idea-card.hidden-item { display:none; }
+  .idea-top { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .icode { font-size:11.5px; font-weight:900; padding:2px 7px; border-radius:5px; background:var(--gold); color:#141008; }
+  .ch-badge { font-size:11.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:rgba(167,139,250,0.2); color:#ddd6fe; }
+  .fmt-badge { font-size:11px; font-weight:800; padding:2px 6px; border-radius:5px; background:#243047; color:#cbd5e1; }
+  .basis-badge { font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; }
+  .b-cmt { background:rgba(52,211,153,0.18); color:#6ee7b7; }
+  .b-kw { background:rgba(96,165,250,0.18); color:#93c5fd; }
+  .b-rev { background:rgba(251,146,60,0.18); color:#fdba74; }
+  .ov-badge { font-size:10.5px; color:var(--muted); }
+  .chk-box {
+    margin-left:auto; width:22px; height:22px; border-radius:6px; border:2px solid #4c5a77;
+    display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:transparent;
+  }
+  .idea-card.selected .chk-box { background:var(--green); border-color:var(--green); color:#071b13; }
+  .idea-title { font-size:15.2px; font-weight:900; color:#fff; line-height:1.35; }
+  .idea-hook { font-size:12.8px; color:#cbd5e1; line-height:1.45; }
+  .idea-src { font-size:11.8px; color:#93c5fd; background:rgba(96,165,250,0.09); border-left:3px solid var(--blue); padding:4px 8px; border-radius:4px; }
+  .idea-fact { font-size:11.5px; color:#fcd34d; }
+  .idea-memo-wrap { margin-top:auto; padding-top:4px; }
+  .idea-memo {
+    width:100%; background:#0e131d; border:1px solid #2b3750; color:var(--text);
+    border-radius:7px; padding:6px 9px; font-size:12px; font-family:inherit;
+  }
+  .idea-memo:focus { outline:none; border-color:var(--gold); }
+
+  .submit-bar {
+    position:fixed; left:0; right:0; bottom:0; z-index:99;
+    background:rgba(10,13,20,0.96); backdrop-filter:blur(10px);
+    border-top:1px solid rgba(240,196,108,0.35); padding:11px 18px;
+  }
+  .submit-inner { max-width:1360px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .global-memo {
+    flex:1; min-width:220px; background:#141b28; border:1px solid var(--border); color:var(--text);
+    border-radius:8px; padding:9px 12px; font-size:13px; font-family:inherit;
+  }
+  .btn-send {
+    background:linear-gradient(135deg,#f0c46c,#c89038); color:#141008; border:none;
+    padding:10px 20px; border-radius:8px; font-size:13.8px; font-weight:900; cursor:pointer;
+  }
+  .btn-send:disabled { opacity:0.55; cursor:not-allowed; }
+  #st { font-size:13px; font-weight:800; }
+  .st-ok { color:var(--green); }
+  .st-err { color:var(--red); }
+  .st-wait { color:var(--gold); }
+  .empty { padding:40px; text-align:center; color:var(--muted); }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-pills">
+      <span class="hpill">감시 소형 채널 55곳 (오늘 신규 +1곳)</span>
+      <span class="hpill ok">폭발 원석 8편 · 오리지널 독립 기획점 24안</span>
+      <span class="hpill ban">베끼기·패러프레이즈 0% · 댓글+꼬리물기 기반</span>
+    </div>
+    <h1><span>소형 채널 초고배율 레이더</span> &amp; 오리지널 독립 기획 보드</h1>
+    <p>2026-12-21 자동 전수 스캔 · 구독자 5만 이하 소형 채널에서 터진 수요 신호만 포착하고, <strong>실제 댓글 광산(Jev OK) + 유튜브 2단 꼬리물기</strong>에서 원본 바깥의 새 기획점 3종을 추출했습니다.</p>
+  </header>
+
+  <div class="toolbar">
+    <button type="button" class="btn" id="btnAll">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" class="btn" id="btnNone">☐ 전체 해제</button>
+    <span class="sel-count" id="selCount">선택 0개</span>
+  </div>
+
+  <div class="filter-row" id="chTabs"><button type="button" class="ftab active" data-ch="ALL">전체 (24)</button><button type="button" class="ftab" data-ch="일단드루와">일단드루와 (7)</button><button type="button" class="ftab" data-ch="필름시대">필름시대 (3)</button><button type="button" class="ftab" data-ch="타이탄로그">타이탄로그 (4)</button><button type="button" class="ftab" data-ch="한장체크">한장체크 (7)</button><button type="button" class="ftab" data-ch="올때메로나">올때메로나 (3)</button><button type="button" class="ftab" data-ch="돌판집">돌판집 (0)</button></div>
+  <div class="filter-row" id="genreTabs"><button type="button" class="gtab active" data-genre="ALL">전 장르</button><button type="button" class="gtab" data-genre="인물 다큐·실화">인물 다큐·실화</button><button type="button" class="gtab" data-genre="드라마·영화·예능">드라마·영화·예능</button><button type="button" class="gtab" data-genre="해외반응·산업비교">해외반응·산업비교</button></div>
+
+  <main id="boardMain">
+    <section class="radar-sec" data-genre="인물 다큐·실화">  <div class="origin-box">    <div class="origin-label">진원지 참고 (베끼기용 아님 · 수요 검증 지표) · R01 · 인물 다큐·실화</div>    <div class="origin-row">      <a href="https://www.youtube.com/watch?v=rmGuvqnrqac" target="_blank" rel="noopener" class="thumb-link">        <img src="https://i.ytimg.com/vi/rmGuvqnrqac/hqdefault.jpg" alt="썸네일" loading="lazy">      </a>      <div class="origin-info">        <div class="origin-badges">          <span class="vs-badge vs-ultra">🚨 V/S 537.6배</span>          <span class="stat-pill">조회 172.6만회</span>          <span class="stat-pill">구독 3,210명</span>          <span class="stat-pill">평소 1.3만회 대비 136.0배</span>          <span class="stat-pill">길이 9:18</span>          <span class="stat-pill">업로드 2026-12-17 17:09</span>        </div>        <h2 class="origin-title"><a href="https://www.youtube.com/watch?v=rmGuvqnrqac" target="_blank" rel="noopener">40억 먼저 꺼낸 이혜영, 이상민이 내역 묻자 돌아온 답… 20년 전 고소장엔 22억</a></h2>        <div class="origin-ch">채널: <strong>입덕실록</strong> · 댓글 35개</div>      </div>    </div>  </div>  <div class="mine-grid">    <div class="sparks-box">      <div class="box-head">💬 실제 댓글 광산 (Jev 선별 상위 5개)</div>      <div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">의문·비하인드 호기심</span>    <span class="sp-likes">👍 2,100</span>    <span class="sp-score">★★★ 3.5</span>  </div>  <div class="spark-txt">이상하다 40억 내역을 밝히면 끝나는데 왜 안할까</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">반전·모순·갑론을박</span>    <span class="sp-likes">👍 1,600</span>    <span class="sp-score">★★★ 3.3</span>  </div>  <div class="spark-txt">이상민 모르게 30~40억을 갚아줄 정도면, 이혼도 안 했겠죠.</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 1,100</span>    <span class="sp-score">★★★★ 3.9</span>  </div>  <div class="spark-txt">20여년전. 결혼도 하기전에 찍은 누드화보를. 강제로 찍게했다고 인간 쓰레기 만들더니 또 현시점에 와서 갑자기 30~40 억? 갚았다? 사람 두번 죽이는 일이고.당해본 사람은 알지만 봉창 두드리는 소리다... 10억을 기부했다는데 어디인지도 안나오고 두루뭉실 30-40억이라니.? 이건 방송에서 나와 할말이 아니다. 얘기를 했으면 책임을 져야죠... 증빙하세요 이혜영씨. 이혼 조건으로 빚 1원도 안돌아 오게해달라는 조건 걸었죠..사람 두번 죽이지맙시다. 진짜 좋아</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 1,100</span>    <span class="sp-score">★★★ 3.4</span>  </div>  <div class="spark-txt">세상 살다 보니까 야부리 털다가 증거 못 들이미는 쪽이 대부분 구라치는 거 맞더라</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">반전·모순·갑론을박</span>    <span class="sp-likes">👍 269</span>    <span class="sp-score">★★★ 3.3</span>  </div>  <div class="spark-txt">이중으로 갚았을 가능성이 있으니 반드시 밝혀야 하겠는데? 한가지 의문 가는 게 만약 진짜라면 지금까지 묻고 말 안할 이혜영이 아니라고 본다.</div></div>    </div>    <div class="kws-box">      <div class="box-head">🕸️ 유튜브 2단 꼬리물기 연관검색</div>      <div class="kw-wrap"><span class="kw-chip">#40억</span><span class="kw-chip">#40억 빚</span><span class="kw-chip">#40억 비주류 스쿼드</span><span class="kw-chip">#40억 비주류</span></div>    </div>  </div>  <div class="ideas-wrap">    <div class="box-head ideas-head">✨ 원본 바깥 오리지널 독립 기획점 (3안) — 카드 클릭으로 복수 선택</div>    <div class="ideas-grid"><div class="idea-card" data-id="R01-A" data-ch="한장체크" data-fmt="롱폼" data-title="은행 서류 폐기되는 10년 뒤, 가족 보증 빚의 법정 결말" data-hook="개인의 진실공방 넘어 금융권 거래내역 보존기한 10년과 부부 구상권 시효가 충돌하는 민사소송 현실을 추적" data-src-cmt="이상하다 40억 내역을 밝히면 끝나는데 왜 안할까" data-fact="금융실명법 거래내역 보관의무 기간 및 민법 구상권 소멸시효 판례" data-orig-url="https://www.youtube.com/watch?v=rmGuvqnrqac" data-orig-title="40억 먼저 꺼낸 이혜영, 이상민이 내역 묻자 돌아온 답… 20년 전 고소장엔 22억" data-basis="댓글 스파크">  <div class="idea-top">    <span class="icode">R01-A</span>    <span class="ch-badge">한장체크</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-cmt">댓글 스파크</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">은행 서류 폐기되는 10년 뒤, 가족 보증 빚의 법정 결말</div>  <div class="idea-hook">개인의 진실공방 넘어 금융권 거래내역 보존기한 10년과 부부 구상권 시효가 충돌하는 민사소송 현실을 추적</div>  <div class="idea-src">💬 출발 댓글: 이상하다 40억 내역을 밝히면 끝나는데 왜 안할까</div>  <div class="idea-fact">🔎 1차 팩트 확인: 금융실명법 거래내역 보관의무 기간 및 민법 구상권 소멸시효 판례</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R01-A" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R01-B" data-ch="올때메로나" data-fmt="쇼츠" data-title="수십억 부도 내고 개인파산 면책, 법원이 기각하는 결정적 증거" data-hook="거액 채무 검색 수요를 겨냥해 파산 면책 불허 사유와 차명·은닉재산 추적 판결 기준을 50초 실사로 압축" data-src-cmt="" data-fact="채무자회생법 제564조 면책불허가 사유 및 대법원 판례" data-orig-url="https://www.youtube.com/watch?v=rmGuvqnrqac" data-orig-title="40억 먼저 꺼낸 이혜영, 이상민이 내역 묻자 돌아온 답… 20년 전 고소장엔 22억" data-basis="꼬리물기 빈집">  <div class="idea-top">    <span class="icode">R01-B</span>    <span class="ch-badge">올때메로나</span>    <span class="fmt-badge">쇼츠</span>    <span class="basis-badge b-kw">꼬리물기 빈집</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">수십억 부도 내고 개인파산 면책, 법원이 기각하는 결정적 증거</div>  <div class="idea-hook">거액 채무 검색 수요를 겨냥해 파산 면책 불허 사유와 차명·은닉재산 추적 판결 기준을 50초 실사로 압축</div>    <div class="idea-fact">🔎 1차 팩트 확인: 채무자회생법 제564조 면책불허가 사유 및 대법원 판례</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R01-B" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R01-C" data-ch="필름시대" data-fmt="롱폼" data-title="출연료 압류 통지서가 바꾼 한국 예능 궁상 캐릭터의 탄생 비화" data-hook="당사자 폭로전 대신 방송국 경리팀에 날아든 가압류 서류가 2010년대 관찰예능 캐스팅 문법을 바꾼 이면 비평" data-src-cmt="" data-fact="지상파 출연료 채권압류 처리 규정 및 2010년대 관찰예능 편성표" data-orig-url="https://www.youtube.com/watch?v=rmGuvqnrqac" data-orig-title="40억 먼저 꺼낸 이혜영, 이상민이 내역 묻자 돌아온 답… 20년 전 고소장엔 22억" data-basis="역발상·반대편">  <div class="idea-top">    <span class="icode">R01-C</span>    <span class="ch-badge">필름시대</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-rev">역발상·반대편</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">출연료 압류 통지서가 바꾼 한국 예능 궁상 캐릭터의 탄생 비화</div>  <div class="idea-hook">당사자 폭로전 대신 방송국 경리팀에 날아든 가압류 서류가 2010년대 관찰예능 캐스팅 문법을 바꾼 이면 비평</div>    <div class="idea-fact">🔎 1차 팩트 확인: 지상파 출연료 채권압류 처리 규정 및 2010년대 관찰예능 편성표</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R01-C" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div></div>  </div></section>
+<section class="radar-sec" data-genre="드라마·영화·예능">  <div class="origin-box">    <div class="origin-label">진원지 참고 (베끼기용 아님 · 수요 검증 지표) · R02 · 드라마·영화·예능</div>    <div class="origin-row">      <a href="https://www.youtube.com/watch?v=M6okA0CNQNs" target="_blank" rel="noopener" class="thumb-link">        <img src="https://i.ytimg.com/vi/M6okA0CNQNs/hqdefault.jpg" alt="썸네일" loading="lazy">      </a>      <div class="origin-info">        <div class="origin-badges">          <span class="vs-badge vs-ultra">🚨 V/S 407.5배</span>          <span class="stat-pill">조회 64.8만회</span>          <span class="stat-pill">구독 1,590명</span>          <span class="stat-pill">평소 1.7만회 대비 37.5배</span>          <span class="stat-pill">길이 8:45</span>          <span class="stat-pill">업로드 2026-12-14 18:00</span>        </div>        <h2 class="origin-title"><a href="https://www.youtube.com/watch?v=M6okA0CNQNs" target="_blank" rel="noopener">AI 시대에 다시 본 터미네이터 2가 여전히 충격적인 이유</a></h2>        <div class="origin-ch">채널: <strong>프레임밖세상</strong> · 댓글 35개</div>      </div>    </div>  </div>  <div class="mine-grid">    <div class="sparks-box">      <div class="box-head">💬 실제 댓글 광산 (Jev 선별 상위 5개)</div>      <div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 64</span>    <span class="sp-score">★★★ 2.9</span>  </div>  <div class="spark-txt">와 린다 해밀턴이 쌍둥이였구나;;</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">해당 없음</span>    <span class="sp-likes">👍 121</span>    <span class="sp-score">★★★ 2.8</span>  </div>  <div class="spark-txt">터미네이터2 ...... SF영화사상 가장 충격적이고 가장 짙은 여운이 남는 영화였고 &#x27;전편보다 나은 속편&#x27;의 진수였음 !! -_-;;</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 30</span>    <span class="sp-score">★★★★ 3.7</span>  </div>  <div class="spark-txt">AI 시대에 다시 보니까 진짜 소름 돋네요… 다음 편은 같은 아놀드 × 폴 버호벤 감독의 레전드 《토탈 리콜》(1990)과 《할로우 맨》 준비 중입니다! 여러분은 터미네이터 2 극장판 열린 결말 vs 극장에서 잘린 2029년 평화로운 결말 중 어느 쪽이 더 마음에 드시나요?</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 5</span>    <span class="sp-score">★★★★ 3.7</span>  </div>  <div class="spark-txt">제일 충격적인건 90년대 옛날버전에 없던장면, 사라 꿈속에서 도시에 핵폭탄 터지고 사라가 철조망에서 녹아내리는 장면임.</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 52</span>    <span class="sp-score">★★★★ 3.6</span>  </div>  <div class="spark-txt">지금 생각해보면... 어떤 AI가 스카이넷이 될 것인가? 만....남은 건가...???.........................</div></div>    </div>    <div class="kws-box">      <div class="box-head">🕸️ 유튜브 2단 꼬리물기 연관검색</div>      <div class="kw-wrap"><span class="kw-chip">#ai 시대</span><span class="kw-chip">#ai 시대 유망직업</span><span class="kw-chip">#ai 시대 직업</span><span class="kw-chip">#ai 시대에서 살아남으려면</span><span class="kw-chip">#ai 시대에 살아남을 직업</span><span class="kw-chip">#ai 시대에 일을 잘한다는 것</span><span class="kw-chip">#ai 시대에서 살아남으려면 갖춰야 할 능력</span></div>    </div>  </div>  <div class="ideas-wrap">    <div class="box-head ideas-head">✨ 원본 바깥 오리지널 독립 기획점 (3안) — 카드 클릭으로 복수 선택</div>    <div class="ideas-grid"><div class="idea-card" data-id="R02-A" data-ch="필름시대" data-fmt="롱폼" data-title="CG 대신 배우의 실제 쌍둥이를 기용했던 할리우드 특수촬영 비사" data-hook="쌍둥이 대역 댓글에서 출발해 아날로그 거울 트릭부터 할리우드 대역 배우 초상권 파업까지 이어진 촬영 계보" data-src-cmt="와 린다 해밀턴이 쌍둥이였구나;;" data-fact="1980~90년대 ILM 아날로그 특수효과 기록 및 SAG 대역 규약" data-orig-url="https://www.youtube.com/watch?v=M6okA0CNQNs" data-orig-title="AI 시대에 다시 본 터미네이터 2가 여전히 충격적인 이유" data-basis="댓글 스파크">  <div class="idea-top">    <span class="icode">R02-A</span>    <span class="ch-badge">필름시대</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-cmt">댓글 스파크</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">CG 대신 배우의 실제 쌍둥이를 기용했던 할리우드 특수촬영 비사</div>  <div class="idea-hook">쌍둥이 대역 댓글에서 출발해 아날로그 거울 트릭부터 할리우드 대역 배우 초상권 파업까지 이어진 촬영 계보</div>  <div class="idea-src">💬 출발 댓글: 와 린다 해밀턴이 쌍둥이였구나;;</div>  <div class="idea-fact">🔎 1차 팩트 확인: 1980~90년대 ILM 아날로그 특수효과 기록 및 SAG 대역 규약</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R02-A" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R02-B" data-ch="일단드루와" data-fmt="롱폼" data-title="실리콘밸리 개발자 자를 때 연봉 3억 찍은 미국 배관공의 역습" data-hook="유망직업 꼬리물기 수요를 포착해 빅테크 데이터센터 냉각·전력망 독점으로 몸값이 폭등한 미국 숙련공 현장을 해부" data-src-cmt="" data-fact="미 노동통계청(BLS) 전력·배관 직군 임금 및 데이터센터 착공 통계" data-orig-url="https://www.youtube.com/watch?v=M6okA0CNQNs" data-orig-title="AI 시대에 다시 본 터미네이터 2가 여전히 충격적인 이유" data-basis="꼬리물기 빈집">  <div class="idea-top">    <span class="icode">R02-B</span>    <span class="ch-badge">일단드루와</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-kw">꼬리물기 빈집</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">실리콘밸리 개발자 자를 때 연봉 3억 찍은 미국 배관공의 역습</div>  <div class="idea-hook">유망직업 꼬리물기 수요를 포착해 빅테크 데이터센터 냉각·전력망 독점으로 몸값이 폭등한 미국 숙련공 현장을 해부</div>    <div class="idea-fact">🔎 1차 팩트 확인: 미 노동통계청(BLS) 전력·배관 직군 임금 및 데이터센터 착공 통계</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R02-B" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R02-C" data-ch="타이탄로그" data-fmt="롱폼" data-title="핵미사일 발사 경보 울린 컴퓨터를 불신해 인류를 구한 소련 장교" data-hook="기계가 인간을 지배한다는 공포를 뒤집고 1983년 조기경보 컴퓨터 오작동을 간파해 핵전쟁을 막은 페트로프 실화" data-src-cmt="" data-fact="1983년 소련 세르푸호프-15 벙커 기밀해제 문서 및 페트로프 증언" data-orig-url="https://www.youtube.com/watch?v=M6okA0CNQNs" data-orig-title="AI 시대에 다시 본 터미네이터 2가 여전히 충격적인 이유" data-basis="역발상·반대편">  <div class="idea-top">    <span class="icode">R02-C</span>    <span class="ch-badge">타이탄로그</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-rev">역발상·반대편</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">핵미사일 발사 경보 울린 컴퓨터를 불신해 인류를 구한 소련 장교</div>  <div class="idea-hook">기계가 인간을 지배한다는 공포를 뒤집고 1983년 조기경보 컴퓨터 오작동을 간파해 핵전쟁을 막은 페트로프 실화</div>    <div class="idea-fact">🔎 1차 팩트 확인: 1983년 소련 세르푸호프-15 벙커 기밀해제 문서 및 페트로프 증언</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R02-C" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div></div>  </div></section>
+<section class="radar-sec" data-genre="해외반응·산업비교">  <div class="origin-box">    <div class="origin-label">진원지 참고 (베끼기용 아님 · 수요 검증 지표) · R03 · 해외반응·산업비교</div>    <div class="origin-row">      <a href="https://www.youtube.com/watch?v=CTrpilHGe40" target="_blank" rel="noopener" class="thumb-link">        <img src="https://i.ytimg.com/vi/CTrpilHGe40/hqdefault.jpg" alt="썸네일" loading="lazy">      </a>      <div class="origin-info">        <div class="origin-badges">          <span class="vs-badge vs-ultra">🚨 V/S 236.2배</span>          <span class="stat-pill">조회 11.8만회</span>          <span class="stat-pill">구독 485명</span>          <span class="stat-pill">평소 8.6만회 대비 1.4배</span>          <span class="stat-pill">길이 17:03</span>          <span class="stat-pill">업로드 2026-12-15 06:00</span>        </div>        <h2 class="origin-title"><a href="https://www.youtube.com/watch?v=CTrpilHGe40" target="_blank" rel="noopener">[일본반응] 한국에 1인당 GDP 추월당한 일본, 일본 지식인 반응</a></h2>        <div class="origin-ch">채널: <strong>코리아엣지</strong> · 댓글 35개</div>      </div>    </div>  </div>  <div class="mine-grid">    <div class="sparks-box">      <div class="box-head">💬 실제 댓글 광산 (Jev 선별 상위 5개)</div>      <div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">반전·모순·갑론을박</span>    <span class="sp-likes">👍 133</span>    <span class="sp-score">★★★ 3.5</span>  </div>  <div class="spark-txt">그럴 일 없다 한국이 먼저 일본을 합방 시키고 다스려야 공정한 게임이 된다</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 111</span>    <span class="sp-score">★★★ 3.4</span>  </div>  <div class="spark-txt">세계4위면 달라지는게 뭐냐? 일본인은 믿을 사람들이 못된다. 한다면 일본이 한국의 식민지로 36년을 살아보고 난 뒤에 결정하기로 한다.</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">반전·모순·갑론을박</span>    <span class="sp-likes">👍 6</span>    <span class="sp-score">★★★★ 3.6</span>  </div>  <div class="spark-txt">굳이 합병을 원한다면 국호는 대한민국, 국어는 한글, 역사는 일본역사는 영원히 없애는 것에 현재 일본국민 동의, 일왕제 폐지, 일본의 모든 정당해산, 자위대 해산 이 정도는 해야 되는데 되겠어?</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 6</span>    <span class="sp-score">★★★★ 3.5</span>  </div>  <div class="spark-txt">아직도 역사 왜곡에, 야스쿠니 신사에 참배 가고, 강제 징용자에게 사과와 배상도 안하며, 탈취한 문화재 반환도 안하는 것들과 무슨 연합을 해.</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 47</span>    <span class="sp-score">★★★★ 3.5</span>  </div>  <div class="spark-txt">연방이라 말하고 합방이라고 생각하겠지... ㅋㅋㅋ 일본의 양면성은 오래전부터 알려져왔다... 신의가 없다, 언제든지 배신할 수 있다.... 선전포고도 하지 않고 하와이 기습공격.. imf 전에 이미 돈 다 빼가고 외채연장거부 등등 수도없이 많다.</div></div>    </div>    <div class="kws-box">      <div class="box-head">🕸️ 유튜브 2단 꼬리물기 연관검색</div>      <div class="kw-wrap"><span class="kw-chip">#한국1인당gdp</span><span class="kw-chip">#한국 1인당 gdp 전망</span><span class="kw-chip">#우리나라 1인당 gdp</span><span class="kw-chip">#한국 1인당 gdp 순위</span><span class="kw-chip">#한국 재산</span><span class="kw-chip">#한국인 돈</span><span class="kw-chip">#한국에 대한</span></div>    </div>  </div>  <div class="ideas-wrap">    <div class="box-head ideas-head">✨ 원본 바깥 오리지널 독립 기획점 (3안) — 카드 클릭으로 복수 선택</div>    <div class="ideas-grid"><div class="idea-card" data-id="R03-A" data-ch="일단드루와" data-fmt="롱폼" data-title="도쿄 금고 속 조선 국보, 경매장서 되찾은 비밀 환수 작전" data-hook="반환 거부하던 도쿄 재단 수장고 유물이 뉴욕 경매에 나오자 현금 다발로 낙찰받아 빼온 기업가들의 숨은 문화재 환수 전쟁 추적" data-src-cmt="강제 징용자에게 사과와 배상도 안하며, 탈취한 문화재 반환도 안하는 것들과 무슨 연합을 해." data-fact="국외소재문화유산재단 환수 기록 및 해외 경매 낙찰 사례" data-orig-url="https://www.youtube.com/watch?v=CTrpilHGe40" data-orig-title="[일본반응] 한국에 1인당 GDP 추월당한 일본, 일본 지식인 반응" data-basis="댓글 스파크">  <div class="idea-top">    <span class="icode">R03-A</span>    <span class="ch-badge">일단드루와</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-cmt">댓글 스파크</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">도쿄 금고 속 조선 국보, 경매장서 되찾은 비밀 환수 작전</div>  <div class="idea-hook">반환 거부하던 도쿄 재단 수장고 유물이 뉴욕 경매에 나오자 현금 다발로 낙찰받아 빼온 기업가들의 숨은 문화재 환수 전쟁 추적</div>  <div class="idea-src">💬 출발 댓글: 강제 징용자에게 사과와 배상도 안하며, 탈취한 문화재 반환도 안하는 것들과 무슨 연합을 해.</div>  <div class="idea-fact">🔎 1차 팩트 확인: 국외소재문화유산재단 환수 기록 및 해외 경매 낙찰 사례</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R03-A" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R03-B" data-ch="한장체크" data-fmt="롱폼" data-title="순자산 5억인데 현금은 300만원, 중산층 통장이 마른 이유" data-hook="지표상 부자 나라가 됐는데 왜 지갑은 얇아졌을까, 부동산에 75% 묶인 가계 자산과 은퇴 직후 터지는 현금 절벽 해부" data-src-cmt="" data-fact="통계청 가계금융복지조사 실물자산 비중 및 현금성 자산" data-orig-url="https://www.youtube.com/watch?v=CTrpilHGe40" data-orig-title="[일본반응] 한국에 1인당 GDP 추월당한 일본, 일본 지식인 반응" data-basis="꼬리물기 빈집">  <div class="idea-top">    <span class="icode">R03-B</span>    <span class="ch-badge">한장체크</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-kw">꼬리물기 빈집</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">순자산 5억인데 현금은 300만원, 중산층 통장이 마른 이유</div>  <div class="idea-hook">지표상 부자 나라가 됐는데 왜 지갑은 얇아졌을까, 부동산에 75% 묶인 가계 자산과 은퇴 직후 터지는 현금 절벽 해부</div>    <div class="idea-fact">🔎 1차 팩트 확인: 통계청 가계금융복지조사 실물자산 비중 및 현금성 자산</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R03-B" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R03-C" data-ch="일단드루와" data-fmt="롱폼" data-title="엔화 추락에도 매년 300조 이자 쓸어담는 도쿄 상사들의 금고" data-hook="성장 정체 이면에 숨은 세계 1위 대외순자산, 내수 대신 전 세계 광산과 지분을 사들여 배당으로 먹고사는 종합상사 생존법" data-src-cmt="" data-fact="재무성 대외순자산 통계 및 5대 종합상사 해외 배당 공시" data-orig-url="https://www.youtube.com/watch?v=CTrpilHGe40" data-orig-title="[일본반응] 한국에 1인당 GDP 추월당한 일본, 일본 지식인 반응" data-basis="역발상·반대편">  <div class="idea-top">    <span class="icode">R03-C</span>    <span class="ch-badge">일단드루와</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-rev">역발상·반대편</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">엔화 추락에도 매년 300조 이자 쓸어담는 도쿄 상사들의 금고</div>  <div class="idea-hook">성장 정체 이면에 숨은 세계 1위 대외순자산, 내수 대신 전 세계 광산과 지분을 사들여 배당으로 먹고사는 종합상사 생존법</div>    <div class="idea-fact">🔎 1차 팩트 확인: 재무성 대외순자산 통계 및 5대 종합상사 해외 배당 공시</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R03-C" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div></div>  </div></section>
+<section class="radar-sec" data-genre="드라마·영화·예능">  <div class="origin-box">    <div class="origin-label">진원지 참고 (베끼기용 아님 · 수요 검증 지표) · R04 · 드라마·영화·예능</div>    <div class="origin-row">      <a href="https://www.youtube.com/watch?v=FqRWxA4aetk" target="_blank" rel="noopener" class="thumb-link">        <img src="https://i.ytimg.com/vi/FqRWxA4aetk/hqdefault.jpg" alt="썸네일" loading="lazy">      </a>      <div class="origin-info">        <div class="origin-badges">          <span class="vs-badge vs-ultra">🚨 V/S 161.5배</span>          <span class="stat-pill">조회 8.1만회</span>          <span class="stat-pill">구독 391명</span>          <span class="stat-pill">평소 8.1천회 대비 10.0배</span>          <span class="stat-pill">길이 16:59</span>          <span class="stat-pill">업로드 2026-12-14 05:30</span>        </div>        <h2 class="origin-title"><a href="https://www.youtube.com/watch?v=FqRWxA4aetk" target="_blank" rel="noopener">넷플릭스 천천히 강렬하게 해외반응, 송혜교·공유 보러 왔다가 한국 아역 배우들한테 홀딱 넘어간 외국인들… 6화까지 주연을 숨긴 이유</a></h2>        <div class="origin-ch">채널: <strong>아리랑톡</strong> · 댓글 35개</div>      </div>    </div>  </div>  <div class="mine-grid">    <div class="sparks-box">      <div class="box-head">💬 실제 댓글 광산 (Jev 선별 상위 5개)</div>      <div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 48</span>    <span class="sp-score">★★★ 3.1</span>  </div>  <div class="spark-txt">여기 아역들이나 동네 아줌마들이나 연기가 미친 신급임. 그 시대 가서 실로 찍은 것 같아. 최우수 연기상!!❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">해당 없음</span>    <span class="sp-likes">👍 50</span>    <span class="sp-score">★★★ 2.5</span>  </div>  <div class="spark-txt">공유 아역 연기가 정말 미쳤어요 너무 사랑하게 됐다</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 21</span>    <span class="sp-score">★★★★ 3.9</span>  </div>  <div class="spark-txt">지금 아이들이 저 시대 연기를 신들린듯 섭렵하는게 소름이 돋을정도다. 그 시절 대부분이 가난했기에 불운한지도 모르게 밝고 씩씩하게 사는것도 현실감있고, 잔인할정도로 불행이 엄습해도 덤덤하게 밝게 예사롭지 않은듯 일상처럼 이겨내며 하루하루를 살아가는 모습이며, 작은거 하나라도 놓칠세라 꼼꼼하게 준비했고 대단한 정성이 들어간게 확연히 보이더라.그시절 형편이 어려운 아이들처럼 팬티 크게 입힌 모습까지ㅠ이질감이나 억텐이 0.1도 허용되지 않은 드라마.50대인데 개인적으</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 7</span>    <span class="sp-score">★★★★ 3.9</span>  </div>  <div class="spark-txt">난 지금 51세 여자.나 어렸을때의 유년시절을 생각하면 딱 거의 같은 생활이었네요. 바닷가 험한동네에서 국민학교애들의 일상적인 쌍욕에,안방가득 쌓인 아버지의 재털이 부터 버스에서 병원에서의 자연스러운 흡연에, 스승이날 촌지부터 선물까지 애들앞에서 뜯으며 보여주던 교사들..그시대도 80년대 초인데도 저 시대는 오죽했을까..싶네요.</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">반전·모순·갑론을박</span>    <span class="sp-likes">👍 24</span>    <span class="sp-score">★★★ 3.4</span>  </div>  <div class="spark-txt">성인이 살인하고 고문하는 장면은 그럼 괜찮냐? 애들이 뭐 하는 장면 나오면 갑자기 엄격하고 고상해지는 시청자들 어이가 없다.</div></div>    </div>    <div class="kws-box">      <div class="box-head">🕸️ 유튜브 2단 꼬리물기 연관검색</div>      <div class="kw-wrap"><span class="kw-chip">#넷플릭스 천천히 강렬하게 파트3</span><span class="kw-chip">#천천히 강렬하게 공식 예고편 넷플릭스</span><span class="kw-chip">#넷플릭스 천천히 강렬하게</span><span class="kw-chip">#넷플릭스 자극</span><span class="kw-chip">#넷플릭스 하는 법</span></div>    </div>  </div>  <div class="ideas-wrap">    <div class="box-head ideas-head">✨ 원본 바깥 오리지널 독립 기획점 (3안) — 카드 클릭으로 복수 선택</div>    <div class="ideas-grid"><div class="idea-card" data-id="R04-A" data-ch="한장체크" data-fmt="롱폼" data-title="병원·버스 흡연이 합법이던 시절, 금연법이 바꾼 돈의 흐름" data-hook="진료실과 시내버스 안 재떨이가 당연했던 1980년대, 국민건강증진법 도입과 담배 세수가 바꾼 대한민국 생활경제사 추적" data-src-cmt="안방가득 쌓인 아버지의 재털이 부터 버스에서 병원에서의 자연스러운 흡연에" data-fact="1995년 국민건강증진법 제정안 및 연도별 담배소비세 통계" data-orig-url="https://www.youtube.com/watch?v=FqRWxA4aetk" data-orig-title="넷플릭스 천천히 강렬하게 해외반응, 송혜교·공유 보러 왔다가 한국 아역 배우들한테 홀딱 넘어간 외국인들… 6화까지 주연을 숨긴 이유" data-basis="댓글 스파크">  <div class="idea-top">    <span class="icode">R04-A</span>    <span class="ch-badge">한장체크</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-cmt">댓글 스파크</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">병원·버스 흡연이 합법이던 시절, 금연법이 바꾼 돈의 흐름</div>  <div class="idea-hook">진료실과 시내버스 안 재떨이가 당연했던 1980년대, 국민건강증진법 도입과 담배 세수가 바꾼 대한민국 생활경제사 추적</div>  <div class="idea-src">💬 출발 댓글: 안방가득 쌓인 아버지의 재털이 부터 버스에서 병원에서의 자연스러운 흡연에</div>  <div class="idea-fact">🔎 1차 팩트 확인: 1995년 국민건강증진법 제정안 및 연도별 담배소비세 통계</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R04-A" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R04-B" data-ch="일단드루와" data-fmt="롱폼" data-title="미국 OTT가 한국 대작만 파트 쪼개기로 푸는 진짜 속내" data-hook="구독 해지율을 막으려 한류 텐트폴 작품을 3개월씩 분할 배급하는 실리콘밸리 스트리밍 기업의 수익 공식과 한국 제작사의 역공" data-src-cmt="" data-fact="글로벌 OTT 분기별 해지율 및 분할 공개 후 구독 유지율 통계" data-orig-url="https://www.youtube.com/watch?v=FqRWxA4aetk" data-orig-title="넷플릭스 천천히 강렬하게 해외반응, 송혜교·공유 보러 왔다가 한국 아역 배우들한테 홀딱 넘어간 외국인들… 6화까지 주연을 숨긴 이유" data-basis="꼬리물기 빈집">  <div class="idea-top">    <span class="icode">R04-B</span>    <span class="ch-badge">일단드루와</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-kw">꼬리물기 빈집</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">미국 OTT가 한국 대작만 파트 쪼개기로 푸는 진짜 속내</div>  <div class="idea-hook">구독 해지율을 막으려 한류 텐트폴 작품을 3개월씩 분할 배급하는 실리콘밸리 스트리밍 기업의 수익 공식과 한국 제작사의 역공</div>    <div class="idea-fact">🔎 1차 팩트 확인: 글로벌 OTT 분기별 해지율 및 분할 공개 후 구독 유지율 통계</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R04-B" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R04-C" data-ch="필름시대" data-fmt="롱폼" data-title="회당 5억 톱스타를 1부에서 빼버린 감독들과 방송국 전쟁" data-hook="광고 완판 때문에 첫 장면부터 스타 얼굴을 박아야 했던 지상파 관행을 깨부순 한국 드라마 파격 캐스팅과 편성 투쟁사" data-src-cmt="" data-fact="지상파 미니시리즈 톱스타 의무 출연 계약 관행 및 편성 기록" data-orig-url="https://www.youtube.com/watch?v=FqRWxA4aetk" data-orig-title="넷플릭스 천천히 강렬하게 해외반응, 송혜교·공유 보러 왔다가 한국 아역 배우들한테 홀딱 넘어간 외국인들… 6화까지 주연을 숨긴 이유" data-basis="역발상·반대편">  <div class="idea-top">    <span class="icode">R04-C</span>    <span class="ch-badge">필름시대</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-rev">역발상·반대편</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">회당 5억 톱스타를 1부에서 빼버린 감독들과 방송국 전쟁</div>  <div class="idea-hook">광고 완판 때문에 첫 장면부터 스타 얼굴을 박아야 했던 지상파 관행을 깨부순 한국 드라마 파격 캐스팅과 편성 투쟁사</div>    <div class="idea-fact">🔎 1차 팩트 확인: 지상파 미니시리즈 톱스타 의무 출연 계약 관행 및 편성 기록</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R04-C" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div></div>  </div></section>
+<section class="radar-sec" data-genre="해외반응·산업비교">  <div class="origin-box">    <div class="origin-label">진원지 참고 (베끼기용 아님 · 수요 검증 지표) · R05 · 해외반응·산업비교</div>    <div class="origin-row">      <a href="https://www.youtube.com/watch?v=PfXeDZJSrhM" target="_blank" rel="noopener" class="thumb-link">        <img src="https://i.ytimg.com/vi/PfXeDZJSrhM/hqdefault.jpg" alt="썸네일" loading="lazy">      </a>      <div class="origin-info">        <div class="origin-badges">          <span class="vs-badge vs-ultra">🚨 V/S 159.7배</span>          <span class="stat-pill">조회 8.0만회</span>          <span class="stat-pill">구독 485명</span>          <span class="stat-pill">평소 8.6만회 대비 0.9배</span>          <span class="stat-pill">길이 19:55</span>          <span class="stat-pill">업로드 2026-12-18 06:15</span>        </div>        <h2 class="origin-title"><a href="https://www.youtube.com/watch?v=PfXeDZJSrhM" target="_blank" rel="noopener">[대만반응] 한국군사력 | 대만 방송이 본 KF-21</a></h2>        <div class="origin-ch">채널: <strong>코리아엣지</strong> · 댓글 35개</div>      </div>    </div>  </div>  <div class="mine-grid">    <div class="sparks-box">      <div class="box-head">💬 실제 댓글 광산 (Jev 선별 상위 5개)</div>      <div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 81</span>    <span class="sp-score">★★★ 3.2</span>  </div>  <div class="spark-txt">대만 은 중공 으로 봐야 함</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">반전·모순·갑론을박</span>    <span class="sp-likes">👍 67</span>    <span class="sp-score">★★★ 3.1</span>  </div>  <div class="spark-txt">당장 자기집 앞마당에 큰불이 닥쳐 와 있는데 뜬금없이 강 건너 마을을 걱정하는 꼴이구만.. .</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 4</span>    <span class="sp-score">★★★★ 3.7</span>  </div>  <div class="spark-txt">미국이 KF-21의 개발을 막기위해 얼마나 철저하게 방해했는지 알면 KF-21이 미국(록마)의 기술로 개발되었다는 헛소리는 감히 못할거다. 미국(록마)이 도와준것은 T-50 고등훈련기일뿐, 그 이상도, 그 이하도 아니였다. 사실 그또한 미국은 T-50이 개발도중 엎어지거나, 개발이 되어도 고등훈련기치고 너무도 오버스펙에, 너무 고가였기에 기껏 팔려봤자 한국공군밖에 없을것이라 생각했었다. 이후 FA-50으로의 개조는 우리 공군이 스크램블 긴급출격용으로 쓰던 KF-</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 22</span>    <span class="sp-score">★★★★ 3.7</span>  </div>  <div class="spark-txt">고급짝퉁??? 작전반경도 아니고 최대 항속거리가 400km도 않되는 경국전투기를 FA50과 비교하는거임?? 서울에서 제주도 가면 연료 부족 추락하는 전투기를 전투기라 부를수 있는거임??</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 18</span>    <span class="sp-score">★★★★ 3.7</span>  </div>  <div class="spark-txt">경국호에 들어가는 엔진은 민수용이고 T50혹은 FA50에 들어가는 엔진은 F404로 F414의 소형버젼이에요. 엄연히 전투기에 들어가는 엔진이라 근본이 달라요. 예전에 KAII관계자가 인터뷰하길 대만이 T50개발에 관여했다는 소문에 대해 묻자 팩트는 T50을 경량화하는데 경국호 만든 기술자에게 넌지시 물으니 당시 최신 재료인 복합소재 이야기를 해서 착안해 꼬리날개를 우리 기술자들이 경량화에 성공한 것 뿐이라고 하더군요.대만 기술자들과 T50은 아뮤 관계가 없습니</div></div>    </div>    <div class="kws-box">      <div class="box-head">🕸️ 유튜브 2단 꼬리물기 연관검색</div>      <div class="kw-wrap"><span class="kw-chip">#한국군사력 대만방송</span><span class="kw-chip">#한국 군사력 대만반응</span><span class="kw-chip">#한국군사력 대만반응</span><span class="kw-chip">#대만 한국군사력 방송</span><span class="kw-chip">#대만 한국군사력</span></div>    </div>  </div>  <div class="ideas-wrap">    <div class="box-head ideas-head">✨ 원본 바깥 오리지널 독립 기획점 (3안) — 카드 클릭으로 복수 선택</div>    <div class="ideas-grid"><div class="idea-card" data-id="R05-A" data-ch="일단드루와" data-fmt="롱폼" data-title="미국 엔진 봉쇄에 날개 꺾인 징궈 전투기 참사" data-hook="방산 화제성 대신 80년대 미국 금수조치에 갇혀 항속거리가 반토막 난 징궈 전투기와 한샹항공의 멈춰 선 30년을 추적한다." data-src-cmt="최대 항속거리가 400km도 않되는 경국전투기를 FA50과 비교하는거임??" data-fact="AIDC F-CK-1 징궈 엔진 추력 제한 및 양산 감축 기록" data-orig-url="https://www.youtube.com/watch?v=PfXeDZJSrhM" data-orig-title="[대만반응] 한국군사력 | 대만 방송이 본 KF-21" data-basis="댓글 스파크">  <div class="idea-top">    <span class="icode">R05-A</span>    <span class="ch-badge">일단드루와</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-cmt">댓글 스파크</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">미국 엔진 봉쇄에 날개 꺾인 징궈 전투기 참사</div>  <div class="idea-hook">방산 화제성 대신 80년대 미국 금수조치에 갇혀 항속거리가 반토막 난 징궈 전투기와 한샹항공의 멈춰 선 30년을 추적한다.</div>  <div class="idea-src">💬 출발 댓글: 최대 항속거리가 400km도 않되는 경국전투기를 FA50과 비교하는거임??</div>  <div class="idea-fact">🔎 1차 팩트 확인: AIDC F-CK-1 징궈 엔진 추력 제한 및 양산 감축 기록</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R05-A" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R05-B" data-ch="한장체크" data-fmt="롱폼" data-title="복무 1년 복귀한 타이페이 병사 월급 90만 원의 청구서" data-hook="무기 스펙 비교가 놓친 징병제 1년 부활과 사병 급여·국방예산 병목이라는 생활경제 숫자로 해협 건너 안보 불안을 해부한다." data-src-cmt="" data-fact="타이완 의무복무 1년 연장안 및 이등병 급여 인상 고시표" data-orig-url="https://www.youtube.com/watch?v=PfXeDZJSrhM" data-orig-title="[대만반응] 한국군사력 | 대만 방송이 본 KF-21" data-basis="꼬리물기 빈집">  <div class="idea-top">    <span class="icode">R05-B</span>    <span class="ch-badge">한장체크</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-kw">꼬리물기 빈집</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">복무 1년 복귀한 타이페이 병사 월급 90만 원의 청구서</div>  <div class="idea-hook">무기 스펙 비교가 놓친 징병제 1년 부활과 사병 급여·국방예산 병목이라는 생활경제 숫자로 해협 건너 안보 불안을 해부한다.</div>    <div class="idea-fact">🔎 1차 팩트 확인: 타이완 의무복무 1년 연장안 및 이등병 급여 인상 고시표</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R05-B" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R05-C" data-ch="타이탄로그" data-fmt="롱폼" data-title="쉰여섯 창업으로 미사일보다 강한 방패를 짠 장중머우" data-hook="재래식 화력 우위론을 뒤집어 전투기 수백 대 대신 파운드리 독점으로 초강대국 함대를 불러들이는 장중머우의 승부수를 조명한다." data-src-cmt="" data-fact="장중머우 자서전 및 TSMC 글로벌 방산 칩 공급망 보고서" data-orig-url="https://www.youtube.com/watch?v=PfXeDZJSrhM" data-orig-title="[대만반응] 한국군사력 | 대만 방송이 본 KF-21" data-basis="역발상·반대편">  <div class="idea-top">    <span class="icode">R05-C</span>    <span class="ch-badge">타이탄로그</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-rev">역발상·반대편</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">쉰여섯 창업으로 미사일보다 강한 방패를 짠 장중머우</div>  <div class="idea-hook">재래식 화력 우위론을 뒤집어 전투기 수백 대 대신 파운드리 독점으로 초강대국 함대를 불러들이는 장중머우의 승부수를 조명한다.</div>    <div class="idea-fact">🔎 1차 팩트 확인: 장중머우 자서전 및 TSMC 글로벌 방산 칩 공급망 보고서</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R05-C" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div></div>  </div></section>
+<section class="radar-sec" data-genre="해외반응·산업비교">  <div class="origin-box">    <div class="origin-label">진원지 참고 (베끼기용 아님 · 수요 검증 지표) · R06 · 해외반응·산업비교</div>    <div class="origin-row">      <a href="https://www.youtube.com/watch?v=p46KkiOVyo8" target="_blank" rel="noopener" class="thumb-link">        <img src="https://i.ytimg.com/vi/p46KkiOVyo8/hqdefault.jpg" alt="썸네일" loading="lazy">      </a>      <div class="origin-info">        <div class="origin-badges">          <span class="vs-badge vs-ultra">🚨 V/S 130.5배</span>          <span class="stat-pill">조회 14.0만회</span>          <span class="stat-pill">구독 1,070명</span>          <span class="stat-pill">평소 555회 대비 139.6배</span>          <span class="stat-pill">길이 11:26</span>          <span class="stat-pill">업로드 2026-12-14 20:00</span>        </div>        <h2 class="origin-title"><a href="https://www.youtube.com/watch?v=p46KkiOVyo8" target="_blank" rel="noopener">서울 지하철 7초 음악에 춤을? 역마다 노래 있는 일본 사람들이 왜 하필 (일본반응)</a></h2>        <div class="origin-ch">채널: <strong>외국인은몰라</strong> · 댓글 31개</div>      </div>    </div>  </div>  <div class="mine-grid">    <div class="sparks-box">      <div class="box-head">💬 실제 댓글 광산 (Jev 선별 상위 5개)</div>      <div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">의문·비하인드 호기심</span>    <span class="sp-likes">👍 13</span>    <span class="sp-score">★★★ 2.8</span>  </div>  <div class="spark-txt">분홍 정장 입고 승강장에서 찍은 사람 뭐야ㅋㅋㅋ 텐션 미쳤네</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">해당 없음</span>    <span class="sp-likes">👍 24</span>    <span class="sp-score">★★ 2.3</span>  </div>  <div class="spark-txt">이런 국악을 써서 이런 아이디어를 낸것만으로도 일한거지...</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 10</span>    <span class="sp-score">★★★★ 3.6</span>  </div>  <div class="spark-txt">지하철에서 음악이 나오는 구간을봐도 양국이 성향이 보이네요. 한국&gt; 지하철 들어온다. 서둘러라~ 일본&gt; 지하철 출발한다. 서두르지 마라~ 난 한국의 국제식별번호가 82 인것이 너무 신기해요. 어떻게 빨리82가 우리번호가 됬는지 ㅎㅎ 우연치고는 너무 극적임</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 2</span>    <span class="sp-score">★★★★ 3.5</span>  </div>  <div class="spark-txt">오이 오이 난 00년인가 01년에 야마노테센 발차음을 듣고 이거 물건이다 생각해서 SKY IM7200P에 담고 지금은 일본 철덕들이 만든 발차음을 iPhone 벨과 문자음으로 지정해두고 쓰는 중인데 13년에 코레일을 담아간 일본인은 10년은 늦다!</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 0</span>    <span class="sp-score">★★★ 3.3</span>  </div>  <div class="spark-txt">즐 거....운...곳 에...서(열차가 들어 옵니다)...는 날.....오라...하여..........도....내 쉴....곳...은 (열차가 들어옵니다) 일본 3대 공포 역 음악.</div></div>    </div>    <div class="kws-box">      <div class="box-head">🕸️ 유튜브 2단 꼬리물기 연관검색</div>      <div class="kw-wrap"><span class="kw-chip">#서울지하철 7호선 안내방송</span><span class="kw-chip">#서울지하철7호선</span><span class="kw-chip">#서울7호선 안내방송</span><span class="kw-chip">#서울 지하철 노래</span><span class="kw-chip">#서울 지하철 안내방송</span><span class="kw-chip">#서울 지하철 7호선</span><span class="kw-chip">#서울 지하철 타는법</span></div>    </div>  </div>  <div class="ideas-wrap">    <div class="box-head ideas-head">✨ 원본 바깥 오리지널 독립 기획점 (3안) — 카드 클릭으로 복수 선택</div>    <div class="ideas-grid"><div class="idea-card" data-id="R06-A" data-ch="한장체크" data-fmt="롱폼" data-title="국가번호 82번과 850번을 가른 1964년 통신망 전쟁" data-hook="알림음 속도감에서 튄 국가번호 의문을 출발점으로, 냉전기 국제전기통신연합 두 자리 번호 배정에 숨은 국력 격차를 파헤친다." data-src-cmt="한국의 국제식별번호가 82 인것이 너무 신기해요. 어떻게 빨리82가 우리번호가 됬는지" data-fact="ITU-T E.164 권고안 연혁 및 1960년대 동아시아 배정표" data-orig-url="https://www.youtube.com/watch?v=p46KkiOVyo8" data-orig-title="서울 지하철 7초 음악에 춤을? 역마다 노래 있는 일본 사람들이 왜 하필 (일본반응)" data-basis="댓글 스파크">  <div class="idea-top">    <span class="icode">R06-A</span>    <span class="ch-badge">한장체크</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-cmt">댓글 스파크</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">국가번호 82번과 850번을 가른 1964년 통신망 전쟁</div>  <div class="idea-hook">알림음 속도감에서 튄 국가번호 의문을 출발점으로, 냉전기 국제전기통신연합 두 자리 번호 배정에 숨은 국력 격차를 파헤친다.</div>  <div class="idea-src">💬 출발 댓글: 한국의 국제식별번호가 82 인것이 너무 신기해요. 어떻게 빨리82가 우리번호가 됬는지</div>  <div class="idea-fact">🔎 1차 팩트 확인: ITU-T E.164 권고안 연혁 및 1960년대 동아시아 배정표</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R06-A" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R06-B" data-ch="일단드루와" data-fmt="롱폼" data-title="갈아탈 때마다 기본요금 또 내는 도쿄 민영철도의 함정" data-hook="탑승법 검색 수요에서 포착한 빈집으로, 노선 민영화 쪼개기로 환승비 폭탄을 맞은 도쿄와 통합정산망을 깐 수도권을 비교한다." data-src-cmt="" data-fact="JR동일본·도쿄메트로 환승 운임표 및 수도권 통합정산 협약서" data-orig-url="https://www.youtube.com/watch?v=p46KkiOVyo8" data-orig-title="서울 지하철 7초 음악에 춤을? 역마다 노래 있는 일본 사람들이 왜 하필 (일본반응)" data-basis="꼬리물기 빈집">  <div class="idea-top">    <span class="icode">R06-B</span>    <span class="ch-badge">일단드루와</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-kw">꼬리물기 빈집</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">갈아탈 때마다 기본요금 또 내는 도쿄 민영철도의 함정</div>  <div class="idea-hook">탑승법 검색 수요에서 포착한 빈집으로, 노선 민영화 쪼개기로 환승비 폭탄을 맞은 도쿄와 통합정산망을 깐 수도권을 비교한다.</div>    <div class="idea-fact">🔎 1차 팩트 확인: JR동일본·도쿄메트로 환승 운임표 및 수도권 통합정산 협약서</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R06-B" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R06-C" data-ch="올때메로나" data-fmt="쇼츠" data-title="외국인도 반한 천 원대 전철, 매년 1조 적자 누가 메우나" data-hook="해외 호평 일색인 도시철도 예찬론을 뒤집어, 수송원가 절반 요금과 고령층 무임승차 손실을 둘러싼 세대 갈등을 50초로 압축한다." data-src-cmt="" data-fact="도시철도공사 1인당 수송원가 및 무임수송 손실 결산서" data-orig-url="https://www.youtube.com/watch?v=p46KkiOVyo8" data-orig-title="서울 지하철 7초 음악에 춤을? 역마다 노래 있는 일본 사람들이 왜 하필 (일본반응)" data-basis="역발상·반대편">  <div class="idea-top">    <span class="icode">R06-C</span>    <span class="ch-badge">올때메로나</span>    <span class="fmt-badge">쇼츠</span>    <span class="basis-badge b-rev">역발상·반대편</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">외국인도 반한 천 원대 전철, 매년 1조 적자 누가 메우나</div>  <div class="idea-hook">해외 호평 일색인 도시철도 예찬론을 뒤집어, 수송원가 절반 요금과 고령층 무임승차 손실을 둘러싼 세대 갈등을 50초로 압축한다.</div>    <div class="idea-fact">🔎 1차 팩트 확인: 도시철도공사 1인당 수송원가 및 무임수송 손실 결산서</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R06-C" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div></div>  </div></section>
+<section class="radar-sec" data-genre="드라마·영화·예능">  <div class="origin-box">    <div class="origin-label">진원지 참고 (베끼기용 아님 · 수요 검증 지표) · R07 · 드라마·영화·예능</div>    <div class="origin-row">      <a href="https://www.youtube.com/watch?v=wt6rtq7-3n4" target="_blank" rel="noopener" class="thumb-link">        <img src="https://i.ytimg.com/vi/wt6rtq7-3n4/hqdefault.jpg" alt="썸네일" loading="lazy">      </a>      <div class="origin-info">        <div class="origin-badges">          <span class="vs-badge vs-ultra">🚨 V/S 108.6배</span>          <span class="stat-pill">조회 16.7만회</span>          <span class="stat-pill">구독 1,540명</span>          <span class="stat-pill">평소 5.3천회 대비 31.3배</span>          <span class="stat-pill">길이 10:19</span>          <span class="stat-pill">업로드 2026-12-18 08:00</span>        </div>        <h2 class="origin-title"><a href="https://www.youtube.com/watch?v=wt6rtq7-3n4" target="_blank" rel="noopener">천천히 강렬하게 해석, 제인 킴이 양자를 모른 척한 진짜 이유!?.. 5화 악보에 답이 적혀 있었다 ㄷㄷ..</a></h2>        <div class="origin-ch">채널: <strong>드라마뒤풀이</strong> · 댓글 35개</div>      </div>    </div>  </div>  <div class="mine-grid">    <div class="sparks-box">      <div class="box-head">💬 실제 댓글 광산 (Jev 선별 상위 5개)</div>      <div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">반전·모순·갑론을박</span>    <span class="sp-likes">👍 55</span>    <span class="sp-score">★★★ 3.0</span>  </div>  <div class="spark-txt">제인킴 과 양자사이 배신같은 서사가 있을것 같아요.</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">인물·비교·글로벌</span>    <span class="sp-likes">👍 34</span>    <span class="sp-score">★★★ 2.9</span>  </div>  <div class="spark-txt">민자아빠=석길여 이유=민자가 아빠뭐하는 사람이냐 물었을때 색소폰 연주자라했고 석길여가 색소폰연주자면서 작곡가로 나옴~^^</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">의문·비하인드 호기심</span>    <span class="sp-likes">👍 11</span>    <span class="sp-score">★★★★ 3.6</span>  </div>  <div class="spark-txt">감방에서 제인킴이 석길여 애 낳았는데, 양자가 하주로 보낸 건가. 아니면 양자랑 제인킴이랑 동시에 애를 낳았는데 양자 애는 죽고 제인킴이 가수로 재기하려고 자기 애를 양자 애로 둔갑시켜서 키우게 했다던가. 아무튼 둘이 감방 동기거나 임산부 동기 ? 아무튼 둘 사이 밝혀지지 않은 뭔가 있는 것 같은데 담주 빨리 되면 좋겠네요</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">의문·비하인드 호기심</span>    <span class="sp-likes">👍 2</span>    <span class="sp-score">★★★ 3.5</span>  </div>  <div class="spark-txt">제인킴을 석길여가 미군부대에서 캐스팅 했다는거 보면 시기가 애매한거 같긴한데 떠나가기엔 이제 막 함께 활동하는 시기 같기도 하고 민자 아빠가 맞다면 양자를 그리워하는 노래이지 않았을까 싶어요</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">의문·비하인드 호기심</span>    <span class="sp-likes">👍 9</span>    <span class="sp-score">★★★ 3.2</span>  </div>  <div class="spark-txt">석길여는 악보를 볼 줄 모르는데 악보 써주면서 편곡해주고 수정해주는 자.. 천재라고 했던 그 자가 민자 아빠 아닐까..</div></div>    </div>    <div class="kws-box">      <div class="box-head">🕸️ 유튜브 2단 꼬리물기 연관검색</div>      <div class="kw-wrap"><span class="kw-chip">#천천히 조금씩 나아가면</span><span class="kw-chip">#천천히 조금씩</span><span class="kw-chip">#천천히 먹어요</span><span class="kw-chip">#천천히 강렬하게 해외반응</span><span class="kw-chip">#천천히 강렬하게 몰아보기</span><span class="kw-chip">#천천히 강렬하게 1화</span><span class="kw-chip">#천천히 강렬하게 파트3</span></div>    </div>  </div>  <div class="ideas-wrap">    <div class="box-head ideas-head">✨ 원본 바깥 오리지널 독립 기획점 (3안) — 카드 클릭으로 복수 선택</div>    <div class="ideas-grid"><div class="idea-card" data-id="R07-A" data-ch="타이탄로그" data-fmt="롱폼" data-title="미8군 색소폰 하나로 가요계를 지배한 이봉조의 두 얼굴" data-hook="극 중 색소폰 작곡가의 실존 원형, 미8군 오디션 생사여탈권을 쥐었던 거장의 빛과 그림자를 추적한다." data-src-cmt="석길여가 색소폰연주자면서 작곡가로 나옴~^^" data-fact="1960년대 미8군 연예인 등급 심의 기록 및 이봉조 회고록" data-orig-url="https://www.youtube.com/watch?v=wt6rtq7-3n4" data-orig-title="천천히 강렬하게 해석, 제인 킴이 양자를 모른 척한 진짜 이유!?.. 5화 악보에 답이 적혀 있었다 ㄷㄷ.." data-basis="댓글 스파크">  <div class="idea-top">    <span class="icode">R07-A</span>    <span class="ch-badge">타이탄로그</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-cmt">댓글 스파크</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">미8군 색소폰 하나로 가요계를 지배한 이봉조의 두 얼굴</div>  <div class="idea-hook">극 중 색소폰 작곡가의 실존 원형, 미8군 오디션 생사여탈권을 쥐었던 거장의 빛과 그림자를 추적한다.</div>  <div class="idea-src">💬 출발 댓글: 석길여가 색소폰연주자면서 작곡가로 나옴~^^</div>  <div class="idea-fact">🔎 1차 팩트 확인: 1960년대 미8군 연예인 등급 심의 기록 및 이봉조 회고록</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R07-A" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R07-B" data-ch="일단드루와" data-fmt="롱폼" data-title="일본 쇼와물 제치고 700억 한국 시대극이 넷플릭스 삼킨 이유" data-hook="해외 시청자가 한국 근현대 쇼비즈니스 서사에 열광하며 일본·서구 제작사를 밀어낸 자본 역전극을 파헤친다." data-src-cmt="" data-fact="넷플릭스 비영어권 시대극 시청시간 및 제작비 투자 공시" data-orig-url="https://www.youtube.com/watch?v=wt6rtq7-3n4" data-orig-title="천천히 강렬하게 해석, 제인 킴이 양자를 모른 척한 진짜 이유!?.. 5화 악보에 답이 적혀 있었다 ㄷㄷ.." data-basis="꼬리물기 빈집">  <div class="idea-top">    <span class="icode">R07-B</span>    <span class="ch-badge">일단드루와</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-kw">꼬리물기 빈집</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">일본 쇼와물 제치고 700억 한국 시대극이 넷플릭스 삼킨 이유</div>  <div class="idea-hook">해외 시청자가 한국 근현대 쇼비즈니스 서사에 열광하며 일본·서구 제작사를 밀어낸 자본 역전극을 파헤친다.</div>    <div class="idea-fact">🔎 1차 팩트 확인: 넷플릭스 비영어권 시대극 시청시간 및 제작비 투자 공시</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R07-B" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R07-C" data-ch="한장체크" data-fmt="롱폼" data-title="70년대 톱가수가 지인 곡 거절하면 벌어지던 전속계약 위약금" data-hook="개인 배신이 아니라 미심의 곡 한 장에 출연정지와 거액 배상이 걸렸던 70년대 음반법과 전속제도를 해부한다." data-src-cmt="" data-fact="1970년대 음반에 관한 법률 및 공연윤리위원회 심의 규정" data-orig-url="https://www.youtube.com/watch?v=wt6rtq7-3n4" data-orig-title="천천히 강렬하게 해석, 제인 킴이 양자를 모른 척한 진짜 이유!?.. 5화 악보에 답이 적혀 있었다 ㄷㄷ.." data-basis="역발상·반대편">  <div class="idea-top">    <span class="icode">R07-C</span>    <span class="ch-badge">한장체크</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-rev">역발상·반대편</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">70년대 톱가수가 지인 곡 거절하면 벌어지던 전속계약 위약금</div>  <div class="idea-hook">개인 배신이 아니라 미심의 곡 한 장에 출연정지와 거액 배상이 걸렸던 70년대 음반법과 전속제도를 해부한다.</div>    <div class="idea-fact">🔎 1차 팩트 확인: 1970년대 음반에 관한 법률 및 공연윤리위원회 심의 규정</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R07-C" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div></div>  </div></section>
+<section class="radar-sec" data-genre="드라마·영화·예능">  <div class="origin-box">    <div class="origin-label">진원지 참고 (베끼기용 아님 · 수요 검증 지표) · R08 · 드라마·영화·예능</div>    <div class="origin-row">      <a href="https://www.youtube.com/watch?v=eIKvZRTmI-U" target="_blank" rel="noopener" class="thumb-link">        <img src="https://i.ytimg.com/vi/eIKvZRTmI-U/hqdefault.jpg" alt="썸네일" loading="lazy">      </a>      <div class="origin-info">        <div class="origin-badges">          <span class="vs-badge vs-ultra">🚨 V/S 106.8배</span>          <span class="stat-pill">조회 16.5만회</span>          <span class="stat-pill">구독 1,540명</span>          <span class="stat-pill">평소 5.3천회 대비 30.8배</span>          <span class="stat-pill">길이 11:23</span>          <span class="stat-pill">업로드 2026-12-17 14:07</span>        </div>        <h2 class="origin-title"><a href="https://www.youtube.com/watch?v=eIKvZRTmI-U" target="_blank" rel="noopener">천천히 강렬하게 해석, 재관이가 민자를 배신한다고?.. 6화 진술서에 답이 있었다!?</a></h2>        <div class="origin-ch">채널: <strong>드라마뒤풀이</strong> · 댓글 35개</div>      </div>    </div>  </div>  <div class="mine-grid">    <div class="sparks-box">      <div class="box-head">💬 실제 댓글 광산 (Jev 선별 상위 5개)</div>      <div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 45</span>    <span class="sp-score">★★★ 3.1</span>  </div>  <div class="spark-txt">재관이 어릴 때 친구들 잘못까지 다 뒤집어 썼는데도 친구들만 벌 받은 게 기억나요</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-a">트랙A 검증반응</span>    <span class="sp-type">반전·모순·갑론을박</span>    <span class="sp-likes">👍 53</span>    <span class="sp-score">★★★ 2.7</span>  </div>  <div class="spark-txt">남자에게 첫사랑이고 자기때문에 피해자가 된 민자를 어떻게 또 배신하나요 재관은 못할듯.</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">의문·비하인드 호기심</span>    <span class="sp-likes">👍 0</span>    <span class="sp-score">★★★ 2.9</span>  </div>  <div class="spark-txt">단지 재관은 아비가 돈 많이 찔러 줘서 그런거 아니야?</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">의문·비하인드 호기심</span>    <span class="sp-likes">👍 3</span>    <span class="sp-score">★★★ 2.9</span>  </div>  <div class="spark-txt">재관이 엄마한테 금고에서 돈 빼왔다고 할 때 그 장부 같이 가져왔겠죠. 방양자가 민자에게 섹소폰 연주자가 아빠라고 했는데 제인킴이 차가웠던 것은 간통죄 수감후 결혼한 다른 남자가 그 섹소폰 연주자이지 않을까요?</div></div><div class="spark-item">  <div class="spark-meta">    <span class="tr-badge tr-b">트랙B 숨은스파크</span>    <span class="sp-type">시대·사회·실화 경험담</span>    <span class="sp-likes">👍 2</span>    <span class="sp-score">★★★ 2.7</span>  </div>  <div class="spark-txt">저 시대 표기법은 ~ 했읍니다 아니었나요?</div></div>    </div>    <div class="kws-box">      <div class="box-head">🕸️ 유튜브 2단 꼬리물기 연관검색</div>      <div class="kw-wrap"><span class="kw-chip">#천천히 조금씩 나아가면</span><span class="kw-chip">#천천히 조금씩</span><span class="kw-chip">#천천히 먹어요</span><span class="kw-chip">#천천히 강렬하게 해외반응</span><span class="kw-chip">#천천히 강렬하게 몰아보기</span><span class="kw-chip">#천천히 강렬하게 1화</span><span class="kw-chip">#천천히 강렬하게 파트3</span></div>    </div>  </div>  <div class="ideas-wrap">    <div class="box-head ideas-head">✨ 원본 바깥 오리지널 독립 기획점 (3안) — 카드 클릭으로 복수 선택</div>    <div class="ideas-grid"><div class="idea-card" data-id="R08-A" data-ch="한장체크" data-fmt="롱폼" data-title="실제 징역 살던 간통죄 폐지 후, 이혼 위자료는 어떻게 됐나" data-hook="경찰이 안방 현장을 덮쳐 수감시키던 형법 제241조 시대부터 2015년 위헌 결정 이후 민사 손해배상 판결액의 역설적 변화" data-src-cmt="간통죄 수감후 결혼한 다른 남자가 그 섹소폰 연주자이지 않을까요?" data-fact="헌법재판소 2015년 간통죄 위헌 결정문 및 가사소송 위자료 통계" data-orig-url="https://www.youtube.com/watch?v=eIKvZRTmI-U" data-orig-title="천천히 강렬하게 해석, 재관이가 민자를 배신한다고?.. 6화 진술서에 답이 있었다!?" data-basis="댓글 스파크">  <div class="idea-top">    <span class="icode">R08-A</span>    <span class="ch-badge">한장체크</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-cmt">댓글 스파크</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">실제 징역 살던 간통죄 폐지 후, 이혼 위자료는 어떻게 됐나</div>  <div class="idea-hook">경찰이 안방 현장을 덮쳐 수감시키던 형법 제241조 시대부터 2015년 위헌 결정 이후 민사 손해배상 판결액의 역설적 변화</div>  <div class="idea-src">💬 출발 댓글: 간통죄 수감후 결혼한 다른 남자가 그 섹소폰 연주자이지 않을까요?</div>  <div class="idea-fact">🔎 1차 팩트 확인: 헌법재판소 2015년 간통죄 위헌 결정문 및 가사소송 위자료 통계</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R08-A" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R08-B" data-ch="타이탄로그" data-fmt="롱폼" data-title="미8군 색소폰 하나로 한국 가요계를 설계한 천재 악단장 이봉조" data-hook="전후 폐허 속 미군 클럽 오디션을 뚫고 한국 최초 글로벌 디바들을 탄생시킨 색소폰 거장 이봉조의 음악과 파란만장한 일대기" data-src-cmt="" data-fact="이봉조 미8군 베니김 악단 이력 및 1960~70년대 국제가요제 기록" data-orig-url="https://www.youtube.com/watch?v=eIKvZRTmI-U" data-orig-title="천천히 강렬하게 해석, 재관이가 민자를 배신한다고?.. 6화 진술서에 답이 있었다!?" data-basis="꼬리물기 빈집">  <div class="idea-top">    <span class="icode">R08-B</span>    <span class="ch-badge">타이탄로그</span>    <span class="fmt-badge">롱폼</span>    <span class="basis-badge b-kw">꼬리물기 빈집</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">미8군 색소폰 하나로 한국 가요계를 설계한 천재 악단장 이봉조</div>  <div class="idea-hook">전후 폐허 속 미군 클럽 오디션을 뚫고 한국 최초 글로벌 디바들을 탄생시킨 색소폰 거장 이봉조의 음악과 파란만장한 일대기</div>    <div class="idea-fact">🔎 1차 팩트 확인: 이봉조 미8군 베니김 악단 이력 및 1960~70년대 국제가요제 기록</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R08-B" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div><div class="idea-card" data-id="R08-C" data-ch="올때메로나" data-fmt="쇼츠" data-title="범죄 저지른 애인 숨겨주면 처벌, 부부는 무죄인 한국 형법 논란" data-hook="가족이 범인을 도피시키면 처벌하지 않는 형법 특례가 10년 사귄 연인에게는 적용되지 않아 실형이 선고된 실제 판결 갑론을박" data-src-cmt="" data-fact="형법 제151조 제2항 친족 범인도피 특례 조항 및 대법원 판례" data-orig-url="https://www.youtube.com/watch?v=eIKvZRTmI-U" data-orig-title="천천히 강렬하게 해석, 재관이가 민자를 배신한다고?.. 6화 진술서에 답이 있었다!?" data-basis="역발상·반대편">  <div class="idea-top">    <span class="icode">R08-C</span>    <span class="ch-badge">올때메로나</span>    <span class="fmt-badge">쇼츠</span>    <span class="basis-badge b-rev">역발상·반대편</span>    <span class="ov-badge">중복도 0%</span>    <span class="chk-box" aria-hidden="true">✓</span>  </div>  <div class="idea-title">범죄 저지른 애인 숨겨주면 처벌, 부부는 무죄인 한국 형법 논란</div>  <div class="idea-hook">가족이 범인을 도피시키면 처벌하지 않는 형법 특례가 10년 사귄 연인에게는 적용되지 않아 실형이 선고된 실제 판결 갑론을박</div>    <div class="idea-fact">🔎 1차 팩트 확인: 형법 제151조 제2항 친족 범인도피 특례 조항 및 대법원 판례</div>  <div class="idea-memo-wrap">    <input type="text" class="idea-memo" data-memo-for="R08-C" placeholder="이 기획안 개별 메모 (자동 저장)">  </div></div></div>  </div></section>
+  </main>
+</div>
+
+<div class="submit-bar">
+  <div class="submit-inner">
+    <input type="text" id="globalMemo" class="global-memo" placeholder="선택한 기획안에 대한 공통 지시 메모 (자동 저장)">
+    <button type="button" class="btn-send" id="btnSend">🚀 선택한 기획안 채널별 전송</button>
+    <span id="st"></span>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "small_channel_radar_20261221";
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.idea-card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.radar-sec'));
+  var chBtns = Array.prototype.slice.call(document.querySelectorAll('.ftab'));
+  var gBtns = Array.prototype.slice.call(document.querySelectorAll('.gtab'));
+  var selCountEl = document.getElementById('selCount');
+  var globalMemoEl = document.getElementById('globalMemo');
+  var btnSend = document.getElementById('btnSend');
+  var stEl = document.getElementById('st');
+
+  var state = { selected: [], memos: {}, globalMemo: '', activeCh: 'ALL', activeGenre: 'ALL' };
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          if (Array.isArray(p.selected)) state.selected = p.selected;
+          if (p.memos && typeof p.memos === 'object') state.memos = p.memos;
+          if (typeof p.globalMemo === 'string') state.globalMemo = p.globalMemo;
+          if (typeof p.activeCh === 'string') state.activeCh = p.activeCh;
+          if (typeof p.activeGenre === 'string') state.activeGenre = p.activeGenre;
+        }
+      }
+    } catch (_) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function applyFilters() {
+    chBtns.forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-ch') === state.activeCh);
+    });
+    gBtns.forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-genre') === state.activeGenre);
+    });
+    sections.forEach(function(sec) {
+      var gOk = (state.activeGenre === 'ALL' || sec.getAttribute('data-genre') === state.activeGenre);
+      var secCards = Array.prototype.slice.call(sec.querySelectorAll('.idea-card'));
+      var visibleInSec = 0;
+      secCards.forEach(function(c) {
+        var cOk = (state.activeCh === 'ALL' || c.getAttribute('data-ch') === state.activeCh);
+        var show = gOk && cOk;
+        c.classList.toggle('hidden-item', !show);
+        if (show) visibleInSec++;
+      });
+      sec.style.display = (gOk && visibleInSec > 0) ? '' : 'none';
+    });
+  }
+
+  function updateCount() {
+    selCountEl.textContent = '선택 ' + state.selected.length + '개';
+  }
+
+  function restoreUI() {
+    var selSet = new Set(state.selected);
+    cards.forEach(function(c) {
+      var id = c.getAttribute('data-id');
+      c.classList.toggle('selected', selSet.has(id));
+      var inp = c.querySelector('.idea-memo');
+      if (inp && state.memos[id]) inp.value = state.memos[id];
+    });
+    if (globalMemoEl) globalMemoEl.value = state.globalMemo || '';
+    updateCount();
+    applyFilters();
+  }
+
+  loadState();
+  restoreUI();
+
+  cards.forEach(function(c) {
+    c.addEventListener('click', function(ev) {
+      if (ev.target && ev.target.classList && ev.target.classList.contains('idea-memo')) return;
+      var id = c.getAttribute('data-id');
+      var idx = state.selected.indexOf(id);
+      if (idx >= 0) {
+        state.selected.splice(idx, 1);
+        c.classList.remove('selected');
+      } else {
+        state.selected.push(id);
+        c.classList.add('selected');
+      }
+      saveState();
+      updateCount();
+    });
+    var inp = c.querySelector('.idea-memo');
+    if (inp) {
+      inp.addEventListener('click', function(ev) { ev.stopPropagation(); });
+      inp.addEventListener('input', function() {
+        state.memos[c.getAttribute('data-id')] = inp.value;
+        saveState();
+      });
+    }
+  });
+
+  if (globalMemoEl) {
+    globalMemoEl.addEventListener('input', function() {
+      state.globalMemo = globalMemoEl.value;
+      saveState();
+    });
+  }
+
+  chBtns.forEach(function(b) {
+    b.addEventListener('click', function() {
+      state.activeCh = b.getAttribute('data-ch');
+      saveState();
+      applyFilters();
+    });
+  });
+
+  gBtns.forEach(function(b) {
+    b.addEventListener('click', function() {
+      state.activeGenre = b.getAttribute('data-genre');
+      saveState();
+      applyFilters();
+    });
+  });
+
+  document.getElementById('btnAll').addEventListener('click', function() {
+    cards.forEach(function(c) {
+      var sec = c.closest('.radar-sec');
+      if (sec && sec.style.display === 'none') return;
+      if (c.classList.contains('hidden-item')) return;
+      var id = c.getAttribute('data-id');
+      if (state.selected.indexOf(id) < 0) state.selected.push(id);
+      c.classList.add('selected');
+    });
+    saveState();
+    updateCount();
+  });
+
+  document.getElementById('btnNone').addEventListener('click', function() {
+    state.selected = [];
+    cards.forEach(function(c) { c.classList.remove('selected'); });
+    saveState();
+    updateCount();
+  });
+
+  btnSend.addEventListener('click', function() {
+    var pickedCards = cards.filter(function(c) { return c.classList.contains('selected'); });
+    if (!pickedCards.length) {
+      stEl.className = 'st-err';
+      stEl.textContent = '먼저 기획안을 1개 이상 선택해 주세요.';
+      return;
+    }
+    var grouped = {};
+    pickedCards.forEach(function(c) {
+      var ch = c.getAttribute('data-ch');
+      if (!grouped[ch]) grouped[ch] = [];
+      var id = c.getAttribute('data-id');
+      var memo = (state.memos[id] || '').trim();
+      var parts = [
+        '- [' + id + '] (' + c.getAttribute('data-fmt') + ' · ' + c.getAttribute('data-basis') + ') ' + c.getAttribute('data-title'),
+        '차별점: ' + c.getAttribute('data-hook')
+      ];
+      var sc = c.getAttribute('data-src-cmt');
+      if (sc) parts.push('출발댓글: ' + sc);
+      var ft = c.getAttribute('data-fact');
+      if (ft) parts.push('1차팩트: ' + ft);
+      parts.push('진원지참고: ' + c.getAttribute('data-orig-url'));
+      if (memo) parts.push('메모: ' + memo);
+      grouped[ch].push(parts.join(' | '));
+    });
+
+    var chList = Object.keys(grouped);
+    var gMemo = (state.globalMemo || '').trim();
+    btnSend.disabled = true;
+    stEl.className = 'st-wait';
+    stEl.textContent = chList.length + '개 채널로 전송 중...';
+
+    var reqs = chList.map(function(ch) {
+      var lines = ['채널: ' + ch, '[소형채널 레이더 오리지널 기획 선택]'];
+      if (gMemo) lines.push('공통메모: ' + gMemo);
+      lines = lines.concat(grouped[ch]);
+      return fetch('http://127.0.0.1:8788/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: lines.join('\n') })
+      }).then(function(r) {
+        return r.json().catch(function() { return { ok: r.ok }; }).then(function(j) {
+          return { ch: ch, ok: r.ok && j.ok !== false, status: r.status };
+        });
+      }).catch(function() {
+        return { ch: ch, ok: false, status: 0 };
+      });
+    });
+
+    Promise.all(reqs).then(function(results) {
+      btnSend.disabled = false;
+      var okList = results.filter(function(x) { return x.ok; }).map(function(x) { return x.ch; });
+      var failList = results.filter(function(x) { return !x.ok; }).map(function(x) { return x.ch; });
+      if (failList.length === 0) {
+        stEl.className = 'st-ok';
+        stEl.textContent = '✅ 전송 완료 (' + okList.join(', ') + ')';
+      } else {
+        stEl.className = 'st-err';
+        stEl.textContent = '⚠️ 일부 실패 — 성공: ' + (okList.join(', ') || '없음') + ' / 실패: ' + failList.join(', ');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
