@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>괜찮아, 한국사야 — 《괜찮아, 사랑이야》 패러디 로고 v2 (S1~S6)</title>
+<style>
+  :root { --bg:#faf6f1; --card:#ffffff; --ink:#222124; --muted:#68625e; --sky:#3da6d6; --coral:#ef6367; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:26px 20px 120px; background:var(--bg); color:var(--ink); font-family:'Pretendard','Malgun Gothic',sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  .head { background:linear-gradient(125deg,#56b4df,#f28a86); color:#fff; padding:22px 24px; border-radius:16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .head h1 { margin:0 0 6px; font-size:26px; text-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .head p { margin:0; font-size:14px; opacity:.95; }
+  .banner { background:#fff5f5; border:2px solid var(--coral); color:#b91c1c; padding:10px 14px; border-radius:10px; font-weight:800; font-size:14px; margin-bottom:16px; }
+  .toolbar { display:flex; gap:10px; justify-content:flex-end; margin-bottom:16px; }
+  .tbtn { padding:8px 14px; border-radius:8px; border:2px solid var(--ink); background:var(--card); font-weight:700; cursor:pointer; font-size:13.5px; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  @media(max-width:1020px){ .grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:680px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:2px solid #e7ddd4; border-radius:14px; padding:16px; transition:.15s; box-shadow:0 4px 12px rgba(0,0,0,.05); display:flex; flex-direction:column; gap:12px; }
+  .card.selected { border-color:var(--coral); box-shadow:0 0 0 3px rgba(239,99,103,.24); }
+  .card-top { display:flex; align-items:center; gap:10px; }
+  .badge { background:var(--coral); color:#fff; font-weight:900; padding:4px 10px; border-radius:7px; font-size:14px; }
+  .card-top h3 { margin:0; font-size:16px; }
+  .preview-stage { display:flex; align-items:center; justify-content:space-between; gap:14px; background:#f5efe8; padding:14px; border-radius:10px; }
+  .circle-lg { width:196px; height:196px; border-radius:50%; overflow:hidden; flex-shrink:0; border:3px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.14); }
+  .circle-lg img { width:100%; height:100%; object-fit:cover; display:block; }
+  .mini-col { display:flex; flex-direction:column; gap:10px; align-items:center; flex:1; }
+  .mini-item { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; color:var(--muted); font-weight:600; }
+  .circle-52 { width:52px; height:52px; border-radius:50%; overflow:hidden; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  .circle-32 { width:32px; height:32px; border-radius:50%; overflow:hidden; border:1px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .sq-82 { width:78px; height:78px; border-radius:8px; overflow:hidden; border:1px solid #d7cfc6; }
+  .circle-52 img, .circle-32 img, .sq-82 img { width:100%; height:100%; object-fit:cover; display:block; }
+  .desc { margin:0; font-size:13px; color:var(--muted); line-height:1.45; min-height:38px; }
+  .pick-btn { width:100%; padding:11px; border-radius:9px; border:2px solid var(--ink); background:#fff; font-weight:800; font-size:14px; cursor:pointer; }
+  .pick-btn.on { background:var(--coral); color:#fff; border-color:var(--coral); }
+  .dock { position:fixed; left:0; right:0; bottom:0; background:#1e2026; color:#fff; padding:14px 24px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; box-shadow:0 -4px 18px rgba(0,0,0,.24); z-index:99; }
+  .dock-l { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  #memo { width:260px; padding:8px 10px; border-radius:7px; border:1px solid #555; background:#2c303a; color:#fff; font-size:13px; }
+  #st { font-size:13.5px; color:#fde68a; font-weight:700; }
+  .send-btn { padding:10px 22px; border-radius:8px; border:none; background:var(--coral); color:#fff; font-weight:800; font-size:15px; cursor:pointer; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>괜찮아, 한국사야 — 패러디 로고 v2 (S1~S6)</h1>
+      <p>《괜찮아, 사랑이야》 수제 붓펜 캘리그라피 · 숨겨진 코랄 하트 · 위로 오르는 '야' · 파스텔 로코 감성</p>
+    </div>
+    <div style="font-size:13px;opacity:.92;">구 @12월11일-y7m · 800×800 원형 최적화</div>
+  </div>
+  <div class="banner">✨ 방금 수정된 편 — 기존 딱딱한 원형 엠블럼(H1~H6) 대신 원작 드라마 《괜찮아, 사랑이야》 감성 패러디로 전면 리뉴얼했습니다!</div>
+  <div class="toolbar">
+    <button class="tbtn" onclick="selectAll()">☑️ 한꺼번에 모두 고르기</button>
+    <button class="tbtn" onclick="clearAll()">☐ 전체 해제</button>
+  </div>
+  <div class="grid">
+        <div class="card" id="card-S1" data-code="S1">
+          <div class="card-top">
+            <span class="badge">S1</span>
+            <h3>햇살 크림 × 붓펜 캘리 (원작 오마주)</h3>
+          </div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_01.png" alt="S1"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_01.png" alt="S1"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_01.png" alt="S1"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_01.png" alt="S1"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">《괜찮아, 사랑이야》 오프닝 타이틀 1:1 오마주 · 먹색 수제 붓글씨 + 코랄 하트 + '야' 상승</p>
+          <button class="pick-btn" id="btn-S1" onclick="togglePick('S1')">이 로고 선택 (S1)</button>
+        </div>
+        <div class="card" id="card-S2" data-code="S2">
+          <div class="card-top">
+            <span class="badge">S2</span>
+            <h3>여름 스카이블루 × 화이트 붓글씨</h3>
+          </div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_02.png" alt="S2"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_02.png" alt="S2"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_02.png" alt="S2"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_02.png" alt="S2"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">원작 제주 여름 로코 포스터 무드 · 맑은 하늘색 보케 + 순백 수제 붓펜 + 코랄 핑크 하트</p>
+          <button class="pick-btn" id="btn-S2" onclick="togglePick('S2')">이 로고 선택 (S2)</button>
+        </div>
+        <div class="card" id="card-S3" data-code="S3">
+          <div class="card-top">
+            <span class="badge">S3</span>
+            <h3>코랄 피치 수채화 × 감성 캘리</h3>
+          </div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_03.png" alt="S3"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_03.png" alt="S3"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_03.png" alt="S3"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_03.png" alt="S3"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">따뜻한 코랄-살구 파스텔 수채화 배경 + 초코브라운 붓펜 + 진홍 하트 포인트</p>
+          <button class="pick-btn" id="btn-S3" onclick="togglePick('S3')">이 로고 선택 (S3)</button>
+        </div>
+        <div class="card" id="card-S4" data-code="S4">
+          <div class="card-top">
+            <span class="badge">S4</span>
+            <h3>로코 포스터 패러디 일러스트</h3>
+          </div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_04.jpg" alt="S4"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_04.jpg" alt="S4"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_04.jpg" alt="S4"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_04.jpg" alt="S4"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">조선 갓 선비 × 7080 안경 소녀 케미 포스터 + 하단 화이트 손글씨 & 코랄 하트</p>
+          <button class="pick-btn" id="btn-S4" onclick="togglePick('S4')">이 로고 선택 (S4)</button>
+        </div>
+        <div class="card" id="card-S5" data-code="S5">
+          <div class="card-top">
+            <span class="badge">S5</span>
+            <h3>청량 스카이블루 × 손글씨 (PIL 무오타)</h3>
+          </div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_05.png" alt="S5"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_05.png" alt="S5"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_05.png" alt="S5"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_05.png" alt="S5"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">맑은 하늘 보케 + 나눔펜 굵은 손글씨 + 코랄 하트 쉼표 + '야' 상승 (100% 선명)</p>
+          <button class="pick-btn" id="btn-S5" onclick="togglePick('S5')">이 로고 선택 (S5)</button>
+        </div>
+        <div class="card" id="card-S6" data-code="S6">
+          <div class="card-top">
+            <span class="badge">S6</span>
+            <h3>코랄 피치 × 교보 손글씨 (PIL 무오타)</h3>
+          </div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_06.png" alt="S6"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_06.png" alt="S6"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_06.png" alt="S6"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_06.png" alt="S6"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">따뜻한 코랄 로코 그라데이션 + 교보 손글씨 + 진홍 하트·쉼표 (100% 선명)</p>
+          <button class="pick-btn" id="btn-S6" onclick="togglePick('S6')">이 로고 선택 (S6)</button>
+        </div></div>
+</div>
+<div class="dock">
+  <div class="dock-l">
+    <span id="summary">선택: 0개</span>
+    <input type="text" id="memo" placeholder="수정 메모 (예: S2 하트 하나 더 크게)">
+    <span id="st"></span>
+  </div>
+  <button class="send-btn" onclick="sendPick()">선택 전송</button>
+</div>
+<script>
+const ITEMS = [{"code": "S1", "name": "햇살 크림 × 붓펜 캘리 (원작 오마주)", "desc": "《괜찮아, 사랑이야》 오프닝 타이틀 1:1 오마주 · 먹색 수제 붓글씨 + 코랄 하트 + '야' 상승", "src": "../제작/괜찮아한국사야_브랜딩/logos_v2_parody/S1.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\괜찮아한국사야_브랜딩\\logos_v2_parody\\S1.png"}, {"code": "S2", "name": "여름 스카이블루 × 화이트 붓글씨", "desc": "원작 제주 여름 로코 포스터 무드 · 맑은 하늘색 보케 + 순백 수제 붓펜 + 코랄 핑크 하트", "src": "../제작/괜찮아한국사야_브랜딩/logos_v2_parody/S2.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\괜찮아한국사야_브랜딩\\logos_v2_parody\\S2.png"}, {"code": "S3", "name": "코랄 피치 수채화 × 감성 캘리", "desc": "따뜻한 코랄-살구 파스텔 수채화 배경 + 초코브라운 붓펜 + 진홍 하트 포인트", "src": "../제작/괜찮아한국사야_브랜딩/logos_v2_parody/S3.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\괜찮아한국사야_브랜딩\\logos_v2_parody\\S3.png"}, {"code": "S4", "name": "로코 포스터 패러디 일러스트", "desc": "조선 갓 선비 × 7080 안경 소녀 케미 포스터 + 하단 화이트 손글씨 & 코랄 하트", "src": "../제작/괜찮아한국사야_브랜딩/logos_v2_parody/S4.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\괜찮아한국사야_브랜딩\\logos_v2_parody\\S4.png"}, {"code": "S5", "name": "청량 스카이블루 × 손글씨 (PIL 무오타)", "desc": "맑은 하늘 보케 + 나눔펜 굵은 손글씨 + 코랄 하트 쉼표 + '야' 상승 (100% 선명)", "src": "../제작/괜찮아한국사야_브랜딩/logos_v2_parody/S5.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\괜찮아한국사야_브랜딩\\logos_v2_parody\\S5.png"}, {"code": "S6", "name": "코랄 피치 × 교보 손글씨 (PIL 무오타)", "desc": "따뜻한 코랄 로코 그라데이션 + 교보 손글씨 + 진홍 하트·쉼표 (100% 선명)", "src": "../제작/괜찮아한국사야_브랜딩/logos_v2_parody/S6.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\괜찮아한국사야_브랜딩\\logos_v2_parody\\S6.png"}];
+const STORE_KEY = "ok_hankuksa_logo_v2_20261221";
+let state = { picks: [], memo: "" };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        state.picks = Array.isArray(p.picks) ? p.picks : [];
+        state.memo = typeof p.memo === "string" ? p.memo : "";
+      }
+    }
+  } catch (e) {}
+  document.getElementById("memo").value = state.memo;
+  applyUI();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function applyUI() {
+  ITEMS.forEach(it => {
+    const on = state.picks.includes(it.code);
+    document.getElementById("card-" + it.code).classList.toggle("selected", on);
+    const btn = document.getElementById("btn-" + it.code);
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? ("✓ 선택됨 (" + it.code + ")") : ("이 로고 선택 (" + it.code + ")");
+  });
+  document.getElementById("summary").textContent = "선택: " + state.picks.length + "개" + (state.picks.length ? " (" + state.picks.join(", ") + ")" : "");
+}
+
+function togglePick(code) {
+  if (state.picks.includes(code)) state.picks = state.picks.filter(x => x !== code);
+  else state.picks.push(code);
+  saveState(); applyUI(); document.getElementById("st").textContent = "";
+}
+
+function selectAll() {
+  state.picks = ITEMS.map(it => it.code);
+  saveState(); applyUI(); document.getElementById("st").textContent = "";
+}
+
+function clearAll() {
+  state.picks = []; state.memo = "";
+  document.getElementById("memo").value = "";
+  saveState(); applyUI(); document.getElementById("st").textContent = "선택 해제됨";
+}
+
+document.getElementById("memo").addEventListener("input", e => {
+  state.memo = e.target.value; saveState();
+});
+
+async function sendPick() {
+  const st = document.getElementById("st");
+  if (!state.picks.length) {
+    st.textContent = "로고를 먼저 선택해 주세요.";
+    return;
+  }
+  const memoPart = state.memo.trim() ? (" | 메모: " + state.memo.trim()) : "";
+  const lines = ["채널: OK_HANKUKSA_BRAND"];
+  state.picks.forEach(c => {
+    const it = ITEMS.find(x => x.code === c);
+    if (it) lines.push("- [" + it.code + "] 선택 | " + it.name + " | " + it.path + memoPart);
+  });
+  st.textContent = "전송 중...";
+  try {
+    const res = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: lines.join("\n") })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok) st.textContent = "전송 완료 (" + state.picks.join(", ") + ")";
+    else st.textContent = "전송 주의(" + res.status + "): " + (body.message || body.error || "응답 확인");
+  } catch (err) {
+    st.textContent = "전송 서버 연결 실패: " + err.message;
+  }
+}
+
+loadState();
+</script>
+</body>
+</html>
