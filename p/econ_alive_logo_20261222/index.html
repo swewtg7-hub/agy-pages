@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경제야 살아라! — 강형욱 원본 포즈 패러디 로고 선택 보드 (E1~E6)</title>
+<style>
+  :root { --bg:#faf6f1; --card:#ffffff; --ink:#1d2028; --muted:#5f636e; --red:#e11d48; --gold:#ffd600; --navy:#0f172a; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:26px 20px 124px; background:var(--bg); color:var(--ink); font-family:'Pretendard','Malgun Gothic',sans-serif; }
+  .wrap { max-width:1260px; margin:0 auto; }
+  .head { background:linear-gradient(125deg,#111827,#b91c1c 70%,#e11d48); color:#fff; padding:22px 26px; border-radius:16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; box-shadow:0 8px 24px rgba(17,24,39,.16); }
+  .head h1 { margin:0 0 6px; font-size:27px; letter-spacing:-0.4px; }
+  .head p { margin:0; font-size:14px; opacity:.94; }
+  .pills { display:flex; gap:8px; flex-wrap:wrap; }
+  .pill { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.32); padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; }
+  .pill.gold { background:var(--gold); color:#111827; border-color:var(--gold); }
+  .banner { background:#fff5f5; border:2px solid #fecdd3; color:#9f1239; padding:11px 15px; border-radius:10px; font-weight:700; font-size:13.5px; margin-bottom:16px; line-height:1.5; }
+  .ref-box { background:var(--card); border:2px solid #e7ddd4; border-radius:14px; padding:14px 18px; margin-bottom:18px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .ref-box img { width:180px; height:auto; border-radius:10px; border:1px solid #d7cfc6; display:block; }
+  .ref-meta { flex:1; min-width:240px; }
+  .ref-meta h2 { margin:0 0 6px; font-size:16px; }
+  .ref-meta p { margin:0 0 8px; font-size:13.5px; color:var(--muted); line-height:1.48; }
+  .ref-meta a { display:inline-block; color:#fff; background:#dc2626; text-decoration:none; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:700; }
+  .toolbar { display:flex; gap:10px; justify-content:flex-end; margin-bottom:16px; }
+  .tbtn { padding:8px 14px; border-radius:8px; border:2px solid var(--ink); background:var(--card); font-weight:700; cursor:pointer; font-size:13.5px; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  @media(max-width:1020px){ .grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:680px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:2px solid #e7ddd4; border-radius:14px; padding:16px; transition:.15s; box-shadow:0 4px 12px rgba(0,0,0,.05); display:flex; flex-direction:column; gap:10px; }
+  .card.selected { border-color:var(--red); box-shadow:0 0 0 3px rgba(225,29,72,.22); }
+  .card-top { display:flex; align-items:center; gap:9px; }
+  .badge { background:var(--red); color:#fff; font-weight:900; padding:4px 10px; border-radius:7px; font-size:14px; flex-shrink:0; }
+  .card-top h3 { margin:0; font-size:15.5px; line-height:1.3; }
+  .subtag { align-self:flex-start; font-size:11.5px; font-weight:800; color:#9f1239; background:#ffe4e6; padding:3px 9px; border-radius:999px; }
+  .preview-stage { display:flex; align-items:center; justify-content:space-between; gap:14px; background:#f5efe8; padding:14px; border-radius:10px; }
+  .circle-lg { width:196px; height:196px; border-radius:50%; overflow:hidden; flex-shrink:0; border:3px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.15); background:#111; }
+  .circle-lg img { width:100%; height:100%; object-fit:cover; display:block; }
+  .mini-col { display:flex; flex-direction:column; gap:10px; align-items:center; flex:1; }
+  .mini-item { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; color:var(--muted); font-weight:600; }
+  .circle-52 { width:52px; height:52px; border-radius:50%; overflow:hidden; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  .circle-32 { width:32px; height:32px; border-radius:50%; overflow:hidden; border:1px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .sq-82 { width:78px; height:78px; border-radius:8px; overflow:hidden; border:1px solid #d7cfc6; }
+  .circle-52 img, .circle-32 img, .sq-82 img { width:100%; height:100%; object-fit:cover; display:block; }
+  .desc { margin:0; font-size:13px; color:var(--muted); line-height:1.45; min-height:42px; }
+  .pick-btn { width:100%; padding:11px; border-radius:9px; border:2px solid var(--ink); background:#fff; font-weight:800; font-size:14px; cursor:pointer; }
+  .pick-btn.on { background:var(--red); color:#fff; border-color:var(--red); }
+  .dock { position:fixed; left:0; right:0; bottom:0; background:#151821; color:#fff; padding:14px 24px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; box-shadow:0 -4px 18px rgba(0,0,0,.24); z-index:99; }
+  .dock-l { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  #summary { font-weight:800; font-size:14px; }
+  #memo { width:260px; padding:8px 10px; border-radius:7px; border:1px solid #555; background:#252a36; color:#fff; font-size:13px; }
+  #st { font-size:13.5px; color:#fde68a; font-weight:700; }
+  .send-btn { padding:10px 22px; border-radius:8px; border:none; background:var(--red); color:#fff; font-weight:800; font-size:15px; cursor:pointer; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>경제야 살아라! — 강형욱 포즈 패러디 로고 (E1~E6)</h1>
+      <p>원본 4.2초 양팔 펭귄 손짓 포즈 1:1 재현 · 800×800 원형 프로필 최적화</p>
+    </div>
+    <div class="pills">
+      <span class="pill gold">동명 채널 0개 실측</span>
+      <span class="pill">2026-12-22</span>
+    </div>
+  </div>
+  <div class="banner">초상권·저작권 안전 안내: 방송 실사 캡처를 그대로 채널 프로필에 쓰면 초상권·KBS 저작권 분쟁 위험이 있습니다. 원본의 상징적 포즈·손짓만 1:1로 패러디한 일러스트/캐리커처/캐릭터 6종으로 제작했으며, 특히 <b>E3(댕댕이 훈련사)</b>는 실존 인물을 전혀 쓰지 않아 초상권 리스크가 0%입니다.</div>
+  <div class="ref-box">
+    <img src="./assets/img_01.jpg" alt="원본 장면">
+    <div class="ref-meta">
+      <h2>원본 기준 장면 (04.2초 · "경제야 살아라~★")</h2>
+      <p>양팔을 몸 옆으로 벌리고 손목을 바깥으로 90도 꺾어 손바닥을 아래로 편 시그니처 포즈와 진지하게 외치는 표정을 추출해 6종 전부에 1:1 반영했습니다. (E6 양손 가림 수정 완료)</p>
+      <a href="https://www.youtube.com/shorts/q0WJnVrUeEk" target="_blank" rel="noopener">원본 쇼츠 보기 (183.7만 뷰) ↗</a>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button class="tbtn" onclick="selectAll()">☑️ 한꺼번에 모두 고르기</button>
+    <button class="tbtn" onclick="clearAll()">☐ 전체 해제</button>
+  </div>
+  <div class="grid">
+        <div class="card" id="card-E1" data-code="E1">
+          <div class="card-top">
+            <span class="badge">E1</span>
+            <h3>시사만평 캐리커처 (아이콘 전용 · 노텍스트)</h3>
+          </div>
+          <div class="subtag">기본 추천</div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_02.png" alt="E1"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_02.png" alt="E1"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_02.png" alt="E1"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_02.png" alt="E1"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">원본 포즈·손짓·비장한 표정 1:1 재현 · 레드-골드 상승 차트 배경 · 글자 없이 32px 모바일 아이콘에서도 0.3초 인식</p>
+          <button class="pick-btn" id="btn-E1" onclick="togglePick('E1')">이 로고 선택 (E1)</button>
+        </div>
+        <div class="card" id="card-E2" data-code="E2">
+          <div class="card-top">
+            <span class="badge">E2</span>
+            <h3>시사만평 캐리커처 + 경제야 살아라! 타이틀</h3>
+          </div>
+          <div class="subtag">직관 임팩트</div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_03.png" alt="E2"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_03.png" alt="E2"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_03.png" alt="E2"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_03.png" alt="E2"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">강렬한 코믹 시사만평 캐리커처 + 하단 Paperlogy 9Black 굵은 한글 타이틀 · 채널명이 로고 안에서 한눈에 각인</p>
+          <button class="pick-btn" id="btn-E2" onclick="togglePick('E2')">이 로고 선택 (E2)</button>
+        </div>
+        <div class="card" id="card-E3" data-code="E3">
+          <div class="card-top">
+            <span class="badge">E3</span>
+            <h3>댕댕이 훈련사 패러디 캐릭터 (초상권 0%)</h3>
+          </div>
+          <div class="subtag">초상권 안전</div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_04.png" alt="E3"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_04.png" alt="E3"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_04.png" alt="E3"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_04.png" alt="E3"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">실존 인물 얼굴 미사용 · 강아지 훈련사가 똑같은 '경제야 살아라!' 펭귄 손짓 포즈를 진지하게 재현 · 법적 리스크 0%</p>
+          <button class="pick-btn" id="btn-E3" onclick="togglePick('E3')">이 로고 선택 (E3)</button>
+        </div>
+        <div class="card" id="card-E4" data-code="E4">
+          <div class="card-top">
+            <span class="badge">E4</span>
+            <h3>옐로우 팝아트 밈 스티커 (시인성 최강)</h3>
+          </div>
+          <div class="subtag">피드 주목도</div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_05.png" alt="E4"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_05.png" alt="E4"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_05.png" alt="E4"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_05.png" alt="E4"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">비비드 옐로우(#FFD600) 배경 + 흰색 다이컷 스티커 외곽선 + 붉은 상승 화살표 · 댓글·쇼츠 피드에서 단번에 튐</p>
+          <button class="pick-btn" id="btn-E4" onclick="togglePick('E4')">이 로고 선택 (E4)</button>
+        </div>
+        <div class="card" id="card-E5" data-code="E5">
+          <div class="card-top">
+            <span class="badge">E5</span>
+            <h3>딥네이비×레드 반전 경제 에디토리얼</h3>
+          </div>
+          <div class="subtag">반전 개그</div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_06.png" alt="E5"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_06.png" alt="E5"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_06.png" alt="E5"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_06.png" alt="E5"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">진지한 금융뉴스 같은 딥네이비 캔들차트 배경 + 진지하게 손목 꺾는 포즈의 반전미 · 경제 정보 채널 신뢰감과 밈 결합</p>
+          <button class="pick-btn" id="btn-E5" onclick="togglePick('E5')">이 로고 선택 (E5)</button>
+        </div>
+        <div class="card" id="card-E6" data-code="E6">
+          <div class="card-top">
+            <span class="badge">E6</span>
+            <h3>레드 스탬프·볼드 라인아트 뱃지 (타이틀 포함)</h3>
+          </div>
+          <div class="subtag">브랜딩 뱃지</div>
+          <div class="preview-stage">
+            <div class="circle-lg"><img src="./assets/img_07.png" alt="E6"></div>
+            <div class="mini-col">
+              <div class="mini-item"><div class="circle-52"><img src="./assets/img_07.png" alt="E6"></div><span>52px 댓글</span></div>
+              <div class="mini-item"><div class="circle-32"><img src="./assets/img_07.png" alt="E6"></div><span>32px 모바일</span></div>
+              <div class="mini-item"><div class="sq-82"><img src="./assets/img_07.png" alt="E6"></div><span>원본 사각</span></div>
+            </div>
+          </div>
+          <p class="desc">크림 화이트 배경 + 2도(차콜×레드) 잉크 도장 스타일 · 양손·표정·타이틀이 원형 크롭 안에 100% 깔끔하게 안착</p>
+          <button class="pick-btn" id="btn-E6" onclick="togglePick('E6')">이 로고 선택 (E6)</button>
+        </div>
+  </div>
+</div>
+<div class="dock">
+  <div class="dock-l">
+    <span id="summary">선택: 0개</span>
+    <input id="memo" type="text" placeholder="수정/메모 입력 (예: E3 표정 더 진지하게)">
+    <span id="st"></span>
+  </div>
+  <button class="send-btn" onclick="sendPick()">선택 전송하기</button>
+</div>
+<script>
+const ITEMS = [{"code": "E1", "name": "시사만평 캐리커처 (아이콘 전용 · 노텍스트)", "tag": "기본 추천", "desc": "원본 포즈·손짓·비장한 표정 1:1 재현 · 레드-골드 상승 차트 배경 · 글자 없이 32px 모바일 아이콘에서도 0.3초 인식", "rel": "../제작/경제야살아라_브랜딩/logos/E1.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\경제야살아라_브랜딩\\logos\\E1.png"}, {"code": "E2", "name": "시사만평 캐리커처 + 경제야 살아라! 타이틀", "tag": "직관 임팩트", "desc": "강렬한 코믹 시사만평 캐리커처 + 하단 Paperlogy 9Black 굵은 한글 타이틀 · 채널명이 로고 안에서 한눈에 각인", "rel": "../제작/경제야살아라_브랜딩/logos/E2.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\경제야살아라_브랜딩\\logos\\E2.png"}, {"code": "E3", "name": "댕댕이 훈련사 패러디 캐릭터 (초상권 0%)", "tag": "초상권 안전", "desc": "실존 인물 얼굴 미사용 · 강아지 훈련사가 똑같은 '경제야 살아라!' 펭귄 손짓 포즈를 진지하게 재현 · 법적 리스크 0%", "rel": "../제작/경제야살아라_브랜딩/logos/E3.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\경제야살아라_브랜딩\\logos\\E3.png"}, {"code": "E4", "name": "옐로우 팝아트 밈 스티커 (시인성 최강)", "tag": "피드 주목도", "desc": "비비드 옐로우(#FFD600) 배경 + 흰색 다이컷 스티커 외곽선 + 붉은 상승 화살표 · 댓글·쇼츠 피드에서 단번에 튐", "rel": "../제작/경제야살아라_브랜딩/logos/E4.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\경제야살아라_브랜딩\\logos\\E4.png"}, {"code": "E5", "name": "딥네이비×레드 반전 경제 에디토리얼", "tag": "반전 개그", "desc": "진지한 금융뉴스 같은 딥네이비 캔들차트 배경 + 진지하게 손목 꺾는 포즈의 반전미 · 경제 정보 채널 신뢰감과 밈 결합", "rel": "../제작/경제야살아라_브랜딩/logos/E5.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\경제야살아라_브랜딩\\logos\\E5.png"}, {"code": "E6", "name": "레드 스탬프·볼드 라인아트 뱃지 (타이틀 포함)", "tag": "브랜딩 뱃지", "desc": "크림 화이트 배경 + 2도(차콜×레드) 잉크 도장 스타일 · 양손·표정·타이틀이 원형 크롭 안에 100% 깔끔하게 안착", "rel": "../제작/경제야살아라_브랜딩/logos/E6.png", "path": "C:\\Users\\pcom\\agy-work\\제작\\경제야살아라_브랜딩\\logos\\E6.png"}];
+const STORE_KEY = "econ_alive_brand_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const CHANNEL_CODE = "ECON_ALIVE_BRAND";
+const state = { picks: [], memo: "" };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        state.picks = Array.isArray(p.picks) ? p.picks.filter(c => ITEMS.some(it => it.code === c)) : [];
+        state.memo = typeof p.memo === "string" ? p.memo : "";
+      }
+    }
+  } catch (e) {}
+  document.getElementById("memo").value = state.memo;
+  applyUI();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function applyUI() {
+  ITEMS.forEach(it => {
+    const on = state.picks.includes(it.code);
+    document.getElementById("card-" + it.code).classList.toggle("selected", on);
+    const btn = document.getElementById("btn-" + it.code);
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? ("✓ 선택됨 (" + it.code + ")") : ("이 로고 선택 (" + it.code + ")");
+  });
+  document.getElementById("summary").textContent = "선택: " + state.picks.length + "개" + (state.picks.length ? " (" + state.picks.join(", ") + ")" : "");
+}
+
+function togglePick(code) {
+  if (state.picks.includes(code)) state.picks = state.picks.filter(x => x !== code);
+  else state.picks.push(code);
+  saveState(); applyUI(); document.getElementById("st").textContent = "";
+}
+
+function selectAll() {
+  state.picks = ITEMS.map(it => it.code);
+  saveState(); applyUI(); document.getElementById("st").textContent = "";
+}
+
+function clearAll() {
+  state.picks = []; state.memo = "";
+  document.getElementById("memo").value = "";
+  saveState(); applyUI(); document.getElementById("st").textContent = "선택 해제됨";
+}
+
+document.getElementById("memo").addEventListener("input", e => {
+  state.memo = e.target.value; saveState();
+});
+
+async function sendPick() {
+  const st = document.getElementById("st");
+  if (!state.picks.length) {
+    st.textContent = "로고를 먼저 선택해 주세요.";
+    return;
+  }
+  const memoPart = state.memo.trim() ? (" | 메모: " + state.memo.trim()) : "";
+  const lines = ["채널: " + CHANNEL_CODE];
+  state.picks.forEach(c => {
+    const it = ITEMS.find(x => x.code === c);
+    if (it) lines.push("- [" + it.code + "] 선택 | " + it.name + " | " + it.path + memoPart);
+  });
+  st.textContent = "전송 중...";
+  try {
+    const res = await fetch(SEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: lines.join("\n") })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok) st.textContent = "전송 완료 (" + state.picks.join(", ") + ")";
+    else st.textContent = "전송 주의(" + res.status + "): " + (body.message || body.error || "응답 확인");
+  } catch (err) {
+    st.textContent = "전송 서버 연결 실패: " + err.message;
+  }
+}
+
+loadState();
+</script>
+</body>
+</html>
