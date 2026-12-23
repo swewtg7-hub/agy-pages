@@ -354,7 +354,7 @@
 (function() {
   if (window.__AGY_CLOUD_BRIDGE__) return;
   window.__AGY_CLOUD_BRIDGE__ = true;
-  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v2";
   const origFetch = window.fetch.bind(window);
 
   function showToast(msg, ok) {
@@ -390,7 +390,7 @@
         try {
           const r = await origFetch(NTFY_URL, {
             method: "POST",
-            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
             body: payloadText
           });
           if (r.ok) {
@@ -399,8 +399,15 @@
               status: 200, headers: { "Content-Type": "application/json" }
             });
           }
+          showToast("❌ 전송 실패: 클라우드 브릿지 오류 (" + r.status + ")", false);
+          return new Response(JSON.stringify({ ok: false, error: "클라우드 브릿지 오류(" + r.status + ")" }), {
+            status: r.status, headers: { "Content-Type": "application/json" }
+          });
         } catch (e) {
           showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+          return new Response(JSON.stringify({ ok: false, error: "네트워크 오류" }), {
+            status: 503, headers: { "Content-Type": "application/json" }
+          });
         }
       }
     }
