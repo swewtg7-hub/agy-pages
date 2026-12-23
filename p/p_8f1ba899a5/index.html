@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><title>CleverSnap Style B 7일 성과분석표</title>
+<style>
+  body { margin:0; padding:26px; background:#0d1117; color:#e6edf3; font-family:'Malgun Gothic',system-ui,sans-serif; line-height:1.55; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  a { color:#38bdf8; text-decoration:none; }
+  .hero { background:#161b22; border:2px solid #38bdf8; border-radius:16px; padding:24px 26px; margin-bottom:20px; }
+  .badge { display:inline-block; padding:6px 14px; border-radius:999px; font-weight:800; font-size:14px; background:#38bdf822; color:#38bdf8; border:1px solid #38bdf8; }
+  h1 { margin:12px 0 8px; font-size:24px; }
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:20px; }
+  .kpi { background:#161b22; border:1px solid #2b3342; border-radius:12px; padding:14px; }
+  .kpi .l { font-size:12px; color:#8b949e; }
+  .kpi .v { font-size:21px; font-weight:800; margin-top:4px; }
+  .kpi .s { font-size:11.5px; color:#8b949e; margin-top:3px; }
+  .card { background:#161b22; border:1px solid #2b3342; border-radius:14px; padding:20px 22px; margin-bottom:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; color:#8b949e; border-bottom:1px solid #2b3342; padding:8px; font-size:12px; }
+  td { padding:9px 8px; border-bottom:1px solid #232a36; }
+</style>
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head><body><div class="wrap">
+  <div class="hero">
+    <span class="badge">🟡 긍정 신호 · Style B 유지 + 초반 2초 훅 강화</span>
+    <h1>📊 CleverSnap Style B (BuildCraft식 AI 해설+댓글 도발) 7일 성과분석표</h1>
+    <p style="font-size:15px;color:#e2e8f0;margin:8px 0">Style B 7편 중앙값 4,423뷰 · 댓글 1개 · 평균 AVP 91.9%.</p>
+    <p style="font-size:14px;color:#7dd3fc;margin:0"><strong>👉 다음 액션:</strong> 댓글 반응이 나온 상위 2편의 주제(특수공구/정비/목공)에 집중하고 14초 이하로 템포 압축해 2주차 진행!</p>
+    <div style="font-size:12px;color:#8b949e;margin-top:10px">자동 집계 시각: 2026-12-23 13:00 · 구독자 19,800명 · 누적 조회수 116,074,623회</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Style B 게시 편수</div><div class="v">7편</div><div class="s">비교군(1차 무음): 17편</div></div>
+    <div class="kpi"><div class="l">중앙값 조회수</div><div class="v" style="color:#38bdf8">4,423</div><div class="s">1차 무음형: 4,151</div></div>
+    <div class="kpi"><div class="l">최고 / 1만+ 돌파</div><div class="v" style="color:#4ade80">25,011</div><div class="s">1만+ 2편 · 5천+ 3편</div></div>
+    <div class="kpi"><div class="l">총 댓글 (핵심 KPI)</div><div class="v" style="color:#fde047">1개</div><div class="s">1차 무음형: 0개</div></div>
+    <div class="kpi"><div class="l">평균 AVP / 구독</div><div class="v">91.9%</div><div class="s">좋아요 202 · 구독 +9</div></div>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:17px">1차 무음 초압축 vs 2차 Style B (AI 해설+댓글 도발) 전후 대조</h2>
+    <table>
+      <thead><tr><th>구분</th><th style="text-align:right">편수</th><th style="text-align:right">중앙값</th><th style="text-align:right">평균 조회</th><th style="text-align:right">최고 조회</th><th style="text-align:right">평균 AVP</th><th style="text-align:right">총 댓글</th><th style="text-align:right">총 구독</th></tr></thead>
+      <tbody>
+        <tr><td>1차 무음 초압축 (12/06~12/16)</td><td style="text-align:right">17</td><td style="text-align:right">4,151</td><td style="text-align:right">6,602</td><td style="text-align:right">22,829</td><td style="text-align:right">123.5%</td><td style="text-align:right">0</td><td style="text-align:right">+40</td></tr>
+        <tr style="background:#22c55e14;font-weight:700"><td>2차 Style B AI 해설 (12/16~)</td><td style="text-align:right">7</td><td style="text-align:right;color:#4ade80">4,423</td><td style="text-align:right">7,768</td><td style="text-align:right;color:#4ade80">25,011</td><td style="text-align:right">91.9%</td><td style="text-align:right;color:#fde047">1</td><td style="text-align:right">+9</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:17px">Style B 테스트 영상별 상세 성적 (12/16 20:00 이후 게시분)</h2>
+    <table>
+      <thead><tr><th>#</th><th>게시(UTC)</th><th>제목</th><th style="text-align:right">길이</th><th style="text-align:right">조회수</th><th style="text-align:right">AVP (AVD)</th><th style="text-align:right">좋/댓/구독</th><th>상위 국가</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>12-23 01:22</td>
+          <td><a href="https://youtube.com/shorts/QVpfFSP45eU" target="_blank">Ordinary Pliers vs High-Leverage CR-V — Can It Snap Steel Chain? 🔧💥</a></td>
+          <td style="text-align:right">16초</td>
+          <td style="text-align:right;font-weight:800;color:#fbbf24">822</td>
+          <td style="text-align:right">집계중 <span style="color:#8b949e;font-size:11px">(-)</span></td>
+          <td style="text-align:right">7 / <b style="color:#fde047">0</b> / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>12-22 01:02</td>
+          <td><a href="https://youtube.com/shorts/AKIeOqlcMvk" target="_blank">How Do You Bolt Inside a Sealed Pipe? Watch This Wire Trick! 💧🤯</a></td>
+          <td style="text-align:right">12초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">14,535</td>
+          <td style="text-align:right">집계중 <span style="color:#8b949e;font-size:11px">(-)</span></td>
+          <td style="text-align:right">93 / <b style="color:#fde047">0</b> / +0</td>
+          <td style="color:#8b949e;font-size:12px">-</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>12-21 01:32</td>
+          <td><a href="https://youtube.com/shorts/0QQW7Owup50" target="_blank">3-Second Electric Knife Sharpener — Time-Saver or Blade Killer? 🔪😳</a></td>
+          <td style="text-align:right">16초</td>
+          <td style="text-align:right;font-weight:800;color:#fbbf24">1,627</td>
+          <td style="text-align:right">85.9% <span style="color:#8b949e;font-size:11px">(13.0s)</span></td>
+          <td style="text-align:right">6 / <b style="color:#fde047">1</b> / +2</td>
+          <td style="color:#8b949e;font-size:12px">IN:260, ID:177, BD:172</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>12-20 04:02</td>
+          <td><a href="https://youtube.com/shorts/ZOH9vrYJ-Vc" target="_blank">Real Steel or Fake Aluminum Nails? Watch These Pliers Cut Every One! 💥🔧</a></td>
+          <td style="text-align:right">19초</td>
+          <td style="text-align:right;font-weight:800;color:#fbbf24">1,612</td>
+          <td style="text-align:right">70.6% <span style="color:#8b949e;font-size:11px">(13.0s)</span></td>
+          <td style="text-align:right">9 / <b style="color:#fde047">0</b> / +1</td>
+          <td style="color:#8b949e;font-size:12px">US:168, IN:124, DE:60</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>12-19 00:52</td>
+          <td><a href="https://youtube.com/shorts/gMc0DG_pT80" target="_blank">Old-School Mechanics Hate This Brake Tool — Worth It or Waste? 🚗🔧</a></td>
+          <td style="text-align:right">16초</td>
+          <td style="text-align:right;font-weight:800;color:#38bdf8">6,352</td>
+          <td style="text-align:right">93.0% <span style="color:#8b949e;font-size:11px">(14.0s)</span></td>
+          <td style="text-align:right">20 / <b style="color:#fde047">0</b> / +0</td>
+          <td style="color:#8b949e;font-size:12px">US:1595, IN:387, KR:356</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>12-18 00:52</td>
+          <td><a href="https://youtube.com/shorts/QGQp8_AuBdc" target="_blank">Real Mechanics Argue Over This Tight-Space Ratchet — Genius or Gimmick? 🔧🤔</a></td>
+          <td style="text-align:right">17초</td>
+          <td style="text-align:right;font-weight:800;color:#38bdf8">4,423</td>
+          <td style="text-align:right">100.2% <span style="color:#8b949e;font-size:11px">(17.0s)</span></td>
+          <td style="text-align:right">13 / <b style="color:#fde047">0</b> / +3</td>
+          <td style="color:#8b949e;font-size:12px">US:743, IN:428, KR:314</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>12-17 01:22</td>
+          <td><a href="https://youtube.com/shorts/nua8coDq-9Q" target="_blank">Watch This Mirror-Clean TIG Welding Technique Up Close! 🔥⚡</a></td>
+          <td style="text-align:right">13초</td>
+          <td style="text-align:right;font-weight:800;color:#4ade80">25,011</td>
+          <td style="text-align:right">109.9% <span style="color:#8b949e;font-size:11px">(14.0s)</span></td>
+          <td style="text-align:right">54 / <b style="color:#fde047">0</b> / +3</td>
+          <td style="color:#8b949e;font-size:12px">RU:3504, US:2165, DE:1550</td>
+        </tr></tbody>
+    </table>
+  </div>
+</div></body></html>
