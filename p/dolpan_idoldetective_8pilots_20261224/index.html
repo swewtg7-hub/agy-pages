@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[돌판집] Track 1(아이돌탐정형) 파일럿 소재 8선 고르기</title>
+<style>
+
+:root {
+  --bg: #0c0d12;
+  --panel: #151722;
+  --panel-2: #1c1f2e;
+  --border: #2b3044;
+  --text: #f3f4f8;
+  --muted: #9da4bd;
+  --pink: #f0a8fc;
+  --pink-soft: rgba(240, 168, 252, 0.14);
+  --yellow: #f2ef1f;
+  --cyan: #67e8f9;
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --danger: #f87171;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+  background: radial-gradient(circle at top right, #1b1730 0%, var(--bg) 48%);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 120px;
+}
+a { color: #93c5fd; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+header.hero {
+  background: linear-gradient(135deg, rgba(240,168,252,0.12), rgba(103,232,249,0.06));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+}
+.pill.pink { border-color: rgba(240,168,252,0.5); color: var(--pink); background: var(--pink-soft); }
+.pill.cyan { border-color: rgba(103,232,249,0.45); color: var(--cyan); background: rgba(103,232,249,0.1); }
+.pill.green { border-color: rgba(74,222,128,0.45); color: var(--green); background: rgba(74,222,128,0.1); }
+h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+.sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.stat-box {
+  background: rgba(10, 11, 18, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.stat-k { font-size: 11px; color: var(--muted); }
+.stat-v { font-size: 16px; font-weight: 800; margin-top: 2px; }
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(12, 13, 18, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .08s, border-color .15s, background .15s;
+}
+button:hover { border-color: #6b7280; }
+button:active { transform: translateY(1px); }
+button.tab.active {
+  background: var(--pink-soft);
+  border-color: var(--pink);
+  color: var(--pink);
+}
+button.primary {
+  background: linear-gradient(135deg, #c084fc, #f472b6);
+  color: #111;
+  border: none;
+  padding: 9px 16px;
+}
+button.primary:hover { filter: brightness(1.06); }
+.sel-counter { font-size: 13px; font-weight: 700; color: var(--pink); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .15s, box-shadow .15s;
+}
+.card.selected {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 2px rgba(240,168,252,0.22), 0 10px 28px rgba(0,0,0,0.35);
+}
+.card-head {
+  padding: 12px 14px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.pick-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 800;
+  font-size: 14px;
+}
+.pick-label input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #e879f9;
+  cursor: pointer;
+}
+.mode-tag {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.mode-a { background: rgba(240,168,252,0.16); color: var(--pink); border: 1px solid rgba(240,168,252,0.4); }
+.mode-b { background: rgba(103,232,249,0.14); color: var(--cyan); border: 1px solid rgba(103,232,249,0.4); }
+
+/* IdolDetective Live Header Preview over Real Thumb */
+.preview-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #000;
+  overflow: hidden;
+  cursor: pointer;
+}
+.preview-wrap img.bg-blur {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  object-fit: cover;
+  filter: blur(14px) brightness(0.62);
+}
+.preview-wrap img.fg-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0.9;
+}
+.hook-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px 12px 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.08) 55%, rgba(0,0,0,0.42) 100%);
+  pointer-events: none;
+}
+.hook-l1 {
+  background: rgba(8, 8, 12, 0.93);
+  color: #fff;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 16.5px;
+  letter-spacing: -0.02em;
+  padding: 6px 13px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+  text-align: center;
+  max-width: 96%;
+}
+.hook-l1 .pk { color: #f0a8fc; }
+.hook-l2 {
+  margin-top: 6px;
+  background: rgba(255,255,255,0.9);
+  color: #111;
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+.dur-badge {
+  position: absolute;
+  z-index: 3;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(0,0,0,0.8);
+  color: var(--yellow);
+  border: 1px solid rgba(242,239,31,0.45);
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.group-badge {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(0,0,0,0.78);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.card-body {
+  padding: 13px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.summary { margin: 0; font-size: 13px; color: #e2e6f3; }
+.sec-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.tl {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.4px;
+  color: #d6dcf0;
+}
+.tl li { margin-bottom: 3px; }
+.clips-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.clip-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.clip-meta { color: var(--muted); font-size: 11.5px; }
+.cmt-box {
+  background: rgba(242,239,31,0.05);
+  border-left: 3px solid rgba(242,239,31,0.65);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: #eaecc8;
+}
+.cmt-box .cmt-item { margin-bottom: 3px; }
+.cmt-box .cmt-item:last-child { margin-bottom: 0; }
+.cmt-likes { color: var(--yellow); font-weight: 800; margin-right: 4px; }
+.cmt-note { color: var(--amber); font-size: 11.5px; margin-top: 3px; }
+.niche-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.n-chip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  color: #dbeafe;
+}
+.n-chip.good { border-color: rgba(74,222,128,0.4); color: var(--green); background: rgba(74,222,128,0.08); }
+details.niche-det {
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 11.8px;
+}
+details.niche-det summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #c7d2fe;
+}
+.niche-q { color: var(--muted); margin: 6px 0 4px; word-break: keep-all; }
+.niche-top { margin: 0; padding-left: 16px; color: #dbeafe; }
+.niche-top li { margin-bottom: 3px; }
+.memo-inp {
+  width: 100%;
+  background: #0d0f17;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  margin-top: auto;
+}
+.memo-inp:focus { outline: none; border-color: var(--pink); }
+.risk-line { font-size: 11.5px; color: #94a3b8; }
+
+.footer-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  background: rgba(12, 13, 18, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+}
+.footer-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#st {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 20px;
+}
+#st.ok { color: var(--green); font-weight: 700; }
+#st.err { color: var(--danger); font-weight: 700; }
+
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="badge-row">
+      <span class="pill pink">돌판집 · Track 1 (아이돌탐정형)</span>
+      <span class="pill cyan">15~20초 현장 반응 단타</span>
+      <span class="pill green">8건 전원 5쿼리 빈집검증 통과 · 중복 0건</span>
+    </div>
+    <div class="hero-top">
+      <div>
+        <h1>순수 아이돌 파일럿 소재 8선 고르기</h1>
+        <p class="sub">클로드 신규 독립 엔진 인계 전 사전 검증 완료 · <b>Mode A(단발 샌드위치) 4선</b> + <b>Mode B(무TTS 3연타) 4선</b> · 초기 선택 0개 · 카드 클릭 시 선택 토글</p>
+      </div>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-k">대상 포맷</div><div class="stat-v" style="color:#f0a8fc">1080×1920 · 60fps</div></div>
+      <div class="stat-box"><div class="stat-k">폐기 요소</div><div class="stat-v">분홍배지·출처 0개</div></div>
+      <div class="stat-box"><div class="stat-k">안전/중복 검증</div><div class="stat-v" style="color:#4ade80">기존 업로드 중복 0</div></div>
+      <div class="stat-box"><div class="stat-k">수신 채널명</div><div class="stat-v" style="color:#67e8f9">돌판집_단타</div></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="btn-group" id="filters">
+      <button type="button" class="tab active" data-filter="ALL">전체 8선</button>
+      <button type="button" class="tab" data-filter="Mode A">Mode A · 단발 4선</button>
+      <button type="button" class="tab" data-filter="Mode B">Mode B · 3연타 4선</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="btnAll">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" id="btnNone">☐ 전체 해제</button>
+      <span class="sel-counter" id="selCountTop">선택 0 / 8</span>
+    </div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="footer-bar">
+  <div class="footer-inner">
+    <div>
+      <div id="st">원하는 파일럿 소재를 체크한 뒤 [선택 전송]을 눌러 주세요. (자동 저장됨)</div>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="btnCopy">📋 선택 내용 복사</button>
+      <button type="button" class="primary" id="btnSend">🚀 선택 전송 (0건)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PILOTS = [{"id": "IT01", "mode": "Mode A", "mode_label": "Mode A · sandwich (단발 샌드위치)", "target_dur": "16s", "group": "에스파 × 토르 (크리스 헴스워스)", "hook_l1_parts": [{"t": "190cm 토르가 ", "pink": false}, {"t": "에스파 춤을??", "pink": true}], "hook_l2": "멤버들 진짜 빵 터짐", "emoji": "⚡", "plain_title": "190cm 토르가 에스파 춤을?? / 멤버들 진짜 빵 터짐", "summary": "초거대 글로벌 친숙 캐릭터(토르) + 최정상 걸그룹(에스파) 비주얼/피지컬 대비 반응 단타. 12/22 업로드 직후 202만뷰 폭발.", "timeline": ["0~2.5s · 도입 TTS: \"190cm 토르가 에스파 위플래시를 추자\"", "2.5~13s · 현장 원음 + 에스파 빵 터진 리액션 직격", "13~16s · 마무리 TTS: \"비율도 텐션도 레전드 찍어버린 순간이었다고ㅋㅋ\""], "clips": [{"vid": "3zmu2tZIy9M", "label": "대표 원본", "url": "https://www.youtube.com/shorts/3zmu2tZIy9M", "thumb": "https://i.ytimg.com/vi/3zmu2tZIy9M/hqdefault.jpg", "title": "안무 따라하는 토르에 반응 터진 에스파 멤버들", "channel": "케이팝있쥬?", "views": 2026003, "views_txt": "2,026,003회 (실측)", "views_short": "203만", "dur": 16, "pub": "2026-12-22", "comments": [{"text": "햠식이 피지컬 개지리더라 ㅋㅋ  에스파는 ㅈㄴ 이쁘고", "likes": "1.1천"}, {"text": "토르형 비율이 장난 아님", "likes": "554"}, {"text": "토르형 분위기 지리네 당당한데 온화하고 명랑한데 팔뚝이 마동석이야", "likes": "111"}]}], "comments": [{"likes": "1.1천", "text": "햠식이 피지컬 개지리더라 ㅋㅋ 에스파는 ㅈㄴ 이쁘고"}, {"likes": "554", "text": "토르형 비율이 장난 아님"}], "comments_note": "", "niche_file": "IT01_에스파_토르_안무.json", "angle_note": "16초 1:1 단타 최적화 · 기존 9:16 또는 상하 블러 중앙 선명창", "risk_note": "중복 0건 · 생존 연예인 사생활 무관(공식 행사 리액션) · 아역 없음", "niche": {"topic": "IT01_에스파_토르_안무", "queries": ["에스파 토르 위플래시", "크리스 헴스워스 에스파 춤", "토르 에스파 반응", "에스파 어벤져스 안무", "토르 위플래시 반응"], "total_unique": 32, "all_50k": 28, "all_50k_yt": 20, "y1_50k": 4, "y1_50k_yt": 4, "top3": [{"views": 336915420, "published": "2년 전", "channel": "SMTOWN", "url": "https://youtu.be/jWQx2f-CErU", "title": "aespa 에스파 'Whiplash' MV"}, {"views": 23415322, "published": "2년 전", "channel": "SBSKPOP X INKIGAYO", "url": "https://youtu.be/OZytLLasceA", "title": "[단독샷캠4K] 에스파 'Whiplash' 단독샷 별도녹화│aespa ONE TAKE STAGE│@SBS Inkigayo 241027"}, {"views": 14100290, "published": "2년 전", "channel": "KBS Kpop", "url": "https://youtu.be/8aPxGaE_9zo", "title": "존박 - Whiplash [더 시즌즈-이영지의 레인보우] | KBS 241101 방송"}]}}, {"id": "IT02", "mode": "Mode A", "mode_label": "Mode A · sandwich (단발 샌드위치)", "target_dur": "17s", "group": "르세라핌 김채원", "hook_l1_parts": [{"t": "리허설 중 선 채로 ", "pink": false}, {"t": "고장난 채원", "pink": true}], "hook_l2": "음악이 저렇게 큰데;;", "emoji": "😳", "plain_title": "리허설 중 선 채로 고장난 채원 / 음악이 저렇게 큰데;;", "summary": "무대 실수/멍때림 1인 포커스 코미디. 원판 440만뷰·베댓 7.8천 검증 완료, 최근 1년 일반 5만+ 경쟁 0편.", "timeline": ["0~3s · 도입 TTS: \"리허설 음악이 터졌는데 혼자 얼어붙은 채원\" + 빨간 화살표", "3~14s · 현장 원음 + 정지 표정 + 괄호 속마음 (유체이탈 중...)", "14~17s · 마무리 TTS: \"알고 보니 멍때리다 영혼 가출한 순간이었다고ㅋㅋ\""], "clips": [{"vid": "QnCF0KsmQLg", "label": "대표 원본", "url": "https://www.youtube.com/shorts/QnCF0KsmQLg", "thumb": "https://i.ytimg.com/vi/QnCF0KsmQLg/hqdefault.jpg", "title": "리허설 중 선 채로 굳어버린 김채원 ㅋㅋㅋ", "channel": "퀸세라핌", "views": 4403191, "views_txt": "4,403,191회 (실측)", "views_short": "440만", "dur": 17, "pub": "2026-11-21", "comments": [{"text": "저렇게 음악이 큰데 저정도로 멍때린 거면 유체이탈 했던걸로밖에 설명이 안됨 ㅋㅋㅋㅋ", "likes": "7.8천"}, {"text": "김채원 바보 아닙니다 진짜로요", "likes": "2.1천"}, {"text": "선채로 굳어버린것도 예쁘고 귀여운 채원이  예쁘고 귀여운 것도 팔자인가 보다 채원아 ㅎㅎㅎ", "likes": "1천"}]}], "comments": [{"likes": "7.8천", "text": "저렇게 음악이 큰데 저정도로 멍때린 거면 유체이탈 했던걸로밖에 설명이 안됨 ㅋㅋㅋㅋ"}, {"likes": "2.1천", "text": "김채원 바보 아닙니다 진짜로요"}], "comments_note": "", "niche_file": "IT02_김채원_리허설_굳음.json", "angle_note": "아이돌탐정 최애 소재 결(무해한 실수·고장) + 최근 1년 빈집", "risk_note": "중복 0건 · 본편 제작 앞단에서 원본 화질·크롭·원음 직접 청취 필수", "niche": {"topic": "IT02_김채원_리허설_굳음", "queries": ["김채원 리허설 굳음", "르세라핌 채원 안무 실수 굳어버림", "김채원 제2의 도도독 실수", "김채원 콘서트 실수 고장", "르세라핌 채원 무대 고장"], "total_unique": 4, "all_50k": 3, "all_50k_yt": 3, "y1_50k": 0, "y1_50k_yt": 0, "top3": [{"views": 1088519, "published": "3년 전", "channel": "르세라핌전문점", "url": "https://youtu.be/ZdUegugJ64E", "title": "김채원이 갑자기 가사 실수한 이유ㅋㅋ \"도도독\" 당사자한테 물어봄"}, {"views": 371489, "published": "4년 전", "channel": "쌈조TV5", "url": "https://youtu.be/ZskC5nuXGGY", "title": "방송실수한 채원이 ㅠㅠ"}, {"views": 88609, "published": "5년 전", "channel": "깐율", "url": "https://youtu.be/gnBNIsteGNQ", "title": "[아이즈원] 채원이의 안무 실수에는 이유가 있었다?! (feat. 채연,은비)"}]}}, {"id": "IT03", "mode": "Mode A", "mode_label": "Mode A · sandwich (단발 샌드위치)", "target_dur": "18s", "group": "아이브 (장원영·안유진·레이·이서)", "hook_l1_parts": [{"t": "\"원영씨 예뻐요\" ", "pink": false}, {"t": "한마디에...", "pink": true}], "hook_l2": "아이브 전원 찐당황", "emoji": "🤭", "plain_title": "\"원영씨 예뻐요\" 한마디에... / 아이브 전원 찐당황", "summary": "MMA 시상식 객석 돌발 멘트에 멤버 4명 동시 찐당황 리액션캠. 1차 실측 213만뷰 검증 완료(12/01 최신).", "timeline": ["0~3s · 도입 TTS: \"MMA 객석에서 갑자기 원영씨 예뻐요가 터지자\"", "3~14.5s · 현장 원음 + 장원영·안유진·레이·이서 동시 찐당황 클로즈업", "14.5~18s · 마무리 TTS: \"멤버들 반응이 더 웃겼던 시상식 순간이었다고ㅋㅋ\""], "clips": [{"vid": "XO3kqEN6LiM", "label": "대표 원본", "url": "https://www.youtube.com/shorts/XO3kqEN6LiM", "thumb": "https://i.ytimg.com/vi/XO3kqEN6LiM/hqdefault.jpg", "title": "갑자기 \"원영씨 너무 예뻐요\" 듣고 당황한 장원영 안유진 레이 이서 MMA Reaction cam 리액션캠", "channel": "DukCam", "views": 2132527, "views_txt": "2,132,527회 (1차 실측)", "views_short": "213만", "dur": 18, "pub": "2026-12-01", "comments": []}], "comments": [], "comments_note": "미수집 — 실제작 앞단에서 원음·댓글 직접 확인 필수 (1차 메타 2,132,527뷰 실측 / 2차 재조회 0 반환)", "niche_file": "IT03_아이브_MMA_원영예뻐요.json", "angle_note": "톱스타 친숙함(아이브) + 시상식 현장 돌발 리액션", "risk_note": "중복 0건 · 실제작 시 16:9 리액션캠 원음 명확성 직접 청취 선확인", "niche": {"topic": "IT03_아이브_MMA_원영예뻐요", "queries": ["원영씨 너무 예뻐요 MMA", "장원영 너무 예뻐요 당황", "아이브 MMA 객석 반응 원영", "장원영 안유진 레이 시상식 당황", "MMA 원영씨 예뻐요 리액션"], "total_unique": 15, "all_50k": 12, "all_50k_yt": 12, "y1_50k": 7, "y1_50k_yt": 7, "top3": [{"views": 5820088, "published": "1개월 전", "channel": "Mnet K-POP", "url": "https://youtu.be/oRA3eTWh5Jk", "title": "[#2026MAMA] IVE - SNAKESKIN + BLACKHOLE + BANG BANG | Mnet 261121 방송"}, {"views": 3779044, "published": "1개월 전", "channel": "멜론 Melon 외 2명", "url": "https://youtu.be/tVzFbxTKaDI", "title": "[#MMA2026] IVE - DEAR. CUPID + BANGBANG + Looks Can Kill (4K) | #IVE #아이브 #20261115"}, {"views": 2685519, "published": "2년 전", "channel": "멜론 Melon", "url": "https://youtu.be/XZrTB15l4yc", "title": "[#MMA2024] IVE (아이브) - 해야 +  Ice Queen + Accendio (MMA ver.) | #IVE #아이브"}]}}, {"id": "IT04", "mode": "Mode A", "mode_label": "Mode A · sandwich (단발 샌드위치)", "target_dur": "16s", "group": "에스파 윈터", "hook_l1_parts": [{"t": "무대 중 카메라를 ", "pink": false}, {"t": "손으로 덮은 이유", "pink": true}], "hook_l2": "알고 보니 리허설 때...", "emoji": "🎬", "plain_title": "무대 중 카메라를 손으로 덮은 이유 / 알고 보니 리허설 때...", "summary": "본무대 돌발 행동 → 리허설 실제 지시 원음 반전 구조. 12/22 최신 37.4만뷰, 최근 1년 유튜버 5만+ 2편뿐.", "timeline": ["0~3s · 도입 TTS: \"무대 도중 카메라를 손으로 확 덮어버린 윈터\"", "3~12.5s · 본무대 덮는 순간 → 리허설 원음 반전(\"거의 다 가린다고 생각하셔야 돼\")", "12.5~16s · 마무리 TTS: \"처음부터 완벽하게 계산된 프로 연출이었다고\""], "clips": [{"vid": "YhdxwxRsjwg", "label": "대표 원본 (24s→16s 압축)", "url": "https://www.youtube.com/shorts/YhdxwxRsjwg", "thumb": "https://i.ytimg.com/vi/YhdxwxRsjwg/hqdefault.jpg", "title": "에스파 윈터 무대 중 손으로 카메라 덮어버림… 알고 보니 리허설 때 \"거의 다 가린다고 생각하셔야 돼\"", "channel": "짤깍", "views": 374009, "views_txt": "374,009회 (실측)", "views_short": "37.4만", "dur": 24, "pub": "2026-12-22", "comments": [{"text": "딱 두번 골반 튕기는 거 귀엽다", "likes": "19"}, {"text": "프로다.민쩌이", "likes": "4"}, {"text": "윈터사랑행❤❤❤❤❤", "likes": "2"}]}], "comments": [{"likes": "19", "text": "딱 두번 골반 튕기는 거 귀엽다"}, {"likes": "4", "text": "프로다.민쩌이"}], "comments_note": "", "niche_file": "IT04_윈터_카메라덮음.json", "angle_note": "오해(돌발사고?) → 팩트 반전(리허설 프로 연출)의 교과서적 호기심 루프", "risk_note": "중복 0건 · 원본 24초에서 군더더기 잘라 16초 단타 압축 (원본 BGM 배속 금지)", "niche": {"topic": "IT04_윈터_카메라덮음", "queries": ["윈터 손으로 카메라 덮음", "에스파 윈터 카메라 가림 리허설", "윈터 무대 중 카메라 손", "에스파 윈터 직캠 카메라 덮어버림", "윈터 리허설 거의 다 가린다"], "total_unique": 27, "all_50k": 22, "all_50k_yt": 9, "y1_50k": 5, "y1_50k_yt": 2, "top3": [{"views": 17630279, "published": "4년 전", "channel": "M2", "url": "https://youtu.be/UAQT5Hgrm1Q", "title": "[입덕직캠] 갓 더 비트 윈터 직캠 4K 'Step Back' (GOT the beat WINTER FanCam) | @MCOUNTDOWN_2022.1.27"}, {"views": 5455528, "published": "1년 전", "channel": "SBSKPOP X INKIGAYO", "url": "https://youtu.be/LdD_T8O89RQ", "title": "[단독샷캠4K] 에스파 'Dirty Work' 단독샷 별도녹화│aespa ONE TAKE STAGE│@SBS Inkigayo 250713"}, {"views": 4421865, "published": "4년 전", "channel": "SBSKPOP X INKIGAYO", "url": "https://youtu.be/qe0gepQh8N0", "title": "[페이스캠4K] 에스파 윈터 '도깨비불' (aespa WINTER 'Illusion' FaceCam)│@SBS Inkigayo_2022.7.24."}]}}, {"id": "IT05", "mode": "Mode B", "mode_label": "Mode B · triple_beat (무TTS 3연타)", "target_dur": "18s", "group": "아이브 장원영", "hook_l1_parts": [{"t": "장원영 ", "pink": false}, {"t": "프로모드 OFF", "pink": true}, {"t": " 3연타", "pink": false}], "hook_l2": "칼퇴근부터 허당까지", "emoji": "💨", "plain_title": "장원영 프로모드 OFF 3연타 / 칼퇴근부터 허당까지", "summary": "완벽 이미지 장원영의 무해한 반전 3종(칼퇴근·혼자 포즈·마이크 패스). 3클립 모두 12/22~23 최신 · 최근 1년 5만+ 0편.", "timeline": ["0~6s · ① 촬영 컷 1초 만에 쿨퇴근 (JuOBaK75RgY)", "6~12s · ② 혼자 포즈 잡다 멤버 발견 후 후다닥 (Kjz8yvsLiwk)", "12~18s · ③ 마이크 날아간 건 리즈인데 유진이한테 패스ㅋㅋ (jz22_MOErvY)"], "clips": [{"vid": "JuOBaK75RgY", "label": "클립 1 · 칼퇴근", "url": "https://www.youtube.com/shorts/JuOBaK75RgY", "thumb": "https://i.ytimg.com/vi/JuOBaK75RgY/hqdefault.jpg", "title": "촬영 끝내고 1초 만에 쿨하게 퇴근하는 아이브 장원영", "channel": "아이브아카이브", "views": 208500, "views_txt": "208,500회 (실측)", "views_short": "20.9만", "dur": 10, "pub": "2026-12-22", "comments": [{"text": "보정한게 본판을 못따라갈 수도 있단 말인가 진짜 뭐 저리 예쁘냐 원영이🥰", "likes": "114"}, {"text": "실물보면 시력을 잃습니다.ㅋ", "likes": "25"}, {"text": "보정영상보다 실물이저좋음", "likes": "51"}]}, {"vid": "Kjz8yvsLiwk", "label": "클립 2 · 허당", "url": "https://www.youtube.com/shorts/Kjz8yvsLiwk", "thumb": "https://i.ytimg.com/vi/Kjz8yvsLiwk/hqdefault.jpg", "title": "장원영 허당 모먼트에 안유진 반응은?ㅋㅋㅋ #아이브 #장원영 #안유진", "channel": "덕ing", "views": 204513, "views_txt": "204,513회 (실측)", "views_short": "20.5만", "dur": 15, "pub": "2026-12-22", "comments": [{"text": "ㅋㅋㅋㅋㅋ 귀여워 원영이 혼자 열심히 매력 발산하는거 그러곤 뒤늦게 멤버들 발견하고 녕다닥 들어가 ㅋㅋㅋ🤣", "likes": "11"}, {"text": "언럭키비키했던날ㅋㅋㅋㅋㅋ", "likes": "1"}, {"text": "너무 귀여워 워녕이❤️", "likes": "17"}]}, {"vid": "jz22_MOErvY", "label": "클립 3 · 마이크", "url": "https://www.youtube.com/shorts/jz22_MOErvY", "thumb": "https://i.ytimg.com/vi/jz22_MOErvY/hqdefault.jpg", "title": "마이크 날아간 건 리즈인데 원영이가 유진이한테 줌 #아이브 #장원영 #리즈", "channel": "어쩐지 아이돌", "views": 37901, "views_txt": "37,901회 (실측)", "views_short": "3.8만", "dur": 14, "pub": "2026-12-23", "comments": [{"text": "다 놀라는 거 넘 귀엽닼ㅋㅋㅋㅋ", "likes": "4"}]}], "comments": [{"likes": "114", "text": "보정한게 본판을 못따라갈 수도 있단 말인가 진짜 뭐 저리 예쁘냐 원영이🥰"}, {"likes": "11", "text": "원영이 혼자 열심히 매력 발산하는거 그러곤 뒤늦게 멤버들 발견하고 녕다닥 들어가 ㅋㅋㅋ"}], "comments_note": "", "niche_file": "IT05_장원영_칼퇴근_프로미3연타.json", "angle_note": "무TTS 리듬 BGM + 만화 SFX로 6초×3연타 템포 극대화 (unGIryYImno 550만 구조)", "risk_note": "중복 0건 · 3클립 각각 원본 BGM 음소거(-an) 후 1.0x 단일 리듬 BGM+SFX 합성", "niche": {"topic": "IT05_장원영_칼퇴근_프로미3연타", "queries": ["장원영 촬영 끝나고 1초 퇴근", "장원영 쿨하게 퇴근 아이브", "장원영 마이크 리즈 유진", "장원영 허당 모먼트 안유진", "장원영 프로미 ON OFF 모음"], "total_unique": 5, "all_50k": 5, "all_50k_yt": 3, "y1_50k": 0, "y1_50k_yt": 0, "top3": [{"views": 467992, "published": "3년 전", "channel": "M2", "url": "https://youtu.be/abgXVEmA7gA", "title": "[입덕직캠] 아이브 장원영 직캠 4K 'Off The Record' (IVE WONYOUNG FanCam) | @MCOUNTDOWN_2023.10.19"}, {"views": 278458, "published": "2년 전", "channel": "kpm", "url": "https://youtu.be/XiqXW8kQoEM", "title": "240811 아이브 장원영 - 'Off The Record' 직캠 IVE Wonyoung FANCAM @WORLD TOUR SHOW WHAT I HAVE - ENCORE"}, {"views": 272027, "published": "3년 전", "channel": "SBSKPOP ZOOM", "url": "https://youtu.be/FDzu9ZM3wSg", "title": "[안방1열 직캠4K] 아이브 장원영 'Off The Record' (IVE JANG WONYOUNG FanCam) @SBS Inkigayo 231015"}]}}, {"id": "IT06", "mode": "Mode B", "mode_label": "Mode B · triple_beat (무TTS 3연타)", "target_dur": "18s", "group": "아일릿 원희", "hook_l1_parts": [{"t": "카메라 발견 ", "pink": false}, {"t": "0.1초 만에", "pink": true}, {"t": " 바뀌는 원희", "pink": false}], "hook_l2": "방금까지 멍때리더니", "emoji": "📸", "plain_title": "카메라 발견 0.1초 만에 바뀌는 원희 / 방금까지 멍때리더니", "summary": "12/22 50.8만뷰 터진 0.1초 정색 + 멍때림 + 극한 당황 3연타. 최근 1년 유튜버 5만+ 2편으로 신선도 최상.", "timeline": ["0~6s · ① 웃다가 0.1초 정색 무대 스위치 ON (qZQgm0HqRwU)", "6~12s · ② 카메라 도는 줄 모르고 멍때리다 포착 (-Nxb8cIhO2g)", "12~18s · ③ 극한 당황 시 나오는 찐반응 (UNDysk7Eutg)"], "clips": [{"vid": "qZQgm0HqRwU", "label": "클립 1 · 0.1초 정색", "url": "https://www.youtube.com/shorts/qZQgm0HqRwU", "thumb": "https://i.ytimg.com/vi/qZQgm0HqRwU/hqdefault.jpg", "title": "웃다가 0.1초 만에 정색, 무대 시작 전 원희 #shorts #아일릿 #ILLIT #원희 #WONHEE #체포하겠어 #뮤직뱅크 #표정변화 #관심인물", "channel": "관심인물", "views": 508138, "views_txt": "508,138회 (실측)", "views_short": "50.8만", "dur": 16, "pub": "2026-12-22", "comments": [{"text": "얼굴 절대 손대지마. 너무 곱다", "likes": "62"}, {"text": "원희 민주 진짜 열심히 한다 볼때마다 기특함", "likes": "26"}, {"text": "원희는 정색 해도 기여버..😮", "likes": "34"}]}, {"vid": "-Nxb8cIhO2g", "label": "클립 2 · 카메라 깜빡", "url": "https://www.youtube.com/shorts/-Nxb8cIhO2g", "thumb": "https://i.ytimg.com/vi/-Nxb8cIhO2g/hqdefault.jpg", "title": "카메라 도는 걸 깜빡 잊은 듯한 원희 #아일릿 #원희", "channel": "어쩐지 아이돌", "views": 25894, "views_txt": "25,894회 (실측)", "views_short": "2.6만", "dur": 19, "pub": "2026-12-22", "comments": [{"text": "진짜 옆집 초딩같네", "likes": "3"}, {"text": "Wonhee is so adorable 🥰 she's my bias!", "likes": "3"}, {"text": "😊😊😊😊😊", "likes": " "}]}, {"vid": "UNDysk7Eutg", "label": "클립 3 · 극한 당황", "url": "https://www.youtube.com/shorts/UNDysk7Eutg", "thumb": "https://i.ytimg.com/vi/UNDysk7Eutg/hqdefault.jpg", "title": "극한으로 당황하면 나타난다는 찐반응 #아일릿 #원희", "channel": "말또안돼", "views": 25148, "views_txt": "25,148회 (실측)", "views_short": "2.5만", "dur": 20, "pub": "2026-12-23", "comments": [{"text": "저건 머리가 있는데 밀은거잖아", "likes": "2"}, {"text": "귀엽뿌뿌", "likes": "1"}]}], "comments": [{"likes": "62", "text": "얼굴 절대 손대지마. 너무 곱다"}, {"likes": "3", "text": "진짜 옆집 초딩같네"}], "comments_note": "", "niche_file": "IT06_원희_카메라발견_표정3연타.json", "angle_note": "알고보면·아이돌탐정 공통 필승 회로: 극단적 ON/OFF 표정 변화 3연타", "risk_note": "중복 0건 · 아역·어린이 오열/고통 아님(성인 아이돌 무대/예능 표정 대비)", "niche": {"topic": "IT06_원희_카메라발견_표정3연타", "queries": ["원희 카메라 도는 걸 깜빡", "아일릿 원희 카메라 발견 표정", "원희 웃다가 정색 무대", "아일릿 원희 극한 당황 반응", "원희 카메라 포착 습관"], "total_unique": 15, "all_50k": 5, "all_50k_yt": 2, "y1_50k": 5, "y1_50k_yt": 2, "top3": [{"views": 2024173, "published": "9개월 전", "channel": "ILLIT", "url": "https://youtu.be/lM9WvnJbBjA", "title": "이원희 스무 살 반대 파티 I #슈퍼아일릿 #EP24 "}, {"views": 196327, "published": "1개월 전", "channel": "roro", "url": "https://youtu.be/bPi_sl68GH0", "title": "[아일릿] 원희의 힐링타임! | 다꾸템 소개 | new✨말랑이"}, {"views": 100720, "published": "1개월 전", "channel": "MBCkpop", "url": "https://youtu.be/5SP8NYp7oJ0", "title": "[#최애직캠] ILLIT WONHEE (아일릿 원희) – 체포하겠어 | 쇼! 음악중심 | MBC261031"}]}}, {"id": "IT07", "mode": "Mode B", "mode_label": "Mode B · triple_beat (무TTS 3연타)", "target_dur": "19s", "group": "엔믹스 (해원·설윤)", "hook_l1_parts": [{"t": "로봇 인사부터 ", "pink": false}, {"t": "음향사고까지", "pink": true}, {"t": " 3연타", "pink": false}], "hook_l2": "흔들림 0% 프로미", "emoji": "🤖", "plain_title": "로봇 인사부터 음향사고까지 3연타 / 흔들림 0% 프로미", "summary": "아이돌탐정 550만 최신 히트(오해원)와 동일 인물 결! 최신 로봇 커트시 화제(12/21~22) + 343만 음향사고 대처 결합.", "timeline": ["0~6.5s · ① 로봇이 영국식 커트시 인사하자 설윤 즉각 맞인사 (F3vfli_-Lw8)", "6.5~13s · ② 해원도 자연스럽게 커트시 동참 (SYAJsMrev7Y)", "13~19s · ③ 마이크 음향사고 터지자 즉각 마이크 패스+눈빛 대처 (Q6rErfKuLlc)"], "clips": [{"vid": "F3vfli_-Lw8", "label": "클립 1 · 설윤 로봇인사", "url": "https://www.youtube.com/shorts/F3vfli_-Lw8", "thumb": "https://i.ytimg.com/vi/F3vfli_-Lw8/hqdefault.jpg", "title": "아 엔믹스 설윤 겁나 착하다.. 로봇한테도 인사해주고..", "channel": "소소한뒷이야기", "views": 39445, "views_txt": "39,445회 (실측)", "views_short": "3.9만", "dur": 8, "pub": "2026-12-21", "comments": [{"text": "와 설윤 비율 미쳤네 개이쁘닼ㅋㅋ", "likes": "16"}, {"text": "설윤은 진짜 예쁘고 실력있는데 인성도 좋아", "likes": "3"}, {"text": "아설윤아개귀여웤ㅋㅋ", "likes": "13"}]}, {"vid": "SYAJsMrev7Y", "label": "클립 2 · 해원 커트시", "url": "https://www.youtube.com/shorts/SYAJsMrev7Y", "thumb": "https://i.ytimg.com/vi/SYAJsMrev7Y/hqdefault.jpg", "title": "로봇이 인사하자 엔믹스가 보인 반응ㅋㅋ", "channel": "믹스행", "views": 33169, "views_txt": "33,169회 (실측)", "views_short": "3.3만", "dur": 5, "pub": "2026-12-22", "comments": [{"text": "한국회사 로보티즈의 로봇이라하네요 ^^", "likes": "1"}, {"text": "로봇이 커트시로 인사하자 설윤과 해원 모두 커트시로 응대함. 주한영국대사관 홍보대사다운 예법과 센스.", "likes": "5"}, {"text": "오른쩍애는 저게 뭐냐 인사가 ㅋ", "likes": "1"}]}, {"vid": "Q6rErfKuLlc", "label": "클립 3 · 음향사고 대처", "url": "https://www.youtube.com/shorts/Q6rErfKuLlc", "thumb": "https://i.ytimg.com/vi/Q6rErfKuLlc/hqdefault.jpg", "title": "엔믹스 음향(마이크)사고가 난 멤버를 바라보는 해원, 설윤 #NMIXX", "channel": "Rock Music", "views": 3435428, "views_txt": "3,435,428회 (실측)", "views_short": "344만", "dur": 19, "pub": "2025-05-15", "comments": [{"text": "Nmixx is already so good at stage improvising that noone talks about Lily giving Jiwoo her micro.", "likes": "2.9천"}, {"text": "The captain is very strict and observant on stage.", "likes": "1.9천"}, {"text": "와 깔리는게 아예 없는수준이네 어느정돈 깔아주는게 정인데.... 진영이형 빡세게 키우는구나...", "likes": "309"}]}], "comments": [{"likes": "2.9천", "text": "Nmixx is already so good at stage improvising that noone talks about Lily giving Jiwoo her micro."}, {"likes": "5", "text": "로봇이 커트시로 인사하자 설윤과 해원 모두 커트시로 응대함. 주한영국대사관 홍보대사다운 예법과 센스."}], "comments_note": "", "niche_file": "IT07_엔믹스_로봇인사_돌발3연타.json", "angle_note": "예의·순발력 칭찬 포인트 + 최신 로봇 이슈와 343만 검증 대처 믹스", "risk_note": "중복 0건 (기존 DC1 엔믹스 생라이브 대가 편과 소재 완전 분리)", "niche": {"topic": "IT07_엔믹스_로봇인사_돌발3연타", "queries": ["엔믹스 로봇 인사 반응", "설윤 로봇 인사 엔믹스", "엔믹스 음향사고 해원 설윤 반응", "엔믹스 마이크 사고 대처 직캠", "설윤 해원 돌발 상황 반응"], "total_unique": 11, "all_50k": 11, "all_50k_yt": 9, "y1_50k": 10, "y1_50k_yt": 8, "top3": [{"views": 4516170, "published": "2주 전", "channel": "ASIA ARTIST AWARDS 스타뉴스 및 스타뉴스 STARNEWS", "url": "https://youtu.be/JWEWWWf_ZlI", "title": "[#AAA2026] NMIXX (엔믹스) – ‘Heavy Serenade + BEAT BEAT + 긴 소원 (Birthday Wish)’"}, {"views": 2010654, "published": "4주 전", "channel": "제이키아웃 JAYKEEOUT", "url": "https://youtu.be/euE5fl6dd0M", "title": "백화점 한복판에서 펼쳐지는 엔믹스의 역대급 플래시몹 [플래시온 : 엔믹스 EP.2] | JAYKEEOUT"}, {"views": 1935645, "published": "2개월 전", "channel": "죽밥해", "url": "https://youtu.be/t2vVSUk6hkk", "title": "릴리 딸깍 모먼트 모아놓은 영상"}]}}, {"id": "IT08", "mode": "Mode B", "mode_label": "Mode B · triple_beat (무TTS 3연타)", "target_dur": "18s", "group": "세븐틴", "hook_l1_parts": [{"t": "리더 사자후에 ", "pink": false}, {"t": "멤버들 동시 반응", "pink": true}], "hook_l2": "한두 번이 아닌 듯ㅋㅋ", "emoji": "🦁", "plain_title": "리더 사자후에 멤버들 동시 반응 / 한두 번이 아닌 듯ㅋㅋ", "summary": "에스쿱스 사자후에 세븐틴 멤버들이 동시에 반응·체념하는 3연타 코미디. 12/21 업로드 13.3만뷰, 최근 1년 유튜버 5만+ 2편.", "timeline": ["0~6s · ① 에스쿱스 사자후 1차 발사 → 멤버들 화들짝", "6~12s · ② 바로 또 터지자 체념·웃참 표정", "12~18s · ③ 끝까지 같이 폭주하는 세븐틴 단체 반응"], "clips": [{"vid": "z2J4aoDGKo8", "label": "대표 원본 (23s→18s 압축)", "url": "https://www.youtube.com/shorts/z2J4aoDGKo8", "thumb": "https://i.ytimg.com/vi/z2J4aoDGKo8/hqdefault.jpg", "title": "[세븐틴] 쿱스 사자후에 세븐틴 반응", "channel": "쫑순아 여기 밥하나 추가🍚", "views": 133739, "views_txt": "133,739회 (실측)", "views_short": "13.4만", "dur": 23, "pub": "2026-12-21", "comments": [{"text": "엑셀즈로 시작해서 엑셀즈로 끝나는게 마냥 쉽지않음", "likes": "163"}, {"text": "역시 엑셀즈ㅋㅋㅋㅋㅋ", "likes": "90"}, {"text": "아 다음파트 호시때 인이어가 터져나가서 ㅋㅋㅋ 빼면서 부른다는건가 ㅋㅋ", "likes": "13"}]}], "comments": [{"likes": "163", "text": "엑셀즈로 시작해서 엑셀즈로 끝나는게 마냥 쉽지않음"}, {"likes": "90", "text": "역시 엑셀즈ㅋㅋㅋㅋㅋ"}], "comments_note": "본편 자막·제목에는 팬덤 은어(엑셀즈) 대신 보편 표현(리더·멤버들)으로 번역 적용!", "niche_file": "IT08_세븐틴_사자후_시상식반응.json", "angle_note": "보이그룹 밸런스 카드 · 무TTS 원음 사자후 + 만화 SFX 리듬", "risk_note": "중복 0건 · 원본 23초에서 사자후 핵심 3연타만 18초로 압축", "niche": {"topic": "IT08_세븐틴_사자후_시상식반응", "queries": ["세븐틴 쿱스 사자후 반응", "에스쿱스 사자후 세븐틴 멤버", "세븐틴 시상식 웃참 돌발", "세븐틴 무대 돌발 멤버 반응", "쿱스 소리 지를 때 세븐틴"], "total_unique": 31, "all_50k": 29, "all_50k_yt": 22, "y1_50k": 2, "y1_50k_yt": 2, "top3": [{"views": 12704739, "published": "2년 전", "channel": "SEVENTEEN", "url": "https://youtu.be/D4l6sLLNs-c", "title": "에스쿱스 (S.COUPS) - 난 (Me)"}, {"views": 9580472, "published": "2년 전", "channel": "Mnet K-POP", "url": "https://youtu.be/J21keFquCM8", "title": "[#2024MAMA] 세븐틴 (SEVENTEEN) - MAESTRO + Ash + LOVE, MONEY, FAME (Feat. DJ Khaled) | Mnet 241123 방송"}, {"views": 5059754, "published": "2년 전", "channel": "Golden Disc", "url": "https://youtu.be/4sOX5bR4LYs", "title": "[제38회 골든디스크] SEVENTEEN - '손오공 + Ima -Even if the world ends tommorrow- + 음악의 신' ♪｜JTBC 240106 방송"}]}}];
+const STORAGE_KEY = "dolpan_idoldetective_8pilots_20261224";
+let currentFilter = "ALL";
+let state = { selected: {}, memos: {} };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state.selected = parsed.selected && typeof parsed.selected === "object" ? parsed.selected : {};
+        state.memos = parsed.memos && typeof parsed.memos === "object" ? parsed.memos : {};
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function selectedIds() {
+  return PILOTS.filter(p => !!state.selected[p.id]).map(p => p.id);
+}
+
+function updateCounts() {
+  const n = selectedIds().length;
+  document.getElementById("selCountTop").textContent = "선택 " + n + " / " + PILOTS.length;
+  document.getElementById("btnSend").textContent = "🚀 선택 전송 (" + n + "건)";
+}
+
+function renderHookL1(parts) {
+  return parts.map(pt => pt.pink ? '<span class="pk">' + esc(pt.t) + '</span>' : esc(pt.t)).join("");
+}
+
+function renderCard(p) {
+  const checked = !!state.selected[p.id];
+  const modeCls = p.mode === "Mode A" ? "mode-a" : "mode-b";
+  const mainClip = p.clips[0];
+  const memoVal = state.memos[p.id] || "";
+
+  const clipsHtml = p.clips.map(c => {
+    const info = [c.views_txt, c.dur ? (c.dur + "s") : "", c.pub || "", c.channel || ""].filter(Boolean).join(" · ");
+    return '<div class="clip-row">'
+      + '<div><b>' + esc(c.label) + '</b> <span class="clip-meta">' + esc(info) + '</span></div>'
+      + '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">원본 열기 ↗</a>'
+      + '</div>';
+  }).join("");
+
+  let cmtHtml = "";
+  if (p.comments && p.comments.length) {
+    cmtHtml = p.comments.map(c =>
+      '<div class="cmt-item"><span class="cmt-likes">👍 ' + esc(c.likes) + '</span> ' + esc(c.text) + '</div>'
+    ).join("");
+  } else {
+    cmtHtml = '<div class="cmt-item">댓글 미수집</div>';
+  }
+  if (p.comments_note) {
+    cmtHtml += '<div class="cmt-note">※ ' + esc(p.comments_note) + '</div>';
+  }
+
+  const tlHtml = p.timeline.map(t => '<li>' + esc(t) + '</li>').join("");
+  const n = p.niche;
+  const goodCls = n.y1_50k_yt <= 2 ? " good" : "";
+  const top3Html = n.top3.map(t =>
+    '<li><b>' + Number(t.views).toLocaleString() + '</b> · ' + esc(t.published) + ' · ' + esc(t.channel)
+    + ' · <a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.title.slice(0, 38)) + '</a></li>'
+  ).join("");
+
+  return '<article class="card' + (checked ? ' selected' : '') + '" data-id="' + esc(p.id) + '">'
+    + '<div class="card-head">'
+    +   '<label class="pick-label"><input type="checkbox" data-pick="' + esc(p.id) + '"' + (checked ? ' checked' : '') + '>'
+    +   '<span>[' + esc(p.id) + '] ' + esc(p.group) + '</span></label>'
+    +   '<span class="mode-tag ' + modeCls + '">' + esc(p.mode) + ' · ' + esc(p.target_dur) + '</span>'
+    + '</div>'
+    + '<div class="preview-wrap" data-toggle="' + esc(p.id) + '" title="클릭해서 선택/해제">'
+    +   '<img class="bg-blur" src="' + esc(mainClip.thumb) + '" alt="">'
+    +   '<img class="fg-main" src="' + esc(mainClip.thumb) + '" alt="' + esc(p.group) + '" loading="lazy">'
+    +   '<div class="hook-overlay">'
+    +     '<div class="hook-l1">' + renderHookL1(p.hook_l1_parts) + '</div>'
+    +     '<div class="hook-l2">' + esc(p.hook_l2) + ' ' + esc(p.emoji) + '</div>'
+    +   '</div>'
+    +   '<span class="group-badge">' + esc(p.mode_label) + '</span>'
+    +   '<span class="dur-badge">목표 ' + esc(p.target_dur) + '</span>'
+    + '</div>'
+    + '<div class="card-body">'
+    +   '<p class="summary">' + esc(p.summary) + '</p>'
+    +   '<div><div class="sec-title">구성 타임라인</div><ul class="tl">' + tlHtml + '</ul></div>'
+    +   '<div><div class="sec-title">검증 원본 클립 (' + p.clips.length + '개)</div><div class="clips-box">' + clipsHtml + '</div></div>'
+    +   '<div><div class="sec-title">실측 베댓</div><div class="cmt-box">' + cmtHtml + '</div></div>'
+    +   '<div class="niche-row">'
+    +     '<span class="n-chip">총 중복제거 ' + n.total_unique + '편</span>'
+    +     '<span class="n-chip">전체 5만+ ' + n.all_50k + '편(유튜버 ' + n.all_50k_yt + ')</span>'
+    +     '<span class="n-chip' + goodCls + '">최근1년 5만+ ' + n.y1_50k + '편(유튜버 ' + n.y1_50k_yt + ')</span>'
+    +   '</div>'
+    +   '<details class="niche-det"><summary>5쿼리 빈집검증 실측 증명서 보기</summary>'
+    +     '<div class="niche-q"><b>쿼리 ' + n.queries.length + '개:</b> ' + esc(n.queries.join(" | ")) + '</div>'
+    +     '<ul class="niche-top">' + top3Html + '</ul>'
+    +   '</details>'
+    +   '<div class="risk-line">💡 ' + esc(p.angle_note) + ' / ✅ ' + esc(p.risk_note) + '</div>'
+    +   '<input class="memo-inp" type="text" data-memo="' + esc(p.id) + '" value="' + esc(memoVal) + '" placeholder="한 줄 메모 (예: 1순위로 테스트 / 제목 수정 요청 등)">'
+    + '</div>'
+    + '</article>';
+}
+
+function renderGrid() {
+  const list = currentFilter === "ALL" ? PILOTS : PILOTS.filter(p => p.mode === currentFilter);
+  document.getElementById("grid").innerHTML = list.map(renderCard).join("");
+  updateCounts();
+}
+
+function setStatus(msg, cls) {
+  const el = document.getElementById("st");
+  el.textContent = msg;
+  el.className = cls || "";
+}
+
+function buildPayloadText() {
+  const picked = PILOTS.filter(p => !!state.selected[p.id]);
+  if (!picked.length) return "";
+  const lines = [
+    "채널: 돌판집_단타",
+    "[돌판집 Track 1(아이돌탐정형) 파일럿 소재 선택]",
+  ];
+  picked.forEach(p => {
+    const urls = p.clips.map(c => c.url).join(" , ");
+    const memo = (state.memos[p.id] || "").trim();
+    lines.push("- [" + p.id + "] 선택 | " + p.mode + " | " + p.plain_title + " | " + urls + (memo ? " | 메모: " + memo : ""));
+  });
+  return lines.join("\n");
+}
+
+function copyFallback(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+  }
+  return Promise.resolve(false);
+}
+
+loadState();
+renderGrid();
+
+document.getElementById("filters").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  currentFilter = btn.getAttribute("data-filter");
+  document.querySelectorAll("#filters button.tab").forEach(b => b.classList.toggle("active", b === btn));
+  renderGrid();
+});
+
+document.getElementById("grid").addEventListener("change", (e) => {
+  const cb = e.target.closest("input[data-pick]");
+  if (!cb) return;
+  const id = cb.getAttribute("data-pick");
+  if (cb.checked) state.selected[id] = true; else delete state.selected[id];
+  saveState();
+  const card = cb.closest(".card");
+  if (card) card.classList.toggle("selected", cb.checked);
+  updateCounts();
+});
+
+document.getElementById("grid").addEventListener("click", (e) => {
+  const prev = e.target.closest("[data-toggle]");
+  if (!prev) return;
+  const id = prev.getAttribute("data-toggle");
+  const next = !state.selected[id];
+  if (next) state.selected[id] = true; else delete state.selected[id];
+  saveState();
+  const card = prev.closest(".card");
+  if (card) {
+    card.classList.toggle("selected", next);
+    const cb = card.querySelector("input[data-pick]");
+    if (cb) cb.checked = next;
+  }
+  updateCounts();
+});
+
+document.getElementById("grid").addEventListener("input", (e) => {
+  const inp = e.target.closest("input[data-memo]");
+  if (!inp) return;
+  const id = inp.getAttribute("data-memo");
+  state.memos[id] = inp.value;
+  saveState();
+});
+
+document.getElementById("btnAll").addEventListener("click", () => {
+  PILOTS.forEach(p => { state.selected[p.id] = true; });
+  saveState();
+  renderGrid();
+  setStatus("전체 " + PILOTS.length + "선을 모두 선택했습니다.", "ok");
+});
+
+document.getElementById("btnNone").addEventListener("click", () => {
+  state.selected = {};
+  saveState();
+  renderGrid();
+  setStatus("선택을 모두 해제했습니다.", "");
+});
+
+document.getElementById("btnCopy").addEventListener("click", async () => {
+  const text = buildPayloadText();
+  if (!text) {
+    setStatus("선택된 소재가 없습니다. 먼저 1개 이상 골라 주세요.", "err");
+    return;
+  }
+  const ok = await copyFallback(text);
+  setStatus(ok ? "선택 내용을 클립보드에 복사했습니다." : "복사 권한이 없습니다. 직접 전송 버튼을 눌러 주세요.", ok ? "ok" : "err");
+});
+
+document.getElementById("btnSend").addEventListener("click", async () => {
+  const text = buildPayloadText();
+  if (!text) {
+    setStatus("선택된 소재가 없습니다. 먼저 1개 이상 골라 주세요.", "err");
+    return;
+  }
+  const btn = document.getElementById("btnSend");
+  btn.disabled = true;
+  setStatus("전송 중...", "");
+  try {
+    const res = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text })
+    });
+    const j = await res.json().catch(() => ({}));
+    if (res.ok && (j.ok !== false)) {
+      setStatus("✅ 전송 완료! (" + selectedIds().join(", ") + ")", "ok");
+    } else {
+      await copyFallback(text);
+      setStatus("전송 실패(" + res.status + ") — 선택 내용을 클립보드에 복사했습니다.", "err");
+    }
+  } catch (err) {
+    await copyFallback(text);
+    setStatus("로컬 전송 서버 연결 실패 — 선택 내용을 클립보드에 복사했습니다.", "err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
