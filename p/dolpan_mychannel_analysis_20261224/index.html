@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 내 채널 성과 본질 해부 리포트 (2026-11-25 ~ 12-23)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b0e14; --panel: #141925; --panel2: #1b2232; --border: #283247;
+  --text: #eef2f8; --muted: #93a1bb; --pink: #ff6eb4; --cyan: #38bdf8;
+  --green: #34d399; --amber: #fbbf24; --red: #f87171;
+}
+body {
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.55; padding: 22px 18px 60px;
+}
+.wrap { max-width: 1220px; margin: 0 auto; }
+header {
+  border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+}
+header h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+header h1 span { color: var(--pink); }
+.sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.pill-tag {
+  font-size: 12px; font-weight: 700; color: var(--red); background: rgba(248,113,113,0.14);
+  border: 1px solid rgba(248,113,113,0.4); padding: 5px 12px; border-radius: 999px;
+}
+section {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px; margin-bottom: 18px;
+}
+h2 { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+h2 .num-tag {
+  background: var(--pink); color: #160911; font-size: 11px; padding: 2px 8px; border-radius: 6px; font-weight: 900;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+}
+.kpi .k-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+.kpi .k-val { font-size: 25px; font-weight: 900; margin-top: 4px; }
+.kpi .k-sub { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; }
+.k-val.red { color: var(--red); } .k-val.green { color: var(--green); }
+.k-val.cyan { color: var(--cyan); } .k-val.amber { color: var(--amber); }
+.dist-bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin: 10px 0 8px; border: 1px solid var(--border); }
+.dist-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #090c12; }
+.dist-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+.tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+@media (max-width: 820px) { .tier-grid { grid-template-columns: 1fr; } }
+.tier-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.t-lbl { font-size: 12.5px; font-weight: 800; }
+.t-big { font-size: 24px; font-weight: 900; margin: 4px 0; }
+.t-big .unit { font-size: 13px; color: var(--muted); margin-left: 2px; }
+.t-sub { font-size: 12px; color: #cbd5e1; margin-bottom: 8px; }
+.bar-bg { height: 8px; background: #0d111a; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.callout {
+  background: rgba(248, 113, 113, 0.09); border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 10px; padding: 12px 15px; font-size: 13px; color: #fee2e2; margin-top: 12px;
+}
+.callout.cyan { background: rgba(56, 189, 248, 0.09); border-color: rgba(56, 189, 248, 0.35); color: #e0f2fe; }
+.callout.green { background: rgba(52, 211, 153, 0.09); border-color: rgba(52, 211, 153, 0.35); color: #d1fae5; }
+.bench-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.bench-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12.5px; }
+.bench-card.me { border-color: var(--red); background: rgba(248,113,113,0.08); }
+.bench-card.ref { border-color: var(--green); }
+.bench-name { font-weight: 800; font-size: 14px; margin-bottom: 3px; }
+.bench-num { font-size: 19px; font-weight: 900; }
+.bench-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+th { background: #1c2435; color: var(--muted); text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); font-weight: 700; }
+td { padding: 8px 9px; border-bottom: 1px solid #1f2738; vertical-align: middle; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.hi { color: var(--amber); font-weight: 800; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.cat-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.cat-pill.idol { background: rgba(255,110,180,0.16); color: var(--pink); border: 1px solid rgba(255,110,180,0.4); }
+.cat-pill.actor { background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); }
+.cat-pill.etc { background: rgba(148,163,184,0.14); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+.ref-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.ref-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.ratio-pill { background: rgba(251,191,36,0.16); color: var(--amber); border: 1px solid rgba(251,191,36,0.45); padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+table.mini { font-size: 12px; }
+.thumb-sheet { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; margin-bottom: 14px; }
+.obs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 820px) { .obs-grid { grid-template-columns: 1fr; } }
+.obs-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 13px; font-size: 12.8px; }
+.obs-box.good { border-left: 4px solid var(--green); }
+.obs-box.bad { border-left: 4px solid var(--red); }
+.obs-box h4 { margin-bottom: 6px; font-size: 13.5px; }
+.obs-box ul { margin-left: 18px; color: #dbeafe; }
+.obs-box li { margin-bottom: 4px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+.fbtn, .sbtn {
+  background: var(--panel2); color: var(--muted); border: 1px solid var(--border);
+  border-radius: 7px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.fbtn.active, .sbtn.active { background: rgba(255,110,180,0.16); color: var(--pink); border-color: var(--pink); }
+.table-scroll { overflow-x: auto; max-height: 540px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+.rx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+@media (max-width: 820px) { .rx-grid { grid-template-columns: 1fr; } }
+.rx-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12.8px; }
+.rx-card h4 { color: var(--amber); margin-bottom: 6px; font-size: 14px; }
+.ba-table td.before { color: #fca5a5; }
+.ba-table td.after { color: #a7f3d0; font-weight: 700; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v2";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+          showToast("❌ 전송 실패: 클라우드 브릿지 오류 (" + r.status + ")", false);
+          return new Response(JSON.stringify({ ok: false, error: "클라우드 브릿지 오류(" + r.status + ")" }), {
+            status: r.status, headers: { "Content-Type": "application/json" }
+          });
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+          return new Response(JSON.stringify({ ok: false, error: "네트워크 오류" }), {
+            status: 503, headers: { "Content-Type": "application/json" }
+          });
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span>돌판집</span> 내 채널 성과 본질 해부 리포트</h1>
+      <div class="sub">유튜브 스튜디오 전수 CSV 실측 (2026-11-25 ~ 2026-12-23 · 총 134편 / 신규 쇼츠 48편) · 목표: 쇼츠 편당 최소 10만 뷰</div>
+    </div>
+    <div class="pill-tag">신규 쇼츠 중앙값 6,816회 · 10만+ 달성률 2.1%</div>
+  </header>
+
+  <section>
+    <h2><span class="num-tag">01</span> 전체 KPI &amp; 일별 조회수 추이 (착시 제거)</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k-lbl">기간 총 조회수 (134편)</div>
+        <div class="k-val cyan">2,514,505</div>
+        <div class="k-sub">롱폼 5편 54.5% (1,370,396) · 쇼츠 129편 45.5% (1,144,109)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">신규 쇼츠 중앙값 (48편)</div>
+        <div class="k-val red">6,816</div>
+        <div class="k-sub">평균 13,583회 · 총합 652,018회 (목표 10만의 6.8%)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">신규 쇼츠 10만+ 돌파</div>
+        <div class="k-val amber">1편 / 48편</div>
+        <div class="k-sub">카리나×페이커 17.0만(유일) · 달성률 2.1%</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">일별 조회수 추락 폭</div>
+        <div class="k-val red">−92.2%</div>
+        <div class="k-sub">11/25 (27.8만) → 12/21 최저 (1.55만) → 12/22 (2.17만)</div>
+      </div>
+    </div>
+
+    
+<svg viewBox="0 0 980 260" style="width:100%;height:auto;display:block">
+  <defs>
+    <linearGradient id="dvGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f87171" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f87171" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <line x1="64" y1="216.0" x2="956" y2="216.0" stroke="#263044" stroke-dasharray="4 4"/><text x="56" y="220.0" text-anchor="end" fill="#8b99b5" font-size="11">0</text><line x1="64" y1="168.0" x2="956" y2="168.0" stroke="#263044" stroke-dasharray="4 4"/><text x="56" y="172.0" text-anchor="end" fill="#8b99b5" font-size="11">6만</text><line x1="64" y1="120.0" x2="956" y2="120.0" stroke="#263044" stroke-dasharray="4 4"/><text x="56" y="124.0" text-anchor="end" fill="#8b99b5" font-size="11">13만</text><line x1="64" y1="72.0" x2="956" y2="72.0" stroke="#263044" stroke-dasharray="4 4"/><text x="56" y="76.0" text-anchor="end" fill="#8b99b5" font-size="11">20만</text><line x1="64" y1="24.0" x2="956" y2="24.0" stroke="#263044" stroke-dasharray="4 4"/><text x="56" y="28.0" text-anchor="end" fill="#8b99b5" font-size="11">27만</text>
+  <polygon points="64,216 64.0,24.0 97.0,99.7 130.1,102.7 163.1,127.9 196.1,145.3 229.2,104.7 262.2,71.1 295.3,77.9 328.3,119.9 361.3,144.0 394.4,170.0 427.4,170.6 460.4,162.8 493.5,158.5 526.5,155.4 559.6,180.1 592.6,165.8 625.6,179.2 658.7,183.5 691.7,181.4 724.7,191.9 757.8,198.2 790.8,199.5 823.9,201.4 856.9,196.1 889.9,195.5 923.0,205.3 956.0,201.0 956,216" fill="url(#dvGrad)"/>
+  <polyline points="64.0,24.0 97.0,99.7 130.1,102.7 163.1,127.9 196.1,145.3 229.2,104.7 262.2,71.1 295.3,77.9 328.3,119.9 361.3,144.0 394.4,170.0 427.4,170.6 460.4,162.8 493.5,158.5 526.5,155.4 559.6,180.1 592.6,165.8 625.6,179.2 658.7,183.5 691.7,181.4 724.7,191.9 757.8,198.2 790.8,199.5 823.9,201.4 856.9,196.1 889.9,195.5 923.0,205.3 956.0,201.0" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="64.0" cy="24.0" r="4.5" fill="#34d399" stroke="#0c0e14" stroke-width="1.5"/><text x="64.0" y="14.0" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700">27.8만</text><circle cx="262.2" cy="71.1" r="4.5" fill="#38bdf8" stroke="#0c0e14" stroke-width="1.5"/><text x="262.2" y="61.1" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">21.0만</text><circle cx="493.5" cy="158.5" r="4.5" fill="#38bdf8" stroke="#0c0e14" stroke-width="1.5"/><text x="493.5" y="148.5" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">8.3만</text><circle cx="724.7" cy="191.9" r="4.5" fill="#38bdf8" stroke="#0c0e14" stroke-width="1.5"/><text x="724.7" y="181.9" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">3.5만</text><circle cx="923.0" cy="205.3" r="4.5" fill="#f87171" stroke="#0c0e14" stroke-width="1.5"/><text x="923.0" y="195.3" text-anchor="middle" fill="#f87171" font-size="10.5" font-weight="700">1.6만</text><circle cx="956.0" cy="201.0" r="4.5" fill="#38bdf8" stroke="#0c0e14" stroke-width="1.5"/><text x="956.0" y="191.0" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">2.2만</text>
+  <text x="64.0" y="246" text-anchor="middle" fill="#9aa6be" font-size="11">11-25</text><text x="229.2" y="246" text-anchor="middle" fill="#9aa6be" font-size="11">11-30</text><text x="394.4" y="246" text-anchor="middle" fill="#9aa6be" font-size="11">12-05</text><text x="559.6" y="246" text-anchor="middle" fill="#9aa6be" font-size="11">12-10</text><text x="724.7" y="246" text-anchor="middle" fill="#9aa6be" font-size="11">12-15</text><text x="923.0" y="246" text-anchor="middle" fill="#9aa6be" font-size="11">12-21</text><text x="956.0" y="246" text-anchor="middle" fill="#9aa6be" font-size="11">12-22</text>
+</svg>
+
+
+    <div style="margin-top:12px;font-size:12.5px;color:#cbd5e1"><b>신규 쇼츠 48편 조회수 분포</b> (10만+: 1편 / 3~10만: 5편 / 1~3만: 11편 / 3천~1만: 20편 / 3천 미만: 11편)</div>
+    <div class="dist-bar">
+      <div class="dist-seg" style="width:2.1%;background:#34d399"></div>
+      <div class="dist-seg" style="width:10.4%;background:#fde047">5편</div>
+      <div class="dist-seg" style="width:22.9%;background:#38bdf8">11편</div>
+      <div class="dist-seg" style="width:41.7%;background:#fb923c">20편</div>
+      <div class="dist-seg" style="width:22.9%;background:#f87171">11편</div>
+    </div>
+    <div class="dist-legend">
+      <span>🟢 10만+ (1편 · 2.1%)</span>
+      <span>🟡 3~10만 (5편 · 10.4%)</span>
+      <span>🔵 1~3만 (11편 · 22.9%)</span>
+      <span>🟠 3천~1만 (20편 · 41.7%)</span>
+      <span>🔴 3천 미만 (11편 · 22.9%)</span>
+    </div>
+    <div class="callout">
+      <b>핵심 착시 경고:</b> 전체 251만 뷰의 <b>54.5%</b>(137만)는 청룡영화상 롱폼 2편(<code>5cjUs7S30yM</code> 71.4만 + <code>EDvRpdKxwAA</code> 63.8만)이 만든 숫자입니다. 실제 <b>신규 쇼츠 48편의 64.6%(31편)가 1만 뷰 미만</b>에 갇혀 있습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num-tag">02</span> 4대 근본 원인 해부 (데이터 실측)</h2>
+
+    <h3 style="font-size:15px;margin:6px 0 8px;color:#38bdf8">원인 ① APV(시청 유지율) 43~53% 천장 병목 — CTR이 높아도 1만에서 멈춤</h3>
+    <div class="tier-grid"><div class="tier-card" style="border-top:3px solid #34d399">
+      <div class="t-lbl" style="color:#34d399">상위 10편 (1.6만~17만)</div>
+      <div class="t-big">43,545<span class="unit">회</span></div>
+      <div class="t-sub">평균 길이 33.8s · AVD <b>17.8s</b> · APV <b style="color:#34d399">52.7%</b> · CTR 6.66%</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:52.7%;background:#34d399"></div></div>
+    </div><div class="tier-card" style="border-top:3px solid #38bdf8">
+      <div class="t-lbl" style="color:#38bdf8">중위 15편 (5천~1.5만)</div>
+      <div class="t-big">9,768<span class="unit">회</span></div>
+      <div class="t-sub">평균 길이 31.6s · AVD <b>16.4s</b> · APV <b style="color:#38bdf8">52.2%</b> · CTR 5.04%</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:52.2%;background:#38bdf8"></div></div>
+    </div><div class="tier-card" style="border-top:3px solid #f87171">
+      <div class="t-lbl" style="color:#f87171">하위 15편 (195~4천)</div>
+      <div class="t-big">2,313<span class="unit">회</span></div>
+      <div class="t-sub">평균 길이 35.6s · AVD <b>15.4s</b> · APV <b style="color:#f87171">43.2%</b> · CTR 4.18%</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:43.2%;background:#f87171"></div></div>
+    </div></div>
+    <div class="callout cyan">
+      <b>결정적 증거:</b> 12/22 <b>엔믹스 생라이브(<code>eypn2SdRiXo</code>)</b>는 <b>CTR 11.09%</b>(전체 1위권)로 잘 눌렸지만, <b>AVD 16.0초 / 37초 (APV 43.3%)</b>에 그쳐 10,257뷰에서 정체됐습니다. 상위 10편조차 평균 APV가 <b>52.7%</b>뿐이라, 쇼츠 10만 피드 관문(25~35초 <b>APV 85%+</b> 또는 45~55초 <b>AVD 25초+</b>)을 구조적으로 못 넘고 있습니다.
+    </div>
+
+    <h3 style="font-size:15px;margin:20px 0 8px;color:#34d399">원인 ② 현 원형 '톡잇업TV' 포맷 자체의 천장 (경쟁군 2026 실측 대조)</h3>
+    <div class="bench-grid">
+      <div class="bench-card me"><div class="bench-name">내 채널: 돌판집</div><div class="bench-num" style="color:var(--red)">중앙 6,816</div><div class="bench-sub">10만+ 2.1% (1/48) · 26~42초 설명형</div></div>
+      <div class="bench-card me"><div class="bench-name">현 원형: 톡잇업TV</div><div class="bench-num" style="color:var(--amber)">중앙 2.4만</div><div class="bench-sub">10만+ 10% (5/48) · 본가도 천장 정체</div></div>
+      <div class="bench-card ref"><div class="bench-name">와따마 (2026.06 개설)</div><div class="bench-num" style="color:var(--green)">중앙 353만</div><div class="bench-sub">10만+ 97% (40/41) · 무TTS 원음 직격</div></div>
+      <div class="bench-card ref"><div class="bench-name">덕칼럼 (구독 2.99만)</div><div class="bench-num" style="color:var(--green)">중앙 91.5만</div><div class="bench-sub">10만+ 97% (47/48) · 누적 6.06억</div></div>
+      <div class="bench-card ref"><div class="bench-name">아이돌탐정 (2025.11 개설)</div><div class="bench-num" style="color:var(--green)">중앙 46.5만</div><div class="bench-sub">10만+ 87% (42/48) · 연차/랭킹형</div></div>
+      <div class="bench-card ref"><div class="bench-name">또볼래? (2026.02 개설)</div><div class="bench-num" style="color:var(--green)">중앙 17.5만</div><div class="bench-sub">10만+ 64% (31/48) · 누적 2.21억</div></div>
+    </div>
+
+    <h3 style="font-size:15px;margin:20px 0 8px;color:#ff6eb4">원인 ③ 시청자층 혼선 — 아이돌 vs 배우/드라마 2.85배 격차</h3>
+    <table>
+      <thead><tr><th>카테고리 (신규 쇼츠 48편)</th><th class="num">편수</th><th class="num">중앙 조회수</th><th class="num">평균 조회수</th><th class="num">평균 APV</th><th class="num">평균 CTR</th><th class="num">1만+ 돌파</th></tr></thead>
+      <tbody><tr>
+      <td><span class="cat-pill idol">아이돌</span></td>
+      <td class="num">21편</td>
+      <td class="num hi">10,996</td>
+      <td class="num">21,117</td>
+      <td class="num">49.5%</td>
+      <td class="num">5.58%</td>
+      <td class="num">12편 (57%)</td>
+    </tr><tr>
+      <td><span class="cat-pill actor">배우/드라마</span></td>
+      <td class="num">18편</td>
+      <td class="num hi">3,864</td>
+      <td class="num">8,031</td>
+      <td class="num">48.6%</td>
+      <td class="num">4.82%</td>
+      <td class="num">4편 (22%)</td>
+    </tr><tr>
+      <td><span class="cat-pill etc">예능/가수/기타</span></td>
+      <td class="num">9편</td>
+      <td class="num hi">4,348</td>
+      <td class="num">7,109</td>
+      <td class="num">42.2%</td>
+      <td class="num">4.09%</td>
+      <td class="num">1편 (11%)</td>
+    </tr></tbody>
+    </table>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">※ 배우/드라마(18편)는 중앙 3,864회로 아이돌(중앙 10,996회)의 35% 수준. 청룡영화상 롱폼(135만) 유입층과 아이돌 쇼츠 피드 타겟이 서로 충돌합니다.</div>
+
+    <h3 style="font-size:15px;margin:20px 0 8px;color:#fbbf24">원인 ④ 내부 반증 검증 — 같은 인물인데도 5배~7배 갈림</h3>
+    
+    <div class="ref-box">
+      <div class="ref-hdr"><span>같은 인물 내부 반증: <b>원희</b> (4편)</span>
+      <span class="ratio-pill">최고 vs 최저 4.7배</span></div>
+      <table class="mini"><thead><tr><th class="num">조회수</th><th class="num">게시일</th><th class="num">길이</th><th class="num">APV</th><th class="num">CTR</th><th>제목</th></tr></thead>
+      <tbody><tr><td class='num'><b>34,266</b></td><td class='num'>2026-12-14</td><td class='num'>37s</td><td class='num'>52.7%</td><td class='num'>4.32%</td><td><a href='https://youtube.com/shorts/HQQ4s3Oq8lw' target='_blank'>무대 위 청순 인형 아일릿 원희, 지상파 돌발멘트에 반응 갈린 이유와 하하 0.5초 수습 클래스</a></td></tr><tr><td class='num'><b>15,519</b></td><td class='num'>2026-12-06</td><td class='num'>30s</td><td class='num'>61.7%</td><td class='num'>2.91%</td><td><a href='https://youtube.com/shorts/Yim7cAU3qk4' target='_blank'>불과 2년 전엔 17살 애기였는데 안 젊다는 07년생 원희에 스태프 비명ㅋㅋ</a></td></tr><tr><td class='num'><b>12,051</b></td><td class='num'>2026-12-18</td><td class='num'>26s</td><td class='num'>58.5%</td><td class='num'>7.19%</td><td><a href='https://youtube.com/shorts/J7K6_voxR9Y' target='_blank'>구경하던 일본 예능 패널들, 원희 입김 한 방에 녹은 이유 ㅋㅋ #원희 #아일릿 #돌판집 #shorts</a></td></tr><tr><td class='num'><b>7,276</b></td><td class='num'>2026-12-20</td><td class='num'>29s</td><td class='num'>48.6%</td><td class='num'>7.12%</td><td><a href='https://youtube.com/shorts/owgEw48fLJM' target='_blank'>한국 선수 울렸던 일본 개그맨, 15년 뒤 원희한테 혼남 #원희 #아일릿 #돌판집 #shorts</a></td></tr></tbody></table>
+    </div>
+    
+    <div class="ref-box">
+      <div class="ref-hdr"><span>같은 인물 내부 반증: <b>지수</b> (3편)</span>
+      <span class="ratio-pill">최고 vs 최저 6.8배</span></div>
+      <table class="mini"><thead><tr><th class="num">조회수</th><th class="num">게시일</th><th class="num">길이</th><th class="num">APV</th><th class="num">CTR</th><th>제목</th></tr></thead>
+      <tbody><tr><td class='num'><b>34,629</b></td><td class='num'>2026-12-01</td><td class='num'>33s</td><td class='num'>50.9%</td><td class='num'>6.41%</td><td><a href='https://youtube.com/shorts/aImkQ2LP54Q' target='_blank'>비서진에서 맨날 투닥대던 이서진·김광규, 지수 앞에서 하루종일 '이쁘다' 연발한 이유ㅋㅋ</a></td></tr><tr><td class='num'><b>12,648</b></td><td class='num'>2026-11-25</td><td class='num'>29s</td><td class='num'>50.3%</td><td class='num'>7.36%</td><td><a href='https://youtube.com/shorts/933czt0SSvw' target='_blank'>연기는 최선으로 안 된다던 지수, 로코 하나로 뒤집힌 최근 반응</a></td></tr><tr><td class='num'><b>5,073</b></td><td class='num'>2026-12-11</td><td class='num'>37s</td><td class='num'>44.3%</td><td class='num'>4.05%</td><td><a href='https://youtube.com/shorts/dkE2qWUEU4g' target='_blank'>직장 생활 0년 차 블랙핑크 지수가 갑질 사연에 던진 노무사급 솔루션ㄷㄷ</a></td></tr></tbody></table>
+    </div>
+    
+    <div class="ref-box">
+      <div class="ref-hdr"><span>같은 인물 내부 반증: <b>송혜교</b> (3편)</span>
+      <span class="ratio-pill">최고 vs 최저 6.8배</span></div>
+      <table class="mini"><thead><tr><th class="num">조회수</th><th class="num">게시일</th><th class="num">길이</th><th class="num">APV</th><th class="num">CTR</th><th>제목</th></tr></thead>
+      <tbody><tr><td class='num'><b>16,768</b></td><td class='num'>2026-12-16</td><td class='num'>34s</td><td class='num'>53.2%</td><td class='num'>7.02%</td><td><a href='https://youtube.com/shorts/_7KSu9MnJDQ' target='_blank'>촬영 끝나도 집 안 가고 밥차 2차 뛴 송혜교·공유</a></td></tr><tr><td class='num'><b>7,549</b></td><td class='num'>2026-12-18</td><td class='num'>38s</td><td class='num'>45.3%</td><td class='num'>6.23%</td><td><a href='https://youtube.com/shorts/BZlwTEu5jDY' target='_blank'>공유가 무료 팬미팅 어렵다 말할 때 말없이 끄덕인 송혜교</a></td></tr><tr><td class='num'><b>2,460</b></td><td class='num'>2026-12-18</td><td class='num'>34s</td><td class='num'>42.4%</td><td class='num'>4.74%</td><td><a href='https://youtube.com/shorts/KC2CP-m6B8o' target='_blank'>대본에 한 줄도 없었다는 송혜교·공유 바닷가 씬</a></td></tr></tbody></table>
+    </div>
+    
+    <div class="ref-box">
+      <div class="ref-hdr"><span>같은 인물 내부 반증: <b>오정세</b> (7편)</span>
+      <span class="ratio-pill">최고 vs 최저 3.0배</span></div>
+      <table class="mini"><thead><tr><th class="num">조회수</th><th class="num">게시일</th><th class="num">길이</th><th class="num">APV</th><th class="num">CTR</th><th>제목</th></tr></thead>
+      <tbody><tr><td class='num'><b>3,990</b></td><td class='num'>2026-11-27</td><td class='num'>36s</td><td class='num'>56.1%</td><td class='num'>4.67%</td><td><a href='https://youtube.com/shorts/vkKs3v2TXcw' target='_blank'>웃기려고 올라간 줄 알았는데 전국을 울린 오정세 백상 수상소감</a></td></tr><tr><td class='num'><b>3,739</b></td><td class='num'>2026-11-29</td><td class='num'>38s</td><td class='num'>43.4%</td><td class='num'>5.16%</td><td><a href='https://youtube.com/shorts/Pu19r4oiW80' target='_blank'>오정세 vs 엄태구 극I 투톱 비교, 카메라 켜지면 180도 돌변하는 천상 배우들</a></td></tr><tr><td class='num'><b>2,823</b></td><td class='num'>2026-11-27</td><td class='num'>43s</td><td class='num'>60.0%</td><td class='num'>4.34%</td><td><a href='https://youtube.com/shorts/akKm2dICyYg' target='_blank'>결혼한 줄도 몰랐다는 오정세, 초6 짝꿍 아내 흉내 낼 때 표정이 미쳤다</a></td></tr><tr><td class='num'><b>2,507</b></td><td class='num'>2026-11-27</td><td class='num'>39s</td><td class='num'>49.0%</td><td class='num'>4.93%</td><td><a href='https://youtube.com/shorts/9m7AL-pP7aQ' target='_blank'>40년 대선배 이미숙이 '오정세 빼고 다 좋았다' 폭탄 발언한 진짜 이유</a></td></tr><tr><td class='num'><b>1,761</b></td><td class='num'>2026-11-28</td><td class='num'>30s</td><td class='num'>52.7%</td><td class='num'>3.73%</td><td><a href='https://youtube.com/shorts/VAm2_KJfu0Y' target='_blank'>서예지 앞에서 팩폭 쏟아붓고도 488만 뷰 터진 오정세의 반전 실화</a></td></tr><tr><td class='num'><b>1,386</b></td><td class='num'>2026-11-28</td><td class='num'>32s</td><td class='num'>35.6%</td><td class='num'>5.2%</td><td><a href='https://youtube.com/shorts/7ocTTL7KxuY' target='_blank'>강동원 헤드스핀도 묻어버린 가발 쓴 오정세에 셀럽들 난리 난 이유</a></td></tr><tr><td class='num'><b>1,338</b></td><td class='num'>2026-11-29</td><td class='num'>39s</td><td class='num'>33.8%</td><td class='num'>3.37%</td><td><a href='https://youtube.com/shorts/cYh2G4pPpOI' target='_blank'>오디션 1000번 떨어진 오정세가 심사위원 얼어붙게 만든 전설의 햄스터 연기</a></td></tr></tbody></table>
+    </div>
+    
+    <div class="ref-box">
+      <div class="ref-hdr"><span>같은 인물 내부 반증: <b>코르티스</b> (2편)</span>
+      <span class="ratio-pill">최고 vs 최저 1.2배</span></div>
+      <table class="mini"><thead><tr><th class="num">조회수</th><th class="num">게시일</th><th class="num">길이</th><th class="num">APV</th><th class="num">CTR</th><th>제목</th></tr></thead>
+      <tbody><tr><td class='num'><b>7,897</b></td><td class='num'>2026-12-03</td><td class='num'>32s</td><td class='num'>46.2%</td><td class='num'>5.06%</td><td><a href='https://youtube.com/shorts/5fMDDHAeUEU' target='_blank'>[돌판집] 데뷔 1년만에 MAMA 대상 탄 신인 코르티스, 회사빨 논란 깨버린 미친 숫자</a></td></tr><tr><td class='num'><b>6,356</b></td><td class='num'>2026-12-06</td><td class='num'>23s</td><td class='num'>52.2%</td><td class='num'>1.78%</td><td><a href='https://youtube.com/shorts/xYEqCWBBbE0' target='_blank'>2026 유튜브 한국 최고 인기곡 TOP10, 여돌 9곡 속 남자 유일 코르티스</a></td></tr></tbody></table>
+    </div>
+    
+    <div class="ref-box">
+      <div class="ref-hdr"><span>같은 인물 내부 반증: <b>토르</b> (2편)</span>
+      <span class="ratio-pill">최고 vs 최저 4.2배</span></div>
+      <table class="mini"><thead><tr><th class="num">조회수</th><th class="num">게시일</th><th class="num">길이</th><th class="num">APV</th><th class="num">CTR</th><th>제목</th></tr></thead>
+      <tbody><tr><td class='num'><b>23,340</b></td><td class='num'>2026-12-08</td><td class='num'>37s</td><td class='num'>44.3%</td><td class='num'>5.96%</td><td><a href='https://youtube.com/shorts/HKvTZlGbwjI' target='_blank'>15년 만에 첫 공식 내한한 토르가 스톰브레이커 두고 묠니르부터 집어든 이유ㅋㅋ</a></td></tr><tr><td class='num'><b>5,500</b></td><td class='num'>2026-12-08</td><td class='num'>38s</td><td class='num'>41.6%</td><td class='num'>4.13%</td><td><a href='https://youtube.com/shorts/dMqS2D6Lsyo' target='_blank'>천둥의 신 토르가 한국 온 날 진짜 천둥 치더니 KBS 뉴스 기상캐스터로 등판함ㅋㅋ</a></td></tr></tbody></table>
+    </div>
+    
+    <div class="callout green">
+      <b>내부 반증이 증명한 진짜 흥행 공식:</b> 같은 <b>원희</b>·<b>지수</b>·<b>송혜교</b>라도 <u>① 두 개의 거대 세계관 충돌(카리나×페이커 17만 · BTS×리사 4.8만)</u>이나 <u>② 즉각적 감정/논쟁·선배 반응(원희 돌발+하하 수습 3.4만 · 이서진·김광규×지수 3.4만)</u>은 터졌고, <u>③ 1인 미담·설명·에피소드 요약(지수 갑질 솔루션 5천 · 바닷가 대본 2.4천 · 오정세 7편 전부 4천 미만)</u>은 전멸했습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num-tag">03</span> 실제 썸네일 TOP 4 vs BOTTOM 4 육안 대조</h2>
+    <img class="thumb-sheet" src="./assets/img_01.jpg" alt="돌판집 TOP 4 vs BOTTOM 4 썸네일 육안 대조 시트">
+    <div class="obs-grid">
+      <div class="obs-box good">
+        <h4 style="color:var(--green)">✓ TOP 4에서 실제로 보인 시각 본질</h4>
+        <ul>
+          <li><b>TOP1 용녀쌤 (41.3만 · CTR 9.99%)</b>: 출처 텍스트·빨간 알약 배지 <b>0개</b>. 직관 2줄(<code>남편복 없다는 무당에게 / 선우용여가 한 대답</code>) + 1줄 노란 자막 + 선글라스 쓰고 받아치는 강렬한 표정 클로즈업.</li>
+          <li><b>TOP2 카리나×페이커 (17.0만)</b>: 입 벌리고 눈 찡그린 <b>극단적 표정 클로즈업</b> + 빨간 <code>?</code> + 실제 시청자 댓글 카드(<code>젠슨 황도 페이커 보려고…</code>)로 0.5초 만에 호기심 직격.</li>
+          <li><b>TOP3 정국×리사 (4.85만)</b>: 상단 검은 띠·제목 <b>완전 제거(풀스크린 9:16)</b>. 글로벌 팬덤 최강 얼굴 투샷 그대로.</li>
+          <li><b>TOP4 원희 (3.42만)</b>: 원희 정면 얼빡 + <code>반응이 확 갈린 이유</code> + 하단 찬반 갈등 댓글 카드 2장으로 논쟁 회로 즉시 점화.</li>
+        </ul>
+      </div>
+      <div class="obs-box bad">
+        <h4 style="color:var(--red)">✗ BOTTOM 2~4에서 반복된 실패 패턴</h4>
+        <ul>
+          <li><b>양산형 뉴스 티 배지 3종 세트</b>: <code>출처: 비보티비…</code> 초미세 글씨 + 분홍 알약 배지(<code>알고 보면 소름 반전</code>·<code>아침 7시 반 핏물</code>·<code>현장 팩트 폭격</code>)가 셋 다 똑같이 들어가 <b>배너 블라인드니스</b> 유발.</li>
+          <li><b>평온/중립 표정</b>: 김숙 눈 깜빡임·염정아 평온한 말하기·송혜교 옆모습 정적 표정 — 스크롤을 멈추게 할 감정 폭발 0%.</li>
+          <li><b>약하고 추상적인 상단 2줄</b>: <code>숫자 오해의 소름 반전</code>(추상어+AI상투어), <code>초대받은 대배우가</code>(누군지 숨김), <code>대본에 한 줄도 없었다는</code>(결론 스포·긴장 0%).</li>
+          <li><b>하단 대사 인용 자막</b>: <code>(염정아) "아침 7시 반에..."</code> — 반전·갈등·시청자 반응 카드 없이 단순 대사 받아쓰기로 끝남. <i>(※ BOT1 <code>x8o8fGau6cE</code>는 CDN 썸네일 조회 불가·삭제/비공개 추정)</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num-tag">04</span> 롱폼 5편 요약 &amp; 신규 쇼츠 48편 전체 성적표</h2>
+    <table style="margin-bottom:18px">
+      <thead><tr><th>게시일</th><th>롱폼 제목 (5편 · 합계 1,370,396회)</th><th class="num">길이</th><th class="num">조회수</th><th class="num">AVD (APV)</th><th class="num">CTR</th><th class="num">구독자</th></tr></thead>
+      <tbody><tr><td>2026-11-30</td><td><a href='https://youtu.be/5cjUs7S30yM' target='_blank'>무표정에서 기립박수까지, 청룡 객석의 10년 | 청룡영화상 축하공연 배우 반응</a></td><td class='num'>706s</td><td class='num hi'>714,114</td><td class='num'>122.5s (17.4%)</td><td class='num'>7.97%</td><td class='num'>+96</td></tr><tr><td>2026-11-27</td><td><a href='https://youtu.be/EDvRpdKxwAA' target='_blank'>극 I 오정세가 가발 쓰고 립싱크하자 톱배우들 표정관리 실패ㅋㅋ 제47회 청룡영화상 축하무대 리액션 해부</a></td><td class='num'>231s</td><td class='num hi'>638,022</td><td class='num'>33.6s (14.5%)</td><td class='num'>5.16%</td><td class='num'>+27</td></tr><tr><td>2026-11-29</td><td><a href='https://youtu.be/5oX3lVhREQQ' target='_blank'>김원준 등장에 대배우 전원 기립, 아일릿 체포에 나홍진 폭소, 김윤아에 신민아 눈물까지 | 제47회 청룡 축하무대</a></td><td class='num'>508s</td><td class='num hi'>18,241</td><td class='num'>115.3s (22.7%)</td><td class='num'>8.24%</td><td class='num'>+1</td></tr><tr><td>2026-10-16</td><td><a href='https://youtu.be/q6zTkctgDzo' target='_blank'>[ 𝑷𝒍𝒂𝒚𝒍𝒊𝒔𝒕 ] 새벽 코딩 플리 • 가사 없는 로파이 재즈</a></td><td class='num'>5680s</td><td class='num hi'>10</td><td class='num'>141.8s (2.5%)</td><td class='num'>2.59%</td><td class='num'>+0</td></tr><tr><td>2026-10-17</td><td><a href='https://youtu.be/_J1Q46gTPHk' target='_blank'>3. 𝑷𝒍𝒂𝒚𝒍𝒊𝒔𝒕 (가사X) 가을 도서관 창가에서 1시간 30분 ✍️ 집중 잘 되는 BGM</a></td><td class='num'>5320s</td><td class='num hi'>9</td><td class='num'>27.2s (0.5%)</td><td class='num'>1.47%</td><td class='num'>+1</td></tr></tbody>
+    </table>
+
+    <div class="controls">
+      <b style="font-size:12.5px;color:var(--muted)">필터:</b>
+      <button class="fbtn active" data-cat="all">전체 (48)</button>
+      <button class="fbtn" data-cat="아이돌">아이돌 (21)</button>
+      <button class="fbtn" data-cat="배우/드라마">배우/드라마 (18)</button>
+      <button class="fbtn" data-cat="예능/가수/기타">예능/가수/기타 (9)</button>
+      <span style="width:12px"></span>
+      <b style="font-size:12.5px;color:var(--muted)">정렬:</b>
+      <button class="sbtn active" data-sort="views">조회수순</button>
+      <button class="sbtn" data-sort="apv">APV(유지율)순</button>
+      <button class="sbtn" data-sort="ctr">CTR순</button>
+      <button class="sbtn" data-sort="dt">최신순</button>
+      <span id="tblCount" style="margin-left:auto;font-size:12px;color:var(--cyan);font-weight:700"></span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th class="num">#</th><th>분류</th><th class="num">게시일</th><th class="num">조회수</th><th class="num">길이</th><th class="num">AVD</th><th class="num">APV</th><th class="num">CTR</th><th class="num">구독</th><th>제목</th></tr></thead>
+        <tbody id="shortsTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num-tag">05</span> "쇼츠 편당 최소 10만 뷰" 4대 전환 처방전 &amp; Before → After</h2>
+    <div class="rx-grid">
+      <div class="rx-card">
+        <h4>처방 ① 순혈 아이돌 고정 (배우·미담 분리)</h4>
+        <p>기존 조회수 영상은 비공개 금지 원칙대로 유지하되, <b>앞으로 돌판집 신규 쇼츠는 100% 아이돌·케이팝 전용</b>으로 고정해 알고리즘 시청자층을 통일합니다. (오정세·염정아·송혜교 등 배우/드라마는 타 채널 분리)</p>
+      </div>
+      <div class="rx-card">
+        <h4>처방 ② 양산형 미세 출처·분홍 알약 배지 제거</h4>
+        <p>BOTTOM 3편 전부에 있던 초미세 <code>출처: ...</code> 줄과 <code>알고 보면 소름 반전</code> 분홍 배지를 <b>즉시 삭제</b>하고, TOP1(41만)·TOP2(17만)처럼 <b>극단적 표정 클로즈업 + 직관 2줄 + 필요 시 실물 베댓 카드</b>만 남깁니다.</p>
+      </div>
+      <div class="rx-card">
+        <h4>처방 ③ 포맷 이원화 (APV 52% 천장 돌파)</h4>
+        <p>애매한 30~38초 설명형 대신 둘 중 하나로 극단화:<br>
+        • <b>트랙 A (18~26초 무TTS 원음 직격 완주형)</b>: 목표 <b>APV 85%+</b> (와따마·정국·카리나 리액션형)<br>
+        • <b>트랙 B (45~55초 랭킹 TOP4~5 / 연차 비교 / 교차 팬덤형)</b>: 목표 <b>AVD 25초+</b> (아이돌탐정·한끼뮤직형)</p>
+      </div>
+      <div class="rx-card">
+        <h4>처방 ④ 기획 게이트: "비관심자도 멈추는 충돌·배신·숫자"</h4>
+        <p>단순 에피소드 요약/미담 금지 → ① <b>2개 세계관 충돌</b>(카리나×페이커, BTS×리사) ② <b>위계·서열 배신</b>(75년생 아빠 vs 76년생 김종국) ③ <b>무대 사고·돌발·논쟁 반전</b>(원희 돌발+하하 수습) 통과 소재만 제작.</p>
+      </div>
+    </div>
+
+    <table class="ba-table">
+      <thead><tr><th style="width:90px">하위 사례</th><th>Before (실제 저조 제목·포맷)</th><th>After (10만+ 타겟 리라이팅 예시)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>원희 7,276</b></td>
+          <td class="before">한국 선수 울렸던 일본 개그맨, 15년 뒤 원희한테 혼남 (29s · APV 48.6%)</td>
+          <td class="after">0.0초 일본 개그맨 정색·원희 사이다 한마디 원음 직격(TTS 0%) → 18~22초 루프 완주형 (<code>15년 전 한국 울린 개그맨 / 07년생 원희한테 털림ㅋㅋ</code>)</td>
+        </tr>
+        <tr>
+          <td><b>엔믹스 1.0만</b></td>
+          <td class="before">무대 뒤에서 토할 것 같다던 엔믹스 생라이브의 진짜 대가 (37s · CTR 11.09%인데 APV 43.3%)</td>
+          <td class="after">후킹은 이미 11% 대박! 앞단 설명 컷 삭제 → 0.0초 릴리·해원 MR 제거 생라이브 고음 4초 직격 + 무대 뒤 헐떡임 1초 대조로 22초 압축 (APV 85%+ 노림)</td>
+        </tr>
+        <tr>
+          <td><b>지수 5,073</b></td>
+          <td class="before">직장 생활 0년 차 블랙핑크 지수가 갑질 사연에 던진 노무사급 솔루션ㄷㄷ (37s · APV 44.3%)</td>
+          <td class="after">1인 조언(설명) 대신 교차 대비형으로 전환: <code>직장인 100% 공감하는 갑질 / 아이돌 TOP3의 살벌한 대처</code> (48초 TOP3 랭킹·AVD 25초+)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+<script>window.__ROWS__ = [{"vid": "jQ9DEkLIFak", "title": "광고서 \"나야 페이커야\" 묻던 카리나, 두 달 뒤 현실 예능서 또 페이커 인정한 대반전ㅋㅋ", "dt": "2026-12-07", "dur": 42, "views": 170293, "avd": 22.4, "apv": 53.3, "ctr": 8.07, "subs": 15, "cat": "아이돌"}, {"vid": "a_7XBfBCoto", "title": "방탄소년단 방콕 콘서트 전광판에 블랙핑크 리사 뜨자 수만 관객 반응ㄷㄷ", "dt": "2026-12-08", "dur": 29, "views": 48574, "avd": 13.8, "apv": 47.6, "ctr": 4.44, "subs": 21, "cat": "아이돌"}, {"vid": "aImkQ2LP54Q", "title": "비서진에서 맨날 투닥대던 이서진·김광규, 지수 앞에서 하루종일 '이쁘다' 연발한 이유ㅋㅋ", "dt": "2026-12-01", "dur": 33, "views": 34629, "avd": 16.8, "apv": 50.9, "ctr": 6.41, "subs": 7, "cat": "아이돌"}, {"vid": "HQQ4s3Oq8lw", "title": "무대 위 청순 인형 아일릿 원희, 지상파 돌발멘트에 반응 갈린 이유와 하하 0.5초 수습 클래스", "dt": "2026-12-14", "dur": 37, "views": 34266, "avd": 19.5, "apv": 52.7, "ctr": 4.32, "subs": 4, "cat": "아이돌"}, {"vid": "yGkjCL2bwyk", "title": "대표가 촬영 전 츄리닝부터 막은 BH 여배우들", "dt": "2026-11-26", "dur": 34, "views": 32441, "avd": 17.6, "apv": 51.8, "ctr": 8.6, "subs": 3, "cat": "배우/드라마"}, {"vid": "NSPL1o0qk_Y", "title": "혼혈 농담인 줄 알았더니 DNA 검사 결과 진짜였던 이동욱 반전", "dt": "2026-11-25", "dur": 31, "views": 31888, "avd": 18.4, "apv": 59.4, "ctr": 8.54, "subs": 12, "cat": "배우/드라마"}, {"vid": "F3UbHK7Vkhk", "title": "슬리퍼 신고 걸어 나오다가도 음원 켠 듯 첫 소절 꽂는 정국 #정국 #BTS #돌판집 #shorts", "dt": "2026-12-19", "dur": 30, "views": 24903, "avd": 17.3, "apv": 57.7, "ctr": 7.84, "subs": 22, "cat": "아이돌"}, {"vid": "HKvTZlGbwjI", "title": "15년 만에 첫 공식 내한한 토르가 스톰브레이커 두고 묠니르부터 집어든 이유ㅋㅋ", "dt": "2026-12-08", "dur": 37, "views": 23340, "avd": 16.4, "apv": 44.3, "ctr": 5.96, "subs": 7, "cat": "예능/가수/기타"}, {"vid": "dqQ9hxn_Y9I", "title": "지디 머리 수발 끝냈더니 형들이 트로피 두고 가버려 뛰어가 주운 대성ㅋㅋ", "dt": "2026-11-25", "dur": 31, "views": 18351, "avd": 17.4, "apv": 56.1, "ctr": 5.42, "subs": 0, "cat": "아이돌"}, {"vid": "_7KSu9MnJDQ", "title": "촬영 끝나도 집 안 가고 밥차 2차 뛴 송혜교·공유", "dt": "2026-12-16", "dur": 34, "views": 16768, "avd": 18.1, "apv": 53.2, "ctr": 7.02, "subs": 13, "cat": "배우/드라마"}, {"vid": "Yim7cAU3qk4", "title": "불과 2년 전엔 17살 애기였는데 안 젊다는 07년생 원희에 스태프 비명ㅋㅋ", "dt": "2026-12-06", "dur": 30, "views": 15519, "avd": 18.5, "apv": 61.7, "ctr": 2.91, "subs": 0, "cat": "아이돌"}, {"vid": "933czt0SSvw", "title": "연기는 최선으로 안 된다던 지수, 로코 하나로 뒤집힌 최근 반응", "dt": "2026-11-25", "dur": 29, "views": 12648, "avd": 14.6, "apv": 50.3, "ctr": 7.36, "subs": 1, "cat": "아이돌"}, {"vid": "J7K6_voxR9Y", "title": "구경하던 일본 예능 패널들, 원희 입김 한 방에 녹은 이유 ㅋㅋ #원희 #아일릿 #돌판집 #shorts", "dt": "2026-12-18", "dur": 26, "views": 12051, "avd": 15.2, "apv": 58.5, "ctr": 7.19, "subs": 1, "cat": "아이돌"}, {"vid": "VKEWsPxCvnc", "title": "본인 사진도 없는 도경수 폰에 광수 변기 컷이 꽉 찬 이유", "dt": "2026-12-06", "dur": 26, "views": 11841, "avd": 14.1, "apv": 54.2, "ctr": 4.69, "subs": 2, "cat": "아이돌"}, {"vid": "xTZmx3exP10", "title": "공연 50회 수익 0원이라는 김장훈이 버는 돈의 진짜 행방", "dt": "2026-12-06", "dur": 31, "views": 10996, "avd": 13.2, "apv": 42.6, "ctr": 4.82, "subs": 1, "cat": "아이돌"}, {"vid": "hZc77igWTLQ", "title": "촬영장서 김우빈 화나게 만든 이상한 스태프, 고개 들자 수지 경악한 대반전", "dt": "2026-12-11", "dur": 35, "views": 10859, "avd": 22.4, "apv": 64.0, "ctr": 2.95, "subs": 1, "cat": "배우/드라마"}, {"vid": "eypn2SdRiXo", "title": "무대 뒤에서 토할 것 같다던 엔믹스 생라이브의 진짜 대가 #엔믹스 #릴리 #생라이브 #돌판집 #shorts", "dt": "2026-12-22", "dur": 37, "views": 10257, "avd": 16.0, "apv": 43.2, "ctr": 11.09, "subs": 3, "cat": "아이돌"}, {"vid": "HNcYzgTwOq8", "title": "20대 시절 야다 전인혁 vs 48살 지금 열린음악회, 같은 고음 붙여봤더니 소름 돋는 결과", "dt": "2026-12-08", "dur": 35, "views": 8922, "avd": 17.3, "apv": 49.4, "ctr": 3.25, "subs": 1, "cat": "예능/가수/기타"}, {"vid": "reLKCTSSrvQ", "title": "가만히 앉아있다 투컷한테 제일 크게 찍힌 곽진언, 472만 디스곡 숨은 주인공ㅋㅋ", "dt": "2026-12-01", "dur": 33, "views": 8521, "avd": 20.1, "apv": 60.9, "ctr": 4.85, "subs": 0, "cat": "예능/가수/기타"}, {"vid": "6Wm7SD4QZ2E", "title": "[돌판집] 3번 거절한 주지훈이 체코 첫 씬 찍고 모든 걸 내려놓은 결과", "dt": "2026-12-04", "dur": 39, "views": 8463, "avd": 20.8, "apv": 53.3, "ctr": 3.97, "subs": 2, "cat": "배우/드라마"}, {"vid": "5fMDDHAeUEU", "title": "[돌판집] 데뷔 1년만에 MAMA 대상 탄 신인 코르티스, 회사빨 논란 깨버린 미친 숫자", "dt": "2026-12-03", "dur": 32, "views": 7897, "avd": 14.8, "apv": 46.2, "ctr": 5.06, "subs": 3, "cat": "아이돌"}, {"vid": "BZlwTEu5jDY", "title": "공유가 무료 팬미팅 어렵다 말할 때 말없이 끄덕인 송혜교", "dt": "2026-12-18", "dur": 38, "views": 7549, "avd": 17.2, "apv": 45.3, "ctr": 6.23, "subs": 2, "cat": "배우/드라마"}, {"vid": "1dJc9IvlMZo", "title": "콘서트 오라는 탁재훈한테 '콘서트도 하세요?' 조곤조곤 팩폭 날린 장서희ㅋㅋ", "dt": "2026-12-12", "dur": 31, "views": 7374, "avd": 16.1, "apv": 51.9, "ctr": 2.31, "subs": 2, "cat": "배우/드라마"}, {"vid": "owgEw48fLJM", "title": "한국 선수 울렸던 일본 개그맨, 15년 뒤 원희한테 혼남 #원희 #아일릿 #돌판집 #shorts", "dt": "2026-12-20", "dur": 29, "views": 7276, "avd": 14.1, "apv": 48.6, "ctr": 7.12, "subs": 1, "cat": "아이돌"}, {"vid": "xYEqCWBBbE0", "title": "2026 유튜브 한국 최고 인기곡 TOP10, 여돌 9곡 속 남자 유일 코르티스", "dt": "2026-12-06", "dur": 23, "views": 6356, "avd": 12.0, "apv": 52.2, "ctr": 1.78, "subs": 1, "cat": "아이돌"}, {"vid": "dMqS2D6Lsyo", "title": "천둥의 신 토르가 한국 온 날 진짜 천둥 치더니 KBS 뉴스 기상캐스터로 등판함ㅋㅋ", "dt": "2026-12-08", "dur": 38, "views": 5500, "avd": 15.8, "apv": 41.6, "ctr": 4.13, "subs": 2, "cat": "예능/가수/기타"}, {"vid": "dkE2qWUEU4g", "title": "직장 생활 0년 차 블랙핑크 지수가 갑질 사연에 던진 노무사급 솔루션ㄷㄷ", "dt": "2026-12-11", "dur": 37, "views": 5073, "avd": 16.4, "apv": 44.3, "ctr": 4.05, "subs": 0, "cat": "아이돌"}, {"vid": "BESye9aa5R8", "title": "시상식서 대형 삑사리 낸 지창욱, 알고 보니 뮤지컬 신인상 보컬 본캐ㄷㄷ", "dt": "2026-12-13", "dur": 34, "views": 4393, "avd": 11.2, "apv": 32.9, "ctr": 4.24, "subs": 7, "cat": "배우/드라마"}, {"vid": "s7mA06LoMtw", "title": "김원준 'Show' 터지자 7080 선배 vs 00년대생 후배 극과 극 청룡 객석 반응ㅋㅋ", "dt": "2026-11-29", "dur": 32, "views": 4348, "avd": 11.7, "apv": 36.6, "ctr": 5.96, "subs": 0, "cat": "예능/가수/기타"}, {"vid": "wqr6v1EDXoY", "title": "신비주의라 짠한형 거절했다가 앨범 내고 PD한테 빌고 나온 쌈디의 2단 반전ㅋㅋ", "dt": "2026-12-11", "dur": 38, "views": 4192, "avd": 15.0, "apv": 39.5, "ctr": 2.97, "subs": 0, "cat": "예능/가수/기타"}, {"vid": "vkKs3v2TXcw", "title": "웃기려고 올라간 줄 알았는데 전국을 울린 오정세 백상 수상소감", "dt": "2026-11-27", "dur": 36, "views": 3990, "avd": 20.2, "apv": 56.1, "ctr": 4.67, "subs": 0, "cat": "배우/드라마"}, {"vid": "8GP-vcRzKK4", "title": "원조 아이돌 박지훈이 아일릿 무대 앞에서 제일 배우처럼 뚝딱댄 반전 이유ㅋㅋ", "dt": "2026-12-01", "dur": 33, "views": 3977, "avd": 14.3, "apv": 43.3, "ctr": 4.38, "subs": 1, "cat": "아이돌"}, {"vid": "8Z1CghiYR_4", "title": "폭죽 비명 1초 뒤 고음 꽂은 이해리", "dt": "2026-11-26", "dur": 33, "views": 3865, "avd": 14.2, "apv": 43.0, "ctr": 5.39, "subs": 0, "cat": "예능/가수/기타"}, {"vid": "Pu19r4oiW80", "title": "오정세 vs 엄태구 극I 투톱 비교, 카메라 켜지면 180도 돌변하는 천상 배우들", "dt": "2026-11-29", "dur": 38, "views": 3739, "avd": 16.5, "apv": 43.4, "ctr": 5.16, "subs": 0, "cat": "배우/드라마"}, {"vid": "V7UxY-H8fPY", "title": "지창욱 생방 사고도 살린 철벽 MC 장원영이 친언니 앞에서만 버벅인 이유ㅋㅋ", "dt": "2026-12-09", "dur": 37, "views": 3535, "avd": 15.6, "apv": 42.2, "ctr": 5.67, "subs": 0, "cat": "아이돌"}, {"vid": "ybkI5reyvm4", "title": "8살 장보던 윤후·이준수가 벌써 21살? 13년 뒤 아빠들과 첫 술자리 반응 폭발", "dt": "2026-12-15", "dur": 35, "views": 3288, "avd": 11.8, "apv": 33.7, "ctr": 2.22, "subs": 0, "cat": "예능/가수/기타"}, {"vid": "ygIXaS-my7Y", "title": "눈도 못 뜨던 리센느 원이 다래끼를 하루 만에 낫게 해준 의외의 선배 정체", "dt": "2026-12-10", "dur": 33, "views": 3072, "avd": 16.1, "apv": 48.8, "ctr": 3.55, "subs": 0, "cat": "아이돌"}, {"vid": "akKm2dICyYg", "title": "결혼한 줄도 몰랐다는 오정세, 초6 짝꿍 아내 흉내 낼 때 표정이 미쳤다", "dt": "2026-11-27", "dur": 43, "views": 2823, "avd": 25.8, "apv": 60.0, "ctr": 4.34, "subs": 0, "cat": "배우/드라마"}, {"vid": "WhEa1lQPeXg", "title": "농담에 진짜 원격 시동 켠 고수의 반전 예능감", "dt": "2026-11-26", "dur": 36, "views": 2762, "avd": 19.9, "apv": 55.3, "ctr": 3.64, "subs": 1, "cat": "배우/드라마"}, {"vid": "9m7AL-pP7aQ", "title": "40년 대선배 이미숙이 '오정세 빼고 다 좋았다' 폭탄 발언한 진짜 이유", "dt": "2026-11-27", "dur": 39, "views": 2507, "avd": 19.1, "apv": 49.0, "ctr": 4.93, "subs": 1, "cat": "배우/드라마"}, {"vid": "KC2CP-m6B8o", "title": "대본에 한 줄도 없었다는 송혜교·공유 바닷가 씬", "dt": "2026-12-18", "dur": 34, "views": 2460, "avd": 14.4, "apv": 42.4, "ctr": 4.74, "subs": 1, "cat": "배우/드라마"}, {"vid": "eu8ZbCYsryk", "title": "밥 얻어먹으러 나온 대배우 염정아가 스태프 먹이려고 아침 7시 반부터 해온 것", "dt": "2026-12-16", "dur": 30, "views": 2071, "avd": 10.4, "apv": 34.7, "ctr": 3.17, "subs": 1, "cat": "배우/드라마"}, {"vid": "XoKSo2J7Wqg", "title": "인기가요 1위 AI, 3천만 뷰 반전 사연", "dt": "2026-12-03", "dur": 38, "views": 2006, "avd": 11.7, "apv": 30.8, "ctr": 2.05, "subs": 1, "cat": "예능/가수/기타"}, {"vid": "VAm2_KJfu0Y", "title": "서예지 앞에서 팩폭 쏟아붓고도 488만 뷰 터진 오정세의 반전 실화", "dt": "2026-11-28", "dur": 30, "views": 1761, "avd": 15.8, "apv": 52.7, "ctr": 3.73, "subs": 0, "cat": "배우/드라마"}, {"vid": "wpgecF7zJ0w", "title": "웬디 1억 옆에 김숙 815만 원? 기부액 보고 의아했다가 소름 돋은 진짜 이유", "dt": "2026-12-14", "dur": 37, "views": 1755, "avd": 17.2, "apv": 46.5, "ctr": 5.12, "subs": 0, "cat": "아이돌"}, {"vid": "7ocTTL7KxuY", "title": "강동원 헤드스핀도 묻어버린 가발 쓴 오정세에 셀럽들 난리 난 이유", "dt": "2026-11-28", "dur": 32, "views": 1386, "avd": 11.4, "apv": 35.6, "ctr": 5.2, "subs": 1, "cat": "배우/드라마"}, {"vid": "cYh2G4pPpOI", "title": "오디션 1000번 떨어진 오정세가 심사위원 얼어붙게 만든 전설의 햄스터 연기", "dt": "2026-11-29", "dur": 39, "views": 1338, "avd": 13.2, "apv": 33.8, "ctr": 3.37, "subs": 0, "cat": "배우/드라마"}, {"vid": "x8o8fGau6cE", "title": "음문석 생방송 공개 청혼에 엉뚱하게 혜리·투어스 신유가 터진 이유ㅋㅋ", "dt": "2026-12-10", "dur": 33, "views": 195, "avd": 12.7, "apv": 38.5, "ctr": 5.82, "subs": 0, "cat": "아이돌"}];</script>
+<script>
+(function () {
+  const ROWS = window.__ROWS__ || [];
+  let cat = "all";
+  let sortKey = "views";
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function render() {
+    let list = cat === "all" ? ROWS.slice() : ROWS.filter(r => r.cat === cat);
+    list.sort((a, b) => {
+      if (sortKey === "dt") return b.dt.localeCompare(a.dt);
+      return (b[sortKey] || 0) - (a[sortKey] || 0);
+    });
+    const tb = document.getElementById("shortsTbody");
+    let html = "";
+    list.forEach((r, i) => {
+      const catCls = r.cat === "아이돌" ? "idol" : (r.cat === "배우/드라마" ? "actor" : "etc");
+      const vCls = r.views >= 100000 ? "color:#34d399;font-weight:900" : (r.views >= 30000 ? "color:#fde047;font-weight:800" : (r.views < 3000 ? "color:#f87171" : ""));
+      const apvCol = r.apv >= 60 ? "#34d399" : (r.apv < 42 ? "#f87171" : "#cbd5e1");
+      html += "<tr>";
+      html += "<td class='num'>" + (i + 1) + "</td>";
+      html += "<td><span class='cat-pill " + catCls + "'>" + esc(r.cat) + "</span></td>";
+      html += "<td class='num'>" + esc(r.dt) + "</td>";
+      html += "<td class='num' style='" + vCls + "'>" + r.views.toLocaleString() + "</td>";
+      html += "<td class='num'>" + r.dur + "s</td>";
+      html += "<td class='num'>" + r.avd + "s</td>";
+      html += "<td class='num' style='color:" + apvCol + ";font-weight:700'>" + r.apv + "%</td>";
+      html += "<td class='num'>" + r.ctr + "%</td>";
+      html += "<td class='num'>+" + r.subs + "</td>";
+      html += "<td><a href='https://youtube.com/shorts/" + esc(r.vid) + "' target='_blank'>" + esc(r.title) + "</a></td>";
+      html += "</tr>";
+    });
+    tb.innerHTML = html;
+    document.getElementById("tblCount").textContent = "표시: " + list.length + "편";
+  }
+
+  document.querySelectorAll(".fbtn").forEach(b => {
+    b.addEventListener("click", function () {
+      cat = this.getAttribute("data-cat");
+      document.querySelectorAll(".fbtn").forEach(x => x.classList.toggle("active", x === this));
+      render();
+    });
+  });
+  document.querySelectorAll(".sbtn").forEach(b => {
+    b.addEventListener("click", function () {
+      sortKey = this.getAttribute("data-sort");
+      document.querySelectorAll(".sbtn").forEach(x => x.classList.toggle("active", x === this));
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
