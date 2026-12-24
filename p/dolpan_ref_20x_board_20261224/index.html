@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 10만+ 목표 레퍼런스 채널 &amp; 20배+ 아웃라이어 26선 보드</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b0e14; --panel: #141925; --panel2: #1c2333; --border: #2a3449;
+  --text: #eef2f8; --muted: #93a1bb; --pink: #ff6eb4; --cyan: #38bdf8;
+  --green: #34d399; --amber: #fbbf24; --red: #f87171;
+}
+body {
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 112px;
+}
+.wrap { max-width: 1280px; margin: 0 auto; padding: 20px 18px 28px; }
+header {
+  border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px;
+}
+header h1 { font-size: 23px; font-weight: 900; letter-spacing: -0.02em; }
+header h1 span { color: var(--pink); }
+.header-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.h-pill {
+  font-size: 12px; font-weight: 800; color: var(--green); background: rgba(52,211,153,0.12);
+  border: 1px solid rgba(52,211,153,0.4); padding: 5px 12px; border-radius: 999px;
+}
+.toolbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 12px;
+}
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab {
+  background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+  border-radius: 9px; padding: 9px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.tab:hover { border-color: var(--pink); color: var(--text); }
+.tab.active { background: rgba(255,110,180,0.15); color: var(--pink); border-color: var(--pink); }
+.bulk-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.btn:hover { border-color: var(--cyan); background: #232c40; }
+.subbar {
+  display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  padding: 9px 12px; margin-bottom: 14px; font-size: 12px;
+}
+.subbar b { color: var(--muted); margin-right: 2px; }
+.chip-btn {
+  background: var(--panel2); color: var(--muted); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.chip-btn.active { background: rgba(56,189,248,0.16); color: var(--cyan); border-color: var(--cyan); }
+.baseline-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;
+}
+@media (max-width: 720px) { .baseline-row { grid-template-columns: 1fr; } }
+.base-card {
+  background: rgba(248,113,113,0.08); border: 1px dashed rgba(248,113,113,0.5);
+  border-radius: 11px; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.base-card.org { background: rgba(251,191,36,0.07); border-color: rgba(251,191,36,0.5); }
+.base-name { font-size: 14px; font-weight: 800; }
+.base-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.base-num { text-align: right; white-space: nowrap; }
+.base-num .big { font-size: 20px; font-weight: 900; color: var(--red); }
+.base-card.org .base-num .big { color: var(--amber); }
+.base-num .sm { font-size: 11px; color: #cbd5e1; }
+.ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 14px; }
+@media (max-width: 520px) { .ch-grid { grid-template-columns: 1fr; } }
+.ch-card {
+  background: var(--panel); border: 2px solid var(--border); border-radius: 13px;
+  padding: 15px; cursor: pointer; transition: 0.15s;
+}
+.ch-card:hover { border-color: #465470; }
+.ch-card.selected {
+  border-color: var(--pink); background: #1c1625;
+  box-shadow: 0 0 0 1px rgba(255,110,180,0.4);
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.code-b {
+  font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 800;
+  background: #232b3e; border: 1px solid #3c4a6b; padding: 2px 7px; border-radius: 5px;
+}
+.tag-b {
+  font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 5px;
+}
+.tag-b.m6 { background: rgba(52,211,153,0.16); color: var(--green); border: 1px solid rgba(52,211,153,0.4); }
+.tag-b.bm { background: rgba(56,189,248,0.16); color: var(--cyan); border: 1px solid rgba(56,189,248,0.4); }
+.tag-b.ceil { background: rgba(251,191,36,0.16); color: var(--amber); border: 1px solid rgba(251,191,36,0.4); }
+.pick-pill {
+  font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: var(--panel2); border: 1px solid var(--border); color: var(--muted);
+}
+.selected .pick-pill { background: var(--pink); color: #160911; border-color: var(--pink); }
+.ch-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.ch-name { font-size: 18px; font-weight: 900; }
+.ch-joined { font-size: 11.5px; color: var(--muted); }
+.ch-metrics {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 9px 0;
+}
+.m-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; text-align: center; }
+.m-box .ml { font-size: 10.5px; color: var(--muted); }
+.m-box .mv { font-size: 14.5px; font-weight: 900; margin-top: 1px; }
+.m-box .mv.hi { color: var(--green); }
+.m-box .mv.amb { color: var(--amber); }
+.bar-bg { height: 7px; background: #0d111a; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.ch-note { font-size: 12px; color: #cbd5e1; margin-bottom: 8px; min-height: 36px; }
+.ch-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; margin-bottom: 8px; }
+.ch-foot a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+.ch-foot a:hover { text-decoration: underline; }
+.card-comment-input {
+  width: 100%; background: #0c1018; color: var(--text); border: 1px solid var(--border);
+  border-radius: 7px; padding: 7px 10px; font-size: 12px; outline: none;
+}
+.card-comment-input:focus { border-color: var(--pink); }
+
+/* Outlier cards */
+.ot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 14px; }
+@media (max-width: 520px) { .ot-grid { grid-template-columns: 1fr; } }
+.ot-card {
+  background: var(--panel); border: 2px solid var(--border); border-radius: 13px;
+  overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: 0.15s;
+}
+.ot-card:hover { border-color: #4b5a78; }
+.ot-card.selected { border-color: var(--pink); background: #1c1625; box-shadow: 0 0 0 1px rgba(255,110,180,0.45); }
+.ot-thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #070a10; overflow: hidden; }
+.ot-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ot-ratio-badge {
+  position: absolute; top: 8px; left: 8px; padding: 3px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 900; color: #0b0e14;
+}
+.ot-ratio-badge.t100 { background: #fde047; }
+.ot-ratio-badge.t25 { background: #38bdf8; }
+.ot-pick-pos { position: absolute; top: 8px; right: 8px; }
+.ot-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+.ot-title { font-size: 13.5px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; min-height: 38px; }
+.ot-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 7px; }
+.ot-compare { font-size: 12px; color: #e2e8f0; margin-bottom: 5px; display: flex; justify-content: space-between; }
+.ot-compare b.vw { color: var(--amber); }
+.ot-links { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11.5px; }
+.ot-links a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+.ot-links a:hover { text-decoration: underline; }
+.ot-body .card-comment-input { margin-top: auto; }
+
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; background: rgba(13,17,25,0.96);
+  backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 11px 18px; z-index: 60;
+}
+.bottom-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cnt-badge { font-size: 13px; font-weight: 800; color: var(--pink); min-width: 96px; }
+#globalMemo {
+  flex: 1 1 220px; background: #0a0d14; color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; font-size: 13px;
+}
+#globalMemo:focus { outline: none; border-color: var(--cyan); }
+#sendBtn {
+  background: var(--pink); color: #160911; border: none; border-radius: 9px;
+  padding: 10px 18px; font-size: 13.5px; font-weight: 900; cursor: pointer;
+}
+#sendBtn:hover { filter: brightness(1.08); }
+#st { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; display: none; }
+#st.show { display: inline-block; }
+#st.ok { background: rgba(52,211,153,0.14); color: var(--green); border: 1px solid rgba(52,211,153,0.4); }
+#st.err { background: rgba(248,113,113,0.16); color: #fca5a5; border: 1px solid rgba(248,113,113,0.4); }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v2";
+  const origFetch = window.fetch.bind(window);
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        try {
+          const r = await origFetch(NTFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+            body: payloadText
+          });
+          if (r.ok) {
+            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
+              status: 200, headers: { "Content-Type": "application/json" }
+            });
+          }
+          showToast("❌ 전송 실패: 클라우드 브릿지 오류 (" + r.status + ")", false);
+          return new Response(JSON.stringify({ ok: false, error: "클라우드 브릿지 오류(" + r.status + ")" }), {
+            status: r.status, headers: { "Content-Type": "application/json" }
+          });
+        } catch (e) {
+          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
+          return new Response(JSON.stringify({ ok: false, error: "네트워크 오류" }), {
+            status: 503, headers: { "Content-Type": "application/json" }
+          });
+        }
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span>돌판집</span> 10만+ 목표 레퍼런스 &amp; 20배+ 아웃라이어 보드</h1>
+      <div class="header-sub">2026-12-24 실측 · 공식/방송사 제외 59개 크리에이터 채널 전수 조사 결과 · 카드를 눌러 복수 선택 후 전송하면 바로 본질 해부 착수</div>
+    </div>
+    <div class="h-pill">6개월 급성장 8곳 · 직계/천장군 11곳 · 20배+ 26편</div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="ch6m">최근 6개월 급성장 채널 (8)</button>
+      <button type="button" class="tab" data-tab="chbm">2026 직계 10만+ &amp; 천장군 (13)</button>
+      <button type="button" class="tab" data-tab="outliers">평소 대비 20배+ 아웃라이어 (26)</button>
+    </div>
+    <div class="bulk-btns">
+      <button type="button" class="btn" id="selAllTop">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn" id="clrAllTop">☐ 전체 해제</button>
+    </div>
+  </div>
+
+  <div class="subbar" id="subBar"></div>
+  <main id="mainArea"></main>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button type="button" class="btn" id="selAllBot">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" class="btn" id="clrAllBot">☐ 전체 해제</button>
+    <span class="cnt-badge" id="selCount">선택됨: 0 / 45</span>
+    <input type="text" id="globalMemo" placeholder="전체 메모 (예: 고른 채널 3곳 본질 해부 후 돌판집 10만 전략 설계)">
+    <span id="st"></span>
+    <button type="button" id="sendBtn">선택한 레퍼런스로 agy에 바로 보내기 ➔</button>
+  </div>
+</div>
+
+<script>window.__DATA__ = {"ch6m": [{"code": "CH01", "group": "6m", "name": "와따마", "joined": "2026-06-27", "subs": 31500, "totViews": 199228909, "vidCount": 95, "med": 3530000, "p100": 97, "p100Txt": "40/41", "vs": 112.1, "url": "https://www.youtube.com/@waDDama.mp4", "note": "무TTS·무BGM 원음 직격 + 1단어; + 하단 베댓 · 6개월 만에 중앙 353만"}, {"code": "CH02", "group": "6m", "name": "알고보면", "joined": "2026-06-21", "subs": 2950, "totViews": 46595191, "vidCount": 177, "med": 50000, "p100": 31, "p100Txt": "15/48", "vs": 16.9, "url": "https://www.youtube.com/@%EC%95%8C%EA%B3%A0%EB%B3%B4%EB%A9%B4%EC%A3%BC%EC%9D%B8%EC%9E%A5", "note": "리센느 등 신예 여돌 집중 · 6개월 만에 누적 4,659만"}, {"code": "CH03", "group": "6m", "name": "코르르기", "joined": "2026-06-11", "subs": 2200, "totViews": 16949059, "vidCount": 83, "med": 40000, "p100": 22, "p100Txt": "11/48", "vs": 18.2, "url": "https://www.youtube.com/@%EC%BD%94%EB%A5%B4%EB%A5%B4%EA%B8%B0", "note": "코르티스 특화 · 880만 뷰(220.1배) 아웃라이어 보유"}, {"code": "CH04", "group": "6m", "name": "지수바이브", "joined": "2026-07-05", "subs": 1730, "totViews": 1975399, "vidCount": 22, "med": 28500, "p100": 18, "p100Txt": "4/22", "vs": 16.5, "url": "https://www.youtube.com/@%EC%A7%80%EC%88%98_%EB%B0%94%EC%9D%B4%EB%B8%8C", "note": "지수 1인 집중형 · 22편으로 V/S 16.5배"}, {"code": "CH05", "group": "6m", "name": "주접보스", "joined": "2026-05-31", "subs": 4730, "totViews": 97299302, "vidCount": 195, "med": 14000, "p100": 12, "p100Txt": "6/48", "vs": 3.0, "url": "https://www.youtube.com/@%EC%A3%BC%EC%A0%91%EB%B3%B4%EC%8A%A4", "note": "누적 9,729만 · 자극/논란형 제목 (미야오 안나 298.7배)"}, {"code": "CH06", "group": "6m", "name": "포커스돌", "joined": "2026-06-24", "subs": 1650, "totViews": 7321075, "vidCount": 124, "med": 13000, "p100": 0, "p100Txt": "0/48(쇼츠)", "vs": 7.9, "url": "https://www.youtube.com/@%ED%8F%AC%EC%BB%A4%EC%8A%A4%EB%8F%8C", "note": "아이돌 이슈 롱폼+쇼츠 병행 · 안원잘부 26.9만 등 화제성"}, {"code": "CH07", "group": "6m", "name": "아이돌 대해부", "joined": "2026-09-12", "subs": 437, "totViews": 1216100, "vidCount": 103, "med": 7100, "p100": 2, "p100Txt": "1/48", "vs": 16.2, "url": "https://www.youtube.com/@%EC%9D%B4%EC%8A%88%EB%8C%80%ED%95%B4%EB%B6%80", "note": "개설 3개월 신생 · 단계별 성장 서사(1단계→5단계)"}, {"code": "CH08", "group": "6m", "name": "GROOVE NOW", "joined": "2026-05-19", "subs": 1230, "totViews": 11686566, "vidCount": 161, "med": 3400, "p100": 8, "p100Txt": "4/48", "vs": 2.8, "url": "https://www.youtube.com/@GROOVE_NOW", "note": "무대/직캠 비주얼 킬링포인트 · 최산 2,656.8배(903만)"}], "baselines": [{"code": "ME", "name": "내 채널: 돌판집", "joined": "2026-11-25~12-23", "subs": 421, "med": 6816, "p100": 2, "p100Txt": "1/48 (2.1%)", "note": "신규 쇼츠 기준 · 목표: 편당 최소 10만 뷰"}, {"code": "ORG", "name": "현 원형: 톡잇업TV", "joined": "2025-03-26", "subs": 21700, "med": 24000, "p100": 10, "p100Txt": "5/48 (10%)", "note": "본가 자체가 이미 10만 천장에 막혀 있음"}], "chbm": [{"code": "BM01", "group": "bm", "subtag": "2026 직계", "name": "아이돌탐정", "joined": "2025-11-18", "subs": 55700, "totViews": 706463014, "vidCount": 218, "med": 465000, "p100": 87, "p100Txt": "42/48", "vs": 8.3, "url": "https://www.youtube.com/@IDOL%ED%83%90%EC%A0%95", "note": "2025.11 개설 · 누적 7.06억 · 연차별 태도/랭킹형"}, {"code": "BM02", "group": "bm", "subtag": "2026 직계", "name": "노빠꾸패밀리", "joined": "2026-03-01", "subs": 55700, "totViews": 379437509, "vidCount": 252, "med": 305000, "p100": 64, "p100Txt": "31/48", "vs": 5.5, "url": "https://www.youtube.com/@%EB%85%B8%EB%B9%A0%EA%BE%B8%ED%8C%A8%EB%B0%80%EB%A6%AC", "note": "2026.03 개설 · 누적 3.79억 · 인물 서사/숫자 반전"}, {"code": "BM03", "group": "bm", "subtag": "2026 직계", "name": "또볼래?", "joined": "2026-02-22", "subs": 41700, "totViews": 221624603, "vidCount": 405, "med": 175000, "p100": 64, "p100Txt": "31/48", "vs": 4.2, "url": "https://www.youtube.com/@bogo26", "note": "2026.02 개설 · 누적 2.21억 · 빠른 컷 예능/아이돌"}, {"code": "BM04", "group": "bm", "subtag": "2026 직계", "name": "JAM뷰JAM", "joined": "2026-02-25", "subs": 17300, "totViews": 154061884, "vidCount": 358, "med": 91000, "p100": 47, "p100Txt": "23/48", "vs": 5.3, "url": "https://www.youtube.com/@JAM%EB%B7%B0JAM", "note": "0.0초 원음 + 1.5s 짧은 TTS 핑퐁 구조"}, {"code": "BM05", "group": "bm", "subtag": "2026 신예", "name": "별집", "joined": "2026-03-22", "subs": 3640, "totViews": 54836438, "vidCount": 289, "med": 15000, "p100": 14, "p100Txt": "7/48", "vs": 4.1, "url": "https://www.youtube.com/@starzip_a", "note": "경복궁 엔믹스 해원 416만(277.8배)"}, {"code": "BM06", "group": "bm", "subtag": "2026 신예", "name": "재미숏컷", "joined": "2026-04-23", "subs": 2920, "totViews": 41388815, "vidCount": 247, "med": 9550, "p100": 2, "p100Txt": "1/48", "vs": 3.3, "url": "https://www.youtube.com/@kikikishort-cut", "note": "엔믹스 막장짤 688만(720.5배)"}, {"code": "BM07", "group": "bm", "subtag": "천장군", "name": "인물쇼츠팅", "joined": "2023-09-14", "subs": 130000, "totViews": 992995446, "vidCount": 335, "med": 4220000, "p100": 97, "p100Txt": "47/48", "vs": 32.5, "url": "https://www.youtube.com/@People_Shortsting", "note": "누적 9.92억 · TOP5 상황형 절대 강자"}, {"code": "BM08", "group": "bm", "subtag": "천장군", "name": "덕칼럼", "joined": "2025-02-10", "subs": 29900, "totViews": 606266555, "vidCount": 369, "med": 915000, "p100": 97, "p100Txt": "47/48", "vs": 30.6, "url": "https://www.youtube.com/@%EB%8D%95%EC%B9%BC%EB%9F%BC", "note": "구독 2.99만으로 누적 6.06억 · V/S 30.6배"}, {"code": "BM09", "group": "bm", "subtag": "천장군", "name": "팬픽", "joined": "2023-10-21", "subs": 172000, "totViews": 334013674, "vidCount": 255, "med": 790000, "p100": 83, "p100Txt": "40/48", "vs": 4.6, "url": "https://www.youtube.com/@%ED%8C%AC%ED%94%BD_official", "note": "반전 2회 + 상단 2줄 이유/비결 공식 원조"}, {"code": "BM10", "group": "bm", "subtag": "천장군", "name": "시환", "joined": "2023-08-18", "subs": 22599, "totViews": 73303003, "vidCount": 69, "med": 510000, "p100": 83, "p100Txt": "40/48", "vs": 22.6, "url": "https://www.youtube.com/@sihwanx", "note": "69편으로 중앙 51만 · 랭킹 TOP5 고효율"}, {"code": "BM11", "group": "bm", "subtag": "천장군", "name": "아이돌캐치", "joined": "2024-09-29", "subs": 34200, "totViews": 431047587, "vidCount": 214, "med": 450000, "p100": 68, "p100Txt": "33/48", "vs": 13.2, "url": "https://www.youtube.com/@%EC%95%84%EC%9D%B4%EB%8F%8C%EC%BA%90%EC%B9%98", "note": "무대 돌발사고 특화 · 지민 무대사고 1,376만"}], "outliers": [{"code": "OT01", "tier": "100x", "ratio": 2656.8, "views": 9033247, "med": 3400, "date": "2026-07-01", "ch": "GROOVE NOW", "vid": "n2SZVo4lJic", "title": "[ATEEZ/최산] 내 알고리즘을 지배한 날티 북부대공 #BAD"}, {"code": "OT02", "tier": "100x", "ratio": 1999.5, "views": 7098196, "med": 3550, "date": "2026-11-12", "ch": "하루한미소", "vid": "0mJeSXzI9Vg", "title": "밥 먹으러 왔는데 춤으로 식탁 찢어버림ㅋㅋ"}, {"code": "OT03", "tier": "100x", "ratio": 720.5, "views": 6881026, "med": 9550, "date": "2026-09-02", "ch": "재미숏컷", "vid": "mr59WtMv2Tc", "title": "막장 드라마 한 장면 같은 짤 #엔믹스 #지우 #설윤"}, {"code": "OT04", "tier": "100x", "ratio": 530.8, "views": 10350308, "med": 19500, "date": "2026-04-29", "ch": "숏피디", "vid": "riXMAfhtvhI", "title": "코르티스 'REDRED' 릴댄 이거 완전 영크크네요"}, {"code": "OT05", "tier": "100x", "ratio": 298.7, "views": 4182268, "med": 14000, "date": "2026-07-28", "ch": "주접보스", "vid": "8Roo28joNn0", "title": "띠로리 세글자 못불러서 욕먹는 미야오 안나"}, {"code": "OT06", "tier": "100x", "ratio": 277.8, "views": 4166334, "med": 15000, "date": "2026-10-06", "ch": "별집", "vid": "HJvyvDC4HeE", "title": "경복궁에서 한복 입고 무대한 엔믹스 해원"}, {"code": "OT07", "tier": "100x", "ratio": 240.6, "views": 7096573, "med": 29500, "date": "2024-06-20", "ch": "연예부기자 다람이", "vid": "KLUnurJPnbA", "title": "다시봐도 충격적인 아이돌들 무대 사고 모음 ㄷㄷ"}, {"code": "OT08", "tier": "100x", "ratio": 220.1, "views": 8805759, "med": 40000, "date": "2026-12-08", "ch": "코르르기", "vid": "AkbL46actPg", "title": "[코르티스/CORTIS] 실수할 때마저 무해한 두 사람(주훈&건호)"}, {"code": "OT09", "tier": "100x", "ratio": 203.3, "views": 3760419, "med": 18500, "date": "2025-08-14", "ch": "WeSnooped", "vid": "2iXBezEH2zQ", "title": "여아이돌들이 방심하다 생긴 아찔한 순간"}, {"code": "OT10", "tier": "100x", "ratio": 176.9, "views": 5749872, "med": 32500, "date": "2026-10-12", "ch": "응원봉", "vid": "keK8hUUL4MY", "title": "충격적인 여돌 무대사고 랭킹 TOP5"}, {"code": "OT11", "tier": "100x", "ratio": 157.9, "views": 4104545, "med": 26000, "date": "2026-11-01", "ch": "차트충", "vid": "6vihQPMGoOY", "title": "이쁘다고 난리나며 음중출연 후 역주행 커하 찍은 베스티 연애의조건"}, {"code": "OT12", "tier": "100x", "ratio": 135.8, "views": 4819392, "med": 35500, "date": "2025-09-30", "ch": "프로마이너스원", "vid": "SrIsifMKd08", "title": "[프로미스나인] 조회수 1800만 넘은 이안 챌린지 하는 백지헌"}, {"code": "OT13", "tier": "100x", "ratio": 126.4, "views": 7523112, "med": 59500, "date": "2025-09-11", "ch": "인플루 KPOP", "vid": "puboYTQVU-Y", "title": "팬이 한명 뿐이라는 여자아이돌 근황"}, {"code": "OT14", "tier": "25x", "ratio": 96.6, "views": 15934477, "med": 165000, "date": "2024-12-19", "ch": "셀럽비디오", "vid": "XoJWuSMbjxM", "title": "아찔아찔한 무대 난입사고 TOP6"}, {"code": "OT15", "tier": "25x", "ratio": 92.2, "views": 11527280, "med": 125000, "date": "2026-11-17", "ch": "K덕톡", "vid": "8_7Oc_AoBMk", "title": "누가 내 덕질에 훈수둘 때 블랙핑크 지수의 해결 방법"}, {"code": "OT16", "tier": "25x", "ratio": 89.8, "views": 6777115, "med": 75500, "date": "2025-10-18", "ch": "짤잉 Zzal ing", "vid": "lLaQhDFe89I", "title": "살짝 의심했었다는 연예인 비수기 모습"}, {"code": "OT17", "tier": "25x", "ratio": 75.1, "views": 24770119, "med": 330000, "date": "2024-12-15", "ch": "아쮸", "vid": "T6gIa-8CAmw", "title": "아이돌 오디션 충격적인 순간"}, {"code": "OT18", "tier": "25x", "ratio": 70.3, "views": 3515935, "med": 50000, "date": "2026-08-12", "ch": "알고보면", "vid": "FwMbRr8zykA", "title": "원이 vs 유띠짱 #rescene #리센느"}, {"code": "OT19", "tier": "25x", "ratio": 70.0, "views": 5428133, "med": 77500, "date": "2026-06-17", "ch": "스타등용문", "vid": "1oJaRCDav0c", "title": "연예인 출입국 교과서 영상"}, {"code": "OT20", "tier": "25x", "ratio": 63.8, "views": 23941691, "med": 375000, "date": "2025-11-07", "ch": "이거 어떻노", "vid": "KEDLD1AuaLg", "title": "무대 중 돌발상황 터진 아이돌 무대사고"}, {"code": "OT21", "tier": "25x", "ratio": 58.5, "views": 6434163, "med": 110000, "date": "2026-03-12", "ch": "하츠온하츠", "vid": "jbdG_Ez_t_g", "title": "하투하 따라해 챌린지 8단계"}, {"code": "OT22", "tier": "25x", "ratio": 55.4, "views": 18560044, "med": 335000, "date": "2026-10-04", "ch": "한끼뮤직", "vid": "sLUbLYdVp4g", "title": "보는 사람도 민망한 아이돌 웃긴 순간 TOP5"}, {"code": "OT23", "tier": "25x", "ratio": 47.6, "views": 3566676, "med": 75000, "date": "2025-10-11", "ch": "쇼츠츠", "vid": "MfAu842uuME", "title": "이번에 못뜨면 망하는 'SM 걸그룹'"}, {"code": "OT24", "tier": "25x", "ratio": 30.6, "views": 13768308, "med": 450000, "date": "2026-05-08", "ch": "아이돌캐치", "vid": "ELXIdnzCGEg", "title": "모두가 당황해버린 지민의 무대사고"}, {"code": "OT25", "tier": "25x", "ratio": 27.0, "views": 12572941, "med": 465000, "date": "2026-04-25", "ch": "아이돌탐정", "vid": "VCEhad0DgDQ", "title": "연차별로 다르다는 '아이돌' 시상식 태도"}, {"code": "OT26", "tier": "25x", "ratio": 25.6, "views": 4481386, "med": 175000, "date": "2026-09-05", "ch": "또볼래?", "vid": "W9Hrf_gl-9o", "title": "아이브 안유진 이거 실화맞아?"}]};</script>
+<script>
+(function () {
+  const STORE_KEY = "dolpan_ref_20x_board_20261224";
+  const D = window.__DATA__ || { ch6m: [], baselines: [], chbm: [], outliers: [] };
+  const ALL_CODES = [].concat(
+    D.ch6m.map(x => x.code),
+    D.chbm.map(x => x.code),
+    D.outliers.map(x => x.code)
+  );
+  const CODE_SET = new Set(ALL_CODES);
+
+  let activeTab = "ch6m";
+  let chSort = "med";
+  let otFilter = "all";
+  let otSort = "ratio";
+  let selected = new Set();
+  let comments = {};
+  let globalMemo = "";
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      if (Array.isArray(saved.selected)) {
+        saved.selected.forEach(c => { if (CODE_SET.has(c)) selected.add(c); });
+      }
+      if (saved.comments && typeof saved.comments === "object") comments = saved.comments;
+      if (typeof saved.globalMemo === "string") globalMemo = saved.globalMemo;
+    }
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        selected: Array.from(selected), comments: comments, globalMemo: globalMemo
+      }));
+    } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function fmtViews(n) {
+    if (n >= 100000000) return (n / 100000000).toFixed(2) + "억";
+    if (n >= 10000) return (n / 10000).toFixed(n >= 100000 ? 0 : 1) + "만";
+    return n.toLocaleString();
+  }
+  function setStatus(msg, ok) {
+    const el = document.getElementById("st");
+    el.textContent = msg;
+    el.className = "show " + (ok ? "ok" : "err");
+  }
+  function updateCount() {
+    document.getElementById("selCount").textContent = "선택됨: " + selected.size + " / " + ALL_CODES.length;
+  }
+
+  function sortChannels(list) {
+    const arr = list.slice();
+    if (chSort === "med") arr.sort((a,b) => b.med - a.med);
+    else if (chSort === "p100") arr.sort((a,b) => b.p100 - a.p100 || b.med - a.med);
+    else if (chSort === "vs") arr.sort((a,b) => b.vs - a.vs);
+    else if (chSort === "joined") arr.sort((a,b) => b.joined.localeCompare(a.joined));
+    return arr;
+  }
+
+  function renderSubbar() {
+    const sb = document.getElementById("subBar");
+    if (activeTab === "outliers") {
+      sb.innerHTML =
+        '<b>필터:</b>' +
+        '<button type="button" class="chip-btn' + (otFilter==="all"?" active":"") + '" data-of="all">전체 (26)</button>' +
+        '<button type="button" class="chip-btn' + (otFilter==="100x"?" active":"") + '" data-of="100x">100배+ (13)</button>' +
+        '<button type="button" class="chip-btn' + (otFilter==="25x"?" active":"") + '" data-of="25x">25~99배 (13)</button>' +
+        '<button type="button" class="chip-btn' + (otFilter==="2026"?" active":"") + '" data-of="2026">2026년 업로드만</button>' +
+        '<span style="width:12px"></span><b>정렬:</b>' +
+        '<button type="button" class="chip-btn' + (otSort==="ratio"?" active":"") + '" data-os="ratio">배수순</button>' +
+        '<button type="button" class="chip-btn' + (otSort==="views"?" active":"") + '" data-os="views">조회수순</button>' +
+        '<button type="button" class="chip-btn' + (otSort==="date"?" active":"") + '" data-os="date">최신순</button>';
+      sb.querySelectorAll("[data-of]").forEach(b => b.addEventListener("click", () => { otFilter = b.getAttribute("data-of"); render(); }));
+      sb.querySelectorAll("[data-os]").forEach(b => b.addEventListener("click", () => { otSort = b.getAttribute("data-os"); render(); }));
+    } else {
+      sb.innerHTML =
+        '<b>채널 정렬:</b>' +
+        '<button type="button" class="chip-btn' + (chSort==="med"?" active":"") + '" data-cs="med">중앙 조회수순</button>' +
+        '<button type="button" class="chip-btn' + (chSort==="p100"?" active":"") + '" data-cs="p100">10만+ 비율순</button>' +
+        '<button type="button" class="chip-btn' + (chSort==="vs"?" active":"") + '" data-cs="vs">V/S 배율순</button>' +
+        '<button type="button" class="chip-btn' + (chSort==="joined"?" active":"") + '" data-cs="joined">최신 개설순</button>';
+      sb.querySelectorAll("[data-cs]").forEach(b => b.addEventListener("click", () => { chSort = b.getAttribute("data-cs"); render(); }));
+    }
+  }
+
+  function channelCardHtml(c) {
+    const isSel = selected.has(c.code);
+    const badgeCls = c.group === "6m" ? "m6" : (c.subtag === "천장군" ? "ceil" : "bm");
+    const badgeTxt = c.group === "6m" ? "최근 6개월" : c.subtag;
+    const barCol = c.p100 >= 60 ? "#34d399" : (c.p100 >= 20 ? "#38bdf8" : "#fbbf24");
+    const cmVal = comments[c.code] || "";
+    return (
+      '<article class="ch-card' + (isSel ? " selected" : "") + '" data-code="' + esc(c.code) + '">' +
+        '<div class="card-top">' +
+          '<div><span class="code-b">' + esc(c.code) + '</span><span class="tag-b ' + badgeCls + '">' + esc(badgeTxt) + '</span></div>' +
+          '<span class="pick-pill">' + (isSel ? "✓ 선택됨" : "+ 선택") + '</span>' +
+        '</div>' +
+        '<div class="ch-title-row"><div class="ch-name">' + esc(c.name) + '</div><div class="ch-joined">가입 ' + esc(c.joined) + '</div></div>' +
+        '<div class="ch-metrics">' +
+          '<div class="m-box"><div class="ml">최근 중앙</div><div class="mv hi">' + fmtViews(c.med) + '</div></div>' +
+          '<div class="m-box"><div class="ml">10만+ 비율</div><div class="mv ' + (c.p100 >= 50 ? "hi" : "amb") + '">' + c.p100 + '% (' + esc(c.p100Txt) + ')</div></div>' +
+          '<div class="m-box"><div class="ml">V/S 배율</div><div class="mv">' + c.vs + '배</div></div>' +
+        '</div>' +
+        '<div class="bar-bg"><div class="bar-fill" style="width:' + Math.min(100, c.p100) + '%;background:' + barCol + '"></div></div>' +
+        '<div class="ch-note">' + esc(c.note) + '</div>' +
+        '<div class="ch-foot">' +
+          '<span style="color:#93a1bb">구독 ' + fmtViews(c.subs) + ' · 누적 ' + fmtViews(c.totViews) + ' (' + c.vidCount + '편)</span>' +
+          '<a href="' + esc(c.url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">채널 열기 ↗</a>' +
+        '</div>' +
+        '<input type="text" class="card-comment-input" data-code="' + esc(c.code) + '" value="' + esc(cmVal) + '" placeholder="[' + esc(c.code) + '] 메모 (예: 이 채널 본질 해부해줘)" onclick="event.stopPropagation()">' +
+      '</article>'
+    );
+  }
+
+  function renderMain() {
+    const main = document.getElementById("mainArea");
+    if (activeTab === "ch6m") {
+      const list = sortChannels(D.ch6m);
+      main.innerHTML = '<div class="ch-grid">' + list.map(channelCardHtml).join("") + '</div>';
+    } else if (activeTab === "chbm") {
+      const baseHtml = '<div class="baseline-row">' + D.baselines.map(b =>
+        '<div class="base-card' + (b.code === "ORG" ? " org" : "") + '">' +
+          '<div><div class="base-name">' + esc(b.name) + '</div><div class="base-note">가입 ' + esc(b.joined) + ' · 구독 ' + fmtViews(b.subs) + ' · ' + esc(b.note) + '</div></div>' +
+          '<div class="base-num"><div class="big">중앙 ' + fmtViews(b.med) + '</div><div class="sm">10만+ ' + esc(b.p100Txt) + '</div></div>' +
+        '</div>'
+      ).join("") + '</div>';
+      const list = sortChannels(D.chbm);
+      main.innerHTML = baseHtml + '<div class="ch-grid">' + list.map(channelCardHtml).join("") + '</div>';
+    } else {
+      let list = D.outliers.slice();
+      if (otFilter === "100x") list = list.filter(x => x.tier === "100x");
+      else if (otFilter === "25x") list = list.filter(x => x.tier === "25x");
+      else if (otFilter === "2026") list = list.filter(x => x.date.startsWith("2026-"));
+      list.sort((a,b) => {
+        if (otSort === "views") return b.views - a.views;
+        if (otSort === "date") return b.date.localeCompare(a.date);
+        return b.ratio - a.ratio;
+      });
+      main.innerHTML = '<div class="ot-grid">' + list.map(o => {
+        const isSel = selected.has(o.code);
+        const rCls = o.tier === "100x" ? "t100" : "t25";
+        const cmVal = comments[o.code] || "";
+        const url = "https://youtube.com/shorts/" + o.vid;
+        const pct = Math.min(100, Math.max(8, Math.log10(o.ratio) / 3.5 * 100));
+        return (
+          '<article class="ot-card' + (isSel ? " selected" : "") + '" data-code="' + esc(o.code) + '">' +
+            '<div class="ot-thumb-wrap">' +
+              '<img src="https://i.ytimg.com/vi/' + esc(o.vid) + '/hqdefault.jpg" loading="lazy" alt="' + esc(o.title) + '">' +
+              '<span class="ot-ratio-badge ' + rCls + '">' + o.ratio.toLocaleString() + '배</span>' +
+              '<span class="pick-pill ot-pick-pos">' + (isSel ? "✓ 선택됨" : "+ 선택") + '</span>' +
+            '</div>' +
+            '<div class="ot-body">' +
+              '<div class="ot-title">' + esc(o.title) + '</div>' +
+              '<div class="ot-meta"><span><b>' + esc(o.code) + '</b> · ' + esc(o.ch) + '</span><span>' + esc(o.date) + '</span></div>' +
+              '<div class="ot-compare"><span>영상 <b class="vw">' + fmtViews(o.views) + '</b></span><span>채널 중앙 ' + fmtViews(o.med) + '</span></div>' +
+              '<div class="bar-bg"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%;background:' + (o.tier==="100x" ? "#fde047" : "#38bdf8") + '"></div></div>' +
+              '<div class="ot-links"><span style="color:#93a1bb">평소 대비 ' + o.ratio + '×</span><a href="' + esc(url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">쇼츠 보기 ↗</a></div>' +
+              '<input type="text" class="card-comment-input" data-code="' + esc(o.code) + '" value="' + esc(cmVal) + '" placeholder="[' + esc(o.code) + '] 메모 (예: 첫 3초 훅 역공학)" onclick="event.stopPropagation()">' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("") + '</div>';
+    }
+
+    main.querySelectorAll("[data-code]").forEach(el => {
+      if (el.tagName === "INPUT") {
+        el.addEventListener("input", function () {
+          comments[this.getAttribute("data-code")] = this.value;
+          save();
+        });
+      } else {
+        el.addEventListener("click", function () {
+          const code = this.getAttribute("data-code");
+          if (selected.has(code)) selected.delete(code);
+          else selected.add(code);
+          this.classList.toggle("selected", selected.has(code));
+          const pill = this.querySelector(".pick-pill");
+          if (pill) pill.textContent = selected.has(code) ? "✓ 선택됨" : "+ 선택";
+          save();
+          updateCount();
+        });
+      }
+    });
+  }
+
+  function render() {
+    renderSubbar();
+    renderMain();
+    updateCount();
+  }
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", function () {
+      activeTab = this.getAttribute("data-tab");
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === this));
+      render();
+    });
+  });
+
+  function getVisibleCodes() {
+    if (activeTab === "ch6m") return D.ch6m.map(x => x.code);
+    if (activeTab === "chbm") return D.chbm.map(x => x.code);
+    let list = D.outliers.slice();
+    if (otFilter === "100x") list = list.filter(x => x.tier === "100x");
+    else if (otFilter === "25x") list = list.filter(x => x.tier === "25x");
+    else if (otFilter === "2026") list = list.filter(x => x.date.startsWith("2026-"));
+    return list.map(x => x.code);
+  }
+  function selectAllVisible() {
+    const codes = getVisibleCodes();
+    codes.forEach(c => selected.add(c));
+    save(); renderMain(); updateCount();
+    setStatus("현재 탭 " + codes.length + "개 선택됨 (누적 " + selected.size + "개)", true);
+  }
+  function clearAll() {
+    selected.clear();
+    save(); renderMain(); updateCount();
+    setStatus("전체 선택 해제됨", true);
+  }
+
+  document.getElementById("selAllTop").addEventListener("click", selectAllVisible);
+  document.getElementById("clrAllTop").addEventListener("click", clearAll);
+  document.getElementById("selAllBot").addEventListener("click", selectAllVisible);
+  document.getElementById("clrAllBot").addEventListener("click", clearAll);
+
+  const memoEl = document.getElementById("globalMemo");
+  memoEl.value = globalMemo;
+  memoEl.addEventListener("input", () => { globalMemo = memoEl.value; save(); });
+
+  document.getElementById("sendBtn").addEventListener("click", async function () {
+    if (selected.size === 0) {
+      setStatus("해부하거나 참고할 채널/영상을 1개 이상 선택해 주세요.", false);
+      return;
+    }
+    const lines = ["채널: 돌판집_레퍼런스"];
+    D.ch6m.concat(D.chbm).forEach(c => {
+      if (!selected.has(c.code)) return;
+      const cm = (comments[c.code] || "").trim();
+      lines.push("- [" + c.code + "] " + c.name + " (중앙 " + fmtViews(c.med) + ", 10만+ " + c.p100 + "%) | " + c.url + (cm ? " | 코멘트: " + cm : ""));
+    });
+    D.outliers.forEach(o => {
+      if (!selected.has(o.code)) return;
+      const cm = (comments[o.code] || "").trim();
+      lines.push("- [" + o.code + "] " + o.ratio + "배 | " + o.ch + " | " + o.title + " | https://youtube.com/shorts/" + o.vid + (cm ? " | 코멘트: " + cm : ""));
+    });
+    if (globalMemo.trim()) lines.push("전체 메모: " + globalMemo.trim());
+    setStatus("전송 중...", true);
+    try {
+      const res = await fetch("http://127.0.0.1:8788/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: lines.join("\n") }),
+      });
+      if (!res.ok) {
+        setStatus("전송 실패 (HTTP " + res.status + ")", false);
+        return;
+      }
+      setStatus("전송 완료! (" + selected.size + "건 → agy 창 전달됨)", true);
+    } catch (e) {
+      setStatus("전송 서버 연결 실패 (127.0.0.1:8788 확인 필요)", false);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
