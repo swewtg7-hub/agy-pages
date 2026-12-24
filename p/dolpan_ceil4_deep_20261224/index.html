@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>천장군 4곳(덕칼럼·아이돌탐정·인물쇼츠팅·팬픽) 본질 해부 &amp; 돌판집 10만+ 이식 설계안</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b0f17; --card: #131a27; --card2: #1b2436; --line: #28344b;
+    --txt: #f1f5f9; --muted: #94a3b8; --pink: #ff6eb4; --cyan: #38bdf8;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171;
+  }
+  body {
+    font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+    background: var(--bg); color: var(--txt); line-height: 1.6; padding: 20px 16px 84px;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  header {
+    border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 22px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+  }
+  h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+  h1 span { color: #fde047; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .badge {
+    font-size: 12px; font-weight: 800; padding: 6px 13px; border-radius: 999px;
+    background: rgba(253,224,71,0.13); color: #fde047; border: 1px solid rgba(253,224,71,0.45);
+  }
+  .tldr {
+    background: linear-gradient(135deg, rgba(253,224,71,0.1), rgba(56,189,248,0.09));
+    border: 1px solid rgba(253,224,71,0.42); border-radius: 14px; padding: 18px 20px; margin-bottom: 24px;
+  }
+  .tldr h2 { font-size: 16.5px; color: #fde047; margin-bottom: 9px; }
+  .tldr ul { padding-left: 18px; }
+  .tldr li { margin-bottom: 6px; font-size: 14.2px; }
+  .tldr b { color: #fff; }
+  section { margin-bottom: 30px; }
+  section > h2 {
+    font-size: 19px; font-weight: 900; margin-bottom: 12px; padding-left: 12px;
+    border-left: 4px solid var(--cyan);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 17px 18px; margin-bottom: 14px;
+    overflow-x: auto;
+  }
+  .card h3 { font-size: 15.8px; font-weight: 800; margin-bottom: 8px; color: #e2e8f0; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
+  table.data th, table.data td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.data th { background: var(--card2); color: #cbd5e1; font-weight: 800; white-space: nowrap; }
+  table.data tr.me td { background: rgba(248,113,113,0.08); }
+  table.data a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+  table.data a:hover { text-decoration: underline; }
+  .hi { color: var(--green); font-weight: 800; }
+  .amb { color: var(--amber); font-weight: 800; }
+  .lo { color: var(--red); font-weight: 800; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill.win { background: rgba(52,211,153,0.16); color: var(--green); border: 1px solid rgba(52,211,153,0.4); }
+  .pill.lose { background: rgba(248,113,113,0.16); color: var(--red); border: 1px solid rgba(248,113,113,0.4); }
+  .pill.warn { background: rgba(251,191,36,0.16); color: var(--amber); border: 1px solid rgba(251,191,36,0.4); }
+  .pill.gold { background: rgba(253,224,71,0.16); color: #fde047; border: 1px solid rgba(253,224,71,0.45); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+  figure { margin: 0; background: #0a0e16; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  figure img { width: 100%; display: block; height: auto; }
+  figcaption { padding: 10px 14px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); }
+
+  .quote {
+    background: #0d1320; border-left: 3px solid var(--pink); padding: 8px 12px; border-radius: 0 8px 8px 0;
+    margin: 7px 0; font-size: 13px; color: #e2e8f0;
+  }
+  .quote .likes { color: var(--amber); font-weight: 800; margin-right: 6px; }
+
+  .track-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .track-grid { grid-template-columns: 1fr; } }
+  .track {
+    background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 15px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .track.best { border-color: rgba(52,211,153,0.6); background: rgba(52,211,153,0.06); }
+  .track h4 { font-size: 15.5px; font-weight: 900; color: #fde047; }
+  .track .t-meta { font-size: 12px; color: var(--cyan); font-weight: 700; }
+  .track p, .track li { font-size: 13px; color: #cbd5e1; }
+  .track ul { padding-left: 17px; }
+
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  @media (max-width: 720px) { .ba-grid { grid-template-columns: 1fr; } }
+  .ba { padding: 13px; border-radius: 10px; font-size: 13px; }
+  .ba.before { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.4); }
+  .ba.after { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.45); }
+  .ba h4 { font-size: 13px; font-weight: 900; margin-bottom: 5px; }
+  .ba.before h4 { color: var(--red); } .ba.after h4 { color: var(--green); }
+
+  .safety {
+    background: rgba(251,191,36,0.08); border: 1px dashed rgba(251,191,36,0.55);
+    border-radius: 11px; padding: 13px 16px; font-size: 13px; color: #fde68a; margin-top: 12px;
+  }
+  .dead-zone {
+    background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.5);
+    border-radius: 11px; padding: 13px 16px; font-size: 13.5px; color: #fecaca; margin-top: 12px;
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span>천장군 4곳</span> 본질 해부 &amp; 돌판집 10만+ 이식 설계안</h1>
+      <div class="sub">2026-12-24 실측 · 덕칼럼 · 아이돌탐정 · 인물쇼츠팅 · 팬픽 (vs 알고보면 · 코르르기 · 내 채널 돌판집) · 5단계 전수 해부 완료</div>
+    </div>
+    <div class="badge">중앙 38만~422만 · 타율 83~98%</div>
+  </header>
+
+  <div class="tldr">
+    <h2>🏆 10초 핵심 결론 — 돌판집은 지금 '33.8초 죽음의 계곡'에 빠져 있습니다</h2>
+    <ul>
+      <li><b>길이 양극화 법칙:</b> 터지는 채널은 <b>① 10~18초 초압축 루프</b>(알고보면·코르르기·<b>아이돌탐정</b>) 아니면 <b>② 45~59초 강제 잔존 TOP5/반전 2회</b>(<b>인물쇼츠팅·팬픽</b>), 아니면 <b>③ 33~45초 신분·운명 반전</b>(<b>덕칼럼</b>)입니다. <b>돌판집(33.8초)</b>은 짧지도 길지도 않은데 신분 반전도 없는 <b>최악의 사각지대(APV 43~53%)</b>입니다.</li>
+      <li><b>4대 천장군 공통 썸네일 철칙:</b> 4곳 모두 <b>분홍 알약 배지 0개 · 미세 출처 글씨 0개 · 결말 스포 0개</b>. 오직 <b>[전제 배반 1줄 + 결론 숨김 1줄]</b> + 중앙 대형 표정/상황 스틸컷만 사용합니다.</li>
+      <li><b>내부 반례가 증명한 진짜 공식:</b> 1,000만 뷰 채널도 일상·소신발언·애매한 표현으로 찍으면 <b>1.2만~7.1만(최대 483배 폭락)</b>으로 죽습니다. 오직 <b>위계·신분·운명 반전 / 보편 인간관계 / 현장 짬바 / 초대형 각도 빈집</b>만 수백~천만 뷰를 뚫습니다.</li>
+      <li><b>실제 시장 빈집:</b> <code>팬픽</code> 513만 <i>'밴에서 안나오는 연예인'</i>은 검색결과 <b>총 7건 중 10만+ 단 1편(독식!)</b>. <code>방탄 지민 경호원</code>(1,490만)은 2위(205만)의 7.2배 독식!</li>
+    </ul>
+  </div>
+
+  <!-- 7채널 마스터 비교 -->
+  <section>
+    <h2>7채널 마스터 비교표 (최근 48편 실측 기준 · 2026-12-24)</h2>
+    <div class="card">
+      <table class="data">
+        <thead>
+          <tr><th>채널</th><th>개설 / 구독 / 누적</th><th>최근48 중앙</th><th>10만+ 타율</th><th>100만+ 타율</th><th>TOP 실측 길이</th><th>핵심 APV / AVD 엔진</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>인물쇼츠팅</b></td><td>2023.09 / 13만 / 9.94억</td><td class="hi">422.5만</td><td class="hi">97.9% (47/48)</td><td class="hi">87.5% (42/48)</td><td><b>52s · 59s</b></td><td>좌측 <code>1~5위</code> 고정 리스트로 1위까지 강제 잔존</td>
+          </tr>
+          <tr>
+            <td><b>덕칼럼</b></td><td>2025.02 / 2.99만 / 6.06억</td><td class="hi">92.0만</td><td class="hi">97.9% (47/48)</td><td class="hi">47.9% (23/48)</td><td><b>33s · 45s</b></td><td><code>혼자만 예외 / 0순위 탈락 / 안티 흑화</code> 신분·운명 반전</td>
+          </tr>
+          <tr>
+            <td><b>팬픽</b></td><td>2023.10 / 17.2만 / 3.35억</td><td class="hi">75.5만</td><td class="hi">83.3% (40/48)</td><td class="amb">39.6% (19/48)</td><td><b>50s · 51s</b></td><td>반전 2회 + 말줄임표(<code>..</code>) + 비난→옹호/보편 인간관계</td>
+          </tr>
+          <tr>
+            <td><b>아이돌탐정</b></td><td>2025.11 / 5.57만 / 7.06억</td><td class="hi">46.5만</td><td class="hi">87.5% (42/48)</td><td class="amb">33.3% (16/48)</td><td><b>15s · 18s</b></td><td>톱스타 친숙함 + 15~18초 현장 위계/웃참/시간대조 루프</td>
+          </tr>
+          <tr>
+            <td>알고보면 <span style="color:var(--muted);font-size:11px">(참고)</span></td><td>2026.06 / 2.95천 / 4,659만</td><td class="amb">5.0만</td><td class="amb">31.2% (15/48)</td><td>—</td><td><b>10s · 18s</b></td><td>리센느 집중 + 물리적 착시/온도차 10초 루프</td>
+          </tr>
+          <tr>
+            <td>코르르기 <span style="color:var(--muted);font-size:11px">(참고)</span></td><td>2026.06 / 2.2천 / 1,694만</td><td class="amb">4.0만</td><td class="amb">22.9% (11/48)</td><td>—</td><td><b>12s · 25s</b></td><td>코르티스 100% 고정 (1만+ 바닥 100%) + 이중잣대</td>
+          </tr>
+          <tr class="me">
+            <td><b>내 채널: 돌판집</b></td><td>기간 신규 48편 / 구독 421</td><td class="lo">6,816</td><td class="lo">2.1% (1/48)</td><td class="lo">0% (0/48)</td><td class="lo"><b>평균 33.8s</b></td><td>어정쩡한 길이 + APV 43~53% + 배우 혼입 + 분홍배지</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="dead-zone">
+        <b>⚠️ 돌판집 '33.8초 죽음의 계곡' 진단:</b> 짧은 루프(12~18초)의 APV 100%+ 폭발도 없고, TOP5(50~59초)의 강제 잔존력도 없으며, 33~45초를 정당화하는 덕칼럼급 '신분·운명 반전'도 빠진 채 평온한 일상/배우 혼입을 34초간 재생하니 <b>시청자가 16초(APV 43~52%)에 전부 이탈</b>합니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 1단계: 내부 반증 검증 -->
+  <section>
+    <h2>1단계 · 내부 반증 검증 (동일 채널·동일 인물·동일 포맷에서 86~483배 갈린 진짜 이유)</h2>
+    <div class="card">
+      <table class="data">
+        <thead>
+          <tr><th>채널</th><th>구분</th><th>영상(길이) · 조회수</th><th>실제 썸네일 상단 카피</th><th>승패 분기점 (본질)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2"><b>덕칼럼</b><br><span style="color:var(--muted);font-size:11.5px">(카리나 동일인 · 86×)</span></td>
+            <td><span class="pill win">대박</span></td>
+            <td><a href="https://youtube.com/shorts/gXuolDIhuYM" target="_blank">에스파 카리나처럼 되기 힘든 이유</a> (33s)<br><b>6,160,000회</b></td>
+            <td><code>[혼자만 예외?]</code> 산타 카리나 가능한 이유</td>
+            <td><b>유일성·예외 서열</b> + 직캠 실시간 이슈 결합</td>
+          </tr>
+          <tr>
+            <td><span class="pill lose">반례</span></td>
+            <td><a href="https://youtube.com/shorts/NeQOtfuB5fk" target="_blank">스케줄 많은 아이돌 습관</a> (32s)<br><b>71,000회</b> (BOT1)</td>
+            <td><code>[1군 아이돌의 숙명?]</code> 카리나도 바꿨다는 습관</td>
+            <td>똑같은 카리나·똑같은 32초인데 <b>일상 습관 썰</b>이라 86배 하락! (BOT2 기내식 11만·BOT3 원희 볼 13만도 동일)</td>
+          </tr>
+          <tr>
+            <td rowspan="2"><b>인물쇼츠팅</b><br><span style="color:var(--muted);font-size:11.5px">(동일 TOP5 · 350×)</span></td>
+            <td><span class="pill win">대박</span></td>
+            <td><a href="https://youtube.com/shorts/yrvbuo9rrmI" target="_blank">연예인 병 없으면 생기는 일 TOP5</a> (52s)<br><b>13,310,000회</b></td>
+            <td>‘연예인 병 없으면’ 생기는 일 TOP5</td>
+            <td><b>전 국민 보편 공감 + 금기/선입견 배반</b> (TOP2 호감 없음 1,304만 · TOP3 탈퇴멤버 1,118만 · TOP4 축가 1,016만)</td>
+          </tr>
+          <tr>
+            <td><span class="pill lose">반례</span></td>
+            <td><a href="https://youtube.com/shorts/dIwgX2Js9nY" target="_blank">여자친구 빡치게 만든 아이돌 TOP5</a> (48s)<br><b>38,000회</b> (BOT1)</td>
+            <td>‘여자친구 빡치게 만든’ 여자 아이돌 TOP5</td>
+            <td>동일 <code>TOP5</code>·동일 48초인데 <b>‘누구 여친?’ 주어가 모호하고 억지 밈</b>이라 350배 폭락!</td>
+          </tr>
+          <tr>
+            <td rowspan="2"><b>아이돌탐정</b><br><span style="color:var(--muted);font-size:11.5px">(단타 반응 · 532×)</span></td>
+            <td><span class="pill win">대박</span></td>
+            <td><a href="https://youtube.com/shorts/4rGdcY-yiAU" target="_blank">말문 막혔던 BTS 지민 경호원</a> (18s)<br><b>14,900,000회</b></td>
+            <td><b>경호원 한마디에...</b> (출발 신호였음)</td>
+            <td><b>초대형 톱스타 + 현장 권력/짬바 통쾌함</b> (TOP2 최예나 웃참 1,182만 · TOP3 해원 4개월 774만 · TOP4 GD 593만)</td>
+          </tr>
+          <tr>
+            <td><span class="pill lose">반례</span></td>
+            <td><a href="https://youtube.com/shorts/YQ5VYp14wMU" target="_blank">장난치다 당한 트와이스 사나</a> (20s)<br><b>28,000회</b> (BOT1)</td>
+            <td>팬한테 장난쳤다 당한 사나 <code>(팬에게 토스ㅋㅋㅋ)</code></td>
+            <td><b>결말 스포</b> + 갈등 없음 (BOT2 하루토 욕 오해 낚시 3.3만 · BOT3 루시 낮은 대중 인지도 3.8만)</td>
+          </tr>
+          <tr>
+            <td rowspan="2"><b>팬픽</b><br><span style="color:var(--muted);font-size:11.5px">(이슈·인간관계 · 483×)</span></td>
+            <td><span class="pill win">대박</span></td>
+            <td><a href="https://youtube.com/shorts/Sr42-nhVr90" target="_blank">컷싸인 나면 달달한 박진영 김유정</a> (50s)<br><b>5,800,000회</b></td>
+            <td><code>[김유정&amp;박진영]</code> 둘이 안사귀면 프로다 진짜</td>
+            <td>대중 얼굴 + 로맨스/도덕 논쟁 (TOP2 밴 안나오는 연예인 <b>513만</b> · TOP3 열애설 사과문 <b>346만</b>)</td>
+          </tr>
+          <tr>
+            <td><span class="pill lose">반례</span></td>
+            <td><a href="https://youtube.com/shorts/IbwRrtYqdt0" target="_blank">아이돌판 소신발언들</a> (45s)<br><b>12,000회</b> (BOT1)</td>
+            <td><code>[말투 내친구인줄]</code> 거를 타선 없는 돌판 맞말들</td>
+            <td>사건·대립 없는 <b>‘돌판 맞말’ 모음집</b> → 구독 17만 채널도 1.2만 뷰 침몰!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2단계: 세로 썸네일 4장 육안 대조 -->
+  <section>
+    <h2>2단계 · 실제 세로 썸네일(oar2.jpg) 4장 육안 대조</h2>
+    <div class="two-col">
+      <figure>
+        <img src="./assets/img_01.jpg" alt="덕칼럼 TOP4 vs BOT4">
+        <figcaption><b>덕칼럼</b> · 상단 연두 형광펜(전제 배반) + 흰색 굵은 1줄(결론 숨김). 중앙 대형 클로즈업 + 하단 작은 <code>덕칼럼</code> 워터마크뿐. <code>BOT</code>도 디자인은 똑같으나 소재가 <i>습관·기내식·볼 만지기</i>로 약해 7~13만에 그침.</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/img_02.jpg" alt="아이돌탐정 TOP4 vs BOT4">
+        <figcaption><b>아이돌탐정</b> · 검정 박스 없이 <b>네온 외곽선 1줄 + 초소형 보조 1줄</b>로 화면 85%를 실제 현장 표정에 양보! <code>TOP1</code> 지민 경호원 1,490만, <code>TOP2</code> 최예나 웃참 1,182만, <code>TOP3</code> 해원 4개월 774만.</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/img_03.jpg" alt="인물쇼츠팅 TOP4 vs BOT4">
+        <figcaption><b>인물쇼츠팅</b> · 상하 검정 레터박스(1줄 노랑·1줄 흰색) + <b>좌측 상단 <code>1위.~5위.</code> 고정 스코어보드</b>. 영상 내내 <i>"1위는 누구지?"</i> 호기심 닻을 걸어 52~59초를 끝까지 보게 만듦.</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/img_04.jpg" alt="팬픽 TOP4 vs BOT4">
+        <figcaption><b>팬픽</b> · 작은 흰 알약(전제) + 굵은 형광 노랑/연두 1줄(<b><code>..</code> 말줄임표로 결말 절단</b>). 비난→옹호(<code>배종옥</code>)와 커플/열애(<code>박진영·김유정</code>) 등 도덕·감정 논쟁 소재에서 압도적 폭발.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3단계: 비관심자 클릭 심리 & 실제 인기 댓글 -->
+  <section>
+    <h2>3단계 · 비관심자 클릭 심리 &amp; 실제 인기 댓글 원문 (좋아요 1~2.6만급)</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>덕칼럼 TOP1 · 산타 카리나 (616만 · 33s)</h3>
+        <p style="font-size:12.5px;color:var(--muted)">감정 회로: <b>외모/기준 논쟁 + 업계 유일성 찬사</b></p>
+        <div class="quote"><span class="likes">♥ 1.5만</span>"심지어 카리나 가장 말랐을 때보다 지금이 훨씬 생기있게 예쁨"</div>
+        <div class="quote"><span class="likes">♥ 8천</span>"살이 안 찌는 유전자가 아니라 얼굴 형이 살이 쪄도 예쁜 형태라 그런거 같음."</div>
+        <div class="quote"><span class="likes">♥ 5.3천</span>"마운자로 아이돌만 넘치다가 카리나가 다 압살 ㄷㄷㄷ 산타 카리나 ㄹㅈㄷ"</div>
+        <h3 style="margin-top:14px">아이돌탐정 TOP1 · 지민 경호원 (1,490만 · 18s)</h3>
+        <p style="font-size:12.5px;color:var(--muted)">감정 회로: <b>현장 위기관리·짬바 통쾌함 + 갑론을박</b></p>
+        <div class="quote"><span class="likes">♥ 1.8만</span>"뒤늦게 게이트 몰리면 사고날 위험성이 높으니까 미리 알려줘서 대기시키고 그동안 팬들 정리하는거. 짬에서 나오는 현명함."</div>
+        <div class="quote"><span class="likes">♥ 1만</span>"사고 예방임. 예전에 타소속돌 입국할때 게이트 갑자기 바뀌어서… 논란된 적 있었음"</div>
+        <div class="quote"><span class="likes">♥ 122</span>"저정도로 비생산적이고… 남에게 민폐를 끼치면서…" (반대 진영 댓글 싸움까지 발생 → 알고리즘 부스터!)</div>
+      </div>
+      <div class="card">
+        <h3>인물쇼츠팅 TOP1 · 연예인병 없음 TOP5 (1,331만 · 52s)</h3>
+        <p style="font-size:12.5px;color:var(--muted)">감정 회로: <b>다수 인물 릴레이 + 각 멤버 팬덤 댓글 총출동</b></p>
+        <div class="quote"><span class="likes">♥ 2.6만</span>"솔라 개웃기네 ㅋㅋㅋㅋㅋㅋㅋ"</div>
+        <div class="quote"><span class="likes">♥ 2.6만</span>"미연이는......저걸 모니터링 하고선 '이쁜데?'라고 본인이 컨펌했을거 생각하니까..."</div>
+        <div class="quote"><span class="likes">♥ 8.9천</span>"원이 빙구 미소 보고 있으면 힐링됨 그나저나 파이리 먼저 이야기 한 사람은 상 주어야 함"</div>
+        <h3 style="margin-top:14px">팬픽 TOP2 · 밴 안나오는 연예인 (513만 · 51s)</h3>
+        <p style="font-size:12.5px;color:var(--muted)">감정 회로: <b>직장/사회 윤리 분노 + 오해 정정 댓글 폭주</b></p>
+        <div class="quote"><span class="likes">♥ 1.6만</span>"영상보고 오해하면 안되는게 배종옥님 저 옆에 있는 분들은 안그런다 라고 말하던 겁니다!!"</div>
+        <div class="quote"><span class="likes">♥ 1.1만</span>"드라마 현장 스태프 해봤던 사람으로서 다 죽이고 싶음 너만 힘드냐..."</div>
+        <div class="quote"><span class="likes">♥ 7.7천</span>"배종옥 대선배인데 그리고 성격이 꼰대 성격도 아닌데 오쥭했으면 ㅋㅋㅋㅋ"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4단계: 트래픽 x 빈집 실측 -->
+  <section>
+    <h2>4단계 · '트래픽 초대형 × 각도 빈집' 시장 실측 (6개 키워드 · 2026-12-24)</h2>
+    <div class="card">
+      <table class="data">
+        <thead>
+          <tr><th>검색 키워드</th><th>n</th><th>10만+</th><th>100만+</th><th>상위 3편 (실제 조회수)</th><th>빈집 판정</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>밴에서 안나오는 연예인</b></td><td><b>7</b></td><td class="hi"><b>1</b></td><td class="hi"><b>1</b></td>
+            <td>팬픽 513만 · 2위 4만 · 3위 2만</td>
+            <td><span class="pill gold">절대 빈집 독식</span></td>
+          </tr>
+          <tr>
+            <td><b>방탄 지민 경호원</b></td><td>27</td><td class="hi">18</td><td>3</td>
+            <td>아이돌탐정 <b>1,490만</b> · BTS 뷔 205만 · 지민 무대 128만</td>
+            <td><span class="pill win">각도 독식 (7.2×)</span></td>
+          </tr>
+          <tr>
+            <td><b>산타 카리나</b></td><td>32</td><td class="hi">22</td><td>7</td>
+            <td>직캠 1,478만 · 초미녀 산타 463만 · 여론 의식 352만</td>
+            <td><span class="pill win">직캠 파도 탑승</span></td>
+          </tr>
+          <tr>
+            <td><b>하츠투하츠 데뷔 0순위</b></td><td>45</td><td class="hi">41</td><td class="hi">27</td>
+            <td>공식 MV 1.78억 · 8,556만 · 4,851만 (덕칼럼 비화 470만)</td>
+            <td><span class="pill gold">초대형 트래픽 × 비화 빈집</span></td>
+          </tr>
+          <tr>
+            <td><b>아이돌 연예인병 없음 TOP5</b></td><td>44</td><td class="hi">23</td><td class="hi">13</td>
+            <td>방탄 진 1,533만 · 명장면 1,347만 · 인물쇼츠팅 1,331만</td>
+            <td><span class="pill win">1천만+ 초대형 검증 광맥</span></td>
+          </tr>
+          <tr>
+            <td><b>아일릿 원희 볼</b> <span style="color:var(--muted);font-size:11px">(반례)</span></td><td>26</td><td>15</td><td>4</td>
+            <td>성형외과 전문의 479만 · 사랑스러움 201만 · 변천사 188만</td>
+            <td><span class="pill warn">일상 리액션(13만)보단 분석/변천사</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5단계: 돌판집 10만+ 이식 3대 트랙 설계안 -->
+  <section>
+    <h2>5단계 · 돌판집 10만+ 최종 이식 설계안 (3대 트랙 + Before→After + 안전 고지)</h2>
+    <div class="card">
+      <div class="track-grid">
+        <div class="track best">
+          <h4>Track 1 · 현장 반응 단타 (아이돌탐정형)</h4>
+          <div class="t-meta">길이 15~18초 · 기존 원음 엔진 즉시 호환 · 추천 1순위</div>
+          <ul>
+            <li><b>APV 목표:</b> 95~125% (루프 시청)</li>
+            <li><b>시각:</b> 분홍 알약·잔글씨 출처 전면 삭제, 네온 1줄 + 초소형 보조 1줄, 화면 85% 실제 표정</li>
+            <li><b>소재:</b> 톱스타/화제 그룹(BTS·에스파·코르티스·아일릿·엔믹스) × <b>현장 위계·웃참·4개월 변천</b></li>
+            <li><b>장점:</b> 돌판집 0.0초 원음 직격 규격과 가장 빨리 결합 가능</li>
+          </ul>
+        </div>
+        <div class="track">
+          <h4>Track 2 · 신분·운명 반전 (덕칼럼형)</h4>
+          <div class="t-meta">길이 33~45초 · 중앙 92만 / 타율 97.9% · 스토리형</div>
+          <ul>
+            <li><b>APV/AVD 목표:</b> AVD 25s+ (결말 숨김)</li>
+            <li><b>시각:</b> 상단 연두 형광펜(전제 배반) + 굵은 흰 1줄 + 중앙 인물/자료 1:1 매칭</li>
+            <li><b>소재:</b> <code>혼자만 예외</code> · <code>0순위 탈락</code> · <code>1년 만에 운명 갈림</code> · <code>팬→안티 흑화</code> 등 <b>위계 역전</b></li>
+            <li><b>주의:</b> 일상 습관·기내식·단순 리액션 금지</li>
+          </ul>
+        </div>
+        <div class="track">
+          <h4>Track 3 · TOP5 강제 잔존 (인물쇼츠팅형)</h4>
+          <div class="t-meta">길이 50~58초 · 중앙 422만 / 100만+ 87.5% · 최고 천장</div>
+          <ul>
+            <li><b>AVD 목표:</b> 32s+ (<code>1위</code> 볼 때까지 이탈 차단)</li>
+            <li><b>시각:</b> 좌측 <code>1위.~5위.</code> 고정 리스트 + 상단 2줄 노랑/흰색 레터박스</li>
+            <li><b>소재:</b> <b>다수 팬덤 동시 소환</b> (연예인병 없음·탈퇴 멤버 언급·무대 돌발 대처 등 보편 공감)</li>
+            <li><b>효과:</b> 댓글에 5개 팬덤이 몰려 2.6만 좋아요급 댓글 폭발</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ba-grid">
+        <div class="ba before">
+          <h4>❌ BEFORE (현재 돌판집 하위권 · 1,700~10,200뷰)</h4>
+          <p>· <b>33.8초 죽음의 계곡</b> + 배우/드라마 혼입(중앙 3,864)<br>
+          · 잔글씨 <code>출처:</code> + 분홍 알약 배지(<code>알고 보면 소름 반전</code>)<br>
+          · <i>"엔믹스 생라이브 레전드"</i> (CTR 11.09%에도 APV 43.3%로 1만 멈춤)</p>
+        </div>
+        <div class="ba after">
+          <h4>✅ AFTER (출격 즉시 적용 안전 기획안 3발 예시)</h4>
+          <p>1. <b>[Track 1 · 17초]</b> <code>가요대전 무대 직전 / 선배가 본 막내 표정</code> (0.0초 원음 직격 + 100% 루프)<br>
+          2. <b>[Track 2 · 38초]</b> <code>[데뷔 0순위였는데] 1년 뒤 정반대 된 동기들</code> (공식 공개 사실·운명 대조)<br>
+          3. <b>[Track 3 · 54초]</b> <code>‘연예인 병’ 없는 걸로 / 스태프가 인정한 아이돌 TOP5</code> (좌측 1~5위 고정)</p>
+        </div>
+      </div>
+
+      <div class="safety">
+        <b>🛡️ 안전 · 분업 원칙 고지:</b><br>
+        · <code>팬픽 TOP4</code>(이혼·과거 사생활 근황) 같은 <b>생존 연예인 과거 사생활 재소환 소재는 돌판집 전역 규칙상 영구 제외</b>하고, 오직 <b>말줄임표(<code>..</code>)·비난→옹호 2회 반전 구조</b>만 차용합니다.<br>
+        · 위 3대 트랙 중 템플릿/렌더 엔진 구조 개편(예: <code>1~5위</code> 고정 리스트 UI, 덕칼럼/아이돌탐정 신규 헤더)이 필요해지면 임의 해킹 없이 <b>클로드 투트랙 분업</b>(<code>엔진인수인계\_클로드이관_20261224_돌판집.md</code>)으로 설계 이관합니다.
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
