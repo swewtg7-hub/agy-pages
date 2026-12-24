@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>돌판집 2·3편 미리보기 (Harin normal + 반말)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 14px 48px;
+    background: #0f1115; color: #e8eaf0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 18px; }
+  h1 { margin: 0; font-size: 20px; text-align: center; }
+  .sub { margin: -10px 0 0; font-size: 13px; color: #9aa3b5; text-align: center; }
+  .card {
+    background: #181b22; border: 1px solid #2a2f3a; border-radius: 14px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .badge {
+    align-self: flex-start; font-size: 12px; font-weight: 700;
+    color: #0f1115; background: #f7ff3c; padding: 3px 10px; border-radius: 999px;
+  }
+  h2 { margin: 0; font-size: 16px; line-height: 1.4; }
+  .meta { margin: 0; font-size: 12.5px; color: #9aa3b5; }
+  video { width: 100%; border-radius: 12px; background: #000; border: 1px solid #2a2f3a; }
+  .dl {
+    align-self: flex-start; padding: 8px 14px; border-radius: 9px;
+    background: #232836; color: #e8eaf0; text-decoration: none;
+    border: 1px solid #3a4152; font-size: 13px; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>돌판집 2·3편 미리보기</h1>
+  <p class="sub">Harin normal · 아이돌탐정 반말 전달체 · 7.0음절/초 통일판</p>
+  
+  <section class="card">
+    <div class="badge">2편 · 최예나 × 가요대축제 로봇 · 17.20초</div>
+    <h2>백댄서로 불러놨더니 엔딩 때 최예나 앞을 가로막은 야망 신인ㅋㅋ</h2>
+    <p class="meta">Harin normal (ssfm-v30) · 아이돌탐정 반말 전달체 · 7.0음절/초 (8.9MB)</p>
+    <video controls playsinline webkit-playsinline preload="metadata" src="./ep2.mp4"></video>
+    <a class="dl" href="./ep2.mp4" download="dolpanjip_ep2.mp4">영상 파일 열기 / 저장</a>
+  </section>
+  <section class="card">
+    <div class="badge">3편 · 베이비몬스터 아현 × 트레저 MAMA · 18.92초</div>
+    <h2>선배가 회장님 빼먹자 무대 위에서 웃참 실패한 아현ㅋㅋ</h2>
+    <p class="meta">Harin normal (ssfm-v30) · 아이돌탐정 반말 전달체 · 7.0음절/초 (5.2MB)</p>
+    <video controls playsinline webkit-playsinline preload="metadata" src="./ep3.mp4"></video>
+    <a class="dl" href="./ep3.mp4" download="dolpanjip_ep3.mp4">영상 파일 열기 / 저장</a>
+  </section>
+</div>
+<script>
+document.querySelectorAll('video').forEach(function (v) {
+  v.addEventListener('play', function () {
+    document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); });
+  });
+});
+</script>
+</body>
+</html>
