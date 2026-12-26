@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[v2 완성 확인] 역사채널 A1 · 1923 뉴욕 주급 $22 영수증 60초 파일럿</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+ :root { --bg:#F4EEE3; --sf:#FFFDF8; --bd:#DCCFB8; --tx:#231C15; --mut:#7A6A57; --red:#B3261E; --green:#1E5E34; --gold:#C98A12; }
+ * { box-sizing:border-box; }
+ body { margin:0; font-family:'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--tx); line-height:1.6; padding-bottom:140px; }
+ .wrap { max-width:1180px; margin:0 auto; padding:20px 18px; }
+ .new { background:#E9F7EF; border:2px solid var(--green); border-radius:14px; padding:14px 18px; margin-bottom:14px; font-weight:800; color:#144524; }
+ .new small { display:block; font-weight:600; color:#2E5E3E; margin-top:3px; }
+ .hero { background:var(--sf); border:1px solid var(--bd); border-left:6px solid var(--red); border-radius:14px; padding:16px 20px; margin-bottom:14px; }
+ .hero h1 { margin:2px 0 4px; font-size:22px; }
+ .hero p { margin:0; color:var(--mut); font-size:13.5px; }
+ .kpi-row { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:14px; }
+ @media (max-width:860px) { .kpi-row { grid-template-columns:repeat(2,1fr); } }
+ .kpi { background:var(--sf); border:1px solid var(--bd); border-radius:12px; padding:10px 13px; }
+ .kpi .l { font-size:12px; color:var(--mut); } .kpi .v { font-size:16px; font-weight:900; }
+ .card { background:var(--sf); border:1px solid var(--bd); border-radius:14px; padding:14px 18px; margin-bottom:14px; }
+ .card h2 { margin:0 0 10px; font-size:16px; color:var(--red); }
+ video, img.full { width:100%; border-radius:10px; display:block; background:#000; }
+ .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:860px) { .two { grid-template-columns:1fr; } }
+ .jumps { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+ .jbtn { background:#EFE6D6; border:1px solid var(--bd); color:var(--tx); padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+ table { width:100%; border-collapse:collapse; font-size:13px; } th, td { border:1px solid var(--bd); padding:7px 9px; text-align:left; vertical-align:top; } th { background:#EFE6D6; }
+ .warn li { margin-bottom:6px; }
+ audio { width:100%; margin-top:4px; }
+ pre { white-space:pre-wrap; word-break:break-word; background:#FBF7EF; border:1px solid var(--bd); border-radius:10px; padding:12px; font-size:12.8px; max-height:360px; overflow:auto; margin:0; font-family:inherit; }
+ .bar { position:fixed; left:0; right:0; bottom:0; z-index:99; background:rgba(255,253,248,0.98); border-top:2px solid var(--red); padding:10px 16px; }
+ .bar-in { max-width:1180px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+ .btn { border:1px solid var(--bd); background:#EFE6D6; color:var(--tx); padding:8px 13px; border-radius:9px; font-size:13px; font-weight:800; cursor:pointer; font-family:inherit; }
+ .btn.active { background:var(--tx); color:#fff; border-color:var(--tx); }
+ .btn.send { background:var(--red); color:#fff; border-color:var(--red); margin-left:auto; } .btn.send:disabled { opacity:0.4; cursor:not-allowed; }
+ input.memo { flex:1; min-width:220px; border:1px solid var(--bd); padding:9px 12px; border-radius:9px; font-size:13px; font-family:inherit; background:#fff; }
+ #st { width:100%; font-size:12.5px; font-weight:800; color:var(--green); min-height:18px; }
+</style>
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head><body><div class="wrap">
+ <div class="new">v2 수정 완료 · Gemini Fenrir 상업 이용 가능 · BGM·SFX 0% · 구어체 5곳 · 흰빵 8.8¢<small>v1 전체 자산은 v1_백업/에 보존되어 있습니다. 대기 폴더 복사 전 확인판입니다.</small></div>
+ <div class="hero"><h1>Could You Survive 1923 New York on $22 a Week? (Exact BLS Ledger)</h1>
+  <p>영어 성우 <b>Google Gemini 3.8 Flash TTS (Fenrir)</b> · BGM·SFX 0% · 흰빵 8.8¢/lb · 실사(1929 PD) + BLS 635 실물 + HyperFrames 영수증 · 영어 자막 22줄 · 1920x1080 30fps</p></div>
+ <div class="kpi-row">
+  <div class="kpi"><div class="l">길이</div><div class="v">64.53초</div></div>
+  <div class="kpi"><div class="l">용량</div><div class="v">36.2 MB</div></div>
+  <div class="kpi"><div class="l">영상-소리 길이 차</div><div class="v">0.013초</div></div>
+  <div class="kpi"><div class="l">음량 / 믹스</div><div class="v">-14 LUFS · 순수 음성</div></div>
+  <div class="kpi"><div class="l">렌더</div><div class="v">RTX 3070 nvenc 1회</div></div>
+ </div>
+ <div class="card"><h2>1. 완성 본편 (v2)</h2><video id="vid" controls playsinline preload="metadata" poster="./assets/img_01.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%98%81%EC%96%B4%EA%B6%8C%EC%97%AD%EC%82%AC_A1_1923%EB%89%B4%EC%9A%95%EC%98%81%EC%88%98%EC%A6%9D_%ED%8C%8C%EC%9D%BC%EB%9F%BF60s_20261226/%EB%B0%B0%ED%8F%AC%EC%A4%80%EB%B9%84/%5B%EC%97%AD%EC%82%AC%EC%B1%84%EB%84%90%5D%20Could%20You%20Survive%201923%20New%20York%20on%20%2422%20a%20Week%20%28Exact%20BLS%20Ledger%29.mp4"></video><div class="jumps"><button class="jbtn" type="button" onclick="seekTo(0.00)">0:00 주급 $22 · 흰빵 8.8¢ (실사)</button><button class="jbtn" type="button" onclick="seekTo(12.04)">0:12 BLS 635 · 주급 비교</button><button class="jbtn" type="button" onclick="seekTo(27.26)">0:27 영수증 차감</button><button class="jbtn" type="button" onclick="seekTo(54.86)">0:54 -$1.00 도장</button><button class="jbtn" type="button" onclick="seekTo(58.26)">0:58 1달러 구멍</button></div></div>
+ <div class="two">
+  <div class="card"><h2>2. 썸네일 1280x720 (영상과 같은 이름)</h2><img class="full" src="./assets/img_01.jpg" alt=""></div>
+  <div class="card"><h2>3. v2 반영 및 청취 확인 요약</h2><ul class="warn">
+   <li><b>상업 안전 성우:</b> Google Gemini 3.8 Flash TTS <code>Fenrir</code>로 전면 교체했습니다.</li>
+   <li><b>전수 직접 청취 통과:</b> 1차 합성본에서 0:52 'Every single week.' 오발음('kingle')을 잡아내 재합성했고, 최종본은 <code>eight point eight cents</code>, 모든 금액·숫자, <code>Every single week.</code>, 끝 처리 모두 정상입니다.</li>
+   <li><b>BGM·SFX 0%:</b> 배경음과 효과음을 모두 빼고 2단계 <code>loudnorm</code>(-14 LUFS / -1.5 dBTP) 순수 나레이션만 넣었습니다.</li>
+   <li><b>흰빵 8.8¢/lb:</b> 대본·자막·가격표·영수증 주석·설명란 모두 8.8¢/lb로 통일했습니다(11¢ 표기 0건).</li>
+  </ul></div>
+ </div>
+ <div class="card"><h2>4. v1 → v2 변경 내역</h2><table><tr><th>항목</th><th>v1</th><th>v2</th><th>비고</th></tr><tr><td>성우</td><td>ElevenLabs Brian (무료 등급 · 상업 불가)</td><td><b>Google Gemini 3.8 Flash TTS (Fenrir)</b> — 상업 이용 가능, 미국 다큐 톤</td><td>전수 직접 청취 중 1차본 'kingle' 오발음 발견 → 재합성본 'Every single week.' 통과</td></tr><tr><td>BGM · SFX</td><td>피아노 BGM + 타자기·계산기·도장 SFX</td><td><b>BGM 0% · SFX 0%</b> (순수 나레이션만)</td><td>사용자 선택 및 레퍼런스 3/4 기준 반영</td></tr><tr><td>흰빵 가격</td><td>a loaf of bread cost eleven cents (11¢)</td><td><b>a pound of white bread cost 8.8 cents (8.8¢/lb)</b></td><td>BLS Bulletin 635 표 7 1923년 51개 도시 평균 실측 일치</td></tr><tr><td>구어체 5곳</td><td>entry rung / flat, or seven bucks / pull / haven't bought / Factor in sundries</td><td><b>right near the bottom / apartment — seven dollars / take / haven't even paid for / Add basic clothes and everyday supplies</b></td><td>자연스러운 미국 구어체 다듬기 (숫자 계산 $22~-$1.00 동일)</td></tr><tr><td>음량 / 길이</td><td>64.23초 · -14 LUFS</td><td><b>64.53초 · -14 LUFS / -1.5 dBTP</b> (2단계 loudnorm, 끝 여운 2.5초)</td><td>48kHz stereo</td></tr><tr><td>렌더</td><td>RTX 3070 h264_nvenc 1회</td><td><b>RTX 3070 h264_nvenc 1회</b> (HyperFrames + bt709)</td><td>사후 검수·재렌더 없이 완료</td></tr></table></div>
+ <div class="card"><h2>5. v2 나레이션 직접 청취</h2>
+  <p style="margin:0 0 8px;font-size:13px"><b>앞 20초 (precheck/a1_open20s.wav):</b><audio controls preload="none" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%98%81%EC%96%B4%EA%B6%8C%EC%97%AD%EC%82%AC_A1_1923%EB%89%B4%EC%9A%95%EC%98%81%EC%88%98%EC%A6%9D_%ED%8C%8C%EC%9D%BC%EB%9F%BF60s_20261226/precheck/a1_open20s.wav"></audio></p>
+  <p style="margin:0;font-size:13px"><b>전체 나레이션 (tts/narration_fenrir_v2.wav · 61.98s):</b><audio controls preload="none" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%98%81%EC%96%B4%EA%B6%8C%EC%97%AD%EC%82%AC_A1_1923%EB%89%B4%EC%9A%95%EC%98%81%EC%88%98%EC%A6%9D_%ED%8C%8C%EC%9D%BC%EB%9F%BF60s_20261226/tts/narration_fenrir_v2.wav"></audio></p>
+ </div>
+ <div class="card"><h2>6. 업로드 설명 (.txt)</h2><pre>[제목]
+Could You Survive 1923 New York on $22 a Week? (Exact BLS Ledger)
+
+[제목후보]
+Could You Survive 1920s New York on $22 a Week? (Exact Ledger)
+$22 a Week in 1923 New York: The Real Ledger Ends at Minus $1
+
+[설명]
+In 1923, an unskilled worker in New York City took home about $22 a week — when a pound of white bread cost 8.8 cents. We run the weekly ledger line by line: tenement rent, family food, coal, gas and ice, the five-cent subway, clothing and everyday supplies. It finishes at minus one dollar, every single week.
+
+Sources:
+- U.S. Bureau of Labor Statistics, Bulletin No. 635, &quot;Retail Prices of Food, 1923-36&quot; (FRASER, Federal Reserve Bank of St. Louis; white bread 8.8¢/lb, 51-city average)
+- New York State Department of Labor, 1923 factory earnings (average about $26.92 a week)
+- NYC Dual Contracts (1913): the five-cent subway fare
+Note: rent, fuel and everyday supplies are a reconstructed weekly budget for one entry-level household. Food prices follow BLS 1923 averages.
+Archival footage: &quot;Skyscraper Symphony&quot; (1929), Robert Florey, public domain.
+
+#history #1920s #NewYork #costofliving #economichistory
+
+[태그]
+1923, 1920s New York, New York history, cost of living history, 1920s wages, tenement, Bureau of Labor Statistics, history documentary, economic history, Roaring Twenties
+</pre></div>
+</div>
+<div class="bar"><div class="bar-in">
+ <button id="bOk" class="btn" type="button" onclick="pick('approve')">좋아</button>
+ <button id="bFix" class="btn" type="button" onclick="pick('fix')">수정</button>
+ <button id="bHold" class="btn" type="button" onclick="pick('hold')">보류</button>
+ <button class="btn" type="button" onclick="pick('')">선택 해제</button>
+ <input id="memo" class="memo" type="text" oninput="save()" placeholder="메모 (수정할 때는 시각과 요청 내용)">
+ <button id="bSend" class="btn send" type="button" onclick="go()" disabled>전송</button>
+ <div id="st"></div>
+</div></div>
+<script>
+const STORE_KEY = "en_history_a1_pilot_20261226_v2";
+const MP4_PATH = "C:\\Users\\pcom\\agy-work\\제작\\영어권역사_A1_1923뉴욕영수증_파일럿60s_20261226\\배포준비\\[역사채널] Could You Survive 1923 New York on $22 a Week (Exact BLS Ledger).mp4";
+const TXT_PATH = "C:\\Users\\pcom\\agy-work\\제작\\영어권역사_A1_1923뉴욕영수증_파일럿60s_20261226\\배포준비\\[역사채널] Could You Survive 1923 New York on $22 a Week (Exact BLS Ledger).txt";
+const TITLE_TXT = "Could You Survive 1923 New York on $22 a Week? (Exact BLS Ledger)";
+const SEND_URL = "http://127.0.0.1:8788/send";
+let choice = "";
+function seekTo(sec) { const v = document.getElementById("vid"); if (v) { v.currentTime = Math.max(0, sec); v.play().catch(() => {}); } }
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ choice, memo: document.getElementById("memo").value })); } catch (e) {} }
+function syncUI() {
+  document.getElementById("bOk").classList.toggle("active", choice === "approve");
+  document.getElementById("bFix").classList.toggle("active", choice === "fix");
+  document.getElementById("bHold").classList.toggle("active", choice === "hold");
+  document.getElementById("bSend").disabled = !choice;
+}
+function pick(v) { choice = v; save(); syncUI(); }
+function load() {
+  try { const p = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (p && typeof p === "object") { choice = p.choice || ""; document.getElementById("memo").value = p.memo || ""; } } catch (e) {}
+  syncUI();
+}
+async function go() {
+  const st = document.getElementById("st");
+  if (!choice) { st.textContent = "좋아 · 수정 · 보류 중 하나를 먼저 골라 주세요."; return; }
+  const memo = document.getElementById("memo").value.trim();
+  const label = choice === "approve" ? "좋아" : (choice === "fix" ? "수정" : "보류");
+  const lines = ["채널: 역사채널", "유형: 영어권 역사 리부트 A1 60초 파일럿 v2 완성본 확인",
+    "- [A1 v2] " + label + " | " + TITLE_TXT + " | " + MP4_PATH + " | " + TXT_PATH];
+  if (memo) lines.push("메모: " + memo);
+  st.textContent = "전송 중...";
+  try {
+    const r = await fetch(SEND_URL, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ text: lines.join("\n") }) });
+    st.textContent = r.ok ? ("전송했습니다 (" + label + ")") : ("전송 주의: 서버 응답 " + r.status);
+  } catch (e) { st.textContent = "전송 서버(8788)에 연결하지 못했습니다."; }
+}
+load();
+</script></body></html>
