@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@HistoryEssays 리브랜딩 — 채널명 · 로고 · 배너 선택</title>
+<style>
+  :root {
+    --bg:#0c1017; --card:#141a24; --sub:#0f141d; --bd:#283344;
+    --tx:#eef2f7; --mut:#94a3b8; --sky:#3b82f6; --ok:#10b981; --gold:#e5a93b;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:22px 20px 120px; background:var(--bg); color:var(--tx);
+    font-family:'Pretendard','Segoe UI','Malgun Gothic',sans-serif; line-height:1.5;
+  }
+  .wrap { max-width:1240px; margin:0 auto; }
+  .head {
+    background:#132135; border:2px solid var(--sky); border-radius:14px;
+    padding:16px 20px; margin-bottom:20px;
+  }
+  .head h1 { margin:0; font-size:21px; font-weight:800; }
+  .head p { margin:6px 0 0; font-size:13.5px; color:#cbd5e1; }
+  .safe-toggle {
+    margin-top:10px; display:inline-flex; align-items:center; gap:8px;
+    background:#1b2940; border:1px solid #355078; color:#e2e8f0;
+    padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer;
+  }
+  .card {
+    background:var(--card); border:2px solid var(--bd); border-radius:16px;
+    padding:18px 20px; margin-bottom:18px; transition:border-color 0.15s, background 0.15s;
+  }
+  .card.selected { border-color:var(--ok); background:#11221d; }
+  .card-head {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:12px; flex-wrap:wrap; margin-bottom:14px;
+  }
+  .pill {
+    display:inline-block; background:#243145; color:#93c5fd; font-weight:800;
+    font-size:12px; padding:2px 9px; border-radius:999px; margin-right:6px;
+  }
+  .free-badge {
+    display:inline-block; background:rgba(16,185,129,0.16); color:#6ee7b7;
+    border:1px solid rgba(16,185,129,0.45); font-size:11.5px; padding:1px 8px;
+    border-radius:999px; margin-left:6px; font-weight:700;
+  }
+  .card h2 { margin:4px 0 2px; font-size:22px; }
+  .handle { font-size:14px; color:#cbd5e1; }
+  .pick-btn {
+    padding:10px 18px; border-radius:10px; border:1px solid var(--bd);
+    background:#1e293b; color:#fff; font-weight:800; font-size:14px;
+    cursor:pointer; font-family:inherit;
+  }
+  .card.selected .pick-btn { background:var(--ok); color:#052e16; border-color:var(--ok); }
+  .logo-strip {
+    display:flex; flex-wrap:wrap; align-items:center; gap:20px;
+    background:var(--sub); border:1px solid #222b3a; border-radius:12px;
+    padding:14px 18px; margin-bottom:14px;
+  }
+  .pv-item { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12px; color:var(--mut); }
+  .pv-sq { width:112px; height:112px; border-radius:10px; object-fit:cover; border:1px solid #334155; }
+  .pv-lg { width:112px; height:112px; border-radius:50%; object-fit:cover; border:2px solid #475569; }
+  .mock-dark, .mock-light {
+    display:flex; align-items:center; gap:10px; padding:11px 14px;
+    border-radius:10px; min-width:240px;
+  }
+  .mock-dark { background:#0f0f0f; border:1px solid #2a2a2a; color:#f1f1f1; }
+  .mock-light { background:#ffffff; border:1px solid #d4d4d8; color:#0f0f0f; }
+  .pv-sm { width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+  .mm-t { font-size:13px; font-weight:700; }
+  .mm-s { font-size:11.5px; opacity:0.7; }
+  .banner-wrap {
+    position:relative; width:100%; border-radius:12px; overflow:hidden;
+    border:1px solid #334155; margin-bottom:14px; background:#000;
+  }
+  .banner-wrap img { width:100%; display:block; }
+  .safe-box {
+    display:none; position:absolute;
+    left:19.805%; top:35.278%; width:60.39%; height:29.375%;
+    border:2px dashed #ff4d4d; box-shadow:0 0 0 9999px rgba(0,0,0,0.45);
+    pointer-events:none;
+  }
+  body.show-safe .safe-box { display:block; }
+  .safe-lbl {
+    position:absolute; right:6px; top:-22px; background:#ff4d4d; color:#fff;
+    font-size:11px; font-weight:800; padding:1px 7px; border-radius:4px;
+  }
+  .info { font-size:13.5px; color:#cbd5e1; }
+  .info b { color:#f8fafc; }
+  .about {
+    margin-top:8px; background:var(--sub); border:1px solid #222b3a;
+    border-radius:10px; padding:10px 13px; font-size:13px;
+  }
+  .about .en { color:#e2e8f0; margin-bottom:4px; }
+  .about .ko { color:var(--mut); }
+  .mix {
+    background:var(--card); border:2px solid #334155; border-radius:16px;
+    padding:18px 20px; margin-top:24px;
+  }
+  .mix h3 { margin:0 0 12px; font-size:16.5px; color:#93c5fd; }
+  .mix-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:12px; }
+  @media (max-width:760px) { .mix-grid { grid-template-columns:1fr; } }
+  label { display:block; font-size:12.5px; font-weight:700; color:var(--mut); margin-bottom:5px; }
+  select, input[type="text"], textarea {
+    width:100%; border-radius:9px; border:1px solid #334155;
+    background:#0b101b; color:var(--tx); padding:10px 12px; font-size:13.5px; font-family:inherit;
+  }
+  textarea { min-height:72px; margin-bottom:10px; }
+  .bar {
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    background:rgba(12,16,23,0.97); border-top:2px solid var(--sky);
+    padding:10px 16px;
+  }
+  .bar-in {
+    max-width:1240px; margin:0 auto; display:flex; gap:10px;
+    flex-wrap:wrap; align-items:center;
+  }
+  .btn-send {
+    background:var(--sky); color:#fff; border:0; border-radius:10px;
+    padding:10px 22px; font-size:14.5px; font-weight:800; cursor:pointer; font-family:inherit;
+    margin-left:auto;
+  }
+  .btn-send:disabled { opacity:0.4; cursor:not-allowed; }
+  .btn-clr {
+    background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:9px;
+    padding:9px 13px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit;
+  }
+  #selSummary { font-size:13.5px; font-weight:700; color:#e2e8f0; }
+  #st { width:100%; font-size:12.5px; font-weight:800; color:#6ee7b7; min-height:17px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>채널: 역사채널 · @HistoryEssays 리브랜딩 (채널명 · 로고 · 배너 4세트)</h1>
+    <p>모든 핸들은 오늘(2026-12-26) 유튜브 실시간 조회로 <b>선점 가능(HTTP 404)</b> 확인을 마쳤습니다. 로고는 <b>800×800 PNG (4배 슈퍼샘플링)</b>, 배너는 <b>2560×1440 PNG</b>입니다.<br>
+    마음에 드는 세트를 고르거나 아래에서 <b>채널명 + 로고/배너 교차 조합</b>도 가능합니다. (선택 전송 시 확정 폴더로 정리해 드리며 유튜브 자동 업로드는 하지 않습니다.)</p>
+    <button type="button" class="safe-toggle" onclick="toggleSafe()">
+      <span id="safeTxt">⬜ 모바일·데스크톱 안전 영역(1546×423) 표시 켜기</span>
+    </button>
+  </div>
+
+  <div id="cards"></div>
+
+  <div class="mix">
+    <h3>교차 조합 / 직접 수정 (선택 사항)</h3>
+    <div class="mix-grid">
+      <div>
+        <label for="mixName">채널명 · 핸들</label>
+        <select id="mixName" onchange="onMixChange()">
+          <option value="">(세트 선택 그대로)</option>
+          <option value="H1">H1 · The Real Ledger (@TheRealLedger)</option>
+          <option value="H2">H2 · The Exact Record (@TheExactRecord)</option>
+          <option value="H3">H3 · Real Cost History (@RealCostHistory)</option>
+          <option value="H4">H4 · Audit of History (@AuditOfHistory)</option>
+        </select>
+      </div>
+      <div>
+        <label for="mixArt">로고 · 배너 디자인</label>
+        <select id="mixArt" onchange="onMixChange()">
+          <option value="">(세트 선택 그대로)</option>
+          <option value="H1">H1 디자인 (크림 장부 + 크림슨)</option>
+          <option value="H2">H2 디자인 (옵시디언 슬레이트 + 브래스 골드)</option>
+          <option value="H3">H3 디자인 (뱅크노트 에메랄드 + 골드)</option>
+          <option value="H4">H4 디자인 (에디토리얼 차콜 + 프레스 레드)</option>
+        </select>
+      </div>
+    </div>
+    <label for="memo">추가 요청 메모</label>
+    <textarea id="memo" oninput="save()" placeholder="예: H2 채널명에 H1 크림 장부 디자인 조합해 줘 / 부제 문구 이렇게 바꿔 줘"></textarea>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <span id="selSummary">선택 없음</span>
+    <button type="button" class="btn-clr" onclick="clearAll()">선택 해제</button>
+    <button type="button" class="btn-send" id="bSend" onclick="sendPick()" disabled>🚀 선택 전송</button>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "history_rebrand_20261226_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const ASSET_BASE = "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%97%AD%EC%82%AC%EC%B1%84%EB%84%90_%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9_20261226/";
+
+const SETS = [
+  {
+    code: "H1",
+    name: "The Real Ledger",
+    handle: "@TheRealLedger",
+    concept: "아카이브 크림 장부 + 크림슨 (#F4EEE3 · #1C1917 · #B3261E)",
+    fit: "A1(1923 뉴욕 주급 $22 영수증) 톤과 100% 일체감. 미국 시청자에게 '실제 숫자·영수증으로 검증하는 고급 다큐' 인상.",
+    logo: "logo_H1_TheRealLedger_800x800.png",
+    banner: "banner_H1_TheRealLedger_2560x1440.png",
+    aboutEn: "Every dollar. Every receipt. Verified history. We audit the real cost of living, turning points, and buried records using primary sources and archival ledgers.",
+    aboutKo: "모든 달러, 모든 영수증, 검증된 역사. 1차 사료와 실제 기록 장부를 바탕으로 과거의 생활비와 결정적 순간을 투명하게 파헤칩니다."
+  },
+  {
+    code: "H2",
+    name: "The Exact Record",
+    handle: "@TheExactRecord",
+    concept: "옵시디언 슬레이트 + 브래스 골드 (#0E1624 · #F8FAFC · #E5A93B)",
+    fit: "파일럿 4선(A1 생활비 · A3 화폐사 · B1 $65B 사기 · B2 Helios 522) 전부를 아우르는 가장 넓은 프리미엄 다큐 우산.",
+    logo: "logo_H2_TheExactRecord_800x800.png",
+    banner: "banner_H2_TheExactRecord_2560x1440.png",
+    aboutEn: "Primary sources. Exact numbers. Zero myths. Deep-dive archival documentaries reconstructing how money, power, and critical failures actually unfolded.",
+    aboutKo: "1차 사료, 정확한 숫자, 신화 제로. 돈과 권력, 그리고 결정적 참사가 실제로 어떻게 벌어졌는지 아카이브로 복원합니다."
+  },
+  {
+    code: "H3",
+    name: "Real Cost History",
+    handle: "@RealCostHistory",
+    concept: "뱅크노트 에메랄드 + 웜 아이보리 + 골드 (#113B2B · #FAF6EE · #D9A74A)",
+    fit: "달러 지폐를 연상시키는 고RPM 경제·금융사 특화 비주얼. 광고주 친화성과 영어권 검색 키워드('Real Cost') 강점.",
+    logo: "logo_H3_RealCostHistory_800x800.png",
+    banner: "banner_H3_RealCostHistory_2560x1440.png",
+    aboutEn: "What life really cost — verified in the archives. Line-by-line breakdowns of historic wages, prices, empires of money, and economic turning points.",
+    aboutKo: "그 시대를 사는 데 실제로 얼마가 들었을까? 아카이브로 검증한 임금·물가·화폐 제국·경제 전환점의 한 줄 한 줄 해부."
+  },
+  {
+    code: "H4",
+    name: "Audit of History",
+    handle: "@AuditOfHistory",
+    concept: "에디토리얼 차콜 + 프레스 레드 (#141417 · #FFFFFF · #D92626)",
+    fit: "이코노미스트·Vox 계열의 날카로운 탐사 저널리즘 무드. 금융 사기(B1)·참사 원인(B2)·경제 모순(A1)에 강한 클릭 펀치.",
+    logo: "logo_H4_AuditOfHistory_800x800.png",
+    banner: "banner_H4_AuditOfHistory_2560x1440.png",
+    aboutEn: "Following the paper trail behind history's biggest moments. Archival investigations, ledger breakdowns, and forensic stories told strictly from primary records.",
+    aboutKo: "역사의 거대한 순간 뒤에 숨은 종이 흔적을 추적합니다. 1차 기록만으로 풀어내는 아카이브 탐사 다큐."
+  }
+];
+
+let selectedSet = "";
+let safeOn = false;
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function render() {
+  document.getElementById("cards").innerHTML = SETS.map(s => {
+    const lUrl = ASSET_BASE + encodeURIComponent(s.logo);
+    const bUrl = ASSET_BASE + encodeURIComponent(s.banner);
+    return (
+      '<div class="card" id="card_' + s.code + '">' +
+        '<div class="card-head">' +
+          '<div>' +
+            '<span class="pill">' + s.code + '</span><span style="font-size:12.5px;color:#94a3b8">' + esc(s.concept) + '</span>' +
+            '<h2>' + esc(s.name) + '</h2>' +
+            '<div class="handle">' + esc(s.handle) + '<span class="free-badge">404 선점 가능</span></div>' +
+          '</div>' +
+          '<button type="button" class="pick-btn" id="btn_' + s.code + '" onclick="pickSet(\'' + s.code + '\')">이 세트 선택</button>' +
+        '</div>' +
+        '<div class="logo-strip">' +
+          '<div class="pv-item"><img class="pv-sq" src="' + lUrl + '" alt=""><span>800×800 원본</span></div>' +
+          '<div class="pv-item"><img class="pv-lg" src="' + lUrl + '" alt=""><span>유튜브 원형 프로필</span></div>' +
+          '<div class="mock-dark"><img class="pv-sm" src="' + lUrl + '" alt=""><div><div class="mm-t">' + esc(s.name) + '</div><div class="mm-s">' + esc(s.handle) + ' · 다크 모드</div></div></div>' +
+          '<div class="mock-light"><img class="pv-sm" src="' + lUrl + '" alt=""><div><div class="mm-t">' + esc(s.name) + '</div><div class="mm-s">' + esc(s.handle) + ' · 라이트 모드</div></div></div>' +
+        '</div>' +
+        '<div class="banner-wrap">' +
+          '<img src="' + bUrl + '" alt="' + esc(s.name) + ' banner">' +
+          '<div class="safe-box"><span class="safe-lbl">모바일·데스크톱 안전 영역 (1546×423)</span></div>' +
+        '</div>' +
+        '<div class="info"><b>적합성:</b> ' + esc(s.fit) + '</div>' +
+        '<div class="about">' +
+          '<div class="en"><b>About (EN):</b> ' + esc(s.aboutEn) + '</div>' +
+          '<div class="ko"><b>해석:</b> ' + esc(s.aboutKo) + '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+}
+
+function toggleSafe() {
+  safeOn = !safeOn;
+  document.body.classList.toggle("show-safe", safeOn);
+  document.getElementById("safeTxt").textContent = (safeOn ? "☑ " : "⬜ ") + "모바일·데스크톱 안전 영역(1546×423) 표시 " + (safeOn ? "끄기" : "켜기");
+}
+
+function save() {
+  const payload = {
+    selectedSet,
+    mixName: document.getElementById("mixName").value,
+    mixArt: document.getElementById("mixArt").value,
+    memo: document.getElementById("memo").value
+  };
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(payload)); } catch (x) {}
+  syncUI();
+}
+
+function syncUI() {
+  SETS.forEach(s => {
+    const active = selectedSet === s.code;
+    document.getElementById("card_" + s.code).classList.toggle("selected", active);
+    document.getElementById("btn_" + s.code).textContent = active ? "✔ 선택됨" : "이 세트 선택";
+  });
+  const mn = document.getElementById("mixName").value;
+  const ma = document.getElementById("mixArt").value;
+  const memo = document.getElementById("memo").value.trim();
+  const hasAny = Boolean(selectedSet || mn || ma || memo);
+  let summary = "선택 없음";
+  if (mn || ma) {
+    summary = "교차 조합: 이름 " + (mn || selectedSet || "미정") + " + 디자인 " + (ma || selectedSet || "미정");
+  } else if (selectedSet) {
+    const found = SETS.find(s => s.code === selectedSet);
+    summary = "선택됨: " + found.code + " · " + found.name + " (" + found.handle + ")";
+  } else if (memo) {
+    summary = "메모 입력됨";
+  }
+  document.getElementById("selSummary").textContent = summary;
+  document.getElementById("bSend").disabled = !hasAny;
+}
+
+function pickSet(code) {
+  selectedSet = (selectedSet === code) ? "" : code;
+  if (selectedSet) {
+    document.getElementById("mixName").value = "";
+    document.getElementById("mixArt").value = "";
+  }
+  save();
+}
+
+function onMixChange() {
+  const mn = document.getElementById("mixName").value;
+  const ma = document.getElementById("mixArt").value;
+  if (mn || ma) selectedSet = "";
+  save();
+}
+
+function clearAll() {
+  selectedSet = "";
+  document.getElementById("mixName").value = "";
+  document.getElementById("mixArt").value = "";
+  document.getElementById("memo").value = "";
+  document.getElementById("st").textContent = "";
+  save();
+}
+
+function load() {
+  try {
+    const p = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (p && typeof p === "object") {
+      selectedSet = p.selectedSet || "";
+      document.getElementById("mixName").value = p.mixName || "";
+      document.getElementById("mixArt").value = p.mixArt || "";
+      document.getElementById("memo").value = p.memo || "";
+    }
+  } catch (x) {}
+  syncUI();
+}
+
+async function sendPick() {
+  const st = document.getElementById("st");
+  const mn = document.getElementById("mixName").value;
+  const ma = document.getElementById("mixArt").value;
+  const memo = document.getElementById("memo").value.trim();
+  const nameCode = mn || selectedSet;
+  const artCode = ma || selectedSet;
+  if (!nameCode && !artCode && !memo) {
+    st.textContent = "먼저 세트나 교차 조합 또는 메모를 입력해 주세요.";
+    return;
+  }
+  const lines = ["채널: 역사채널", "유형: @HistoryEssays 리브랜딩 채널명·로고·배너 선택"];
+  if (nameCode) {
+    const ns = SETS.find(s => s.code === nameCode);
+    lines.push("- 채널명/핸들: " + ns.code + " | " + ns.name + " | " + ns.handle);
+  }
+  if (artCode) {
+    const as = SETS.find(s => s.code === artCode);
+    lines.push("- 로고/배너 디자인: " + as.code + " | " + as.logo + " | " + as.banner);
+  }
+  if (memo) lines.push("- 메모: " + memo);
+  st.textContent = "전송 중...";
+  try {
+    const r = await fetch(SEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ text: lines.join("\n") })
+    });
+    st.textContent = r.ok ? "전송했습니다! 선택하신 세트로 확정 브랜딩 키트를 정리해 드릴게요." : "전송 주의: 서버 응답 " + r.status;
+  } catch (x) {
+    st.textContent = "전송 서버(8788)에 연결하지 못했습니다.";
+  }
+}
+
+render();
+load();
+</script>
+</body>
+</html>
