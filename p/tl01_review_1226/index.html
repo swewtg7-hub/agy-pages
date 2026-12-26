@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[완성 확인] 타이탄로그 TL01 — 다이소 박정부</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#080b11; --sf:#111622; --sf2:#161d2e; --bd:#26324a; --tx:#f3f4f6; --mut:#9ca3af; --coral:#ef6367; --gold:#f5c542; --green:#10b981; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--tx); line-height:1.6; padding-bottom:135px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:22px 18px; }
+  .hero { background:linear-gradient(125deg,#182338 0%,#2d151d 100%); border:1.5px solid rgba(239,99,103,0.6); border-radius:16px; padding:18px 22px; margin-bottom:16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .hero img.logo { width:64px; height:64px; border-radius:50%; border:3px solid #fff; object-fit:cover; }
+  .hero h1 { margin:4px 0; font-size:21px; font-weight:900; }
+  .hero p { margin:0; font-size:13px; color:#d1d5db; }
+  .badge { display:inline-block; background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.5); color:#6ee7b7; font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+  @media (max-width:780px) { .kpi-row { grid-template-columns:repeat(2,1fr); } }
+  .kpi { background:var(--sf); border:1px solid var(--bd); border-radius:12px; padding:12px 14px; }
+  .kpi .l { font-size:12px; color:var(--mut); }
+  .kpi .v { font-size:16px; font-weight:900; color:#fff; margin-top:2px; }
+  .card { background:var(--sf); border:1px solid var(--bd); border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+  .card h2 { margin:0 0 10px; font-size:16.5px; font-weight:900; color:#fde047; }
+  video, img.full { width:100%; border-radius:10px; display:block; background:#000; }
+  .jumps { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+  .jbtn { background:#1b2436; border:1px solid #334155; color:#e5e7eb; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .jbtn:hover { border-color:var(--coral); color:#fff; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:860px) { .two { grid-template-columns:1fr; } }
+  pre { white-space:pre-wrap; word-break:break-word; background:#0b101b; border:1px solid var(--bd); border-radius:10px; padding:13px; font-size:12.8px; color:#cbd5e1; max-height:380px; overflow:auto; font-family:inherit; line-height:1.58; margin:0; }
+  ul.flist { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,1fr); gap:6px; font-size:12.5px; }
+  @media (max-width:700px) { ul.flist { grid-template-columns:1fr; } }
+  ul.flist li { background:#0b101b; border:1px solid var(--bd); border-radius:7px; padding:6px 10px; display:flex; justify-content:space-between; gap:8px; }
+  ul.flist code { color:#93c5fd; word-break:break-all; }
+  ul.flist span { color:var(--mut); white-space:nowrap; }
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:99; background:rgba(8,11,17,0.97); border-top:2px solid var(--coral); padding:11px 16px; }
+  .bar-in { max-width:1180px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .btn { border:1px solid #334155; background:var(--sf2); color:#fff; padding:8px 13px; border-radius:9px; font-size:13px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .btn.ok { border-color:rgba(16,185,129,0.55); background:rgba(16,185,129,0.14); color:#a7f3d0; }
+  .btn.ok.active { background:var(--green); color:#052e16; border-color:var(--green); }
+  .btn.fix { border-color:rgba(239,68,68,0.55); background:rgba(239,68,68,0.14); color:#fecaca; }
+  .btn.fix.active { background:#ef4444; color:#fff; border-color:#ef4444; }
+  .btn.hold { border-color:rgba(245,197,66,0.55); background:rgba(245,197,66,0.12); color:#fde68a; }
+  .btn.hold.active { background:var(--gold); color:#000; border-color:var(--gold); }
+  .btn.send { background:var(--gold); color:#000; border-color:var(--gold); margin-left:auto; }
+  .btn.send:disabled { opacity:0.42; cursor:not-allowed; }
+  input.memo { flex:1; min-width:200px; background:#0b101b; border:1px solid #334155; color:#fff; padding:9px 12px; border-radius:9px; font-size:13px; font-family:inherit; }
+  #st { width:100%; font-size:12.5px; font-weight:800; color:#6ee7b7; min-height:18px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    document.querySelectorAll("video").forEach(function(v) {
+      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
+      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
+        const note = document.createElement("div");
+        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+        note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+        v.replaceWith(note);
+      }
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="badge">완성 본편 확인 대기 · 컨펌 전 대기폴더 미투입</span>
+      <h1>"일본 거 아냐?" 천 원짜리 팔아 월세 내고 4.5조 만든 박정부의 진짜 계산법</h1>
+      <p>성우 <b>Taesub</b> (tempo 0.95) · 원음 9컷 + 나레이션 81컷 · 썸네일 <b>짝2</b> · 14개국어 + 한국어 자막</p>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">최종 러닝타임</div><div class="v">8분 39초 (90컷)</div></div>
+    <div class="kpi"><div class="l">파일 크기 / 규격</div><div class="v">620.9 MB · 1080p</div></div>
+    <div class="kpi"><div class="l">영상−소리 길이 차</div><div class="v">0.000초</div></div>
+    <div class="kpi"><div class="l">패키징 세트</div><div class="v">20파일 (14개국어 완비)</div></div>
+  </div>
+
+  <div class="card">
+    <h2>1. 완성 본편 재생 (장 6개 점프)</h2>
+    <video id="vid" controls playsinline preload="metadata" poster="./assets/img_01.jpg" src="file:///C:/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%ED%83%80%EC%9D%B4%ED%83%84%EB%A1%9C%EA%B7%B8/EP08_%EB%8B%A4%EC%9D%B4%EC%86%8C%EB%B0%95%EC%A0%95%EB%B6%80/%EB%B0%B0%ED%8F%AC%EC%A4%80%EB%B9%84/%5B%ED%83%80%EC%9D%B4%ED%83%84%EB%A1%9C%EA%B7%B8%5D%20%EC%9D%BC%EB%B3%B8%20%EA%B1%B0%20%EC%95%84%EB%83%90%20%EC%B2%9C%20%EC%9B%90%EC%A7%9C%EB%A6%AC%20%ED%8C%94%EC%95%84%20%EC%9B%94%EC%84%B8%20%EB%82%B4%EA%B3%A0%204.5%EC%A1%B0%20%EB%A7%8C%EB%93%A0%20%EB%B0%95%EC%A0%95%EB%B6%80%EC%9D%98%20%EC%A7%84%EC%A7%9C%20%EA%B3%84%EC%82%B0%EB%B2%95.mp4"></video>
+    <div class="jumps"><button class="jbtn" type="button" onclick="seekTo(0)">00:00 오프닝 · "일본 거 아냐?" 5,000억으로 떼어 낸 꼬리표</button><button class="jbtn" type="button" onclick="seekTo(70)">01:10 1장. 일곱 살의 잿더미와 마흔다섯의 창업</button><button class="jbtn" type="button" onclick="seekTo(156)">02:36 2장. 천호동 13평과 IMF의 역설</button><button class="jbtn" type="button" onclick="seekTo(243)">04:03 3장. 천 원짜리 팔아 어떻게 월세를 내는가</button><button class="jbtn" type="button" onclick="seekTo(363)">06:03 4장. 5,000억을 꺼내 일본 지분을 되사다</button><button class="jbtn" type="button" onclick="seekTo(461)">07:41 에필로그. 40년의 계산법</button></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2>2. 썸네일 (짝2)</h2>
+      <img class="full" src="./assets/img_01.jpg" alt="썸네일">
+    </div>
+    <div class="card">
+      <h2>3. 앞단 크롭 확인 시트 (1/9)</h2>
+      <img class="full" src="./assets/img_02.jpg" alt="크롭 시트">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. 유튜브 메타데이터 (.txt)</h2>
+    <pre>[제목]
+"일본 거 아냐?" 천 원짜리 팔아 월세 내고 4.5조 만든 박정부의 진짜 계산법
+
+[제목 후보]
+일본 기업이라던 다이소, 천 원으로 4.5조 팔고 5,000억에 되찾은 반전
+일본 기업 꼬리표 떼고 4조 5천억 돌파 — 45세 늦깎이 창업자 박정부의 역전극
+
+[설명]
+"다이소, 일본 기업 아니야?" 오래도록 이 꼬리표를 달고 살던 아성다이소가 2023년 12월, 약 5,000억 원을 꺼내 일본 측 지분 34.21%를 전량 사들였습니다.
+천 원짜리, 비싸 봐야 5,000원짜리 물건을 팔아 어떻게 비싼 가게 월세를 내면서 2025년 매출 4조 5,363억 원, 영업이익 4,424억 원을 남겼을까요?
+일곱 살에 전쟁으로 아버지를 잃고 마흔다섯에 늦깎이 창업을 한 박정부 회장의 계산법 — 가격을 먼저 못 박는 역발상, 직매입과 무반품, TV 광고비 0원, 자동화 물류 허브까지 따라가 봅니다.
+
+[타임라인]
+00:00 오프닝 · "일본 거 아냐?" 5,000억으로 떼어 낸 꼬리표
+01:10 1장. 일곱 살의 잿더미와 마흔다섯의 창업
+02:36 2장. 천호동 13평과 IMF의 역설
+04:03 3장. 천 원짜리 팔아 어떻게 월세를 내는가
+06:03 4장. 5,000억을 꺼내 일본 지분을 되사다
+07:41 에필로그. 40년의 계산법
+
+[해시태그]
+#다이소 #박정부 #아성다이소 #천원숍 #균일가 #창업 #기업다큐 #타이탄로그
+</pre>
+  </div>
+
+  <div class="card">
+    <h2>5. 완성 패키지 목록 (배포준비/)</h2>
+    <ul class="flist"><li><code>TL01.ar.srt</code> <span>17,450 B</span></li>
+<li><code>TL01.de.srt</code> <span>14,258 B</span></li>
+<li><code>TL01.en.srt</code> <span>13,019 B</span></li>
+<li><code>TL01.es.srt</code> <span>13,851 B</span></li>
+<li><code>TL01.fr.srt</code> <span>14,580 B</span></li>
+<li><code>TL01.hi.srt</code> <span>25,635 B</span></li>
+<li><code>TL01.id.srt</code> <span>13,259 B</span></li>
+<li><code>TL01.ja.srt</code> <span>15,036 B</span></li>
+<li><code>TL01.jpg</code> <span>146,729 B</span></li>
+<li><code>TL01.ko.srt</code> <span>14,260 B</span></li>
+<li><code>TL01.langs.json</code> <span>23,017 B</span></li>
+<li><code>TL01.mp4</code> <span>651,019,022 B</span></li>
+<li><code>TL01.pt-BR.srt</code> <span>13,341 B</span></li>
+<li><code>TL01.ru.srt</code> <span>19,964 B</span></li>
+<li><code>TL01.srt</code> <span>14,260 B</span></li>
+<li><code>TL01.th.srt</code> <span>24,108 B</span></li>
+<li><code>TL01.txt</code> <span>1,465 B</span></li>
+<li><code>TL01.vi.srt</code> <span>15,301 B</span></li>
+<li><code>TL01.zh-Hans.srt</code> <span>11,693 B</span></li>
+<li><code>TL01.zh-Hant.srt</code> <span>11,687 B</span></li></ul>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <button id="bOk" class="btn ok" type="button" onclick="pick('approve')">👍 좋아</button>
+    <button id="bFix" class="btn fix" type="button" onclick="pick('fix')">🛠 수정</button>
+    <button id="bHold" class="btn hold" type="button" onclick="pick('hold')">⏸ 보류</button>
+    <button class="btn" type="button" onclick="pick('')">선택 해제</button>
+    <input id="memo" class="memo" type="text" oninput="save()" placeholder="메모 (수정 시 타임코드와 요청 내용)">
+    <button id="bSend" class="btn send" type="button" onclick="go()" disabled>🚀 전송</button>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "tl01_final_20261225";
+const MP4_PATH = "C:\\Users\\pcom\\Desktop\\볼케이노작업\\타이탄로그\\EP08_다이소박정부\\배포준비\\[타이탄로그] 일본 거 아냐 천 원짜리 팔아 월세 내고 4.5조 만든 박정부의 진짜 계산법.mp4";
+const TXT_PATH = "C:\\Users\\pcom\\Desktop\\볼케이노작업\\타이탄로그\\EP08_다이소박정부\\배포준비\\[타이탄로그] 일본 거 아냐 천 원짜리 팔아 월세 내고 4.5조 만든 박정부의 진짜 계산법.txt";
+const TITLE_TXT = "\"일본 거 아냐?\" 천 원짜리 팔아 월세 내고 4.5조 만든 박정부의 진짜 계산법";
+const SEND_URL = "http://127.0.0.1:8788/send";
+let choice = "";
+
+function seekTo(sec) {
+  const v = document.getElementById("vid");
+  if (v) {
+    v.currentTime = Math.max(0, sec);
+    v.play().catch(() => {});
+  }
+}
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ choice, memo: document.getElementById("memo").value }));
+  } catch (e) {}
+}
+function syncUI() {
+  document.getElementById("bOk").classList.toggle("active", choice === "approve");
+  document.getElementById("bFix").classList.toggle("active", choice === "fix");
+  document.getElementById("bHold").classList.toggle("active", choice === "hold");
+  document.getElementById("bSend").disabled = !choice;
+}
+function pick(v) {
+  choice = v;
+  save();
+  syncUI();
+}
+function load() {
+  try {
+    const p = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (p && typeof p === "object") {
+      choice = p.choice || "";
+      document.getElementById("memo").value = p.memo || "";
+    }
+  } catch (e) {}
+  syncUI();
+}
+async function go() {
+  const st = document.getElementById("st");
+  if (!choice) {
+    st.textContent = "⚠️ 좋아 · 수정 · 보류 중 하나를 먼저 골라 주세요.";
+    return;
+  }
+  const memo = document.getElementById("memo").value.trim();
+  const label = choice === "approve" ? "좋아" : (choice === "fix" ? "수정" : "보류");
+  const lines = [
+    "채널: 타이탄로그",
+    "유형: TL01 다이소 박정부 완성본 확인",
+    "- [TL01] " + label + " | " + TITLE_TXT + " | " + MP4_PATH + " | " + TXT_PATH
+  ];
+  if (memo) lines.push("메모: " + memo);
+  st.textContent = "전송 중...";
+  try {
+    const r = await fetch(SEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ text: lines.join("\n") })
+    });
+    st.textContent = r.ok ? "✅ 전송 완료! (" + label + ")" : ("❌ 전송 주의 (" + r.status + ")");
+  } catch (e) {
+    st.textContent = "⚠️ 전송 서버(8788) 연결 실패";
+  }
+}
+load();
+</script>
+</body>
+</html>
