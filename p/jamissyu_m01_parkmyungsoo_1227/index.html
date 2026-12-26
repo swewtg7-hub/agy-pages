@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[완성 확인] 잼있쓔 M01 박명수 극T 레전드 3연타</title>
+<style>
+ :root { --bg:#0b0f17; --sf:#131a27; --bd:#283449; --tx:#f1f5f9; --mut:#94a3b8; --sky:#49A6F2; --red:#FF4D4D; --grn:#22c55e; }
+ * { box-sizing:border-box; }
+ body { margin:0; font-family:'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--tx); line-height:1.55; padding-bottom:150px; }
+ .wrap { max-width:1180px; margin:0 auto; padding:20px 16px; }
+ .new { background:#132c45; border:2px solid var(--sky); border-radius:14px; padding:12px 18px; margin-bottom:14px; font-weight:800; }
+ .new small { display:block; font-weight:600; color:#cbd5e1; }
+ h2 { font-size:16px; margin:18px 0 6px; }
+ table { width:100%; border-collapse:collapse; font-size:13px; margin:6px 0 14px; } th,td { border:1px solid var(--bd); padding:7px 9px; text-align:left; vertical-align:top; } th { background:#1a2333; }
+ a { color:#93c5fd; } .mut { color:var(--mut); }
+ .card { background:var(--sf); border:1px solid var(--bd); border-radius:14px; padding:14px 16px; margin-bottom:16px; }
+ .card.sel-approve { border-color:var(--grn); } .card.sel-reject { border-color:var(--red); }
+ .kpis { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--mut); margin:8px 0 10px; } .kpis b { color:#fff; }
+ .grid { display:grid; grid-template-columns:360px 1fr; gap:16px; } @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+ video { width:100%; aspect-ratio:9/16; background:#000; border-radius:10px; }
+ .jump { background:#1b2436; color:#93c5fd; border:1px solid #334155; border-radius:6px; padding:2px 7px; cursor:pointer; font-family:inherit; }
+ pre { white-space:pre-wrap; background:#0b101b; border:1px solid var(--bd); border-radius:8px; padding:10px; font-size:12.5px; font-family:inherit; }
+ details { margin-top:8px; } summary { cursor:pointer; color:#93c5fd; font-size:13px; }
+ .sheet { width:100%; border-radius:8px; margin-top:6px; }
+ .pick { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+ .btn { border:1px solid #334155; background:#1b2436; color:#fff; padding:9px 14px; border-radius:9px; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit; }
+ .btn.ok.active { background:var(--grn); border-color:var(--grn); color:#052e16; }
+ .btn.no.active { background:var(--red); border-color:var(--red); }
+ .memo { flex:1; min-width:220px; background:#0b101b; border:1px solid #334155; color:#fff; padding:9px 11px; border-radius:9px; font-size:13px; font-family:inherit; }
+ .bar { position:fixed; left:0; right:0; bottom:0; background:rgba(11,15,23,0.97); border-top:2px solid var(--sky); padding:10px 16px; z-index:9; }
+ .bar-in { max-width:1180px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+ .btn.send { background:var(--sky); color:#04121f; border-color:var(--sky); margin-left:auto; } .btn.send:disabled { opacity:0.4; cursor:not-allowed; }
+ #cnt { font-size:13px; color:var(--mut); }
+ #st { width:100%; font-size:12.5px; font-weight:800; color:#86efac; min-height:18px; }
+</style>
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head><body><div class="wrap">
+ <div class="new">채널: 잼있쓔 · M01 박명수 극T·팩폭 레전드 3연타 완성본 (표준 엔진 jamissyu_engine.py 1회 렌더)
+  <small>아직 대기 폴더에 넣지 않았습니다(취침모드 보류). 👍 좋아로 전송하면 전송 서버가 대기 폴더(잼있쓔\대기)로 보냅니다.</small></div>
+ <div class="card" id="card_M01">
+  <h2 style="margin-top:0">F 사이에 낀 대문자 T 박명수 극T·팩폭 레전드 3연타ㅋㅋ</h2>
+  <div class="kpis"><span>길이 <b>53.00초</b></span><span>용량 <b>42.63 MB</b></span>
+   <span>영상-소리 차 <b>0.000초</b></span><span>인코더 <b>h264_nvenc</b></span>
+   <span>1080x1920 · 30fps · 원음 100% · -16 LUFS</span></div>
+  <div class="grid">
+   <video id="vid" controls playsinline preload="metadata" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9E%BC%EC%9E%88%EC%93%94_M01_%EB%B0%95%EB%AA%85%EC%88%98%EA%B7%B9T_20261226/out/%5B%EC%9E%BC%EC%9E%88%EC%93%94%5D%20F%20%EC%82%AC%EC%9D%B4%EC%97%90%20%EB%82%80%20%EB%8C%80%EB%AC%B8%EC%9E%90%20T%20%EB%B0%95%EB%AA%85%EC%88%98%20%EA%B7%B9T%C2%B7%ED%8C%A9%ED%8F%AD%20%EB%A0%88%EC%A0%84%EB%93%9C%203%EC%97%B0%ED%83%80%E3%85%8B%E3%85%8B.mp4"></video>
+   <div>
+    <table><tr><th>시작</th><th>펀치구</th><th>원본 (채널 · 조회수)</th><th>실측 1등 베댓</th><th>길이</th></tr><tr><td><button type="button" class="jump" onclick="jump(0.00)">0:00.00</button></td>
+ <td><b>F 사이 T 명수</b></td>
+ <td>오분순삭<br><a href="https://www.youtube.com/watch?v=dNS5QORpN6o" target="_blank" rel="noopener">dNS5QORpN6o</a> · 54.3만회</td>
+ <td>분위기는 맞춰야겠고 눈물은 안 나오고....<br><span class="mut">좋아요 5,100</span></td>
+ <td>18.47초</td></tr><tr><td><button type="button" class="jump" onclick="jump(18.47)">0:18.47</button></td>
+ <td><b>영혼 없는 위로</b></td>
+ <td>MBCentertainment<br><a href="https://www.youtube.com/watch?v=PoO6OZQ1Sqk" target="_blank" rel="noopener">PoO6OZQ1Sqk</a> · 128.5만회</td>
+ <td>얘기 못들었어? 카메라 온다고? ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ<br><span class="mut">좋아요 5,900</span></td>
+ <td>17.93초</td></tr><tr><td><button type="button" class="jump" onclick="jump(36.40)">0:36.40</button></td>
+ <td><b>극T 명언</b></td>
+ <td>MBCentertainment<br><a href="https://www.youtube.com/watch?v=LBctll6gh7Y" target="_blank" rel="noopener">LBctll6gh7Y</a> · 458.5만회</td>
+ <td>늦었다고 생각할 때가 진짜 너무 늦은거다 그러니 지금 당장 시작해라 이 마지막 말을 모르시는 분들이 많음<br><span class="mut">좋아요 22,000</span></td>
+ <td>16.60초</td></tr></table>
+    <details open><summary>업로드 설명 (.txt)</summary><pre>[제목]
+F 사이에 낀 대문자 T 박명수 극T·팩폭 레전드 3연타ㅋㅋ
+
+[설명]
+다들 눈물 흘리는 한가운데서 홀로 영혼 가출한 박명수, 입원한 정준하에게 던진 국어책 위로, 그리고 전설의 명언까지 1분 안에 압축한 박명수 레전드 모음입니다.
+
+#박명수 #무한도전 #예능레전드 #극T #유재석 #정준하 #쇼츠 #잼있쓔
+</pre></details>
+   </div>
+  </div>
+  <div class="pick">
+   <button type="button" class="btn ok" data-v="approve" onclick="pick('approve')">👍 좋아</button>
+   <button type="button" class="btn no" data-v="reject" onclick="pick('reject')">👎 별로</button>
+   <button type="button" class="btn" onclick="pick('')">선택 해제</button>
+   <input class="memo" id="memo_M01" type="text" oninput="save()" placeholder="메모 (별로면 몇 초에 무엇을)">
+  </div>
+ </div>
+ <h2>렌더 앞단 미리보기에서 바로잡은 점 (6대 체크 통과)</h2>
+ <table><tr><th>자리</th><th>이전</th><th>보정 후</th><th>까닭</th></tr><tr><td>ep1 컷1·컷4 (유재석·하하 오열)</td><td>crop y=174, h=700</td><td>컷1 [540,100,772,640] · 컷4 [536,120,796,660]</td><td>하단 원본 자막 윗부분 제거</td></tr><tr><td>ep1 컷2 (와이드 오열)</td><td>crop [380,174,964,800]</td><td>crop [336,174,892,740]</td><td>우측 &#x27;함께 8&#x27; 그래픽 침범 0px 제거</td></tr><tr><td>ep1 컷5 (유재석 눈물+박명수 영혼가출)</td><td>crop [380,60,940,780]</td><td>crop [460,150,868,720]</td><td>좌상단 &#x27;오분순삭&#x27; 끝자락(&#x27;삭&#x27;) 및 하단 자막 완전 절단</td></tr><tr><td>ep2 컷0 (&#x27;카메라 온다고?&#x27;)</td><td>crop [280,120,602,500]</td><td>crop [216,0,564,468]</td><td>하단 대형 노란 자막(&#x27;못 들었어?&#x27;) 완전 절단</td></tr><tr><td>ep2 컷1·2·3·5·6</td><td>crop h=500</td><td>컷1 [200,10,578,480] + 자막 교정 등</td><td>&#x27;촬영해&#x27;·&#x27;아무튼&#x27; 버블 제거 및 실제 화면 인물(박명수) 기준 자막 일치</td></tr></table>
+ <h2>렌더 전 미리보기 시트</h2>
+ <details><summary>preview_ep1_완성화면.jpg</summary><img class="sheet" src="./assets/img_01.jpg" alt=""></details><details><summary>preview_ep2_완성화면.jpg</summary><img class="sheet" src="./assets/img_02.jpg" alt=""></details><details><summary>preview_ep3_완성화면.jpg</summary><img class="sheet" src="./assets/img_03.jpg" alt=""></details><details><summary>focus_ep2_컷0_원래크기.jpg</summary><img class="sheet" src="./assets/img_04.jpg" alt=""></details><details><summary>focus_ep1_컷5_원래크기.jpg</summary><img class="sheet" src="./assets/img_05.jpg" alt=""></details>
+</div>
+<div class="bar"><div class="bar-in">
+ <span id="cnt">0편 선택</span>
+ <button type="button" id="bSend" class="btn send" onclick="go()" disabled>🚀 전송</button>
+ <div id="st"></div>
+</div></div>
+<script>
+const STORE_KEY = "jamissyu_m01_parkmyungsoo_final_20261226_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const EP = {"code": "M01", "title": "F 사이에 낀 대문자 T 박명수 극T·팩폭 레전드 3연타ㅋㅋ", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_M01_박명수극T_20261226\\out\\[잼있쓔] F 사이에 낀 대문자 T 박명수 극T·팩폭 레전드 3연타ㅋㅋ.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_M01_박명수극T_20261226\\out\\[잼있쓔] F 사이에 낀 대문자 T 박명수 극T·팩폭 레전드 3연타ㅋㅋ.txt"};
+let choice = "";
+const LABEL = { approve: "좋아", reject: "별로" };
+function jump(t) { const v = document.getElementById("vid"); v.currentTime = t; v.play(); }
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ choice, memo: document.getElementById("memo_M01").value })); } catch (x) {}
+}
+function syncUI() {
+  document.querySelectorAll(".pick .btn[data-v]").forEach(b => b.classList.toggle("active", b.dataset.v === choice && choice !== ""));
+  document.getElementById("card_M01").className = "card" + (choice ? " sel-" + choice : "");
+  document.getElementById("cnt").textContent = (choice ? 1 : 0) + "편 선택";
+  document.getElementById("bSend").disabled = !choice;
+}
+function pick(v) { choice = v; save(); syncUI(); }
+function load() {
+  try {
+    const p = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (p && typeof p === "object") { choice = p.choice || ""; document.getElementById("memo_M01").value = p.memo || ""; }
+  } catch (x) {}
+  syncUI();
+}
+async function go() {
+  const st = document.getElementById("st");
+  if (!choice) { st.textContent = "먼저 좋아 또는 별로를 골라 주세요."; return; }
+  const lines = ["채널: 잼있쓔", "유형: M01 박명수 극T 레전드 3연타 완성본 확인"];
+  lines.push("- [" + EP.code + "] " + LABEL[choice] + " | " + EP.title + " | " + EP.mp4 + " | " + EP.txt);
+  const m = document.getElementById("memo_M01").value.trim();
+  if (m) lines.push("  메모(" + EP.code + "): " + m);
+  st.textContent = "전송 중...";
+  try {
+    const r = await fetch(SEND_URL, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ text: lines.join("\n") }) });
+    st.textContent = r.ok ? "전송했습니다 (" + LABEL[choice] + ")" : "전송 주의: 서버 응답 " + r.status;
+  } catch (x) { st.textContent = "전송 서버(8788)에 연결하지 못했습니다."; }
+}
+load();
+</script></body></html>
+
+<!-- agy-pub-1798298881 -->
