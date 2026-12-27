@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[완성 확인] 잼있쓔 JV1 · JV2 · JV5</title>
+<style>
+ :root { --bg:#0b0f17; --sf:#131a27; --bd:#283449; --tx:#f1f5f9; --mut:#94a3b8; --sky:#49A6F2; --red:#FF4D4D; --grn:#22c55e; }
+ * { box-sizing:border-box; }
+ body { margin:0; font-family:'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--tx); line-height:1.55; padding-bottom:150px; }
+ .wrap { max-width:1180px; margin:0 auto; padding:20px 16px; }
+ .new { background:#132c45; border:2px solid var(--sky); border-radius:14px; padding:12px 18px; margin-bottom:14px; font-weight:800; }
+ .new small { display:block; font-weight:600; color:#cbd5e1; }
+ h2 { font-size:16px; margin:18px 0 6px; } h3 { font-size:14px; margin:14px 0 4px; }
+ table { width:100%; border-collapse:collapse; font-size:13px; margin:6px 0 10px; } th,td { border:1px solid var(--bd); padding:7px 9px; text-align:left; vertical-align:top; } th { background:#1a2333; }
+ tr.br td { background:#16202f; }
+ a { color:#93c5fd; } .mut { color:var(--mut); }
+ .card { background:var(--sf); border:1px solid var(--bd); border-radius:14px; padding:14px 16px; margin-bottom:16px; }
+ .card.sel-approve { border-color:var(--grn); } .card.sel-reject { border-color:var(--red); }
+ .kpis { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--mut); margin:8px 0 10px; } .kpis b { color:#fff; }
+ .grid { display:grid; grid-template-columns:340px 1fr; gap:16px; } @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+ video { width:100%; aspect-ratio:9/16; background:#000; border-radius:10px; }
+ .jump { background:#1b2436; color:#93c5fd; border:1px solid #334155; border-radius:6px; padding:2px 7px; cursor:pointer; font-family:inherit; }
+ pre { white-space:pre-wrap; background:#0b101b; border:1px solid var(--bd); border-radius:8px; padding:10px; font-size:12.5px; font-family:inherit; }
+ details { margin-top:8px; } summary { cursor:pointer; color:#93c5fd; font-size:13px; }
+ .sheet { width:100%; border-radius:8px; margin-top:6px; }
+ .pick { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+ .btn { border:1px solid #334155; background:#1b2436; color:#fff; padding:9px 14px; border-radius:9px; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit; }
+ .btn.ok.active { background:var(--grn); border-color:var(--grn); color:#052e16; }
+ .btn.no.active { background:var(--red); border-color:var(--red); }
+ .memo { flex:1; min-width:220px; background:#0b101b; border:1px solid #334155; color:#fff; padding:9px 11px; border-radius:9px; font-size:13px; font-family:inherit; }
+ .bar { position:fixed; left:0; right:0; bottom:0; background:rgba(11,15,23,0.97); border-top:2px solid var(--sky); padding:10px 16px; z-index:9; }
+ .bar-in { max-width:1180px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+ .btn.send { background:var(--sky); color:#04121f; border-color:var(--sky); margin-left:auto; } .btn.send:disabled { opacity:0.4; cursor:not-allowed; }
+ #cnt { font-size:13px; color:var(--mut); }
+ #st { width:100%; font-size:12.5px; font-weight:800; color:#86efac; min-height:18px; }
+</style>
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head><body><div class="wrap">
+ <div class="new">채널: 잼있쓔 · JV1 주우재 · JV2 유해진 · JV5 이수근 완성본 3편 (jamissyu_engine 1.1 · 편마다 1회 렌더)
+  <small>아직 대기 폴더에 넣지 않았습니다. 👍 좋아로 전송하면 전송 서버가 대기 폴더(잼있쓔\대기)로 보냅니다. 👎 별로면 메모에 몇 초에 무엇을 고칠지 적어 주세요.</small></div>
+ <div class="card" id="card_JV1">
+  <h2 style="margin-top:0">[JV1] 이러면 제가 뭐가 됩니까 하자마자 옆에 뜬 한 단어ㅋㅋ <span class="mut" style="font-size:13px">주우재 · 포맷 A · 1.12배</span></h2>
+  <div class="kpis"><span>길이 <b>56.50초</b></span><span>용량 <b>46.56 MB</b></span>
+   <span>영상-소리 차 <b>0.0003초</b></span><span>인코더 <b>h264_nvenc</b></span>
+   <span>1080x1920 · 30fps · -16 LUFS</span></div>
+  <div class="grid">
+   <video id="vid_JV1" controls playsinline preload="metadata" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9E%BC%EC%9E%88%EC%93%94_JV1_%EC%A3%BC%EC%9A%B0%EC%9E%AC_20261227/out/%5B%EC%9E%BC%EC%9E%88%EC%93%94%5D%20%EC%9D%B4%EB%9F%AC%EB%A9%B4%20%EC%A0%9C%EA%B0%80%20%EB%AD%90%EA%B0%80%20%EB%90%A9%EB%8B%88%EA%B9%8C%20%ED%95%98%EC%9E%90%EB%A7%88%EC%9E%90%20%EC%98%86%EC%97%90%20%EB%9C%AC%20%ED%95%9C%20%EB%8B%A8%EC%96%B4%E3%85%8B%E3%85%8B.mp4"></video>
+   <div>
+    <table><tr><th>시작</th><th>펀치구</th><th>원본 (채널 · 조회수)</th><th>1등 베댓</th><th>길이</th></tr><tr><td><button type="button" class="jump" data-c="JV1" data-t="0.00">0:00.00</button></td><td><b>나 갈래</b></td>
+ <td>빠더너스 BDNS<br><a href="https://www.youtube.com/watch?v=rORE8KqiWQw" target="_blank" rel="noopener">rORE8KqiWQw</a> · 295.0만회</td>
+ <td>주우재 절대 안 지는 게 개웃기네 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ<br><span class="mut">좋아요 8.8천</span></td>
+ <td>18.30초 <span class="mut">(1.12배 · 원래 20.50초)</span></td></tr><tr><td><button type="button" class="jump" data-c="JV1" data-t="18.30">0:18.30</button></td><td><b>모기 먹기</b></td>
+ <td>빠더너스 BDNS<br><a href="https://www.youtube.com/watch?v=rORE8KqiWQw" target="_blank" rel="noopener">rORE8KqiWQw</a> · 295.0만회</td>
+ <td>모기 먹는게 개웃긴데 ㅋㅋㅋㅋ<br><span class="mut">좋아요 1.6천</span></td>
+ <td>10.73초 <span class="mut">(1.12배 · 원래 12.00초)</span></td></tr><tr><td><button type="button" class="jump" data-c="JV1" data-t="29.03">0:29.03</button></td><td><b>TRASH</b></td>
+ <td>빠더너스 BDNS<br><a href="https://www.youtube.com/watch?v=rORE8KqiWQw" target="_blank" rel="noopener">rORE8KqiWQw</a> · 295.0만회</td>
+ <td>이러면 제가 뭐가 됩니까 하는데 조용히 옆에 Trash 뜨는거 개웃기네 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ<br><span class="mut">좋아요 2.3천</span></td>
+ <td>12.47초 <span class="mut">(1.12배 · 원래 13.93초)</span></td></tr><tr><td><button type="button" class="jump" data-c="JV1" data-t="41.50">0:41.50</button></td><td><b>SATAN</b></td>
+ <td>빠더너스 BDNS<br><a href="https://www.youtube.com/watch?v=rORE8KqiWQw" target="_blank" rel="noopener">rORE8KqiWQw</a> · 295.0만회</td>
+ <td>주우재 절대 안 지는 게 개웃기네 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ<br><span class="mut">좋아요 8.8천</span></td>
+ <td>15.00초 <span class="mut">(1.12배 · 원래 16.80초)</span></td></tr></table>
+    <details><summary>업로드 설명 (.txt)</summary><pre>극F 여친 상황극부터 모기 먹기, 옷가게 실화 썰까지 주우재 킹받는 리액션 연타입니다.
+이러면 제가 뭐가 됩니까 하자마자 옆에 뜬 한 단어가 진짜 압권이에요.
+
+#주우재 #빠더너스 #딱대 #문상훈 #예능쇼츠 #잼있쓔
+</pre></details>
+   </div>
+  </div>
+  <h3>처음 고른 것과 달라진 점</h3><p class="mut">planner 입력 그대로 (구간·컷·크롭·자막·펀치구·베댓 바꾼 것 없음)</p>
+  <p class="mut">남겨 둔 것: ep3 컷1 시작 왼쪽 아래 원본 이름표(청록) 조각 · ep3·ep4 «GUEST TRASH/SATAN» 자막은 웃음 포인트라 그대로</p>
+  <details><summary>렌더 전 미리보기 시트</summary><details><summary>preview_ep1_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_01.jpg" alt=""></details><details><summary>preview_ep1_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_02.jpg" alt=""></details><details><summary>preview_ep2_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_03.jpg" alt=""></details><details><summary>preview_ep2_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_04.jpg" alt=""></details><details><summary>preview_ep3_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_05.jpg" alt=""></details><details><summary>preview_ep3_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_06.jpg" alt=""></details><details><summary>preview_ep4_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_07.jpg" alt=""></details><details><summary>preview_ep4_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_08.jpg" alt=""></details><details><summary>preview_full_01.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_09.jpg" alt=""></details></details>
+  <div class="pick">
+   <button type="button" class="btn ok" data-c="JV1" data-v="approve">👍 좋아</button>
+   <button type="button" class="btn no" data-c="JV1" data-v="reject">👎 별로</button>
+   <button type="button" class="btn" data-c="JV1" data-v="">선택 해제</button>
+   <input class="memo" id="memo_JV1" type="text" placeholder="메모 (별로면 몇 초에 무엇을)">
+  </div>
+ </div><div class="card" id="card_JV2">
+  <h2 style="margin-top:0">[JV2] 유재석도 순간 못 받아친 유해진의 돌발 한마디ㅋㅋ <span class="mut" style="font-size:13px">유해진 · 포맷 A · 1.10배</span></h2>
+  <div class="kpis"><span>길이 <b>58.00초</b></span><span>용량 <b>42.01 MB</b></span>
+   <span>영상-소리 차 <b>0.0007초</b></span><span>인코더 <b>h264_nvenc</b></span>
+   <span>1080x1920 · 30fps · -16 LUFS</span></div>
+  <div class="grid">
+   <video id="vid_JV2" controls playsinline preload="metadata" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9E%BC%EC%9E%88%EC%93%94_JV2_%EC%9C%A0%ED%95%B4%EC%A7%84_20261227/out/%5B%EC%9E%BC%EC%9E%88%EC%93%94%5D%20%EC%9C%A0%EC%9E%AC%EC%84%9D%EB%8F%84%20%EC%88%9C%EA%B0%84%20%EB%AA%BB%20%EB%B0%9B%EC%95%84%EC%B9%9C%20%EC%9C%A0%ED%95%B4%EC%A7%84%EC%9D%98%20%EB%8F%8C%EB%B0%9C%20%ED%95%9C%EB%A7%88%EB%94%94%E3%85%8B%E3%85%8B.mp4"></video>
+   <div>
+    <table><tr><th>시작</th><th>펀치구</th><th>원본 (채널 · 조회수)</th><th>1등 베댓</th><th>길이</th></tr><tr><td><button type="button" class="jump" data-c="JV2" data-t="0.00">0:00.00</button></td><td><b>생활 연기</b></td>
+ <td>뜬뜬 DdeunDdeun<br><a href="https://www.youtube.com/watch?v=kpF5Z3gYtjA" target="_blank" rel="noopener">kpF5Z3gYtjA</a> · 414.7만회</td>
+ <td>이왕 유해진님 나온거 유해진x차승원 조합 핑계고 존버합니다..<br><span class="mut">좋아요 7천</span></td>
+ <td>11.37초 <span class="mut">(1.10배 · 원래 12.50초)</span></td></tr><tr><td><button type="button" class="jump" data-c="JV2" data-t="11.37">0:11.37</button></td><td><b>굿모닝</b></td>
+ <td>뜬뜬 DdeunDdeun<br><a href="https://www.youtube.com/watch?v=kpF5Z3gYtjA" target="_blank" rel="noopener">kpF5Z3gYtjA</a> · 414.7만회</td>
+ <td>2025 올해의 밈 &quot;으이이이~&quot;<br><span class="mut">좋아요 2.6천</span></td>
+ <td>12.77초 <span class="mut">(1.10배 · 원래 14.07초)</span></td></tr><tr><td><button type="button" class="jump" data-c="JV2" data-t="24.13">0:24.13</button></td><td><b>으이이</b></td>
+ <td>뜬뜬 DdeunDdeun<br><a href="https://www.youtube.com/watch?v=kpF5Z3gYtjA" target="_blank" rel="noopener">kpF5Z3gYtjA</a> · 414.7만회</td>
+ <td>2025 올해의 밈 &quot;으이이이~&quot;<br><span class="mut">좋아요 2.6천</span></td>
+ <td>15.03초 <span class="mut">(1.10배 · 원래 16.57초)</span></td></tr><tr><td><button type="button" class="jump" data-c="JV2" data-t="39.17">0:39.17</button></td><td><b>해진이</b></td>
+ <td>뜬뜬 DdeunDdeun<br><a href="https://www.youtube.com/watch?v=kpF5Z3gYtjA" target="_blank" rel="noopener">kpF5Z3gYtjA</a> · 414.7만회</td>
+ <td>앞에선 막역한 형동생 사이여도 나이 들면 존댓말 하게된다고 해놓고 바로 &quot;해진이&quot; 해버리는거 본인이 한 말 정면 반박하기<br><span class="mut">좋아요 1.6천</span></td>
+ <td>18.83초 <span class="mut">(1.10배 · 원래 20.73초)</span></td></tr></table>
+    <details><summary>업로드 설명 (.txt)</summary><pre>유해진 생활연기부터 방심 저격 으이이, 존댓말 철학 직후 해진이 반말 반전까지 4연타입니다.
+유재석까지 순간 표정 관리 실패한 레전드 타이밍이네요.
+
+#유해진 #핑계고 #유재석 #강하늘 #조세호 #예능쇼츠 #잼있쓔
+</pre></details>
+   </div>
+  </div>
+  <h3>처음 고른 것과 달라진 점</h3><p class="mut">planner 입력 그대로 (구간·컷·크롭·자막·펀치구·베댓 바꾼 것 없음)</p>
+  <p class="mut">남겨 둔 것: 원본(핑계고식) 말풍선·초록 자막이 영상창 양옆에 잘려 보이는 컷이 여러 곳 (ep1 컷1 · ep2 컷2·4 · ep3 컷2·3·5·6 · ep4 컷1~4) — 1.2 비율 창이라 옮기면 얼굴이 잘려 planner 크롭 그대로 둠</p>
+  <details><summary>렌더 전 미리보기 시트</summary><details><summary>preview_ep1_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_10.jpg" alt=""></details><details><summary>preview_ep1_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_11.jpg" alt=""></details><details><summary>preview_ep2_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_12.jpg" alt=""></details><details><summary>preview_ep2_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_13.jpg" alt=""></details><details><summary>preview_ep3_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_14.jpg" alt=""></details><details><summary>preview_ep3_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_15.jpg" alt=""></details><details><summary>preview_ep4_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_16.jpg" alt=""></details><details><summary>preview_ep4_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_17.jpg" alt=""></details><details><summary>preview_full_01.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_18.jpg" alt=""></details></details>
+  <div class="pick">
+   <button type="button" class="btn ok" data-c="JV2" data-v="approve">👍 좋아</button>
+   <button type="button" class="btn no" data-c="JV2" data-v="reject">👎 별로</button>
+   <button type="button" class="btn" data-c="JV2" data-v="">선택 해제</button>
+   <input class="memo" id="memo_JV2" type="text" placeholder="메모 (별로면 몇 초에 무엇을)">
+  </div>
+ </div><div class="card" id="card_JV5">
+  <h2 style="margin-top:0">[JV5] 은지원이 눈 부릅뜨고 따져도 당황 0인 이수근ㅋㅋ <span class="mut" style="font-size:13px">이수근 · 포맷 B(해설 브릿지) · 1.10배</span></h2>
+  <div class="kpis"><span>길이 <b>47.43초</b></span><span>용량 <b>36.71 MB</b></span>
+   <span>영상-소리 차 <b>0.0003초</b></span><span>인코더 <b>h264_nvenc</b></span><span>브릿지 <b>8.77초 (18.5%)</b></span>
+   <span>1080x1920 · 30fps · -16 LUFS</span></div>
+  <div class="grid">
+   <video id="vid_JV5" controls playsinline preload="metadata" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9E%BC%EC%9E%88%EC%93%94_JV5_%EC%9D%B4%EC%88%98%EA%B7%BC_20261227/out/%5B%EC%9E%BC%EC%9E%88%EC%93%94%5D%20%EC%9D%80%EC%A7%80%EC%9B%90%EC%9D%B4%20%EB%88%88%20%EB%B6%80%EB%A6%85%EB%9C%A8%EA%B3%A0%20%EB%94%B0%EC%A0%B8%EB%8F%84%20%EB%8B%B9%ED%99%A9%200%EC%9D%B8%20%EC%9D%B4%EC%88%98%EA%B7%BC%E3%85%8B%E3%85%8B.mp4"></video>
+   <div>
+    <table><tr><th>시작</th><th>펀치구</th><th>원본 (채널 · 조회수)</th><th>1등 베댓</th><th>길이</th></tr><tr class="br"><td><button type="button" class="jump" data-c="JV5" data-t="0.00">0:00.00</button></td><td><b>작은 아버지</b></td><td colspan="2">해설 브릿지(intro) · Harin «호칭 하나로 20년 찐친 사이가 폭발한 술자리.» · 말 2.72초</td><td>3.03초</td></tr><tr><td><button type="button" class="jump" data-c="JV5" data-t="3.03">0:03.03</button></td><td><b>당황 0%</b></td>
+ <td>짠한형 신동엽<br><a href="https://www.youtube.com/watch?v=Jjj00Vnwh-o" target="_blank" rel="noopener">Jjj00Vnwh-o</a> · 470.2만회</td>
+ <td>이수근 은지원 둘 나오는건 믿고 봄ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㄹㅇ전생부부<br><span class="mut">좋아요 4.7천</span></td>
+ <td>17.90초 <span class="mut">(1.10배 · 원래 19.70초)</span></td></tr><tr class="br"><td><button type="button" class="jump" data-c="JV5" data-t="20.93">0:20.93</button></td><td><b>어르신?</b></td><td colspan="2">해설 브릿지(mid) · Harin «시골 시장 호칭을 묻자 바로 폭주합니다.» · 말 2.29초</td><td>2.60초</td></tr><tr><td><button type="button" class="jump" data-c="JV5" data-t="23.53">0:23.53</button></td><td><b>당황 0%</b></td>
+ <td>짠한형 신동엽<br><a href="https://www.youtube.com/watch?v=Jjj00Vnwh-o" target="_blank" rel="noopener">Jjj00Vnwh-o</a> · 470.2만회</td>
+ <td>이수근 은지원 둘 나오는건 믿고 봄ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㄹㅇ전생부부<br><span class="mut">좋아요 4.7천</span></td>
+ <td>20.77초 <span class="mut">(1.10배 · 원래 22.87초)</span></td></tr><tr class="br"><td><button type="button" class="jump" data-c="JV5" data-t="44.30">0:44.30</button></td><td><b>호칭 생략</b></td><td colspan="2">해설 브릿지(outro) · Harin «결국 호칭 생략으로 끝낸 신동엽이 한 수 위였네요.» · 말 2.85초</td><td>3.13초</td></tr></table>
+    <details><summary>업로드 설명 (.txt)</summary><pre>호칭 하나로 20년 찐친 은지원이 눈 부릅뜨고 따지는데 이수근은 당황 0입니다.
+옆에서 호칭 생략으로 정리해 버리는 신동엽 마무리가 더 웃기네요.
+
+#이수근 #은지원 #짠한형 #신동엽 #예능쇼츠 #잼있쓔
+</pre></details>
+   </div>
+  </div>
+  <h3>처음 고른 것과 달라진 점</h3><table><tr><th>자리</th><th>planner 입력</th><th>완성본</th><th>까닭</th></tr><tr><td>clip 컷0 (0~2.9초 «작은 아버지»)</td><td>crop [480, 80, 892, 740]</td><td>crop [720, 80, 892, 740]</td><td>원본 초록 자막 «난 이제 백일섭 선생님한테 / 아버지라고 부르죠»가 왼쪽 가장자리에 잘린 채 들어와 우리 자막과 같은 말이 두 번 보임 → 오른쪽으로 240px (얼굴 그대로 다 들어옴)</td></tr><tr><td>끝 브릿지 화면</td><td>엔진 기본 = 마지막 프레임(원본 52.04초) 정지</td><td>원본 46.75초 신동엽 웃는 화면 정지</td><td>마지막 프레임 오른쪽 끝에 원본 자막 «호칭 생략하고…» 조각이 걸려 있음 → 같은 컷 안 자막 없는 화면</td></tr><tr><td>브릿지 목소리</td><td>—</td><td>Harin normal · 3줄 다시 받아 b1 은 3번째 판</td><td>기계 받아쓰기(위스퍼 medium)로 b1 첫 낱말이 «코칭»으로 잡혀 앞뒤 무음 자르기를 완화하고 다시 받음 → 3줄 모두 대본 글자 그대로 받아써짐 (사람 귀로는 아직 안 들음)</td></tr></table>
+  <p class="mut">남겨 둔 것: clip 끝 컷11 마지막 1.5초 오른쪽 끝 원본 자막 조각 · clip 컷11 가운데 초록 «아이구» 자막은 대사와 같아 그대로</p>
+  <details><summary>렌더 전 미리보기 시트</summary><details><summary>preview_b1_intro_브릿지.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_19.jpg" alt=""></details><details><summary>preview_b2_mid_브릿지.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_20.jpg" alt=""></details><details><summary>preview_b3_outro_브릿지.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_21.jpg" alt=""></details><details><summary>preview_clip_영상창.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_22.jpg" alt=""></details><details><summary>preview_clip_완성화면.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_23.jpg" alt=""></details><details><summary>preview_full_01.jpg</summary><img class="sheet" loading="lazy" src="./assets/img_24.jpg" alt=""></details></details>
+  <div class="pick">
+   <button type="button" class="btn ok" data-c="JV5" data-v="approve">👍 좋아</button>
+   <button type="button" class="btn no" data-c="JV5" data-v="reject">👎 별로</button>
+   <button type="button" class="btn" data-c="JV5" data-v="">선택 해제</button>
+   <input class="memo" id="memo_JV5" type="text" placeholder="메모 (별로면 몇 초에 무엇을)">
+  </div>
+ </div>
+</div>
+<div class="bar"><div class="bar-in">
+ <span id="cnt">0편 선택</span>
+ <button type="button" id="bSend" class="btn send" disabled>🚀 전송</button>
+ <div id="st"></div>
+</div></div>
+<script>
+const STORE_KEY = "jamissyu_jv1_jv2_jv5_final_20261227_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const EPS = [{"code": "JV1", "title": "이러면 제가 뭐가 됩니까 하자마자 옆에 뜬 한 단어ㅋㅋ", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_JV1_주우재_20261227\\out\\[잼있쓔] 이러면 제가 뭐가 됩니까 하자마자 옆에 뜬 한 단어ㅋㅋ.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_JV1_주우재_20261227\\out\\[잼있쓔] 이러면 제가 뭐가 됩니까 하자마자 옆에 뜬 한 단어ㅋㅋ.txt"}, {"code": "JV2", "title": "유재석도 순간 못 받아친 유해진의 돌발 한마디ㅋㅋ", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_JV2_유해진_20261227\\out\\[잼있쓔] 유재석도 순간 못 받아친 유해진의 돌발 한마디ㅋㅋ.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_JV2_유해진_20261227\\out\\[잼있쓔] 유재석도 순간 못 받아친 유해진의 돌발 한마디ㅋㅋ.txt"}, {"code": "JV5", "title": "은지원이 눈 부릅뜨고 따져도 당황 0인 이수근ㅋㅋ", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_JV5_이수근_20261227\\out\\[잼있쓔] 은지원이 눈 부릅뜨고 따져도 당황 0인 이수근ㅋㅋ.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_JV5_이수근_20261227\\out\\[잼있쓔] 은지원이 눈 부릅뜨고 따져도 당황 0인 이수근ㅋㅋ.txt"}];
+const LABEL = { approve: "좋아", reject: "별로" };
+let state = {};
+EPS.forEach(function (e) { state[e.code] = { choice: "", memo: "" }; });
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (x) {} }
+function syncUI() {
+  let n = 0;
+  EPS.forEach(function (e) {
+    const s = state[e.code];
+    document.querySelectorAll('.pick .btn[data-c="' + e.code + '"]').forEach(function (b) {
+      b.classList.toggle("active", b.dataset.v !== "" && b.dataset.v === s.choice);
+    });
+    document.getElementById("card_" + e.code).className = "card" + (s.choice ? " sel-" + s.choice : "");
+    document.getElementById("memo_" + e.code).value = s.memo;
+    if (s.choice) n++;
+  });
+  document.getElementById("cnt").textContent = n + "편 선택";
+  document.getElementById("bSend").disabled = n === 0;
+}
+function load() {
+  try {
+    const p = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (p && typeof p === "object") EPS.forEach(function (e) {
+      if (p[e.code]) state[e.code] = { choice: p[e.code].choice || "", memo: p[e.code].memo || "" };
+    });
+  } catch (x) {}
+  syncUI();
+}
+function payload() {
+  const lines = ["채널: 잼있쓔", "유형: JV1 JV2 JV5 완성본 확인"];
+  EPS.forEach(function (e) {
+    const s = state[e.code];
+    if (!s.choice) return;
+    lines.push("- [" + e.code + "] " + LABEL[s.choice] + " | " + e.title + " | " + e.mp4 + " | " + e.txt);
+    if (s.memo.trim()) lines.push("  메모(" + e.code + "): " + s.memo.trim());
+  });
+  return lines.join("\n");
+}
+document.addEventListener("click", function (ev) {
+  const b = ev.target.closest(".pick .btn[data-c]");
+  if (b) { state[b.dataset.c].choice = b.dataset.v; save(); syncUI(); return; }
+  const j = ev.target.closest(".jump");
+  if (j) { const v = document.getElementById("vid_" + j.dataset.c); v.currentTime = parseFloat(j.dataset.t); v.play(); }
+});
+document.addEventListener("input", function (ev) {
+  const m = ev.target.closest(".memo");
+  if (m) { state[m.id.slice(5)].memo = m.value; save(); }
+});
+document.getElementById("bSend").addEventListener("click", async function () {
+  const st = document.getElementById("st");
+  const text = payload();
+  if (text.split("\n").length < 3) { st.textContent = "먼저 좋아 또는 별로를 골라 주세요."; return; }
+  st.textContent = "전송 중...";
+  try {
+    const r = await fetch(SEND_URL, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ text: text }) });
+    st.textContent = r.ok ? "전송했습니다" : "전송 주의: 서버 응답 " + r.status;
+  } catch (x) { st.textContent = "전송 서버(8788)에 연결하지 못했습니다."; }
+});
+load();
+</script></body></html>
+
+<!-- agy-pub-1798381513 -->
