@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 트랙 A 3편 (A1·A2·A3) 완성 확인 보드 (2026-12-27)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b0e14; --panel: #141925; --panel2: #1c2333; --border: #2a3348;
+  --text: #f1f5f9; --muted: #94a3b8;
+  --green: #34d399; --bad: #f87171; --cyan: #38bdf8; --yellow: #f7ff3c;
+}
+body {
+  font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.48;
+  padding: 20px 18px 130px;
+}
+.wrap { max-width: 1380px; margin: 0 auto; }
+header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+  border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;
+}
+header h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+header h1 span { color: var(--yellow); }
+.sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.pill {
+  font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+  background: rgba(52,211,153,.14); border: 1px solid rgba(52,211,153,.45); color: #a7f3d0;
+}
+.top-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 16px; padding: 11px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+}
+.top-note { font-size: 12.2px; color: #cbd5e1; }
+.btn-grp { display: flex; gap: 8px; flex-wrap: wrap; }
+.act {
+  background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 8px 13px; font-size: 12.8px; font-weight: 800; cursor: pointer;
+}
+.act:hover { border-color: var(--cyan); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 15px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.card.st-like { border-color: rgba(52,211,153,.9); box-shadow: 0 0 0 1px rgba(52,211,153,.3); }
+.card.st-bad { border-color: rgba(248,113,113,.85); opacity: 0.78; }
+.c-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.code-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.code {
+  font-size: 13.5px; font-weight: 900; padding: 3px 9px; border-radius: 8px;
+  background: #0c4a6e; border: 1px solid #0284c7; color: #e0f2fe;
+}
+.badge-mode {
+  font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.4); color: #bae6fd;
+}
+.metrics { display: flex; flex-wrap: wrap; gap: 5px; }
+.metrics span {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  background: var(--panel2); color: #cbd5e1; border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.metrics span.ok { color: #6ee7b7; border-color: rgba(52,211,153,.4); }
+.yt-title { font-size: 15.5px; font-weight: 800; color: #f8fafc; line-height: 1.38; }
+.sub-line { font-size: 12px; color: var(--muted); }
+.vid-box {
+  width: 100%; background: #000; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border); display: flex; justify-content: center;
+}
+.vid-box video { width: 100%; max-height: 540px; display: block; background: #000; object-fit: contain; }
+details {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 9px;
+  padding: 8px 11px;
+}
+details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: #cbd5e1; user-select: none; }
+pre.meta {
+  white-space: pre-wrap; word-break: break-word; font-family: "Consolas", "Malgun Gothic", monospace;
+  font-size: 11.4px; color: #dbeafe; margin-top: 8px; max-height: 210px; overflow: auto;
+  background: rgba(0,0,0,.3); padding: 8px; border-radius: 6px;
+}
+.chk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; }
+.chk-item { display: block; background: #0d111a; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; text-decoration: none; color: #cbd5e1; font-size: 10.5px; }
+.chk-item img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
+.chk-item span { display: block; padding: 3px 6px; text-align: center; }
+.vote-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
+.vbtn {
+  border: 1px solid var(--border); background: var(--panel2); color: #e2e8f0;
+  border-radius: 9px; padding: 9px 7px; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.vbtn:hover { filter: brightness(1.12); }
+.vbtn.like.active { background: rgba(52,211,153,.22); border-color: var(--green); color: #a7f3d0; }
+.vbtn.bad.active { background: rgba(248,113,113,.22); border-color: var(--bad); color: #fecaca; }
+.memo {
+  width: 100%; background: #0d1320; border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.2px; font-family: inherit;
+}
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: rgba(11,14,20,.96); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border); padding: 12px 16px;
+}
+.bottom-inner {
+  max-width: 1380px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+}
+#cnt { font-size: 12.8px; font-weight: 800; color: var(--yellow); min-width: 140px; }
+#globalMemo {
+  flex: 1; min-width: 220px; background: #0d1320; border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; font-family: inherit;
+}
+#st { width: 100%; font-size: 12px; font-weight: 700; min-height: 16px; }
+#sendBtn {
+  background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
+  border-radius: 9px; padding: 10px 18px; font-size: 13px; font-weight: 900; cursor: pointer;
+}
+#sendBtn:disabled { opacity: 0.55; cursor: not-allowed; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span>돌판집</span> 트랙 A 3편 (A1·A2·A3) 완성 확인</h1>
+      <div class="sub">2026-12-27 · 순혈 K-POP 아이돌 전용 · 무TTS(N=0) 0.0초 원음 직격 · 9:16 풀스크린 (GPU h264_nvenc 1회 렌더)</div>
+    </div>
+    <div class="pill">3편 제작·납품 완료 · 대기폴더 미투입</div>
+  </header>
+
+  <div class="top-bar">
+    <div class="top-note">초기 선택 0개 · 미세 출처·분홍 배지 0개 · <strong>좋아</strong> 선택 전송 시 <code>agy_send_server.py</code> 자동 배포 규격으로 전송됩니다.</div>
+    <div class="btn-grp">
+      <button type="button" class="act" id="allLikeTopBtn">☑️ 한꺼번에 모두 좋아</button>
+      <button type="button" class="act" id="clearTopBtn">☐ 전체 해제</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button type="button" class="act" id="allLikeBtn">☑️ 한꺼번에 모두 좋아</button>
+    <button type="button" class="act" id="clearBtn">☐ 전체 해제</button>
+    <span id="cnt">선택 0개 (👍 0 · 👎 0)</span>
+    <input type="text" id="globalMemo" placeholder="전체 메모 (예: 3편 모두 바로 대기 배포 진행)">
+    <button type="button" id="sendBtn">🚀 전송</button>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "dolpanjip_trackA_3eps_20261227_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+window.__ITEMS__ = [{"code": "A1", "folder": "cl_allday_rank_reversal", "badge": "20.25s · -11.2 LUFS · 무TTS(N=0)", "note": "집대성 CL×올데이프로젝트 서열 역전 팩폭 · 11컷 앞단 검증", "yt_title": "17년차 CL이 입사 막내? 신인 선배들 전원 멘붕ㅋㅋ", "title_lines": ["17년차 CL이 입사 막내?", "신인 선배들 전원 멘붕ㅋㅋ"], "dur": 20.25, "v_dur": 20.233, "a_dur": 20.25, "va_diff": 0.017, "res": "1080×1920", "size_mb": 31.06, "mp4_deploy": "C:\\talkitup\\work\\cl_allday_rank_reversal\\[돌판집] 17년차 CL이 입사 막내 신인 선배들 전원 멘붕ㅋㅋ.mp4", "txt_deploy": "C:\\talkitup\\work\\cl_allday_rank_reversal\\[돌판집] 17년차 CL이 입사 막내 신인 선배들 전원 멘붕ㅋㅋ.txt", "video_url": "file:///C:/talkitup/work/cl_allday_rank_reversal/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%2017%EB%85%84%EC%B0%A8%20CL%EC%9D%B4%20%EC%9E%85%EC%82%AC%20%EB%A7%89%EB%82%B4%20%EC%8B%A0%EC%9D%B8%20%EC%84%A0%EB%B0%B0%EB%93%A4%20%EC%A0%84%EC%9B%90%20%EB%A9%98%EB%B6%95%E3%85%8B%E3%85%8B.mp4", "poster_url": "./assets/img_01.jpg", "txt_content": "[제목]\n17년차 CL이 입사 막내? 신인 선배들 전원 멘붕ㅋㅋ\n\n[제목 후보 5개]\n1. 17년차 CL이 입사 막내? 신인 선배들 전원 멘붕ㅋㅋ\n2. 데뷔 17년 차 대선배 CL을 막내로 둔 신인 올데이프로젝트 반응\n3. 회사 복지 물었다가 우찬이한테 팩폭 날린 더블랙 막내 CLㅋㅋ\n4. 소속사 자랑하랬더니 회사가 어두워서 좋다는 올데프에 터진 CL\n5. CL 입사 막내 취급에 동공 지진 온 5세대 선배 올데이프로젝트\n\n[설명]\n데뷔 17년 차 전설 2NE1 CL이 더블랙레이블 입사 막내로 신인 선배 올데이프로젝트에게 회사 복지를 물었다가 뜻밖의 팩폭 티키타카가 터졌습니다.\n\n[해시태그]\n#CL #씨엘 #2NE1 #올데이프로젝트 #ALLDAYPROJECT #애니 #우찬 #타잔 #돌판집 #shorts\n", "checks": [{"name": "CUT1.jpg", "url": "./assets/img_02.jpg"}, {"name": "CUT2.jpg", "url": "./assets/img_03.jpg"}, {"name": "CUT3.jpg", "url": "./assets/img_04.jpg"}, {"name": "CUT4.jpg", "url": "./assets/img_05.jpg"}, {"name": "CUT5.jpg", "url": "./assets/img_06.jpg"}, {"name": "CUT6.jpg", "url": "./assets/img_07.jpg"}, {"name": "CUT6A.jpg", "url": "./assets/img_08.jpg"}, {"name": "CUT6B.jpg", "url": "./assets/img_09.jpg"}, {"name": "CUT6C.jpg", "url": "./assets/img_10.jpg"}, {"name": "CUT7.jpg", "url": "./assets/img_11.jpg"}, {"name": "CUT8.jpg", "url": "./assets/img_12.jpg"}, {"name": "CUT9.jpg", "url": "./assets/img_13.jpg"}]}, {"code": "A2", "folder": "baemon_gayo_handmic", "badge": "22.00s · -11.2 LUFS · 무TTS(N=0)", "note": "2026 SBS 가요대전 핸드마이크 생라이브+댄브 · 4컷 앞단 검증", "yt_title": "음향 망한 가요대전 생방 핸드마이크로 찢은 베몬ㄷㄷ", "title_lines": ["음향 망한 가요대전 생방", "핸드마이크로 찢은 베몬ㄷㄷ"], "dur": 22.0, "v_dur": 22.0, "a_dur": 22.0, "va_diff": 0.0, "res": "1080×1920", "size_mb": 42.99, "mp4_deploy": "C:\\talkitup\\work\\baemon_gayo_handmic\\[돌판집] 음향 망한 가요대전 생방 핸드마이크로 찢은 베몬ㄷㄷ.mp4", "txt_deploy": "C:\\talkitup\\work\\baemon_gayo_handmic\\[돌판집] 음향 망한 가요대전 생방 핸드마이크로 찢은 베몬ㄷㄷ.txt", "video_url": "file:///C:/talkitup/work/baemon_gayo_handmic/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%9D%8C%ED%96%A5%20%EB%A7%9D%ED%95%9C%20%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84%20%EC%83%9D%EB%B0%A9%20%ED%95%B8%EB%93%9C%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%20%EC%B0%A2%EC%9D%80%20%EB%B2%A0%EB%AA%AC%E3%84%B7%E3%84%B7.mp4", "poster_url": "./assets/img_14.jpg", "txt_content": "[제목]\n음향 망한 가요대전 생방 핸드마이크로 찢은 베몬ㄷㄷ\n\n[제목 후보 5개]\n1. 음향 망한 가요대전 생방 핸드마이크로 찢은 베몬ㄷㄷ\n2. 2026 SBS 가요대전 음향 논란도 실력으로 덮어버린 베이비몬스터\n3. 핸드마이크 샤우팅부터 루카·치키타 댄브까지 찢은 베몬 생방송\n4. 공개 48시간 만에 307만 뷰 돌파한 베이비몬스터 가요대전 무대\n5. 무대 위에서 그냥 놀아버리는 베이비몬스터 핸드마이크 라이브 클라스\n\n[설명]\n음향과 카메라 실수 논란이 이어진 2026 SBS 가요대전 생방송에서 베이비몬스터가 핸드마이크 생라이브와 폭발적인 댄스브레이크로 무대를 완벽하게 장악했습니다.\n\n[해시태그]\n#베이비몬스터 #BABYMONSTER #루카 #치키타 #아현 #가요대전 #생라이브 #댄스브레이크 #돌판집 #shorts\n", "checks": [{"name": "CUT1.jpg", "url": "./assets/img_15.jpg"}, {"name": "CUT1A.jpg", "url": "./assets/img_16.jpg"}, {"name": "CUT1B.jpg", "url": "./assets/img_17.jpg"}, {"name": "CUT2.jpg", "url": "./assets/img_18.jpg"}, {"name": "CUT3.jpg", "url": "./assets/img_19.jpg"}]}, {"code": "A3", "folder": "chaewon_minami_leemujin", "badge": "18.53s · -11.2 LUFS · 무TTS(N=0)", "note": "리무진서비스 4K 17:31 이무진 표정+감사 3연타 · 7컷 앞단 검증", "yt_title": "김채원·미나미 꽁냥 친목에 옆에서 넋 나간 이무진ㅋㅋ", "title_lines": ["김채원·미나미 꽁냥 친목에", "옆에서 넋 나간 이무진ㅋㅋ"], "dur": 18.53, "v_dur": 18.533, "a_dur": 18.517, "va_diff": 0.016, "res": "1080×1920", "size_mb": 31.65, "mp4_deploy": "C:\\talkitup\\work\\chaewon_minami_leemujin\\[돌판집] 김채원·미나미 꽁냥 친목에 옆에서 넋 나간 이무진ㅋㅋ.mp4", "txt_deploy": "C:\\talkitup\\work\\chaewon_minami_leemujin\\[돌판집] 김채원·미나미 꽁냥 친목에 옆에서 넋 나간 이무진ㅋㅋ.txt", "video_url": "file:///C:/talkitup/work/chaewon_minami_leemujin/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EA%B9%80%EC%B1%84%EC%9B%90%C2%B7%EB%AF%B8%EB%82%98%EB%AF%B8%20%EA%BD%81%EB%83%A5%20%EC%B9%9C%EB%AA%A9%EC%97%90%20%EC%98%86%EC%97%90%EC%84%9C%20%EB%84%8B%20%EB%82%98%EA%B0%84%20%EC%9D%B4%EB%AC%B4%EC%A7%84%E3%85%8B%E3%85%8B.mp4", "poster_url": "./assets/img_20.jpg", "txt_content": "[제목]\n김채원·미나미 꽁냥 친목에 옆에서 넋 나간 이무진ㅋㅋ\n\n[제목 후보 5개]\n1. 김채원·미나미 꽁냥 친목에 옆에서 넋 나간 이무진ㅋㅋ\n2. 4년 성덕 미나미와 김채원 친목 직관하다 투명인간 된 이무진\n3. 서로 감사하다고 3연타 배틀 붙은 리무진서비스 레전드 구간\n4. 리무진서비스에서 김채원·미나미 둘만 신나자 굳어버린 이무진 표정\n5. 결국 셋 다 감사하는 걸로 끝난 김채원·미나미·이무진 연말특집\n\n[설명]\n리무진서비스 연말특집에서 르세라핌 김채원과 리센느 미나미가 훈훈한 선후배 친목을 폭발시키자 옆에서 넋 나간 표정으로 지켜보는 이무진의 리액션과 감사 배틀이 웃음을 자아냈습니다.\n\n[해시태그]\n#김채원 #르세라핌 #미나미 #리센느 #이무진 #리무진서비스 #쌈나미 #돌판집 #shorts\n", "checks": [{"name": "CUT1.jpg", "url": "./assets/img_21.jpg"}, {"name": "CUT2.jpg", "url": "./assets/img_22.jpg"}, {"name": "CUT3.jpg", "url": "./assets/img_23.jpg"}, {"name": "CUT4.jpg", "url": "./assets/img_24.jpg"}, {"name": "CUT5.jpg", "url": "./assets/img_25.jpg"}, {"name": "CUT6.jpg", "url": "./assets/img_26.jpg"}, {"name": "CUT7.jpg", "url": "./assets/img_27.jpg"}]}];
+(function() {
+  const ITEMS = window.__ITEMS__;
+  let state = { votes: {}, memos: {}, globalMemo: "" };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && typeof s === "object") {
+        state.votes = s.votes || {};
+        state.memos = s.memos || {};
+        state.globalMemo = typeof s.globalMemo === "string" ? s.globalMemo : "";
+      }
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function setSt(msg, ok) {
+    const el = document.getElementById("st");
+    el.textContent = msg || "";
+    el.style.color = ok === true ? "#34d399" : (ok === false ? "#f87171" : "#cbd5e1");
+  }
+  function updateCount() {
+    let like = 0, bad = 0;
+    ITEMS.forEach((it) => {
+      if (state.votes[it.code] === "좋아") like += 1;
+      else if (state.votes[it.code] === "별로") bad += 1;
+    });
+    document.getElementById("cnt").textContent = "선택 " + (like + bad) + "개 (👍 " + like + " · 👎 " + bad + ")";
+  }
+  function render() {
+    document.getElementById("grid").innerHTML = ITEMS.map((it) => {
+      const v = state.votes[it.code] || "";
+      const cls = v === "좋아" ? "st-like" : (v === "별로" ? "st-bad" : "");
+      const chkHtml = it.checks.map((c) =>
+        "<a class='chk-item' href='" + esc(c.url) + "' target='_blank' rel='noopener noreferrer'>" +
+        "<img src='" + esc(c.url) + "' alt='" + esc(c.name) + "' loading='lazy'>" +
+        "<span>" + esc(c.name) + "</span></a>"
+      ).join("");
+      return (
+        "<article class='card " + cls + "' data-code='" + esc(it.code) + "'>" +
+          "<div class='c-head'>" +
+            "<div class='code-group'>" +
+              "<span class='code'>" + esc(it.code) + "</span>" +
+              "<span class='badge-mode'>" + esc(it.badge) + "</span>" +
+            "</div>" +
+            "<div class='metrics'>" +
+              "<span>" + esc(it.dur) + "초</span>" +
+              "<span>" + esc(it.size_mb) + "MB</span>" +
+              "<span class='ok'>v-a " + esc(it.va_diff) + "s</span>" +
+              "<span>" + esc(it.res) + "</span>" +
+            "</div>" +
+          "</div>" +
+          "<div class='yt-title'>" + esc(it.yt_title) + "</div>" +
+          "<div class='sub-line'>" + esc(it.note) + " · 상단 2줄: " + esc(it.title_lines[0]) + " / " + esc(it.title_lines[1]) + "</div>" +
+          "<div class='vid-box'><video controls preload='metadata' playsinline poster='" + esc(it.poster_url) + "' src='" + esc(it.video_url) + "'></video></div>" +
+          "<details><summary>확인판 시트 보기 (" + it.checks.length + "컷 · 렌더 전 앞단 검증본)</summary><div class='chk-grid'>" + chkHtml + "</div></details>" +
+          "<details><summary>업로드 메타(.txt) 미리보기 (원본 URL 0건)</summary><pre class='meta'>" + esc(it.txt_content) + "</pre></details>" +
+          "<div class='vote-row'>" +
+            "<button type='button' class='vbtn like" + (v === "좋아" ? " active" : "") + "' data-v='좋아' data-c='" + esc(it.code) + "'>👍 좋아</button>" +
+            "<button type='button' class='vbtn bad" + (v === "별로" ? " active" : "") + "' data-v='별로' data-c='" + esc(it.code) + "'>👎 별로</button>" +
+            "<button type='button' class='vbtn' data-v='' data-c='" + esc(it.code) + "'>해제</button>" +
+          "</div>" +
+          "<input type='text' class='memo' data-m='" + esc(it.code) + "' value='" + esc(state.memos[it.code] || "") + "' placeholder='[" + esc(it.code) + "] 개별 메모 (선택)'>" +
+        "</article>"
+      );
+    }).join("");
+    document.getElementById("globalMemo").value = state.globalMemo || "";
+    updateCount();
+  }
+
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button.vbtn");
+    if (!btn) return;
+    const c = btn.getAttribute("data-c");
+    const nv = btn.getAttribute("data-v");
+    if (!nv) delete state.votes[c];
+    else if (state.votes[c] === nv) delete state.votes[c];
+    else state.votes[c] = nv;
+    save(); render(); setSt("");
+  });
+  document.addEventListener("input", (ev) => {
+    const t = ev.target;
+    if (t.dataset && t.dataset.m) {
+      state.memos[t.dataset.m] = t.value;
+      save();
+    } else if (t.id === "globalMemo") {
+      state.globalMemo = t.value;
+      save();
+    }
+  });
+  function setAllLike() {
+    ITEMS.forEach((it) => { state.votes[it.code] = "좋아"; });
+    save(); render(); setSt("3편 모두 👍 좋아로 표시했습니다.", true);
+  }
+  function clearAll() {
+    state.votes = {};
+    save(); render(); setSt("선택을 모두 해제했습니다.");
+  }
+  document.getElementById("allLikeTopBtn").addEventListener("click", setAllLike);
+  document.getElementById("allLikeBtn").addEventListener("click", setAllLike);
+  document.getElementById("clearTopBtn").addEventListener("click", clearAll);
+  document.getElementById("clearBtn").addEventListener("click", clearAll);
+
+  document.getElementById("sendBtn").addEventListener("click", async () => {
+    const chosen = ITEMS.filter((it) => state.votes[it.code]);
+    if (!chosen.length) {
+      setSt("최소 1편을 선택해 주세요.", false);
+      return;
+    }
+    const lines = ["채널: 돌판집"];
+    chosen.forEach((it) => {
+      const v = state.votes[it.code];
+      const m = (state.memos[it.code] || "").trim();
+      if (v === "좋아") {
+        lines.push("- [" + it.code + "] 좋아 | " + it.yt_title + " | " + it.mp4_deploy + " | " + it.txt_deploy);
+      } else {
+        lines.push("- [" + it.code + "] " + v + " | " + it.yt_title + (m ? " | 메모: " + m : ""));
+      }
+    });
+    if ((state.globalMemo || "").trim()) lines.push("전체 메모: " + state.globalMemo.trim());
+
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    setSt("전송 중...", true);
+    try {
+      const res = await fetch(SEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: lines.join("\n") })
+      });
+      if (!res.ok) {
+        setSt("전송 실패 (HTTP " + res.status + ")", false);
+      } else {
+        setSt("전송 완료! (" + chosen.length + "편 전송됨)", true);
+      }
+    } catch (err) {
+      setSt("전송 서버 연결 실패 (127.0.0.1:8788 확인 필요)", false);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798338502 -->
