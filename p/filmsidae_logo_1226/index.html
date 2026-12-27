@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필름시대 (@필름시대-o1o) — 새 로고 후보 4종 선택</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#080b11; --sf:#111622; --sf2:#171f31; --bd:#26324a; --tx:#f3f4f6; --mut:#9ca3af; --gold:#f5c542; --coral:#ef6367; --green:#10b981; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--tx); line-height:1.55; padding-bottom:130px; }
+  .wrap { max-width:1240px; margin:0 auto; padding:22px 18px; }
+  .hero { background:linear-gradient(125deg,#182338 0%,#2d151d 100%); border:1.5px solid rgba(245,197,66,0.55); border-radius:16px; padding:18px 22px; margin-bottom:18px; }
+  .hero h1 { margin:0 0 4px; font-size:21px; font-weight:900; color:#fff; }
+  .hero h1 span { color:var(--gold); }
+  .hero p { margin:0; font-size:13.2px; color:#d1d5db; }
+
+  .sec { background:var(--sf); border:1px solid var(--bd); border-radius:15px; padding:18px 20px; margin-bottom:18px; }
+  .sec-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .sec-head h2 { margin:0; font-size:17px; font-weight:900; color:var(--gold); }
+  .mode-btn { background:#1e293b; border:1px solid #475569; color:#f1f5f9; border-radius:999px; padding:6px 14px; font-size:12.5px; font-weight:800; cursor:pointer; font-family:inherit; }
+
+  /* YouTube Live Preview */
+  .yt-mock { border-radius:14px; padding:20px 24px; border:1px solid #2c3548; transition:background .15s, color .15s; }
+  .yt-mock.dark { background:#0f0f0f; color:#f1f1f1; }
+  .yt-mock.light { background:#ffffff; color:#0f0f0f; border-color:#d4d4d8; }
+  .yt-top { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .yt-avatar88 { width:88px; height:88px; border-radius:50%; object-fit:cover; border:2px solid rgba(245,197,66,0.45); flex-shrink:0; }
+  .yt-info h3 { margin:0; font-size:23px; font-weight:900; }
+  .yt-meta { font-size:13px; opacity:.72; margin-top:2px; }
+  .yt-desc { font-size:13px; opacity:.82; margin-top:5px; }
+  .yt-feed-row { margin-top:16px; padding-top:14px; border-top:1px solid rgba(128,128,128,.22); display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+  .mini-item { display:flex; align-items:center; gap:10px; font-size:12.5px; }
+  .yt-avatar36 { width:36px; height:36px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+  .yt-avatar48 { width:48px; height:48px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+
+  .cgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  @media (max-width:1040px) { .cgrid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:580px) { .cgrid { grid-template-columns:1fr; } }
+  .ccard { background:#0c111d; border:2px solid var(--bd); border-radius:14px; padding:14px; cursor:pointer; transition:border-color .15s, box-shadow .15s; display:flex; flex-direction:column; }
+  .ccard:hover { border-color:#64748b; }
+  .ccard.active { border-color:var(--green); box-shadow:0 0 0 2px rgba(16,185,129,0.35); }
+  .ctop { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .cid { background:var(--gold); color:#000; font-size:12px; font-weight:900; padding:2px 8px; border-radius:6px; }
+  .ctag { font-size:11px; color:#93c5fd; font-weight:800; }
+  .img-pair { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:12px; }
+  .sq { width:132px; height:132px; border-radius:12px; object-fit:cover; border:1px solid #334155; }
+  .cir { width:76px; height:76px; border-radius:50%; object-fit:cover; border:2px solid rgba(245,197,66,0.45); }
+  .cname { font-size:14.5px; font-weight:900; color:#fff; margin-bottom:4px; }
+  .cdesc { font-size:12.4px; color:#cbd5e1; margin-bottom:10px; flex:1; }
+  .tiny-strip { display:flex; align-items:center; justify-content:space-around; padding:8px; border-radius:9px; margin-bottom:10px; }
+  .tiny-strip.dark { background:#0f0f0f; border:1px solid #2b3446; }
+  .tiny-strip.light { background:#f8f8f8; color:#111; border:1px solid #d4d4d8; }
+  .tiny-strip img { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+  .tiny-strip span { font-size:11px; font-weight:700; opacity:.8; }
+  .pick-btn { width:100%; padding:9px; border-radius:9px; border:1.5px solid #475569; background:#182132; color:#e2e8f0; font-size:13px; font-weight:900; cursor:pointer; font-family:inherit; }
+  .ccard.active .pick-btn { background:var(--green); color:#052e16; border-color:var(--green); }
+
+  details.old-box summary { cursor:pointer; font-size:13.5px; font-weight:800; color:#9ca3af; }
+  .old-in { margin-top:12px; display:flex; align-items:center; gap:14px; font-size:13px; color:#cbd5e1; }
+  .old-in img { width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid #475569; }
+
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:99; background:rgba(8,11,17,0.97); border-top:2px solid var(--gold); padding:11px 16px; }
+  .bar-in { max-width:1240px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .sbtn { border:1px solid #334155; background:var(--sf2); color:#fff; padding:8px 13px; border-radius:9px; font-size:13px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .sbtn.active { background:var(--green); color:#052e16; border-color:var(--green); }
+  .sbtn.fix.active { background:var(--coral); color:#fff; border-color:var(--coral); }
+  .sbtn.send { background:var(--gold); color:#000; border-color:var(--gold); margin-left:auto; }
+  .sbtn.send:disabled { opacity:0.4; cursor:not-allowed; }
+  input.memo { flex:1; min-width:200px; background:#0b101b; border:1px solid #334155; color:#fff; padding:9px 12px; border-radius:9px; font-size:13px; font-family:inherit; }
+  #st { width:100%; font-size:12.5px; font-weight:800; color:#6ee7b7; min-height:18px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1><span>필름시대</span> (@필름시대-o1o) — 새 느낌 프로필 로고 4종</h1>
+    <p>기존 12/17 손그림 클래퍼(<code>SHAND_A</code>)는 그대로 보존한 채, 전혀 다른 4가지 스타일로 800×800 PNG를 새로 제작했습니다. 카드를 클릭하면 위쪽 유튜브 미리보기(88px · 48px · 36px)에 즉시 반영됩니다.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <h2>1. 유튜브 채널 &amp; 피드 라이브 미리보기</h2>
+      <button type="button" class="mode-btn" id="modeBtn" onclick="toggleMode()">☀️ 라이트 모드로 보기</button>
+    </div>
+    <div class="yt-mock dark" id="ytMock">
+      <div class="yt-top">
+        <img class="yt-avatar88" id="live88" src="./assets/img_01.png" alt="미리보기 88">
+        <div class="yt-info">
+          <h3>필름시대</h3>
+          <div class="yt-meta">@필름시대-o1o · 한국 드라마·영화 리뷰 아카이브</div>
+          <div class="yt-desc">한국 드라마와 영화의 명장면, 시대를 뒤흔든 캐스팅 비화와 숨은 명작을 깊이 있게 뜯어봅니다.</div>
+        </div>
+      </div>
+      <div class="yt-feed-row">
+        <div class="mini-item"><img class="yt-avatar48" id="live48" src="./assets/img_01.png" alt="48px"><span><b>48px</b> 검색/채널 목록</span></div>
+        <div class="mini-item"><img class="yt-avatar36" id="live36" src="./assets/img_01.png" alt="36px"><span><b>36px</b> 홈 피드/댓글 크기</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <h2>2. 새 로고 후보 4종 (NEW_A ~ NEW_D) — 하나를 선택하세요</h2>
+    </div>
+    <div class="cgrid">
+      <div class="ccard" id="card-A" onclick="pick('A')">
+        <div class="ctop"><span class="cid">NEW_A</span><span class="ctag">럭셔리 엠블럼</span></div>
+        <div class="img-pair">
+          <img class="sq" src="./assets/img_01.png" alt="NEW_A">
+          <img class="cir" src="./assets/img_01.png" alt="NEW_A 원형">
+        </div>
+        <div class="cname">시네마 조리개 · 필름 엠블럼</div>
+        <div class="cdesc">딥 네이비 바탕 + 골드 원형 링 + 카메라 조리개 &amp; 필름 탭 + 레드 포인트. 정통 영화 비평 채널 느낌.</div>
+        <div class="tiny-strip dark"><img src="./assets/img_01.png"><span>다크 36px</span></div>
+        <div class="tiny-strip light"><img src="./assets/img_01.png"><span>라이트 36px</span></div>
+        <button type="button" class="pick-btn" id="btn-A" onclick="event.stopPropagation(); pick('A')">☐ NEW_A 선택</button>
+      </div>
+
+      <div class="ccard" id="card-B" onclick="pick('B')">
+        <div class="ctop"><span class="cid">NEW_B</span><span class="ctag">한글 직관형</span></div>
+        <div class="img-pair">
+          <img class="sq" src="./assets/img_02.png" alt="NEW_B">
+          <img class="cir" src="./assets/img_02.png" alt="NEW_B 원형">
+        </div>
+        <div class="cname">35mm 한글 워드마크 (필름시대)</div>
+        <div class="cdesc">4배 슈퍼샘플링 정밀 타이포 + 35mm 필름 구멍 프레임 + 레드 ●. 36px에서도 채널명 4글자가 바로 읽힘.</div>
+        <div class="tiny-strip dark"><img src="./assets/img_02.png"><span>다크 36px</span></div>
+        <div class="tiny-strip light"><img src="./assets/img_02.png"><span>라이트 36px</span></div>
+        <button type="button" class="pick-btn" id="btn-B" onclick="event.stopPropagation(); pick('B')">☐ NEW_B 선택</button>
+      </div>
+
+      <div class="ccard" id="card-C" onclick="pick('C')">
+        <div class="ctop"><span class="cid">NEW_C</span><span class="ctag">레트로 팝</span></div>
+        <div class="img-pair">
+          <img class="sq" src="./assets/img_03.png" alt="NEW_C">
+          <img class="cir" src="./assets/img_03.png" alt="NEW_C 원형">
+        </div>
+        <div class="cname">레트로 35mm 필름 카세트</div>
+        <div class="cdesc">따뜻한 크림 + 딥 틸 + 버밀리온 오렌지 + 황금빛 필름 스트립. 다크 피드에서 눈에 확 띄는 트렌디한 감성.</div>
+        <div class="tiny-strip dark"><img src="./assets/img_03.png"><span>다크 36px</span></div>
+        <div class="tiny-strip light"><img src="./assets/img_03.png"><span>라이트 36px</span></div>
+        <button type="button" class="pick-btn" id="btn-C" onclick="event.stopPropagation(); pick('C')">☐ NEW_C 선택</button>
+      </div>
+
+      <div class="ccard" id="card-D" onclick="pick('D')">
+        <div class="ctop"><span class="cid">NEW_D</span><span class="ctag">미니멀 아이코닉</span></div>
+        <div class="img-pair">
+          <img class="sq" src="./assets/img_04.png" alt="NEW_D">
+          <img class="cir" src="./assets/img_04.png" alt="NEW_D 원형">
+        </div>
+        <div class="cname">미니멀 영사기 &amp; 스포트라이트</div>
+        <div class="cdesc">옵시디언 블랙 원 + 샴페인 골드 더블 릴 + 화이트 본체 + 황금빛 빔 속 레드 ▶. 화이트 링으로 다크 모드 주목도 최고.</div>
+        <div class="tiny-strip dark"><img src="./assets/img_04.png"><span>다크 36px</span></div>
+        <div class="tiny-strip light"><img src="./assets/img_04.png"><span>라이트 36px</span></div>
+        <button type="button" class="pick-btn" id="btn-D" onclick="event.stopPropagation(); pick('D')">☐ NEW_D 선택</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <details class="old-box">
+      <summary>참고: 기존 12/17 확정 로고(SHAND_A 손그림 클래퍼)와 비교</summary>
+      <div class="old-in">
+        <img src="./assets/img_05.png" alt="기존 SHAND_A">
+        <div>기존 파일은 그대로 보존 중입니다. 새 후보 중 하나를 고르시면 기존 파일은 백업하고 새 로고로 확정 키트를 정리해 드립니다.</div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <button type="button" class="sbtn" id="bar-A" onclick="pick('A')">NEW_A</button>
+    <button type="button" class="sbtn" id="bar-B" onclick="pick('B')">NEW_B</button>
+    <button type="button" class="sbtn" id="bar-C" onclick="pick('C')">NEW_C</button>
+    <button type="button" class="sbtn" id="bar-D" onclick="pick('D')">NEW_D</button>
+    <button type="button" class="sbtn fix" id="bar-FIX" onclick="pick('FIX')">수정 요청</button>
+    <button type="button" class="sbtn" onclick="pick('')">선택 해제</button>
+    <input id="memo" class="memo" type="text" oninput="save()" placeholder="메모 (예: 색상 변경, 배너도 맞춰서 제작 등)">
+    <button type="button" class="sbtn send" id="bSend" onclick="go()" disabled>🚀 전송</button>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "filmsidae_logo_v2_20261226";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const IMGS = {
+  A: "../제작/필름시대_브랜딩_v2_20261226/logo_NEW_A_800x800.png",
+  B: "../제작/필름시대_브랜딩_v2_20261226/logo_NEW_B_800x800.png",
+  C: "../제작/필름시대_브랜딩_v2_20261226/logo_NEW_C_800x800.png",
+  D: "../제작/필름시대_브랜딩_v2_20261226/logo_NEW_D_800x800.png"
+};
+const LABELS = {
+  A: "NEW_A (시네마 조리개·필름 엠블럼)",
+  B: "NEW_B (35mm 한글 워드마크 필름시대)",
+  C: "NEW_C (레트로 35mm 필름 카세트)",
+  D: "NEW_D (미니멀 영사기·스포트라이트)",
+  FIX: "수정 요청"
+};
+let choice = "";
+let darkMode = true;
+
+function toggleMode() {
+  darkMode = !darkMode;
+  const mock = document.getElementById("ytMock");
+  mock.classList.toggle("dark", darkMode);
+  mock.classList.toggle("light", !darkMode);
+  document.getElementById("modeBtn").textContent = darkMode ? "☀️ 라이트 모드로 보기" : "🌙 다크 모드로 보기";
+}
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ choice, memo: document.getElementById("memo").value }));
+  } catch (e) {}
+}
+function syncUI() {
+  ["A", "B", "C", "D"].forEach((k) => {
+    const on = choice === k;
+    const c = document.getElementById("card-" + k);
+    const b = document.getElementById("btn-" + k);
+    const bar = document.getElementById("bar-" + k);
+    if (c) c.classList.toggle("active", on);
+    if (b) b.textContent = on ? ("✅ NEW_" + k + " 선택됨") : ("☐ NEW_" + k + " 선택");
+    if (bar) bar.classList.toggle("active", on);
+  });
+  const barFix = document.getElementById("bar-FIX");
+  if (barFix) barFix.classList.toggle("active", choice === "FIX");
+  if (IMGS[choice]) {
+    document.getElementById("live88").src = IMGS[choice];
+    document.getElementById("live48").src = IMGS[choice];
+    document.getElementById("live36").src = IMGS[choice];
+  }
+  document.getElementById("bSend").disabled = !choice;
+}
+function pick(v) {
+  choice = v;
+  save();
+  syncUI();
+}
+function load() {
+  try {
+    const p = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (p && typeof p === "object") {
+      choice = p.choice || "";
+      document.getElementById("memo").value = p.memo || "";
+    }
+  } catch (e) {}
+  syncUI();
+}
+async function go() {
+  const st = document.getElementById("st");
+  if (!choice) {
+    st.textContent = "⚠️ NEW_A~D 또는 수정 요청을 먼저 골라 주세요.";
+    return;
+  }
+  const memo = document.getElementById("memo").value.trim();
+  const lines = [
+    "채널: 필름시대",
+    "유형: 필름시대 새 로고 후보 선택",
+    "- 선택: " + LABELS[choice]
+  ];
+  if (memo) lines.push("메모: " + memo);
+  st.textContent = "전송 중...";
+  try {
+    const r = await fetch(SEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: lines.join("\n") })
+    });
+    st.textContent = r.ok ? "✅ 전송 완료! 선택하신 로고로 반영하겠습니다." : ("⚠️ 전송 오류 (" + r.status + ")");
+  } catch (e) {
+    st.textContent = "⚠️ 전송 실패: " + e.message;
+  }
+}
+load();
+</script>
+</body>
+</html>
+
+<!-- agy-batch-1798335603 -->

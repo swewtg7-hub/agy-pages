@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[v3 공통 승리 패턴 4종] 괜찮아 한국사야 KH-C1 효령대군 썸네일</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#080b11; --sf:#111622; --sf2:#171f31; --bd:#26324a; --tx:#f3f4f6; --mut:#9ca3af; --gold:#f5c542; --coral:#ef6367; --green:#10b981; --cyan:#5ce1e6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--tx); line-height:1.55; padding-bottom:130px; }
+  .wrap { max-width:1280px; margin:0 auto; padding:22px 18px; }
+  .newban { background:linear-gradient(120deg,#3b2a05 0%,#1f2937 100%); border:2px solid var(--gold); border-radius:16px; padding:16px 20px; margin-bottom:16px; }
+  .newban h2 { margin:0 0 8px; font-size:18.5px; font-weight:900; color:var(--gold); }
+  .newban p { margin:0; font-size:13.5px; color:#fff7d6; }
+  .hero { background:linear-gradient(125deg,#182338 0%,#2d151d 100%); border:1.5px solid rgba(245,197,66,0.55); border-radius:16px; padding:18px 22px; margin-bottom:18px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .hero img.logo { width:60px; height:60px; border-radius:50%; border:3px solid #fff; object-fit:cover; }
+  .hero h1 { margin:2px 0; font-size:21px; font-weight:900; }
+  .hero p { margin:0; font-size:13px; color:#d1d5db; }
+  .sec { background:var(--sf); border:1px solid var(--bd); border-radius:15px; padding:18px 20px; margin-bottom:18px; }
+  .sec h2 { margin:0 0 12px; font-size:17.5px; font-weight:900; color:var(--gold); }
+  table.ptbl { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  table.ptbl th, table.ptbl td { border:1px solid #2b3852; padding:8px 10px; text-align:left; vertical-align:top; }
+  table.ptbl th { background:#0d1320; color:var(--gold); font-weight:800; }
+  .bgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px; }
+  @media (max-width:1080px) { .bgrid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { .bgrid { grid-template-columns:1fr; } }
+  .bcard { display:block; text-decoration:none; color:inherit; background:#0b101b; border:1px solid var(--bd); border-radius:10px; overflow:hidden; transition:transform .14s, border-color .14s; }
+  .bcard:hover { transform:translateY(-2px); border-color:var(--gold); }
+  .bcard.direct { border:2px solid var(--cyan); }
+  .bimg-wrap { position:relative; aspect-ratio:16/9; background:#000; }
+  .bimg-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+  .bno { position:absolute; left:6px; top:6px; background:#ef4444; color:#fff; font-size:11px; font-weight:900; padding:2px 6px; border-radius:5px; }
+  .bdur { position:absolute; right:6px; bottom:6px; background:rgba(0,0,0,0.85); color:#fff; font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px; }
+  .binfo { padding:8px 10px; }
+  .bmeta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:11.5px; margin-bottom:4px; }
+  .bch { color:#fde047; font-weight:800; }
+  .bv { color:#6ee7b7; font-weight:800; margin-left:auto; }
+  .dtag { background:#0e7490; color:#fff; font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px; }
+  .btitle { font-size:12px; color:#cbd5e1; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  .cgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media (max-width:960px) { .cgrid { grid-template-columns:1fr; } }
+  .ccard { background:#0c111d; border:2px solid var(--bd); border-radius:14px; overflow:hidden; cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+  .ccard:hover { border-color:#64748b; }
+  .ccard.active { border-color:var(--green); box-shadow:0 0 0 2px rgba(16,185,129,0.35); }
+  .chead { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 14px; background:var(--sf2); border-bottom:1px solid var(--bd); flex-wrap:wrap; }
+  .cid { display:inline-block; background:var(--gold); color:#000; font-size:12px; font-weight:900; padding:2px 8px; border-radius:6px; margin-right:6px; }
+  .cbadge { font-size:11.5px; font-weight:800; color:#6ee7b7; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4); padding:2px 8px; border-radius:999px; }
+  .cimg-wrap img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+  .cbody { padding:14px; }
+  .ccopy { font-size:14px; color:#f9fafb; margin-bottom:4px; }
+  .cref { font-size:12px; color:#93c5fd; margin-bottom:8px; }
+  .cpts { margin:0 0 12px; padding-left:18px; font-size:12.8px; color:#d1d5db; }
+  .cpts li { margin-bottom:4px; }
+  .mob-box { background:#070a10; border:1px solid #26324a; border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+  .mob-lbl { font-size:11.5px; color:var(--mut); margin-bottom:8px; font-weight:700; }
+  .mob-card { width:320px; max-width:100%; background:#0f0f0f; border-radius:8px; overflow:hidden; border:1px solid #2b2b2b; }
+  .mob-thumb-wrap { position:relative; width:100%; aspect-ratio:16/9; }
+  .mob-thumb-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+  .mob-dur { position:absolute; right:6px; bottom:6px; background:rgba(0,0,0,0.86); color:#fff; font-size:11px; font-weight:700; padding:1px 5px; border-radius:4px; }
+  .mob-meta { display:flex; gap:9px; padding:8px; align-items:flex-start; }
+  .mob-logo { width:32px; height:32px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+  .mob-title { font-size:12.5px; font-weight:700; color:#f1f1f1; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .mob-sub { font-size:11px; color:#aaaaaa; margin-top:2px; }
+  .pick-btn { width:100%; padding:10px; border-radius:9px; border:1.5px solid #475569; background:#182132; color:#e2e8f0; font-size:13.5px; font-weight:900; cursor:pointer; font-family:inherit; }
+  .ccard.active .pick-btn { background:var(--green); color:#052e16; border-color:var(--green); }
+
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:99; background:rgba(8,11,17,0.97); border-top:2px solid var(--gold); padding:11px 16px; }
+  .bar-in { max-width:1280px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .sbtn { border:1px solid #334155; background:var(--sf2); color:#fff; padding:8px 13px; border-radius:9px; font-size:13px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .sbtn.active { background:var(--green); color:#052e16; border-color:var(--green); }
+  .sbtn.fix.active { background:var(--coral); color:#fff; border-color:var(--coral); }
+  .sbtn.send { background:var(--gold); color:#000; border-color:var(--gold); margin-left:auto; }
+  .sbtn.send:disabled { opacity:0.4; cursor:not-allowed; }
+  input.memo { flex:1; min-width:220px; background:#0b101b; border:1px solid #334155; color:#fff; padding:9px 12px; border-radius:9px; font-size:13px; font-family:inherit; }
+  #st { width:100%; font-size:12.5px; font-weight:800; color:#6ee7b7; min-height:18px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="newban">
+    <h2>✨ v3 전면 개편: 타 채널 16편 진짜 공통 승리 패턴 1:1 반영</h2>
+    <p>지적해 주신 대로 v2(어두운 검정 AI 초상화 · 좁은 단색 텍스트 · 둥근 UI 빨간 뱃지 · <b>효령대군</b> 이름 누락)를 폐기하고, 실측 16편(B01~B16)과 똑같이 <b>① 밝고 선명한 풀컬러 역사 장면 ② 하단 풀폭 2줄 초대형 타이포 ③ 한 줄 안 단어별 다색 강조 ④ ‘효령대군’ 이름 전원 삽입 ⑤ 배경 없는 실측형 상단 텍스트 장치(이름표 · 실록 인용구 · 노랑 강조 줄)</b>로 새로 만들었습니다.</p>
+  </div>
+
+  <div class="hero">
+    <img class="logo" src="./assets/img_01.png" alt="괜찮아, 한국사야">
+    <div>
+      <h1>KH-C1 효령대군 — v3 썸네일 후보 4종 선택 (실측 B01~B16 비교 포함)</h1>
+      <p>기존 <code>out/*.jpg</code>는 선택 전까지 그대로 보존 중 · 모바일 링크 미생성</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>1. 새 KH-C1 v3 썸네일 후보 4종 — 하나를 클릭해 선택하세요</h2>
+    <div class="cgrid">
+    <div class="ccard" id="card-A" onclick="pick('A')">
+      <div class="chead">
+        <div>
+          <span class="cid">v3-A안</span>
+          <strong>v3-A안 · 밝은 궁궐 대비형</strong>
+        </div>
+        <span class="cbadge">B15(50.2만) · B16(13.9만) 칼카피</span>
+      </div>
+      <div class="cimg-wrap">
+        <img src="./assets/img_02.jpg" alt="v3-A안 · 밝은 궁궐 대비형">
+      </div>
+      <div class="cbody">
+        <div class="ccopy">카피: <b>왕이 못 된 형 효령대군 / 91세까지 살아남은 생존법</b></div>
+        <div class="cref">반영 벤치마크: 조선보고서 B15(50.2만회) · 그날의역사 B16(13.9만회)</div>
+        <ul class="cpts"><li>밝은 낮 궁궐 마당과 단청 전각 배경 + 붉은 곤룡포 왕 vs 검은 갓·흰 도포 효령대군 대비</li><li>둥근 빨간 앱 뱃지 제거 → B16 방식의 배경 없는 굵은 노랑 강조 줄 적용</li><li>한 줄 내 다색(민트+빨강 / 노랑+흰색) 2-Pass 렌더링 · ‘효령대군’ 이름 직접 노출</li></ul>
+        <div class="mob-box">
+          <div class="mob-lbl">📱 유튜브 모바일 피드 실제 비율 (320px 축소 + 실제 제목 조합)</div>
+          <div class="mob-card">
+            <div class="mob-thumb-wrap">
+              <img src="./assets/img_02.jpg" alt="v3-A 모바일">
+              <span class="mob-dur">16:53</span>
+            </div>
+            <div class="mob-meta">
+              <img class="mob-logo" src="./assets/img_01.png" alt="로고">
+              <div>
+                <div class="mob-title">세종 직계 6명 쓰러질 때, 혼자 91세까지 살아남은 왕자의 생존법</div>
+                <div class="mob-sub">괜찮아, 한국사야 · 조회수 1.2만회 · 방금 전</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="pick-btn" id="btn-A" onclick="event.stopPropagation(); pick('A')">☐ v3-A안으로 교체 선택</button>
+      </div>
+    </div>
+    <div class="ccard" id="card-B" onclick="pick('B')">
+      <div class="chead">
+        <div>
+          <span class="cid">v3-B안</span>
+          <strong>v3-B안 · 밝은 사극 씬 좌측정렬형</strong>
+        </div>
+        <span class="cbadge">B10(137.2만) · B14(98.5만) 칼카피</span>
+      </div>
+      <div class="cimg-wrap">
+        <img src="./assets/img_03.jpg" alt="v3-B안 · 밝은 사극 씬 좌측정렬형">
+      </div>
+      <div class="cbody">
+        <div class="ccopy">카피: <b>세종 집안 6명 쓰러질 때 / 아들 7명 다 살린 효령대군</b></div>
+        <div class="cref">반영 벤치마크: 역사본능 B10(137.2만회) · B14(98.5만회)</div>
+        <ul class="cpts"><li>따뜻한 햇살 아래 초가 오두막과 한옥 마당 · 1:1 정상 비율로 보정한 백발 효령대군+예순 아들들 축하 장면</li><li>상단 뱃지 없이 하단 좌측정렬 풀폭 2줄(89.4%) + 숫자(‘6명’·‘아들 7명’)·‘효령대군’ 노랑 강조</li><li>인물 얼굴·손가락 모두 0% 가림 / 0 오류 육안 확인 완료</li></ul>
+        <div class="mob-box">
+          <div class="mob-lbl">📱 유튜브 모바일 피드 실제 비율 (320px 축소 + 실제 제목 조합)</div>
+          <div class="mob-card">
+            <div class="mob-thumb-wrap">
+              <img src="./assets/img_03.jpg" alt="v3-B 모바일">
+              <span class="mob-dur">16:53</span>
+            </div>
+            <div class="mob-meta">
+              <img class="mob-logo" src="./assets/img_01.png" alt="로고">
+              <div>
+                <div class="mob-title">세종 직계 6명 쓰러질 때, 혼자 91세까지 살아남은 왕자의 생존법</div>
+                <div class="mob-sub">괜찮아, 한국사야 · 조회수 1.2만회 · 방금 전</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="pick-btn" id="btn-B" onclick="event.stopPropagation(); pick('B')">☐ v3-B안으로 교체 선택</button>
+      </div>
+    </div>
+    <div class="ccard" id="card-C" onclick="pick('C')">
+      <div class="chead">
+        <div>
+          <span class="cid">v3-C안</span>
+          <strong>v3-C안 · 드라마 대치 + 실록 인용구형</strong>
+        </div>
+        <span class="cbadge">B05(192.2만) · B07(157.8만) 칼카피</span>
+      </div>
+      <div class="cimg-wrap">
+        <img src="./assets/img_04.jpg" alt="v3-C안 · 드라마 대치 + 실록 인용구형">
+      </div>
+      <div class="cbody">
+        <div class="ccopy">카피: <b>조카 죽인 세조가 직접 촛불 든 / 유일한 남자 효령대군의 비밀</b></div>
+        <div class="cref">반영 벤치마크: tvN D B05(192.2만회) · 사피엔스 B07(157.8만회) · B09(139.5만회)</div>
+        <ul class="cpts"><li>화려한 금빛·단청 회랑 대치 씬(검정 배경 0%) + 세조가 직접 놋쇠 촛대를 든 《성종실록》 명장면</li><li>최상단에 B05 방식의 노란 테두리 실록 인용구(“직접 초를 잡고 배웅했다” -성종실록-) 배치</li><li>세조 맨손·짧은 손톱·반지 0% · 하단 3색(흰/노랑/빨강) 핵심어 강조</li></ul>
+        <div class="mob-box">
+          <div class="mob-lbl">📱 유튜브 모바일 피드 실제 비율 (320px 축소 + 실제 제목 조합)</div>
+          <div class="mob-card">
+            <div class="mob-thumb-wrap">
+              <img src="./assets/img_04.jpg" alt="v3-C 모바일">
+              <span class="mob-dur">16:53</span>
+            </div>
+            <div class="mob-meta">
+              <img class="mob-logo" src="./assets/img_01.png" alt="로고">
+              <div>
+                <div class="mob-title">세종 직계 6명 쓰러질 때, 혼자 91세까지 살아남은 왕자의 생존법</div>
+                <div class="mob-sub">괜찮아, 한국사야 · 조회수 1.2만회 · 방금 전</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="pick-btn" id="btn-C" onclick="event.stopPropagation(); pick('C')">☐ v3-C안으로 교체 선택</button>
+      </div>
+    </div>
+    <div class="ccard" id="card-D" onclick="pick('D')">
+      <div class="chead">
+        <div>
+          <span class="cid">v3-D안</span>
+          <strong>v3-D안 · 3인 나란히 + 상단 이름표형</strong>
+        </div>
+        <span class="cbadge">B01(334.7만) · B15(50.2만) 융합</span>
+      </div>
+      <div class="cimg-wrap">
+        <img src="./assets/img_05.jpg" alt="v3-D안 · 3인 나란히 + 상단 이름표형">
+      </div>
+      <div class="cbody">
+        <div class="ccopy">카피: <b>세종보다 36년 더 산 효령대군 / 세조도 못 건드린 91세 생존법</b></div>
+        <div class="cref">반영 벤치마크: 역주행 B01(334.7만회) · 역사노트 B11(134.4만회) · 조선보고서 B15(50.2만회)</div>
+        <ul class="cpts"><li>맑은 하늘과 조선 궁궐 단청 배경 앞 3인(세종 · 효령대군 · 세조) 정면 나란히 배치</li><li>B01 방식의 머리 위 직결 이름표(세종 · 효령대군 · 세조)를 정밀 중앙 정렬 완료</li><li>하단 가로폭 95.0% 풀폭 초대형 2줄 + 4색 대비(흰/민트/노랑/빨강) · 연도(1486-1450=36년) 팩트 검증</li></ul>
+        <div class="mob-box">
+          <div class="mob-lbl">📱 유튜브 모바일 피드 실제 비율 (320px 축소 + 실제 제목 조합)</div>
+          <div class="mob-card">
+            <div class="mob-thumb-wrap">
+              <img src="./assets/img_05.jpg" alt="v3-D 모바일">
+              <span class="mob-dur">16:53</span>
+            </div>
+            <div class="mob-meta">
+              <img class="mob-logo" src="./assets/img_01.png" alt="로고">
+              <div>
+                <div class="mob-title">세종 직계 6명 쓰러질 때, 혼자 91세까지 살아남은 왕자의 생존법</div>
+                <div class="mob-sub">괜찮아, 한국사야 · 조회수 1.2만회 · 방금 전</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="pick-btn" id="btn-D" onclick="event.stopPropagation(); pick('D')">☐ v3-D안으로 교체 선택</button>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec">
+    <h2>2. 비교 기준: 실제 유튜브 한국사 롱폼 고조회수 16편 실측 갤러리</h2>
+    <table class="ptbl">
+      <tr><th>실측 공통 승리 패턴</th><th>v2 실패</th><th>v3 반영 결과</th></tr>
+      <tr><td><b>밝은 풀컬러 역사 장면</b></td><td>어두운 검정 스튜디오 AI 초상화</td><td>낮 궁궐·사극 마당·초가 오두막·금빛 단청 회랑 풀컬러 4종</td></tr>
+      <tr><td><b>하단 풀폭 2줄 + 얼굴 가림 0%</b></td><td>가로폭 65~80%, 좌측 좁은 세로 배치</td><td>A·B·C·D 전원 하단 <code>y≥64%</code> 초대형 풀폭 2줄 (최대 95.0%)</td></tr>
+      <tr><td><b>한 줄 안 부분 다색 강조</b></td><td>한 줄 통단색 (흰색 1줄 / 노랑 1줄)</td><td>2-Pass 단어별 컬러 렌더 (핵심어만 빨강·노랑·민트)</td></tr>
+      <tr><td><b>주인공 고유명사 직접 노출</b></td><td>‘효령대군’ 이름 0건 누락</td><td>v3-A·B·C·D 4종 전원 <b>‘효령대군’</b> 선명히 삽입</td></tr>
+      <tr><td><b>상단 장치 (앱 UI 뱃지 0%)</b></td><td>둥근 빨간 박스 UI 뱃지</td><td>B16 강조 줄(A) · 없음(B) · B05 실록 인용구(C) · B01 머리 위 이름표(D)</td></tr>
+    </table>
+    <div class="bgrid">
+    <a class="bcard" href="https://www.youtube.com/watch?v=E6_ZwKyzOhw" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_06.jpg" alt="B01 역주행-한국사, 세계사" loading="lazy">
+        <span class="bno">B01</span>
+        <span class="bdur">1:35:39</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">역주행-한국사, 세계사</span> <span class="bv">334.7만회</span></div>
+        <div class="btitle">고려 멸망 - 공민왕, 우왕, 창왕, 공양왕 (종합본) [역주행의 조선왕조실록]</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=asD2S7aQrww" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_07.jpg" alt="B02 tvN D ENT" loading="lazy">
+        <span class="bno">B02</span>
+        <span class="bdur">19:43</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">tvN D ENT</span> <span class="bv">304.9만회</span></div>
+        <div class="btitle">[#벌거벗은한국사]〈왕과 사는 남자〉 보러 가기 전 꼭 봐야 할 영상☝️ 최태성 쌤의 단종의 생애 족집게 강의👨‍🏫 | #티전드</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=dtjGdGJjzzc" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_08.jpg" alt="B03 로빈의 역사 기록 / Robin&#x27;s Historical Records" loading="lazy">
+        <span class="bno">B03</span>
+        <span class="bdur">1:04:59</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">로빈의 역사 기록 / Robin&#x27;s Historical Records</span> <span class="bv">231.5만회</span></div>
+        <div class="btitle">500 Years of Joseon History in One Go (60-Minute Fast-Paced Version) | Korean History Omnibus Part 4</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=hT3bP1s5-a8" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_09.jpg" alt="B04 지식해적단" loading="lazy">
+        <span class="bno">B04</span>
+        <span class="bdur">16:02</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">지식해적단</span> <span class="bv">198.2만회</span></div>
+        <div class="btitle">💀 중국 몰락의 신호탄… 아편전쟁!! / 💀 인류 역사상 가장 추악한 전쟁</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=G7yo6phmBDU" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_10.jpg" alt="B05 tvN D ENT" loading="lazy">
+        <span class="bno">B05</span>
+        <span class="bdur">19:39</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">tvN D ENT</span> <span class="bv">192.2만회</span></div>
+        <div class="btitle">[#벌거벗은한국사] “나는 왕의 자질이 없구나”💧 어린 단종의 자리를 빼앗은 세조의 충격적인 최후💥</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=chI3dPOXbhQ" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_11.jpg" alt="B06 지식해적단" loading="lazy">
+        <span class="bno">B06</span>
+        <span class="bdur">18:19</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">지식해적단</span> <span class="bv">160.0만회</span></div>
+        <div class="btitle">💀 조선 최강의 무기… 흑각궁! / 💀 우리나라 활은 얼마나 강했을까?</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=_q_LWy0OA_w" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_12.jpg" alt="B07 사피엔스 스튜디오" loading="lazy">
+        <span class="bno">B07</span>
+        <span class="bdur">25:27</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">사피엔스 스튜디오</span> <span class="bv">157.8만회</span></div>
+        <div class="btitle">12세에 왕이 된 단종! 그 자리를 탐낸 삼촌에게 목숨을 빌어야 했던 이유 | #벌거벗은한국사 단종편</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=3rjhFUvZRas" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_13.jpg" alt="B08 지식해적단" loading="lazy">
+        <span class="bno">B08</span>
+        <span class="bdur">15:09</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">지식해적단</span> <span class="bv">156.0만회</span></div>
+        <div class="btitle">💀 산지 70%의 나라… 여기서 어떻게 살아남았을까? / 💀 한반도 지형 눈물의 리뷰</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=sW-xyTgQplY" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_14.jpg" alt="B09 사피엔스 스튜디오" loading="lazy">
+        <span class="bno">B09</span>
+        <span class="bdur">24:45</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">사피엔스 스튜디오</span> <span class="bv">139.5만회</span></div>
+        <div class="btitle">불안을 잠재우기 위한 술자리가 467번?! 등 돌린 민심 속 세조의 최후 | #벌거벗은한국사 세조편</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=bcLdcEWs4yw" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_15.jpg" alt="B10 역사본능" loading="lazy">
+        <span class="bno">B10</span>
+        <span class="bdur">31:40</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">역사본능</span> <span class="bv">137.2만회</span></div>
+        <div class="btitle">The Legend of the Gyeongju Choi Clan: The Wealthiest Family in Joseon That Donated Their Entire F...</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=AZiEQwSPtG8" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_16.jpg" alt="B11 역사노트" loading="lazy">
+        <span class="bno">B11</span>
+        <span class="bdur">1:23:12</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">역사노트</span> <span class="bv">134.4만회</span></div>
+        <div class="btitle">조선왕조실록 1대~27대까지 완벽 정리 몰아보기 끝판왕 | 한국사</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=7SINcntf-w4" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_17.jpg" alt="B12 설민석 Seol Min Seok" loading="lazy">
+        <span class="bno">B12</span>
+        <span class="bdur">32:52</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">설민석 Seol Min Seok</span> <span class="bv">101.1만회</span></div>
+        <div class="btitle">&quot;어찌 내가 왕이 될 상인가&quot; 잔혹하고 무자비한 세조의 또 다른 모습? - 설민석의 조선왕조실록 특강 시리즈 [7강]</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=qk4lqNJWyNA" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_18.jpg" alt="B13 사피엔스 스튜디오" loading="lazy">
+        <span class="bno">B13</span>
+        <span class="bdur">22:46</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">사피엔스 스튜디오</span> <span class="bv">99.3만회</span></div>
+        <div class="btitle">거짓 왕명으로 한밤중 대신들을 불러들여 경복궁을 핏빛으로 물들인 한명회의 계략, 계유정난 | #벌거벗은한국사 한명회 편</div>
+      </div>
+    </a>
+    <a class="bcard" href="https://www.youtube.com/watch?v=iwQcR8HMeSQ" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_19.jpg" alt="B14 역사본능" loading="lazy">
+        <span class="bno">B14</span>
+        <span class="bdur">24:56</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">역사본능</span> <span class="bv">98.5만회</span></div>
+        <div class="btitle">The Hamel Journal: The Dutchman Who Stayed in Joseon for 13 Years</div>
+      </div>
+    </a>
+    <a class="bcard direct" href="https://www.youtube.com/watch?v=qqQY8OEdw0Y" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_20.jpg" alt="B15 조선보고서" loading="lazy">
+        <span class="bno">B15</span>
+        <span class="bdur">44:49</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">조선보고서</span> <span class="dtag">동일 주제</span><span class="bv">50.2만회</span></div>
+        <div class="btitle">왕위를 포기하고 아흔한 살까지 산 왕자의 비밀 | 효령대군 완전정복 #효령대군 #세종 #양녕대군</div>
+      </div>
+    </a>
+    <a class="bcard direct" href="https://www.youtube.com/watch?v=zZQ_1_dLarU" target="_blank" rel="noopener">
+      <div class="bimg-wrap">
+        <img src="./assets/img_21.jpg" alt="B16 그날의역사" loading="lazy">
+        <span class="bno">B16</span>
+        <span class="bdur">21:39</span>
+      </div>
+      <div class="binfo">
+        <div class="bmeta"><span class="bch">그날의역사</span> <span class="dtag">동일 주제</span><span class="bv">13.9만회</span></div>
+        <div class="btitle">효령대군, 세종보다 37년 더 살았다 | 9명의 왕을 지켜본 둘째 왕자</div>
+      </div>
+    </a></div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <button type="button" class="sbtn" id="bar-A" onclick="pick('A')">v3-A안</button>
+    <button type="button" class="sbtn" id="bar-B" onclick="pick('B')">v3-B안</button>
+    <button type="button" class="sbtn" id="bar-C" onclick="pick('C')">v3-C안</button>
+    <button type="button" class="sbtn" id="bar-D" onclick="pick('D')">v3-D안</button>
+    <button type="button" class="sbtn fix" id="bar-CUSTOM" onclick="pick('CUSTOM')">직접 수정 요청</button>
+    <button type="button" class="sbtn" onclick="pick('')">선택 해제</button>
+    <input id="memo" class="memo" type="text" oninput="save()" placeholder="메모 (예: 문구 변경, 색감 조정, v3-C 그림 + v3-D 문구 등)">
+    <button type="button" class="sbtn send" id="bSend" onclick="go()" disabled>🚀 전송</button>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "khc1_thumb_v3_pick_20261226";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const LABELS = {
+  A: "v3-A안 (밝은 궁궐 대비형 · 왕이 못 된 형 효령대군 / 91세까지 살아남은 생존법)",
+  B: "v3-B안 (밝은 사극 씬 좌측정렬 · 세종 집안 6명 쓰러질 때 / 아들 7명 다 살린 효령대군)",
+  C: "v3-C안 (드라마 대치+실록 인용 · 조카 죽인 세조가 직접 촛불 든 / 유일한 남자 효령대군의 비밀)",
+  D: "v3-D안 (3인 나란히+이름표 · 세종보다 36년 더 산 효령대군 / 세조도 못 건드린 91세 생존법)",
+  CUSTOM: "직접 수정 요청"
+};
+const FILES = {
+  A: "thumb_v3_A.jpg",
+  B: "thumb_v3_B.jpg",
+  C: "thumb_v3_C.jpg",
+  D: "thumb_v3_D.jpg",
+  CUSTOM: "CUSTOM"
+};
+let choice = "";
+
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ choice, memo: document.getElementById("memo").value }));
+  } catch (e) {}
+}
+function syncUI() {
+  ["A", "B", "C", "D"].forEach((k) => {
+    const card = document.getElementById("card-" + k);
+    const btn = document.getElementById("btn-" + k);
+    const bar = document.getElementById("bar-" + k);
+    const on = choice === k;
+    if (card) card.classList.toggle("active", on);
+    if (btn) btn.textContent = on ? ("✅ v3-" + k + "안 선택됨") : ("☐ v3-" + k + "안으로 교체 선택");
+    if (bar) bar.classList.toggle("active", on);
+  });
+  const barCustom = document.getElementById("bar-CUSTOM");
+  if (barCustom) barCustom.classList.toggle("active", choice === "CUSTOM");
+  document.getElementById("bSend").disabled = !choice;
+}
+function pick(v) {
+  choice = v;
+  save();
+  syncUI();
+}
+function load() {
+  try {
+    const p = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (p && typeof p === "object") {
+      choice = p.choice || "";
+      document.getElementById("memo").value = p.memo || "";
+    }
+  } catch (e) {}
+  syncUI();
+}
+async function go() {
+  const st = document.getElementById("st");
+  if (!choice) {
+    st.textContent = "⚠️ v3-A~D안 또는 직접 수정 요청을 먼저 골라 주세요.";
+    return;
+  }
+  const memo = document.getElementById("memo").value.trim();
+  const lines = [
+    "채널: 괜찮아 한국사야",
+    "유형: KH-C1 효령대군 v3 썸네일 선택",
+    "- 선택: " + LABELS[choice] + " | 파일: " + FILES[choice]
+  ];
+  if (memo) lines.push("메모: " + memo);
+  st.textContent = "전송 중...";
+  try {
+    const res = await fetch(SEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: lines.join("\n") })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    st.textContent = "✅ 전송 완료! 선택하신 v3 썸네일로 반영하겠습니다.";
+  } catch (e) {
+    st.textContent = "⚠️ 전송 실패: " + e.message + " (로컬 수신 서버 확인 필요)";
+  }
+}
+load();
+</script>
+</body>
+</html>
+
+<!-- agy-batch-1798335603 -->

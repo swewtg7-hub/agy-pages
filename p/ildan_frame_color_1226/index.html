@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일단드루와 쇼츠 화면틀 색상 고르기 (2026-12-26)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #0b0f17; --sf: #131b29; --sf2: #192437; --bd: #25334a;
+    --tx: #eef3fb; --mut: #94a3b8; --gold: #f5c542; --green: #10b981; --sky: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--tx);
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    padding-bottom: 150px;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 22px 18px; }
+  header {
+    border-bottom: 1px solid var(--bd); padding-bottom: 16px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 900; }
+  h1 span { color: var(--gold); }
+  .sub { font-size: 13px; color: var(--mut); margin-top: 6px; }
+  .pill {
+    background: rgba(245,197,66,0.12); border: 1px solid rgba(245,197,66,0.45);
+    color: #fde68a; font-size: 12px; font-weight: 800; padding: 7px 13px; border-radius: 999px;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--sf); border: 2px solid var(--bd); border-radius: 14px;
+    padding: 13px; display: flex; flex-direction: column; gap: 9px;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .card.selectable { cursor: pointer; }
+  .card.selectable:hover { border-color: #4b6289; transform: translateY(-2px); }
+  .card.selected { border-color: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,0.22); }
+  .card.ref { opacity: 0.92; border-style: dashed; border-color: #475569; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cname { font-size: 15.5px; font-weight: 900; }
+  .badge {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #1f2a3d; color: #cbd5e1; white-space: nowrap;
+  }
+  .badge.pick { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
+  .badge.refb { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+  .img-wrap { background: #000; border-radius: 10px; overflow: hidden; border: 1px solid #243044; }
+  .img-wrap img { width: 100%; display: block; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--mut); }
+  .sw {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #0d1320; border: 1px solid var(--bd); border-radius: 6px; padding: 3px 7px;
+  }
+  .dot { width: 13px; height: 13px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.28); display: inline-block; }
+  .desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
+  .pick-btn {
+    width: 100%; padding: 9px 12px; border-radius: 9px;
+    border: 1px solid #334155; background: var(--sf2); color: #fff;
+    font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .card.selected .pick-btn { background: var(--green); border-color: var(--green); color: #052e16; }
+  .opt-panel {
+    margin-top: 20px; background: var(--sf); border: 1.5px solid var(--bd);
+    border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .opt-title { font-size: 15px; font-weight: 900; color: var(--gold); }
+  .radios { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rlabel {
+    display: flex; align-items: center; gap: 8px;
+    background: #0d1320; border: 1.5px solid var(--bd); border-radius: 10px;
+    padding: 10px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .rlabel input { transform: scale(1.15); accent-color: var(--green); }
+  .rlabel.active { border-color: var(--green); background: rgba(16,185,129,0.09); }
+  .memo-box {
+    width: 100%; background: #0b111c; border: 1px solid #334155; border-radius: 9px;
+    color: var(--tx); padding: 10px 13px; font-size: 13.5px; font-family: inherit;
+  }
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 99;
+    background: rgba(8,11,17,0.97); border-top: 2px solid var(--gold);
+    padding: 12px 18px;
+  }
+  .bar-in {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  #summary { font-size: 13.5px; font-weight: 800; color: #fde68a; }
+  #st { font-size: 12.5px; font-weight: 800; color: #6ee7b7; }
+  #sendBtn {
+    margin-left: auto; background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff; border: none; border-radius: 10px;
+    padding: 11px 20px; font-size: 13.5px; font-weight: 900;
+    cursor: pointer; font-family: inherit;
+  }
+  #sendBtn:disabled { opacity: 0.42; cursor: not-allowed; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>일단드루와 <span>쇼츠 화면틀 색상</span> 고르기</h1>
+      <div class="sub">실제 HS02(멕시코 지하철 · 8.0초) 프레임 위에 올린 실물 9:16 시안 비교 · @생활철물점 하늘→파랑 박스 탈피</div>
+    </div>
+    <div class="pill">현재 + 신규 5안 · 초기 선택 0개</div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="opt-panel">
+    <div class="opt-title">적용 범위 선택 (필수)</div>
+    <div class="radios" id="scopeGroup">
+      <label class="rlabel" data-scope="apply_now">
+        <input type="radio" name="scope" value="HS02~HS05 현재 4편에도 바로 적용해 재렌더">
+        <span>HS02~HS05 현재 4편에도 바로 적용해 재렌더</span>
+      </label>
+      <label class="rlabel" data-scope="next_only">
+        <input type="radio" name="scope" value="다음 편(HS06~)부터 적용 (HS02~HS05는 유지)">
+        <span>다음 편(HS06~)부터 적용 (HS02~HS05는 유지)</span>
+      </label>
+    </div>
+    <div class="opt-title" style="margin-top:4px;">미세 조정 메모 (선택)</div>
+    <input id="memo" class="memo-box" type="text" placeholder="예: 라운드 말고 직각으로, 1줄 노랑으로, 테두리 더 얇게 등">
+  </div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <span id="summary">선택 없음 (색상안 1개 + 적용 범위 선택)</span>
+    <span id="st"></span>
+    <button id="sendBtn" type="button" disabled>🚀 agy로 바로 보내기</button>
+  </div>
+</div>
+
+<script>
+window.__VARIANTS__ = [{"id": "00_current", "code": "현재", "name": "현재 (@생활철물점 동일)", "tag": "비교 기준", "desc": "검정 배경 · 1줄 흰색 · 2줄 직각 하늘→파랑 + 흰글씨·검정테두리", "bg": "#000000", "line_top": "#FFFFFF", "box_top": "#72CCFF", "box_bot": "#49A6F2", "radius": 0, "text2": "#FFFFFF", "stroke2": "#000000", "stroke2_w": 11, "divider": null, "divider_h": 0, "selectable": false}, {"id": "01_coral_red", "code": "A안", "name": "A안 · 코랄 → 크림슨 레드", "tag": "시선 강탈 · 고대비", "desc": "검정 배경 · 1줄 흰색 · 2줄 라운드(18px) 코랄→크림슨 + 흰글씨·검정테두리", "bg": "#000000", "line_top": "#FFFFFF", "box_top": "#FF5E45", "box_bot": "#D92038", "radius": 18, "text2": "#FFFFFF", "stroke2": "#000000", "stroke2_w": 11, "divider": null, "divider_h": 0, "selectable": true}, {"id": "02_amber_black", "code": "B안", "name": "B안 · 앰버골드 → 오렌지 (검정글씨)", "tag": "초고대비 · 추천", "desc": "검정 배경 · 1줄 흰색 · 2줄 라운드(18px) 골드→오렌지 + 굵은 검정글씨(테두리 없음)", "bg": "#000000", "line_top": "#FFFFFF", "box_top": "#FFD43B", "box_bot": "#FF8C1A", "radius": 18, "text2": "#111111", "stroke2": "#000000", "stroke2_w": 0, "divider": null, "divider_h": 0, "selectable": true}, {"id": "03_purple_gold", "code": "C안", "name": "C안 · 바이올렛 → 딥퍼플", "tag": "차별화 · 세련됨", "desc": "검정 배경 · 1줄 연골드(#FFF2A6) · 2줄 라운드(18px) 바이올렛→퍼플 + 흰글씨·검정테두리", "bg": "#000000", "line_top": "#FFF2A6", "box_top": "#A855F7", "box_bot": "#6D28D9", "radius": 18, "text2": "#FFFFFF", "stroke2": "#000000", "stroke2_w": 11, "divider": null, "divider_h": 0, "selectable": true}, {"id": "04_charcoal_orange", "code": "D안", "name": "D안 · 다크차콜 + 핫오렌지 + 구분선", "tag": "강한 개성 · 예능감", "desc": "다크차콜(#14171F) + 하단 6px 오렌지 라인 · 1줄 노랑 · 2줄 라운드(22px) 핫오렌지", "bg": "#14171F", "line_top": "#FFE066", "box_top": "#FF7A18", "box_bot": "#E84118", "radius": 22, "text2": "#FFFFFF", "stroke2": "#000000", "stroke2_w": 11, "divider": "#FF6B00", "divider_h": 6, "selectable": true}, {"id": "05_teal_emerald", "code": "E안", "name": "E안 · 딥틸 → 에메랄드 민트", "tag": "시원함 · 모던", "desc": "딥슬레이트(#0B1318) · 1줄 흰색 · 2줄 라운드(18px) 틸→에메랄드 + 흰글씨·검정테두리", "bg": "#0B1318", "line_top": "#FFFFFF", "box_top": "#14D9A6", "box_bot": "#088F7A", "radius": 18, "text2": "#FFFFFF", "stroke2": "#000000", "stroke2_w": 11, "divider": null, "divider_h": 0, "selectable": true}];
+</script>
+<script>
+(function() {
+  const VARS = window.__VARIANTS__;
+  const STORE_KEY = "ildan_frame_color_20261226_v1";
+  let picked = "";
+  let scope = "";
+  let memo = "";
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (s) {
+      picked = s.picked || "";
+      scope = s.scope || "";
+      memo = s.memo || "";
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ picked, scope, memo })); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function render() {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = VARS.map(function(v) {
+      const isSel = v.selectable && picked === v.id;
+      const cls = "card " + (v.selectable ? "selectable" : "ref") + (isSel ? " selected" : "");
+      const badgeCls = v.selectable ? (isSel ? "badge pick" : "badge") : "badge refb";
+      const swHtml = [
+        '<span class="sw"><span class="dot" style="background:' + esc(v.bg) + '"></span>배경 ' + esc(v.bg) + '</span>',
+        '<span class="sw"><span class="dot" style="background:linear-gradient(180deg,' + esc(v.box_top) + ',' + esc(v.box_bot) + ')"></span>' + esc(v.box_top) + '→' + esc(v.box_bot) + '</span>',
+        '<span class="sw"><span class="dot" style="background:' + esc(v.line_top) + '"></span>1줄 ' + esc(v.line_top) + '</span>',
+        '<span class="sw"><span class="dot" style="background:' + esc(v.text2) + '"></span>2줄글씨 ' + esc(v.text2) + '</span>'
+      ].join("");
+      const btnHtml = v.selectable
+        ? '<button class="pick-btn" type="button" data-pick="' + esc(v.id) + '">' + (isSel ? "선택됨 (" + esc(v.code) + ")" : esc(v.code) + " 선택") + '</button>'
+        : '<div style="text-align:center;font-size:12px;color:#94a3b8;padding:8px 0;">비교 기준 (현재 엔진 색상)</div>';
+      return '<div class="' + cls + '" data-card="' + esc(v.id) + '" data-sel="' + (v.selectable ? "1" : "0") + '">'
+        + '<div class="card-head"><div class="cname">' + esc(v.name) + '</div><span class="' + badgeCls + '">' + esc(v.tag) + '</span></div>'
+        + '<div class="img-wrap"><img src="일단드루와_화면틀색상_20261226/' + esc(v.id) + '.jpg" alt="' + esc(v.name) + '"></div>'
+        + '<div class="swatches">' + swHtml + '</div>'
+        + '<div class="desc">' + esc(v.desc) + '</div>'
+        + btnHtml
+        + '</div>';
+    }).join("");
+
+    document.querySelectorAll('#scopeGroup input[name="scope"]').forEach(function(el) {
+      el.checked = (el.value === scope);
+      el.closest(".rlabel").classList.toggle("active", el.checked);
+    });
+    document.getElementById("memo").value = memo;
+    updateBar();
+  }
+
+  function updateBar() {
+    const pv = VARS.find(function(x) { return x.id === picked; });
+    const btn = document.getElementById("sendBtn");
+    const sum = document.getElementById("summary");
+    if (pv && scope) {
+      sum.textContent = "선택: " + pv.name + " · " + scope;
+      btn.disabled = false;
+    } else if (pv) {
+      sum.textContent = "선택: " + pv.name + " (적용 범위를 선택해 주세요)";
+      btn.disabled = true;
+    } else if (scope) {
+      sum.textContent = "색상안을 1개 선택해 주세요 · " + scope;
+      btn.disabled = true;
+    } else {
+      sum.textContent = "선택 없음 (색상안 1개 + 적용 범위 선택)";
+      btn.disabled = true;
+    }
+  }
+
+  document.getElementById("grid").addEventListener("click", function(e) {
+    const card = e.target.closest("[data-card]");
+    if (!card || card.getAttribute("data-sel") !== "1") return;
+    picked = card.getAttribute("data-card");
+    save();
+    render();
+  });
+
+  document.getElementById("scopeGroup").addEventListener("change", function(e) {
+    if (e.target && e.target.name === "scope") {
+      scope = e.target.value;
+      save();
+      render();
+    }
+  });
+
+  document.getElementById("memo").addEventListener("input", function(e) {
+    memo = e.target.value;
+    save();
+  });
+
+  document.getElementById("sendBtn").addEventListener("click", async function() {
+    const pv = VARS.find(function(x) { return x.id === picked; });
+    if (!pv || !scope) return;
+    const st = document.getElementById("st");
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    st.style.color = "#fde68a";
+    st.textContent = "전송 중...";
+    const lines = [
+      "채널: 일단드루와",
+      "유형: 일단드루와 쇼츠 화면틀 색상 변경 선택",
+      "- [" + pv.code + "] " + pv.name + " (" + pv.id + ") | 배경 " + pv.bg + " | 박스 " + pv.box_top + "->" + pv.box_bot + " (r=" + pv.radius + ") | 1줄 " + pv.line_top + " | 2줄글씨 " + pv.text2 + (pv.divider ? " | 구분선 " + pv.divider : ""),
+      "- 적용 범위: " + scope,
+    ];
+    if (memo.trim()) lines.push("- 메모: " + memo.trim());
+    const payload = { text: lines.join("\n"), channel: "일단드루와", source: "ildan_frame_color_20261226" };
+    try {
+      const res = await fetch("http://127.0.0.1:8788/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      st.style.color = "#6ee7b7";
+      st.textContent = "전송 완료! agy 창에서 바로 처리합니다.";
+    } catch (err) {
+      st.style.color = "#fda4af";
+      st.textContent = "전송 실패: " + err.message;
+      btn.disabled = false;
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-batch-1798335603 -->

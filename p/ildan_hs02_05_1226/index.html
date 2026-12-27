@@ -242,28 +242,31 @@
     bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
     document.body.insertBefore(bar, document.body.firstChild);
 
-    document.querySelectorAll("video").forEach(function(v) {
-      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
-      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
-        const note = document.createElement("div");
-        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
-        note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
-        v.replaceWith(note);
-      }
-    });
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
   });
 })();
 </script>
 
 </head><body><div class="wrap">
- <div class="new">방금 수정된 편: 일단드루와 해외 1차 HS02 · HS03 · HS04 · HS05 (효과음 강화 · HS02 한화 줄 추가 · 4편 다시 렌더)
+ <div class="new">방금 수정된 편: 일단드루와 해외 1차 HS02 · HS03 · HS04 · HS05 (v4 · 화면틀 A안 코랄→크림슨 레드 적용 · 휑.mp3 마지막 빨간자막 1곳 전용 유지)
   <small>앞서 고른 것은 지웠습니다(처음 선택 0개). 아직 대기 폴더에 넣지 않았습니다. 편마다 좋아 · 수정 · 보류를 고르거나 «한꺼번에 모두 좋아»를 누른 뒤 전송하세요. 좋아로 보낸 편은 전송 서버가 바로 대기 폴더로 보냅니다.</small></div>
- <div class="rev"><b>이번 수정 내역</b> (사용자 메모: «85센트 19페소라고하면 한국사람은 못알아들으니까 밑에 괄호해서 한화로약얼마 이렇게 적어주고 마지막 빨간자막 나올때는 효과음도 넣어줘. 나머지 영상도 모두 효과음 넣어.»)
+ <div class="rev"><b>이번 수정 내역 (v4)</b> (사용자 선택: «A안 · 코랄 → 크림슨 레드 / HS02~HS05 현재 4편에도 바로 적용해 재렌더»)
   <ul>
-   <li><b>HS02 마지막 빨간 자막</b>: «85센트, 19페소 실화?!» 아래 줄에 <b>«(한화로 약 1,200원)»</b> — 앞 컷 «1,200원이면 서울 지하철을?»과 같은 금액</li>
-   <li><b>4편 마지막 빨간 자막</b>: 자막이 뜨는 순간 <b>hit_4 타격음 + pop</b> — 같은 순간 말소리보다 6~21dB 크게</li>
-   <li><b>나머지 효과음</b>: 파일마다 크기를 맞춘 뒤 전체 +5dB · 효과음 순간에만 말소리를 살짝 낮춤 → 모든 효과음이 같은 순간 말소리 이상</li>
-   <li><b>비어 있던 컷에 추가</b>: 도입 시작 «휙»(swoosh) · 도입 자막 바뀔 때 «뽁»(pop) · 중간 해설 두 번째 컷 «뽁»(pop)</li>
+   <li><b>화면틀 색상 변경</b>: 상단 2줄 박스를 기존 하늘→파랑 직각 박스에서 <b>코랄→크림슨 레드 라운드 그라데이션(<code>#FF5E45 → #D92038</code>, <code>r=18</code>)</b>으로 전면 교체(<code>@생활철물점</code> 탈피 · 엔진 영구 반영)</li>
+   <li><b>효과음 유지 (v3 확정)</b>: 도입·중간·타 컷 효과음 <b>전부 0개</b>, 오직 <b>마지막 빨간 자막(impact) 뜰 때 딱 1곳</b>에만 <code>hweng.mp3</code> (<code>db -6.5</code> · <code>sfx_boost_db 0.0</code>)</li>
+   <li><b>기존 유지</b>: HS02 마지막 자막 <code>(한화로 약 1,200원)</code> 2줄 자막, 모든 컷/크롭/대사/TTS/메타 txt 그대로 보존</li>
   </ul></div>
  <table><tr><th>처음 고른 것과 달라진 점</th><th>내용</th></tr>
   <tr><td>대본 · 자막 · 컷 · 크롭</td><td>바꾼 것 없음 (planner 의 plan_draft.json 그대로 plan.json 으로 적용)</td></tr>
@@ -272,10 +275,10 @@
  
 <div class="card" id="card_HS02">
  <div class="hd"><span class="code">HS02</span><h2>2호선 타자마자 멕시코 유튜버 감탄</h2><span class="fixed">방금 수정</span></div>
- <div class="fixnote"><b>HS02:</b> 마지막 빨간 자막 아래에 «(한화로 약 1,200원)» 줄 추가 + 타격 효과음</div>
+ <div class="fixnote"><b>HS02:</b> 화면틀 A안 코랄→크림슨 레드(r=18) 적용 + 마지막 빨간 자막 «(한화로 약 1,200원)» 유지 + hweng.mp3 마지막 1곳 전용</div>
  <div class="kpis"><span>길이 <b>30.55초</b></span><span>용량 <b>44.8 MB</b></span><span>소리-영상 차 <b>0.005초</b></span><span>출처 <b>@LuisitoComunica</b></span></div>
  <div class="grid">
-  <video controls playsinline preload="metadata" poster="./assets/img_01.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS02_%EB%A9%95%EC%8B%9C%EC%BD%94%EC%A7%80%ED%95%98%EC%B2%A0_20261226/%5B%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80%5D%202%ED%98%B8%EC%84%A0%20%ED%83%80%EC%9E%90%EB%A7%88%EC%9E%90%20%EB%A9%95%EC%8B%9C%EC%BD%94%20%EC%9C%A0%ED%8A%9C%EB%B2%84%20%EA%B0%90%ED%83%84.mp4"></video>
+  <video controls playsinline preload="metadata" poster="./assets/img_01.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS02_%EB%A9%95%EC%8B%9C%EC%BD%94%EC%A7%80%ED%95%98%EC%B2%A0_20261226/%5B%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80%5D%202%ED%98%B8%EC%84%A0%20%ED%83%80%EC%9E%90%EB%A7%88%EC%9E%90%20%EB%A9%95%EC%8B%9C%EC%BD%94%20%EC%9C%A0%ED%8A%9C%EB%B2%84%20%EA%B0%90%ED%83%84.mp4?v=4"></video>
   <div class="side">
    <img class="thumb" src="./assets/img_01.jpg" alt="">
    <p class="tts"><b>도입 TTS</b> 멕시코 유튜버가 서울 지하철 타자마자 휴대폰부터 쳐다본 이유인데</p>
@@ -285,7 +288,7 @@
  </div>
  <div class="last4"><b>마지막 4초 소리 (빨간 자막 타격음)</b> <audio controls preload="none" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS02_%EB%A9%95%EC%8B%9C%EC%BD%94%EC%A7%80%ED%95%98%EC%B2%A0_20261226/audiocheck_last4s.wav"></audio></div>
  <div class="last4"><b>마지막 컷 2줄 자막 미리보기</b><br><img class="c4" src="./assets/img_02.png" alt=""></div>
- <details><summary>효과음 표 (렌더 전 측정 · 0.4초 창 기준)</summary><table class="sfx"><tr><th>시각</th><th>효과음</th><th>적용 게인</th><th>말소리보다</th></tr><tr><td>0.00초</td><td>swoosh_1.mp3</td><td>+6.4dB</td><td>+5.4dB</td></tr><tr><td>1.93초</td><td>pop4_0.mp3</td><td>+2.7dB</td><td>+0.7dB</td></tr><tr><td>3.90초</td><td>pop4_0.mp3</td><td>+3.7dB</td><td>+0.8dB</td></tr><tr><td>6.78초</td><td>ding_0.mp3</td><td>+10.3dB</td><td>+10.9dB</td></tr><tr><td>10.07초</td><td>swoosh_1.mp3</td><td>+7.4dB</td><td>+2.8dB</td></tr><tr><td>13.62초</td><td>r3_pop_3.mp3</td><td>+8.8dB</td><td>+3.4dB</td></tr><tr><td>18.46초</td><td>pop4_0.mp3</td><td>+5.7dB</td><td>+6.5dB</td></tr><tr><td>21.48초</td><td>hit_0.mp3</td><td>+9.7dB</td><td>+6.5dB</td></tr><tr><td>25.75초</td><td>hit_4.mp3</td><td>+6.9dB</td><td>+10.5dB</td></tr><tr><td>25.75초</td><td>pop4_0.mp3</td><td>-0.3dB</td><td>+12.1dB</td></tr></table></details>
+ <details><summary>효과음 표 (렌더 전 측정 · 0.4초 창 기준)</summary><table class="sfx"><tr><th>시각</th><th>효과음</th><th>적용 게인</th><th>말소리보다</th></tr><tr><td>25.75초</td><td>hweng.mp3</td><td>-7.5dB</td><td>-4.4dB</td></tr></table></details>
  <details><summary>렌더 전 미리보기 시트</summary><img class="sheet" src="./assets/img_03.jpg" alt=""></details>
  <details><summary>업로드 설명 (.txt)</summary><pre>[제목]
 2호선 타자마자 멕시코 유튜버 감탄
@@ -313,10 +316,10 @@
 </div>
 <div class="card" id="card_HS03">
  <div class="hd"><span class="code">HS03</span><h2>서울 오락실서 4연속 골인한 결과</h2><span class="fixed">방금 수정</span></div>
- <div class="fixnote"><b>HS03:</b> 마지막 빨간 자막 타격 효과음 + 전체 효과음 강화</div>
- <div class="kpis"><span>길이 <b>30.55초</b></span><span>용량 <b>52.6 MB</b></span><span>소리-영상 차 <b>0.000초</b></span><span>출처 <b>@SpeedUniverse</b></span></div>
+ <div class="fixnote"><b>HS03:</b> 화면틀 A안 코랄→크림슨 레드(r=18) 적용 + hweng.mp3 마지막 1곳 전용</div>
+ <div class="kpis"><span>길이 <b>30.55초</b></span><span>용량 <b>52.7 MB</b></span><span>소리-영상 차 <b>0.000초</b></span><span>출처 <b>@SpeedUniverse</b></span></div>
  <div class="grid">
-  <video controls playsinline preload="metadata" poster="./assets/img_04.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS03_%EC%8A%A4%ED%94%BC%EB%93%9C%EC%98%A4%EB%9D%BD%EC%8B%A4_20261226/%5B%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80%5D%20%EC%84%9C%EC%9A%B8%20%EC%98%A4%EB%9D%BD%EC%8B%A4%EC%84%9C%204%EC%97%B0%EC%86%8D%20%EA%B3%A8%EC%9D%B8%ED%95%9C%20%EA%B2%B0%EA%B3%BC.mp4"></video>
+  <video controls playsinline preload="metadata" poster="./assets/img_04.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS03_%EC%8A%A4%ED%94%BC%EB%93%9C%EC%98%A4%EB%9D%BD%EC%8B%A4_20261226/%5B%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80%5D%20%EC%84%9C%EC%9A%B8%20%EC%98%A4%EB%9D%BD%EC%8B%A4%EC%84%9C%204%EC%97%B0%EC%86%8D%20%EA%B3%A8%EC%9D%B8%ED%95%9C%20%EA%B2%B0%EA%B3%BC.mp4?v=4"></video>
   <div class="side">
    <img class="thumb" src="./assets/img_04.jpg" alt="">
    <p class="tts"><b>도입 TTS</b> 미국 유명 스트리머가 서울 한밤중 길거리 오락실에 뛰어든 장면인데</p>
@@ -326,7 +329,7 @@
  </div>
  <div class="last4"><b>마지막 4초 소리 (빨간 자막 타격음)</b> <audio controls preload="none" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS03_%EC%8A%A4%ED%94%BC%EB%93%9C%EC%98%A4%EB%9D%BD%EC%8B%A4_20261226/audiocheck_last4s.wav"></audio></div>
  
- <details><summary>효과음 표 (렌더 전 측정 · 0.4초 창 기준)</summary><table class="sfx"><tr><th>시각</th><th>효과음</th><th>적용 게인</th><th>말소리보다</th></tr><tr><td>0.00초</td><td>swoosh_1.mp3</td><td>+6.4dB</td><td>+1.5dB</td></tr><tr><td>1.84초</td><td>pop4_0.mp3</td><td>+2.7dB</td><td>+14.5dB</td></tr><tr><td>3.73초</td><td>pop4_0.mp3</td><td>+3.7dB</td><td>+16.2dB</td></tr><tr><td>8.52초</td><td>swoosh_1.mp3</td><td>+7.4dB</td><td>+15.3dB</td></tr><tr><td>13.22초</td><td>r3_pop_3.mp3</td><td>+8.8dB</td><td>+4.3dB</td></tr><tr><td>17.05초</td><td>pop4_0.mp3</td><td>+5.7dB</td><td>+1.5dB</td></tr><tr><td>20.90초</td><td>ding_0.mp3</td><td>+10.3dB</td><td>+4.8dB</td></tr><tr><td>25.98초</td><td>hit_4.mp3</td><td>+6.9dB</td><td>+8.9dB</td></tr><tr><td>25.98초</td><td>pop4_0.mp3</td><td>-0.3dB</td><td>+26.6dB</td></tr></table></details>
+ <details><summary>효과음 표 (렌더 전 측정 · 0.4초 창 기준)</summary><table class="sfx"><tr><th>시각</th><th>효과음</th><th>적용 게인</th><th>말소리보다</th></tr><tr><td>25.98초</td><td>hweng.mp3</td><td>-7.5dB</td><td>-5.5dB</td></tr></table></details>
  <details><summary>렌더 전 미리보기 시트</summary><img class="sheet" src="./assets/img_05.jpg" alt=""></details>
  <details><summary>업로드 설명 (.txt)</summary><pre>[제목]
 서울 오락실서 4연속 골인한 결과
@@ -354,10 +357,10 @@
 </div>
 <div class="card" id="card_HS04">
  <div class="hd"><span class="code">HS04</span><h2>독일 자동차 전문가가 국산차 키 누르더니</h2><span class="fixed">방금 수정</span></div>
- <div class="fixnote"><b>HS04:</b> 마지막 빨간 자막 타격 효과음 + 전체 효과음 강화</div>
+ <div class="fixnote"><b>HS04:</b> 화면틀 A안 코랄→크림슨 레드(r=18) 적용 + hweng.mp3 마지막 1곳 전용</div>
  <div class="kpis"><span>길이 <b>34.54초</b></span><span>용량 <b>51.4 MB</b></span><span>소리-영상 차 <b>0.000초</b></span><span>출처 <b>@Autogefuhl</b></span></div>
  <div class="grid">
-  <video controls playsinline preload="metadata" poster="./assets/img_06.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS04_%EB%8F%85%EC%9D%BCGV60_20261226/%5B%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80%5D%20%EB%8F%85%EC%9D%BC%20%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%A0%84%EB%AC%B8%EA%B0%80%EA%B0%80%20%EA%B5%AD%EC%82%B0%EC%B0%A8%20%ED%82%A4%20%EB%88%84%EB%A5%B4%EB%8D%94%EB%8B%88.mp4"></video>
+  <video controls playsinline preload="metadata" poster="./assets/img_06.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS04_%EB%8F%85%EC%9D%BCGV60_20261226/%5B%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80%5D%20%EB%8F%85%EC%9D%BC%20%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%A0%84%EB%AC%B8%EA%B0%80%EA%B0%80%20%EA%B5%AD%EC%82%B0%EC%B0%A8%20%ED%82%A4%20%EB%88%84%EB%A5%B4%EB%8D%94%EB%8B%88.mp4?v=4"></video>
   <div class="side">
    <img class="thumb" src="./assets/img_06.jpg" alt="">
    <p class="tts"><b>도입 TTS</b> 독일 자동차 전문가가 한국 전기차 가속을 밟고 웃음 터진 순간인데</p>
@@ -367,7 +370,7 @@
  </div>
  <div class="last4"><b>마지막 4초 소리 (빨간 자막 타격음)</b> <audio controls preload="none" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS04_%EB%8F%85%EC%9D%BCGV60_20261226/audiocheck_last4s.wav"></audio></div>
  
- <details><summary>효과음 표 (렌더 전 측정 · 0.4초 창 기준)</summary><table class="sfx"><tr><th>시각</th><th>효과음</th><th>적용 게인</th><th>말소리보다</th></tr><tr><td>0.00초</td><td>swoosh_1.mp3</td><td>+6.4dB</td><td>+2.5dB</td></tr><tr><td>1.94초</td><td>pop4_0.mp3</td><td>+2.7dB</td><td>+2.5dB</td></tr><tr><td>3.93초</td><td>pop4_0.mp3</td><td>+3.7dB</td><td>+14.7dB</td></tr><tr><td>9.59초</td><td>ding_0.mp3</td><td>+10.3dB</td><td>+26.5dB</td></tr><tr><td>13.97초</td><td>r3_pop_3.mp3</td><td>+8.8dB</td><td>+4.6dB</td></tr><tr><td>18.32초</td><td>pop4_0.mp3</td><td>+5.7dB</td><td>+26.9dB</td></tr><tr><td>22.69초</td><td>swoosh_1.mp3</td><td>+7.4dB</td><td>+16.3dB</td></tr><tr><td>28.77초</td><td>hit_4.mp3</td><td>+6.9dB</td><td>+21.4dB</td></tr><tr><td>28.77초</td><td>pop4_0.mp3</td><td>-0.3dB</td><td>+31.0dB</td></tr></table></details>
+ <details><summary>효과음 표 (렌더 전 측정 · 0.4초 창 기준)</summary><table class="sfx"><tr><th>시각</th><th>효과음</th><th>적용 게인</th><th>말소리보다</th></tr><tr><td>28.77초</td><td>hweng.mp3</td><td>-7.5dB</td><td>+7.4dB</td></tr></table></details>
  <details><summary>렌더 전 미리보기 시트</summary><img class="sheet" src="./assets/img_07.jpg" alt=""></details>
  <details><summary>업로드 설명 (.txt)</summary><pre>[제목]
 독일 자동차 전문가가 국산차 키 누르더니
@@ -395,10 +398,10 @@
 </div>
 <div class="card" id="card_HS05">
  <div class="hd"><span class="code">HS05</span><h2>라면 물 실수하자 한국인이 보인 행동</h2><span class="fixed">방금 수정</span></div>
- <div class="fixnote"><b>HS05:</b> 마지막 빨간 자막 타격 효과음 + 전체 효과음 강화</div>
+ <div class="fixnote"><b>HS05:</b> 화면틀 A안 코랄→크림슨 레드(r=18) 적용 + hweng.mp3 마지막 1곳 전용</div>
  <div class="kpis"><span>길이 <b>27.35초</b></span><span>용량 <b>36.5 MB</b></span><span>소리-영상 차 <b>0.000초</b></span><span>출처 <b>@WanderersHub</b></span></div>
  <div class="grid">
-  <video controls playsinline preload="metadata" poster="./assets/img_08.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS05_%EC%9D%B8%EB%8F%84%EB%B6%80%EB%B6%80%EB%9D%BC%EB%A9%B4_20261226/%5B%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80%5D%20%EB%9D%BC%EB%A9%B4%20%EB%AC%BC%20%EC%8B%A4%EC%88%98%ED%95%98%EC%9E%90%20%ED%95%9C%EA%B5%AD%EC%9D%B8%EC%9D%B4%20%EB%B3%B4%EC%9D%B8%20%ED%96%89%EB%8F%99.mp4"></video>
+  <video controls playsinline preload="metadata" poster="./assets/img_08.jpg" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS05_%EC%9D%B8%EB%8F%84%EB%B6%80%EB%B6%80%EB%9D%BC%EB%A9%B4_20261226/%5B%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80%5D%20%EB%9D%BC%EB%A9%B4%20%EB%AC%BC%20%EC%8B%A4%EC%88%98%ED%95%98%EC%9E%90%20%ED%95%9C%EA%B5%AD%EC%9D%B8%EC%9D%B4%20%EB%B3%B4%EC%9D%B8%20%ED%96%89%EB%8F%99.mp4?v=4"></video>
   <div class="side">
    <img class="thumb" src="./assets/img_08.jpg" alt="">
    <p class="tts"><b>도입 TTS</b> 인도 부부가 편의점 라면 물을 실수하자 옆에 있던 한국인이 보인 행동인데</p>
@@ -408,7 +411,7 @@
  </div>
  <div class="last4"><b>마지막 4초 소리 (빨간 자막 타격음)</b> <audio controls preload="none" src="file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%EC%9D%BC%EB%8B%A8%EB%93%9C%EB%A3%A8%EC%99%80_HS05_%EC%9D%B8%EB%8F%84%EB%B6%80%EB%B6%80%EB%9D%BC%EB%A9%B4_20261226/audiocheck_last4s.wav"></audio></div>
  
- <details><summary>효과음 표 (렌더 전 측정 · 0.4초 창 기준)</summary><table class="sfx"><tr><th>시각</th><th>효과음</th><th>적용 게인</th><th>말소리보다</th></tr><tr><td>0.00초</td><td>swoosh_1.mp3</td><td>+6.4dB</td><td>+1.7dB</td></tr><tr><td>2.15초</td><td>pop4_0.mp3</td><td>+2.7dB</td><td>+1.8dB</td></tr><tr><td>4.34초</td><td>pop4_0.mp3</td><td>+3.7dB</td><td>+3.4dB</td></tr><tr><td>9.19초</td><td>ding_0.mp3</td><td>+10.3dB</td><td>+2.1dB</td></tr><tr><td>12.38초</td><td>r3_pop_3.mp3</td><td>+8.8dB</td><td>+3.5dB</td></tr><tr><td>16.58초</td><td>pop4_0.mp3</td><td>+5.7dB</td><td>+6.4dB</td></tr><tr><td>20.80초</td><td>hit_0.mp3</td><td>+9.7dB</td><td>+3.9dB</td></tr><tr><td>24.28초</td><td>hit_4.mp3</td><td>+6.9dB</td><td>+6.3dB</td></tr><tr><td>24.28초</td><td>pop4_0.mp3</td><td>-0.3dB</td><td>+7.9dB</td></tr></table></details>
+ <details><summary>효과음 표 (렌더 전 측정 · 0.4초 창 기준)</summary><table class="sfx"><tr><th>시각</th><th>효과음</th><th>적용 게인</th><th>말소리보다</th></tr><tr><td>24.28초</td><td>hweng.mp3</td><td>-7.5dB</td><td>-8.8dB</td></tr></table></details>
  <details><summary>렌더 전 미리보기 시트</summary><img class="sheet" src="./assets/img_09.jpg" alt=""></details>
  <details><summary>업로드 설명 (.txt)</summary><pre>[제목]
 라면 물 실수하자 한국인이 보인 행동
@@ -443,7 +446,7 @@
  <div id="st"></div>
 </div></div>
 <script>
-const STORE_KEY = "ildan_hs02_05_final_20261226_v2";
+const STORE_KEY = "ildan_hs02_05_final_20261226_v4";
 const SEND_URL = "http://127.0.0.1:8788/send";
 const EPS = [{"code": "HS02", "title": "2호선 타자마자 멕시코 유튜버 감탄", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\일단드루와_HS02_멕시코지하철_20261226\\[일단드루와] 2호선 타자마자 멕시코 유튜버 감탄.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\일단드루와_HS02_멕시코지하철_20261226\\[일단드루와] 2호선 타자마자 멕시코 유튜버 감탄.txt"}, {"code": "HS03", "title": "서울 오락실서 4연속 골인한 결과", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\일단드루와_HS03_스피드오락실_20261226\\[일단드루와] 서울 오락실서 4연속 골인한 결과.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\일단드루와_HS03_스피드오락실_20261226\\[일단드루와] 서울 오락실서 4연속 골인한 결과.txt"}, {"code": "HS04", "title": "독일 자동차 전문가가 국산차 키 누르더니", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\일단드루와_HS04_독일GV60_20261226\\[일단드루와] 독일 자동차 전문가가 국산차 키 누르더니.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\일단드루와_HS04_독일GV60_20261226\\[일단드루와] 독일 자동차 전문가가 국산차 키 누르더니.txt"}, {"code": "HS05", "title": "라면 물 실수하자 한국인이 보인 행동", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\일단드루와_HS05_인도부부라면_20261226\\[일단드루와] 라면 물 실수하자 한국인이 보인 행동.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\일단드루와_HS05_인도부부라면_20261226\\[일단드루와] 라면 물 실수하자 한국인이 보인 행동.txt"}];
 let choice = {};
@@ -480,7 +483,7 @@ function load() {
 }
 async function go() {
   const st = document.getElementById("st");
-  const lines = ["채널: 일단드루와", "유형: 해외 1차 HS02~HS05 수정본(v2 효과음 강화) 확인"];
+  const lines = ["채널: 일단드루와", "유형: 해외 1차 HS02~HS05 수정본(v4 화면틀 A안 코랄레드 적용) 확인"];
   let n = 0;
   EPS.forEach(e => {
     const v = choice[e.code];
@@ -499,3 +502,5 @@ async function go() {
 }
 load();
 </script></body></html>
+
+<!-- agy-batch-1798335603 -->

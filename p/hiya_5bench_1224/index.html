@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>히야(HIYA) 5대 벤치마크 본질해부 (2026-12-24)</title>
+<style>
+  :root {
+    --bg:#0b0f17; --card:#131a26; --card2:#182132; --line:#243046;
+    --txt:#e8eef7; --muted:#93a4bd; --accent:#38bdf8; --green:#4ade80;
+    --yellow:#facc15; --red:#f87171; --pink:#f472b6;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Malgun Gothic','Pretendard',system-ui,sans-serif; background:var(--bg); color:var(--txt); line-height:1.58; padding-bottom:130px; }
+  a { color:#7dd3fc; text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1360px; margin:0 auto; padding:24px 20px 40px; }
+  header { background:linear-gradient(135deg,#101a2c,#19253d); border:1px solid var(--line); border-radius:16px; padding:24px 26px; margin-bottom:22px; }
+  header h1 { margin:0 0 8px; font-size:26px; letter-spacing:-0.4px; }
+  .hero-verdict { margin-top:14px; background:#0f2b22; border:1px solid #1f6b4b; border-radius:12px; padding:14px 18px; font-size:15px; }
+  .hero-verdict b { color:var(--green); }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:16px; }
+  .kpi { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .kpi .v { font-size:24px; font-weight:800; color:var(--yellow); }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:2px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:20px; }
+  h2 { margin:0 0 12px; font-size:20px; }
+  h3 { margin:12px 0 6px; font-size:15px; }
+  h4 { margin:0 0 6px; font-size:14px; color:#cbd5e1; }
+  .muted { color:var(--muted); font-size:12.5px; }
+  .green { color:var(--green); } .red { color:var(--red); } .yellow { color:var(--yellow); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#182235; color:#cbd5e1; text-align:left; font-size:12.5px; }
+  th.num { text-align:right; }
+  tr.hiya-row { background:#2b1f1a; }
+  table.mini { font-size:12.2px; }
+  table.mini td, table.mini th { padding:6px 8px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; white-space:nowrap; }
+  .b-ok { background:#133827; color:#6ee7b7; border:1px solid #1f6b4b; }
+  .b-warn { background:#3b2614; color:#fcd34d; border:1px solid #784b18; }
+  .b-short { background:#172a45; color:#7dd3fc; border:1px solid #255084; }
+  .b-long { background:#2d1c42; color:#d8b4fe; border:1px solid #5e388f; }
+  .b-rec { background:#14432a; color:#86efac; border:1px solid #22c55e; }
+  .b-info { background:#1a2b44; color:#93c5fd; border:1px solid #3b82f6; }
+  .ch-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; }
+  .kv { background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:11px 14px; font-size:13px; }
+  .kv b { color:#93c5fd; font-size:12px; display:block; margin-bottom:4px; }
+  .kv p { margin:0; }
+  figure.sheet { margin:14px 0; background:#0d131d; border:1px solid var(--line); border-radius:12px; padding:10px; }
+  figure.sheet img { width:100%; height:auto; display:block; border-radius:8px; }
+  figcaption { font-size:12px; color:var(--muted); margin-top:6px; }
+  .callout { margin-top:12px; background:#192338; border-left:4px solid var(--accent); padding:11px 14px; border-radius:8px; font-size:13.3px; }
+  .callout-warn { background:#2c1e16; border-left-color:var(--yellow); }
+  .cmt-box { margin-top:12px; background:#0f1623; border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+  .cmt-box ul { margin:0; padding-left:18px; font-size:12.8px; }
+  .cmt-box li { margin:5px 0; }
+  .like { color:var(--pink); font-weight:700; font-size:11.5px; margin-right:4px; }
+  .ba-card { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .ba-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px; }
+  .ba-before { background:#26181a; border:1px solid #59262c; border-radius:10px; padding:11px 13px; font-size:12.8px; }
+  .ba-after { background:#11261e; border:1px solid #1e6246; border-radius:10px; padding:11px 13px; font-size:12.8px; }
+  @media(max-width:860px){ .ba-grid{ grid-template-columns:1fr; } }
+  .opt-grid { display:grid; gap:10px; margin-top:10px; }
+  .opt-card { display:flex; gap:12px; align-items:flex-start; background:var(--card2); border:2px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; transition:border-color .15s; }
+  .opt-card.on { border-color:var(--green); background:#11251d; }
+  .opt-card input { transform:scale(1.25); margin-top:4px; accent-color:var(--green); }
+  .opt-body p { margin:5px 0 0; font-size:13px; color:#cbd5e1; }
+  .sticky-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(11,15,23,0.96); border-top:1px solid var(--line); padding:12px 20px; z-index:99; backdrop-filter:blur(8px); }
+  .bar-in { max-width:1360px; margin:0 auto; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .bar-in input[type=text] { flex:1; min-width:220px; background:#141c2b; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:13px; }
+  button { border:1px solid var(--line); background:#1b263b; color:var(--txt); padding:9px 14px; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer; }
+  button:hover { filter:brightness(1.12); }
+  button.primary { background:#16a34a; border-color:#22c55e; color:#fff; }
+  #st { font-size:13px; font-weight:700; min-width:140px; }
+  .nav-pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .nav-pills a { background:#18243a; border:1px solid var(--line); padding:5px 11px; border-radius:999px; font-size:12.5px; color:#cbd5e1; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>히야(HIYA) 5대 벤치마크 채널 3~4단계 본질해부</h1>
+    <div class="muted">수집 시각: 2026-12-24 22:30:34 · YouTube Data API v3 전수 50편 × 6채널(300편) · 실제 영상 내려받기 <b>17/17편 성공 (봇체크 차단 0건)</b> · 프레임 육안 + 오디오 직접 청취 + faster-whisper 이중 검증</div>
+    <div class="hero-verdict">
+      <b>핵심 결론:</b> 5개 벤치마크 채널(10만+ 타율 62~88%)이 <b>전원 100% 무나레이션(TTS 0 · 육성 0)</b>입니다. 히야가 안 터지는 이유는 "무나레이션"이 아니라,
+      <b>① 39.9초 죽음의 골짜기(초단타 15~21초 vs 장편 81~84초 사이 끼임) ② 거대한 상단 흰 바+하단 검은 여백(화면 55%만 영상) ③ 뉴스식 2줄 설명 자막·고유명사·중복 업로드 ④ 보컬 팝송 BGM으로 현장음 매몰 ⑤ 고정 댓글 풀스토리 부재</b> 때문입니다.
+      <br>실제 히야의 좋아요율(<b>2.48%</b>)은 즐겁개(2.88%)·개떡상(2.65%)과 거의 같습니다 — <b>소재의 감동력은 이미 합격</b>이고, 틀과 길이만 바꾸면 됩니다!
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="v">5 / 5곳</div><div class="l">전원 무나레이션 (TTS 0 · 육성 0)</div></div>
+      <div class="kpi"><div class="v">15~21초 | 81~84초</div><div class="l">대박 양극화 길이 (히야 39.9초 데드존)</div></div>
+      <div class="kpi"><div class="v">2.48% vs 2.65~2.88%</div><div class="l">히야 좋아요율 (장편 감동 2곳과 동급!)</div></div>
+      <div class="kpi"><div class="v">17 / 17편</div><div class="l">실제 영상·오디오 직접 시청·청취 완료</div></div>
+    </div>
+    <div class="nav-pills">
+      <a href="#summary">한눈 비교표</a>
+      <a href="#compare-img">6채널 첫인상 비교</a>
+      <a href="#ch1">1. 똥꾸뇨옹</a>
+      <a href="#ch2">2. 라온이네</a>
+      <a href="#ch3">3. 납작개</a>
+      <a href="#ch4">4. 즐겁개</a>
+      <a href="#ch5">5. 개떡상</a>
+      <a href="#hiya">히야 병목 진단</a>
+      <a href="#redesign">개편안 A/B/C & Before→After</a>
+    </div>
+  </header>
+
+  <section class="card" id="summary">
+    <h2>① 5대 벤치마크 vs 히야(본인) 한눈 비교표</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>채널</th>
+            <th>길이 포지션</th>
+            <th>오디오 방식 (직접 청취 확정)</th>
+            <th class="num">중앙20</th>
+            <th class="num">중앙50</th>
+            <th class="num">10만+ 타율(50)</th>
+            <th class="num">평균 길이</th>
+            <th class="num">좋아요율</th>
+            <th class="num">댓글/천뷰</th>
+          </tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td><a href="https://www.youtube.com/channel/UC5YMKjEiCEEchcfFMK4u8WA/shorts" target="_blank" rel="noopener"><b>똥꾸뇨옹</b></a><div class="muted">@donggunyong · 구독 9.4만</div></td>
+      <td><span class="badge b-short">초단타 (15~21초)</span></td>
+      <td><span class="badge b-ok">무나레이션 100%</span><div class="muted">TTS 0 · 육성 0</div></td>
+      <td class="num"><b>52만</b></td>
+      <td class="num">71만</td>
+      <td class="num"><b>74.0%</b><div class="muted">100만+ 23편</div></td>
+      <td class="num">20.3초</td>
+      <td class="num">0.7%</td>
+      <td class="num">0.11</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.youtube.com/channel/UCDwGp3xQZvMkcWdxhOfcMfA/shorts" target="_blank" rel="noopener"><b>라온이네하우스 Raonine House</b></a><div class="muted">@raoninehouse7608 · 구독 34만</div></td>
+      <td><span class="badge b-short">초단타 (15~21초)</span></td>
+      <td><span class="badge b-ok">무나레이션 100%</span><div class="muted">TTS 0 · 육성 0</div></td>
+      <td class="num"><b>43만</b></td>
+      <td class="num">53만</td>
+      <td class="num"><b>84.0%</b><div class="muted">100만+ 18편</div></td>
+      <td class="num">20.8초</td>
+      <td class="num">0.85%</td>
+      <td class="num">0.32</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.youtube.com/channel/UC2oODoNCEQZubUbIf_1K42A/shorts" target="_blank" rel="noopener"><b>납작개</b></a><div class="muted">@납작개 · 구독 14만</div></td>
+      <td><span class="badge b-short">초단타 (15~21초)</span></td>
+      <td><span class="badge b-ok">무나레이션 100%</span><div class="muted">TTS 0 · 육성 0</div></td>
+      <td class="num"><b>35만</b></td>
+      <td class="num">19만</td>
+      <td class="num"><b>62.0%</b><div class="muted">100만+ 4편</div></td>
+      <td class="num">14.9초</td>
+      <td class="num">0.71%</td>
+      <td class="num">0.13</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.youtube.com/channel/UCgBUQm7UaEewj6EQLTlPvZA/shorts" target="_blank" rel="noopener"><b>즐겁개 함께해옹</b></a><div class="muted">@즐겁개함께해옹 · 구독 31만</div></td>
+      <td><span class="badge b-long">장편 감동 (81~84초)</span></td>
+      <td><span class="badge b-ok">무나레이션 100%</span><div class="muted">TTS 0 · 육성 0</div></td>
+      <td class="num"><b>27만</b></td>
+      <td class="num">40만</td>
+      <td class="num"><b>88.0%</b><div class="muted">100만+ 10편</div></td>
+      <td class="num">81.4초</td>
+      <td class="num">2.88%</td>
+      <td class="num">1.09</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.youtube.com/channel/UCLjkXnbNsjdu7t2Gg6uGUtA/shorts" target="_blank" rel="noopener"><b>개떡상</b></a><div class="muted">@개떡상dream2 · 구독 16만</div></td>
+      <td><span class="badge b-long">장편 감동 (81~84초)</span></td>
+      <td><span class="badge b-ok">무나레이션 100%</span><div class="muted">TTS 0 · 육성 0</div></td>
+      <td class="num"><b>31만</b></td>
+      <td class="num">75만</td>
+      <td class="num"><b>88.0%</b><div class="muted">100만+ 23편</div></td>
+      <td class="num">83.5초</td>
+      <td class="num">2.65%</td>
+      <td class="num">0.79</td>
+    </tr>
+    <tr class="hiya-row">
+      <td><a href="https://www.youtube.com/channel/UCksrnKIj--dTadHqD7D3bFA/shorts" target="_blank" rel="noopener"><b>히야 (본인 기준)</b></a><div class="muted">최근 50편 · 32.2일</div></td>
+      <td><span class="badge b-warn">데드존 (39.9초)</span></td>
+      <td><span class="badge b-warn">무나레이션 + 보컬 팝송</span><div class="muted">뉴스식 2줄 자막</div></td>
+      <td class="num"><b>4,324</b></td>
+      <td class="num">4,324</td>
+      <td class="num"><b>2.0%</b><div class="muted">100만+ 0편</div></td>
+      <td class="num"><b>39.9초</b></td>
+      <td class="num"><b>2.48%</b></td>
+      <td class="num">0.21</td>
+    </tr></tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>제약·투명성 안내:</b> 5개 채널 각 TOP1·TOP2·BOT1(15편) + 히야 TOP1·BOT1(2편) = 총 <b>17편 전부 쿠키 없이 내려받기 성공</b>. faster-whisper medium(CPU/int8) 전수 검사에서도 한국어 나레이션은 0건이었으며(영어 현장음 짧은 문장·효과음만 감지), 각 채널 TOP1·TOP2 오디오 파일을 직접 귀로 들어 <b>무나레이션 100%</b>를 이중 확정했습니다.
+    </div>
+  </section>
+
+  <section class="card" id="compare-img">
+    <h2>② 6채널 TOP1 첫인상 시각 대조 (실제 0~3초 프레임)</h2>
+    <figure class="sheet">
+      <img src="./assets/img_01.jpg" alt="6채널 TOP1 비교 콜라주">
+      <figcaption>왼쪽 5곳(벤치마크)은 첫 1초 안에 '위기/행동/질문'이 화면을 65~80% 채움. 오른쪽 히야(50s)는 상단 거대 흰 바 + 하단 검은 여백 때문에 영상이 절반 크기이고, 뉴스식 2줄 설명문('미국 오번 경찰서 웹 시스트렁크 경관은...')이 몰입을 끊음.</figcaption>
+    </figure>
+  </section>
+
+  
+    <section class="card ch-card" id="ch1">
+      <div class="ch-head">
+        <div>
+          <h2>1. <a href="https://www.youtube.com/channel/UC5YMKjEiCEEchcfFMK4u8WA/shorts" target="_blank" rel="noopener">똥꾸뇨옹</a></h2>
+          <div class="muted">구독 9.4만 · 총 영상 253편 · 최근 50편 중앙 71만 · 10만+ 74.0% · 평균 20.3초 · 좋아요 0.7% · 댓글률 0.11/천뷰</div>
+        </div>
+        <span class="badge b-ok">무나레이션 100% (TTS 0 · 육성 0)</span>
+      </div>
+      <div class="grid2">
+        <div class="kv"><b>오디오 실측</b><p>현장 원음(물 첨벙, 악어·매·사람 리액션) + 감성·영화 BGM(인스트루멘탈/해외 배경트랙) + 코믹 SFX(딩동, 물방울, &#x27;Huh?&#x27;, &#x27;탁!&#x27;)</p></div>
+        <div class="kv"><b>화면 틀 · 자막</b><p>검정 바탕 풀프레임 · 상단 2줄 흰+분홍(또는 연분홍) 중앙 제목 · 하단 분홍/흰/노랑 *행동 묘사* 괄호 자막(고정 뉴스 바 0px)</p></div>
+        <div class="kv"><b>0~3초 첫 훅</b><p>0.4초부터 정체 모를 장면(수조 막대 두드리기, 차 안 아기 고양이) + &#x27;*무언가를 보여주려고 함*&#x27; 미스터리 괄호 → 중반(7~11초) 정체 폭발</p></div>
+        <div class="kv"><b>감정 회로</b><p>호기심 미스터리 → 경악/서스펜스(&#x27;와 ㄹㅇ 소름&#x27;) → 반전 웃음/온순함(&#x27;눈이 왜케 착하냐&#x27;)</p></div>
+      </div>
+      <figure class="sheet">
+        <img src="./assets/img_02.jpg" alt="똥꾸뇨옹 프레임 대조 시트" loading="lazy">
+        <figcaption>실제 다운로드 프레임 6시점 대조 (TOP1 · TOP2 vs BOT1 — 직접 육안·청취 검증 완료)</figcaption>
+      </figure>
+      <div class="grid2 tbl-wrap">
+        <div>
+          <h3 class="green">TOP 5 (내부 성공군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num green'>2942만</td><td class='num'>16s</td><td><a href='https://www.youtube.com/shorts/SjekWpoqPo8' target='_blank' rel='noopener'>동물을 부르는 독특한 방법</a></td></tr><tr><td class='num green'>2054만</td><td class='num'>24s</td><td><a href='https://www.youtube.com/shorts/y-OcI3PMGo8' target='_blank' rel='noopener'>동물에게 인생을 일려준 남자</a></td></tr><tr><td class='num green'>2006만</td><td class='num'>14s</td><td><a href='https://www.youtube.com/shorts/wGkUn2sp-ZI' target='_blank' rel='noopener'>동물에게 붙잡힌 반려견을 구한 남자</a></td></tr><tr><td class='num green'>1398만</td><td class='num'>22s</td><td><a href='https://www.youtube.com/shorts/wDLcBmoRBxA' target='_blank' rel='noopener'>동물을 가족처럼 지켜주는 여자</a></td></tr><tr><td class='num green'>924만</td><td class='num'>24s</td><td><a href='https://www.youtube.com/shorts/DYtpL_XW3uE' target='_blank' rel='noopener'>동물을 구하고 값진 것을 얻은 남자들</a></td></tr></tbody></table>
+        </div>
+        <div>
+          <h3 class="red">BOT 5 (내부 반증군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num red'>4.2만</td><td class='num'>21s</td><td><a href='https://www.youtube.com/shorts/fSuZaB4NqSc' target='_blank' rel='noopener'>동물에게 한 실수를 진심으로 사과한 남자</a></td></tr><tr><td class='num red'>4.4만</td><td class='num'>23s</td><td><a href='https://www.youtube.com/shorts/h53jL8FxCzo' target='_blank' rel='noopener'>동물 보호가 무엇인지 몸소 보여준 남자</a></td></tr><tr><td class='num red'>5.3만</td><td class='num'>18s</td><td><a href='https://www.youtube.com/shorts/71PQopwjndA' target='_blank' rel='noopener'>동물에게 함부로 먹이를 주면 안되는 이유</a></td></tr><tr><td class='num red'>5.9만</td><td class='num'>17s</td><td><a href='https://www.youtube.com/shorts/3U6R4xvIZ7g' target='_blank' rel='noopener'>동물의 압도적인 힘을 마주한 사람들</a></td></tr><tr><td class='num red'>6.2만</td><td class='num'>22s</td><td><a href='https://www.youtube.com/shorts/1iDO4PZlnv0' target='_blank' rel='noopener'>동물의 목소리에 마음을 빼앗긴 남자</a></td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="callout"><b>내부 반증 결론:</b> TOP5(923만~2,942만): 제목에 동물 이름을 숨기고(&#x27;동물을 부르는 독특한 방법&#x27;) 시각적 위협·생존·위기 순간(악어/매/맹수)을 직격. BOT5(4.2만~6.2만): 낚시 실수 사과·먹이 주의 등 위협/반전 강도가 약하고 교훈적(&#x27;함부로 먹이를 주면 안되는 이유&#x27;).</div>
+      <div class="cmt-box">
+        <h4>실제 인기 댓글 원문 (감정 회로 실증)</h4>
+        <ul><li><span class='like'>좋아요 2.1만</span> <b>@rusianblue</b>: 엘리게이터네요. 크로커다일은 개 씹 양아치지만 엘리게이터는 비교적 온순합니다. 한 마을에서는 사람과 같이 살다가 죽었을때 마을주민 전부기 애도할 정도로 사회적이기도함</li><li><span class='like'>좋아요 2,163</span> <b>@잡았다요놈-z8m</b>: 주둥이가 뭉툭하고 누가 머리채 잡은 눈을 하고있으면 앨리게이터 주둥이가 뾰족하고 도른눈을 하면 크로커다일</li><li><span class='like'>좋아요 9,858</span> <b>@cloud_990</b>: 와 물속에서 올라오는거 ㄹㅇ 소름돋네</li><li><span class='like'>좋아요 330</span> <b>@수민김-s6g</b>: 나오는건 개무서운데 자세히 보니 눈이 왜케 착하냐</li><li><span class='like'>좋아요 4,041</span> <b>@YouyaJung-l3f</b>: 고양이는 아니였는데 길가는데 아기생쥐가 지나가더라구요 아 귀엽다 애니메이션 에서 튀어나온것같네라고 생각하던 찰나 매가 빛의 속도로 날라와서 낚아채가더라</li><li><span class='like'>좋아요 4,657</span> <b>@반수생인간</b>: 기스 ㅠㅠ</li></ul>
+      </div>
+    </section>
+    <section class="card ch-card" id="ch2">
+      <div class="ch-head">
+        <div>
+          <h2>2. <a href="https://www.youtube.com/channel/UCDwGp3xQZvMkcWdxhOfcMfA/shorts" target="_blank" rel="noopener">라온이네하우스 Raonine House</a></h2>
+          <div class="muted">구독 34만 · 총 영상 575편 · 최근 50편 중앙 53만 · 10만+ 84.0% · 평균 20.8초 · 좋아요 0.85% · 댓글률 0.32/천뷰</div>
+        </div>
+        <span class="badge b-ok">무나레이션 100% (TTS 0 · 육성 0)</span>
+      </div>
+      <div class="grid2">
+        <div class="kv"><b>오디오 실측</b><p>현장 동물 소리(사나운 짖음·으르렁·말 발소리) 극대화 + 긴장감 락/기타 리프 BGM + 카툰 타격 SFX(&#x27;퍽&#x27;, 웃음 효과음)</p></div>
+        <div class="kv"><b>화면 틀 · 자막</b><p>흰 상단+하단 띠(1:1~세로 대형 크롭) · 상단 2줄 굵은 검정+갈색 제목 · 화면 하단 위 1줄 짧고 굵은 외곽선 자막 + 동물 머리 위 기울어진 손글씨 속마음</p></div>
+        <div class="kv"><b>0~3초 첫 훅</b><p>0.4초부터 이빨 드러낸 공격·시비 등 &#x27;서열 충돌&#x27; 물리 액션 직격 → 10~20초 안에 참교육/역전/순화 카타르시스 완결</p></div>
+        <div class="kv"><b>감정 회로</b><p>긴장·불편함(&#x27;겁없이 깐족대던&#x27;) → 통쾌한 참교육/반전 순화(&#x27;서열정리가 답이네요&#x27;)</p></div>
+      </div>
+      <figure class="sheet">
+        <img src="./assets/img_03.jpg" alt="라온이네하우스 Raonine House 프레임 대조 시트" loading="lazy">
+        <figcaption>실제 다운로드 프레임 6시점 대조 (TOP1 · TOP2 vs BOT1 — 직접 육안·청취 검증 완료)</figcaption>
+      </figure>
+      <div class="grid2 tbl-wrap">
+        <div>
+          <h3 class="green">TOP 5 (내부 성공군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num green'>7168만</td><td class='num'>27s</td><td><a href='https://www.youtube.com/shorts/VqQavd7jIkk' target='_blank' rel='noopener'>사납게 덤벼드는 리트리버 참교육 방법#서열1위#입질 교육#참교육#리트리버#도베르만#입마개#반려견</a></td></tr><tr><td class='num green'>3270만</td><td class='num'>16s</td><td><a href='https://www.youtube.com/shorts/XxB9kJk4eZM' target='_blank' rel='noopener'>겁없이 백마에게 깐족대던 댕댕이들의 최후 #시골개 # 강아지참교육 #웃긴동영상</a></td></tr><tr><td class='num green'>3074만</td><td class='num'>22s</td><td><a href='https://www.youtube.com/shorts/uFruhvUCUlU' target='_blank' rel='noopener'>목덜미를 물어버리자 새끼 댕댕이들의 서열싸움#시골똥강아지#귀여운강아지#흰둥이</a></td></tr><tr><td class='num green'>1202만</td><td class='num'>30s</td><td><a href='https://www.youtube.com/shorts/-HxghlFDK9I' target='_blank' rel='noopener'>사나운개 순하게 만든 애견 미용사의 특별한 방법 #스탠다드푸들 #애견 미용 #감동동물</a></td></tr><tr><td class='num green'>636만</td><td class='num'>21s</td><td><a href='https://www.youtube.com/shorts/44JAwt-jT9k' target='_blank' rel='noopener'>1년만에 주인만난 리트리버의 감동재회#감동동물#골든리트리버</a></td></tr></tbody></table>
+        </div>
+        <div>
+          <h3 class="red">BOT 5 (내부 반증군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num red'>3.8만</td><td class='num'>11s</td><td><a href='https://www.youtube.com/shorts/4RReS4cvkyA' target='_blank' rel='noopener'>고기대신 토마토 줬더니 댕댕이의 대참사#웃긴동물 #요크셔테리어 #강아지대참사</a></td></tr><tr><td class='num red'>4.2만</td><td class='num'>26s</td><td><a href='https://www.youtube.com/shorts/wqSn9fJMkAs' target='_blank' rel='noopener'>반려견이 아기를 처음만난 감동순간top5#감동동물#리트리버 #감동영상</a></td></tr><tr><td class='num red'>5.1만</td><td class='num'>10s</td><td><a href='https://www.youtube.com/shorts/YqsK-JjGpsY' target='_blank' rel='noopener'>아내앞에서 한눈판 남편사자의 최후#남편참교육#웃긴동물#부부사자</a></td></tr><tr><td class='num red'>5.9만</td><td class='num'>25s</td><td><a href='https://www.youtube.com/shorts/XhzQqBDKZ5k' target='_blank' rel='noopener'>역대급 아빠개와 새끼가 만난 첫순간#동물랭킹 #귀여운강아지</a></td></tr><tr><td class='num red'>6.3만</td><td class='num'>14s</td><td><a href='https://www.youtube.com/shorts/FWIjZZ9k9X8' target='_blank' rel='noopener'>고기잡는법 알려주는 천재어미냥의 놀라운기술#치즈냥#길고양이#물고기잡는 고양이</a></td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="callout"><b>내부 반증 결론:</b> TOP5(636만~7,168만): 대형견/백마/서열 최강자 간의 &#x27;생존·서열 충돌&#x27;과 즉각 반전(16~30s). BOT5(3.8만~6.2만): &#x27;감동순간 top5&#x27; 랭킹 모음, 토마토 준 요크셔(11s · 서열 충돌 없음), 부부사자(10s · 너무 짧고 식상한 드립).</div>
+      <div class="cmt-box">
+        <h4>실제 인기 댓글 원문 (감정 회로 실증)</h4>
+        <ul><li><span class='like'>좋아요 837</span> <b>@김대기-v7t</b>: 리트리버 키울때 밥주고 머리 만지니까 이빨 트러내며 물려고 할때 몽둥이로 한차레 타작 하고 나니 그후로 순종 하더라 위에 있다는걸 첫번에  보여줘야 합니다</li><li><span class='like'>좋아요 1,042</span> <b>@푸른소나무-y9h</b>: 매를 맞아야 착해지는건 진리군요😂</li><li><span class='like'>좋아요 445</span> <b>@서종민-x1d</b>: 역시 도배르만 형님</li><li><span class='like'>좋아요 2,019</span> <b>@Han-sp3oq</b>: 동생들 쥐잡듯이 잡는다고 부모님들 말리지 마세요 부모보다 형 언니가 더 무서워요..</li><li><span class='like'>좋아요 11</span> <b>@MijeongPark1</b>: 상대를 제대로 알고 덤벼야한다는 교훈</li><li><span class='like'>좋아요 19</span> <b>@SGTGunnySGT</b>: 뭐 누구든 처 맞기 전까지는 그럴싸한 계획을 가지고 있었지</li></ul>
+      </div>
+    </section>
+    <section class="card ch-card" id="ch3">
+      <div class="ch-head">
+        <div>
+          <h2>3. <a href="https://www.youtube.com/channel/UC2oODoNCEQZubUbIf_1K42A/shorts" target="_blank" rel="noopener">납작개</a></h2>
+          <div class="muted">구독 14만 · 총 영상 626편 · 최근 50편 중앙 19만 · 10만+ 62.0% · 평균 14.9초 · 좋아요 0.71% · 댓글률 0.13/천뷰</div>
+        </div>
+        <span class="badge b-ok">무나레이션 100% (TTS 0 · 육성 0)</span>
+      </div>
+      <div class="grid2">
+        <div class="kv"><b>오디오 실측</b><p>현장 원음 100% 핵심(아기 옹알이·고양이 대답 울음소리 싱크) + 익살 피치카토/코믹 BGM + 짧은 포인트 효과음</p></div>
+        <div class="kv"><b>화면 틀 · 자막</b><p>검정 상단(노랑+흰 2줄 제목) + 대형 영상 창 + 하단 귀여운 강아지 라인아트 패턴 띠(10~15초 초단타 루프 최적화)</p></div>
+        <div class="kv"><b>0~3초 첫 훅</b><p>0.4초부터 아기·어미냥·쓰러진 냥이 등 &#x27;초직관 한 장면&#x27; + 1줄 의문형 제목(&#x27;설마...진짜 대화가 되는 거야?&#x27;) → 소리 자체가 펀치라인</p></div>
+        <div class="kv"><b>감정 회로</b><p>폭소·공감(&#x27;분명히 저때는 말이 통한다&#x27;, &#x27;때리라고!!!&#x27;) + 모성애 감동(&#x27;엄마는 강하다&#x27;)</p></div>
+      </div>
+      <figure class="sheet">
+        <img src="./assets/img_04.jpg" alt="납작개 프레임 대조 시트" loading="lazy">
+        <figcaption>실제 다운로드 프레임 6시점 대조 (TOP1 · TOP2 vs BOT1 — 직접 육안·청취 검증 완료)</figcaption>
+      </figure>
+      <div class="grid2 tbl-wrap">
+        <div>
+          <h3 class="green">TOP 5 (내부 성공군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num green'>407만</td><td class='num'>15s</td><td><a href='https://www.youtube.com/shorts/--NEIWQETdA' target='_blank' rel='noopener'>설마...진짜 대화가 되는 거야?</a></td></tr><tr><td class='num green'>259만</td><td class='num'>15s</td><td><a href='https://www.youtube.com/shorts/ScoyBxF3gsY' target='_blank' rel='noopener'>길냥이가 새끼를 지키는 방법</a></td></tr><tr><td class='num green'>242만</td><td class='num'>8s</td><td><a href='https://www.youtube.com/shorts/xP5xZJ-1gl8' target='_blank' rel='noopener'>물가에 쓰러져 있던 냥이의 반전</a></td></tr><tr><td class='num green'>82만</td><td class='num'>20s</td><td><a href='https://www.youtube.com/shorts/cUbjo__r8wI' target='_blank' rel='noopener'>고양이 숙면의 위험성</a></td></tr><tr><td class='num green'>55만</td><td class='num'>10s</td><td><a href='https://www.youtube.com/shorts/b8RRJYRE-Nw' target='_blank' rel='noopener'>반인반수를 본 냥이의 반응</a></td></tr></tbody></table>
+        </div>
+        <div>
+          <h3 class="red">BOT 5 (내부 반증군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num red'>2.4만</td><td class='num'>15s</td><td><a href='https://www.youtube.com/shorts/1-AnNAQ_B2g' target='_blank' rel='noopener'>집을 탈출한 햄스터가 굳어버린 이유</a></td></tr><tr><td class='num red'>3.0만</td><td class='num'>8s</td><td><a href='https://www.youtube.com/shorts/JbsDOjCJIxs' target='_blank' rel='noopener'>길냥이가 귀찮은 인간을 처리하는 방법</a></td></tr><tr><td class='num red'>5.0만</td><td class='num'>14s</td><td><a href='https://www.youtube.com/shorts/hnZdmLegDzQ' target='_blank' rel='noopener'>고무줄의 위력을 알아버린 냥이</a></td></tr><tr><td class='num red'>5.1만</td><td class='num'>14s</td><td><a href='https://www.youtube.com/shorts/h8Y0KM260-0' target='_blank' rel='noopener'>갑자기 들리는 기묘한 울음의 정체</a></td></tr><tr><td class='num red'>5.1만</td><td class='num'>16s</td><td><a href='https://www.youtube.com/shorts/CLYkAgXE2Ok' target='_blank' rel='noopener'>억지로 시키는 미용이 위험한 이유</a></td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="callout"><b>내부 반증 결론:</b> TOP5(55만~407만): 아기×고양이 대화, 어미냥 새끼 방어, 물가 쓰러진 냥이 반전 — 말 없이 소리·표정만으로 0.5초 만에 이해되는 보편 상황. BOT5(2.3만~5.1만): 햄스터 굳음(공감대 좁음), 단순 미용 주의/고무줄 — 감정 폭발 포인트 약함.</div>
+      <div class="cmt-box">
+        <h4>실제 인기 댓글 원문 (감정 회로 실증)</h4>
+        <ul><li><span class='like'>좋아요 3,973</span> <b>@완-j1w</b>: 들어보니 고양이 말이 더 일리가 있네요</li><li><span class='like'>좋아요 2,918</span> <b>@카르페디엠-o1d</b>: 고양이가 애기한테 때리라는거 같은데?ㅋ</li><li><span class='like'>좋아요 1,817</span> <b>@휴거로지구탈출</b>: 분명히 저때는 말이통한다</li><li><span class='like'>좋아요 1,355</span> <b>@PP-kl4wr</b>: 냥이: 때려! 때리라고!!!</li><li><span class='like'>좋아요 962</span> <b>@탄-h1x</b>: 냥아치 길냥이에게서 새끼를 보호하는 어미 길냥이</li><li><span class='like'>좋아요 341</span> <b>@아름드리-j4w</b>: 사람 이나 동물 이나 그 어미의 모성은 다를바 없이 대단 하게 느껴 지네요</li></ul>
+      </div>
+    </section>
+    <section class="card ch-card" id="ch4">
+      <div class="ch-head">
+        <div>
+          <h2>4. <a href="https://www.youtube.com/channel/UCgBUQm7UaEewj6EQLTlPvZA/shorts" target="_blank" rel="noopener">즐겁개 함께해옹</a></h2>
+          <div class="muted">구독 31만 · 총 영상 506편 · 최근 50편 중앙 40만 · 10만+ 88.0% · 평균 81.4초 · 좋아요 2.88% · 댓글률 1.09/천뷰</div>
+        </div>
+        <span class="badge b-ok">무나레이션 100% (TTS 0 · 육성 0)</span>
+      </div>
+      <div class="grid2">
+        <div class="kv"><b>오디오 실측</b><p>현장 원음(스쿠터·강아지 낑낑·발소리) + 보컬 없는 잔잔한 피아노·어쿠스틱 기타 인스트루멘탈 BGM</p></div>
+        <div class="kv"><b>화면 틀 · 자막</b><p>검정 바탕 풀프레임 · 상단 2줄 연두+흰(또는 노랑+흰) 굵은 제목 · 화면 중앙 하단에 1~2줄 굵은 외곽선 자막(1인칭 다큐 시점 &#x27;남편과 야식을 먹고 돌아가는 길&#x27;) · 출처/뉴스 바 0px</p></div>
+        <div class="kv"><b>0~3초 첫 훅</b><p>0.4초부터 유기견이 직접 스쿠터를 쫓거나 산에서 따라오라며 애원(&#x27;아저씨! 저 좀 도와주세요..&#x27;) → 68~113초 풀 기승전결(거절→포기 안 함→입양→행복)</p></div>
+        <div class="kv"><b>감정 회로</b><p>짠함·눈물·자기반성(&#x27;나도 운명 개척해야지&#x27;) + 선행 감사/축복(&#x27;복 많이 받으세요&#x27;)</p></div>
+      </div>
+      <figure class="sheet">
+        <img src="./assets/img_05.jpg" alt="즐겁개 함께해옹 프레임 대조 시트" loading="lazy">
+        <figcaption>실제 다운로드 프레임 6시점 대조 (TOP1 · TOP2 vs BOT1 — 직접 육안·청취 검증 완료)</figcaption>
+      </figure>
+      <div class="grid2 tbl-wrap">
+        <div>
+          <h3 class="green">TOP 5 (내부 성공군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num green'>569만</td><td class='num'>94s</td><td><a href='https://www.youtube.com/shorts/uTj0BT55dtE' target='_blank' rel='noopener'>&quot;저 좀 데려 가요!&quot; 스쿠터 쫓아오는 유기견에게 입양 못한다고 했더니..</a></td></tr><tr><td class='num green'>383만</td><td class='num'>98s</td><td><a href='https://www.youtube.com/shorts/Q-JEoqHrLNU' target='_blank' rel='noopener'>산에서 만난 낯선 개가 갑자기 따라오라는데..</a></td></tr><tr><td class='num green'>335만</td><td class='num'>68s</td><td><a href='https://www.youtube.com/shorts/958poIAG_2E' target='_blank' rel='noopener'>고속도로 휴게소에 버려져 서로를 의지하는 종을 뛰어넘는 우정의 백구와 고양이</a></td></tr><tr><td class='num green'>243만</td><td class='num'>113s</td><td><a href='https://www.youtube.com/shorts/_Baiy_Q2Q7s' target='_blank' rel='noopener'>가게 안에서 놀고 있는 우리 개를 문밖에서 부러운 시선으로 쳐다보고 있는 유기견 한 마리..</a></td></tr><tr><td class='num green'>180만</td><td class='num'>91s</td><td><a href='https://www.youtube.com/shorts/RnL5rurQ9OU' target='_blank' rel='noopener'>필사적으로 쫓아오는 유기견, 못 데려간다고 했더니..</a></td></tr></tbody></table>
+        </div>
+        <div>
+          <h3 class="red">BOT 5 (내부 반증군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num red'>3.1만</td><td class='num'>56s</td><td><a href='https://www.youtube.com/shorts/tUL6qagSI0Q' target='_blank' rel='noopener'>길에서 만난 유기견에게 소시지를 건네자 보인 반응</a></td></tr><tr><td class='num red'>6.2만</td><td class='num'>32s</td><td><a href='https://www.youtube.com/shorts/SnUypkoNahA' target='_blank' rel='noopener'>목줄 없이 튀어나온 퍼그가 보더콜리랑 부딪힌 순간 벌어진 일</a></td></tr><tr><td class='num red'>7.6만</td><td class='num'>38s</td><td><a href='https://www.youtube.com/shorts/gOCXuG90zVs' target='_blank' rel='noopener'>신나게 잘 놀던 단짝 친구가 한순간에 남남이 된 이유</a></td></tr><tr><td class='num red'>8.1만</td><td class='num'>59s</td><td><a href='https://www.youtube.com/shorts/Wngo6Ec0oiI' target='_blank' rel='noopener'>신경마비로 걷지못하는 개.. 뛰어가는 개가 부럽기만 한데..</a></td></tr><tr><td class='num red'>9.7만</td><td class='num'>22s</td><td><a href='https://www.youtube.com/shorts/uXoxNJnqBM4' target='_blank' rel='noopener'>웃으면서 출발했는데 차 안에서 왜이래?</a></td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="callout"><b>내부 반증 결론:</b> TOP5(180만~569만): **전부 68~113초 장편!**(94s, 98s, 68s, 113s, 91s) + &#x27;버려짐/따라옴/외면 갈등 → 구조·입양&#x27; 완전한 서사. BOT5(3.0만~9.6만): **전부 22~59초 단편!**(56s, 32s, 38s, 59s, 22s) — 같은 채널 안에서도 짧게 끊은 편이 전량 하위권!</div>
+      <div class="cmt-box">
+        <h4>실제 인기 댓글 원문 (감정 회로 실증)</h4>
+        <ul><li><span class='like'>좋아요 1.3만</span> <b>@구래구래-v6n</b>: 저 작은 생명체도 선택받기 위해 죽을 힘들 다하고, 자기 운명을 개척하는데 난 누가 먼저 해주고 먼저 손내밀기를 바라는 제가 너무 부끄럽네요.</li><li><span class='like'>좋아요 4,790</span> <b>@짱구언니1</b>: 눈물나네요... 쉽지않은 결정이셨을텐데 진심으로 감사드립니다 아이들과 오래도록 행복하세요🙏🙏🙏</li><li><span class='like'>좋아요 630</span> <b>@나율띠</b>: 눈물이 미친듯이난다..  울집 강아지도 이렇게 해서 데려온 케이스인데.  진짜 다리한쪽이 골절된아이였는데 명절날 시골가려고 먼길떠나는데 내가 어디 가는줄알고 비포장도로로 빠른차를 미친듯이 뛰어오드라구요 다리도 한쪽이 시원찮은데.. 그래서 그날 거두기로</li><li><span class='like'>좋아요 5,855</span> <b>@김나은-m5u</b>: 살기위해서 스쿠터 운전자분을 쫒아갔네요 그래도 외면하지않고 임시 보호를 해주시다 입양 하셨네요 감사합니다 복 많이 받으세요</li><li><span class='like'>좋아요 6,086</span> <b>@찌니-c6d</b>: 어미가 엄청 똑똑할수가 천재네 진짜 모성애도 강하고 세상에나... 입양하신분 대대손손 복 받으세요 구조도하시고 입양까지 천사네요 감동입니다😭</li><li><span class='like'>좋아요 3,915</span> <b>@송서연-d9n</b>: 진짜진짜 좋은일 하셧네요 저 작은생명들을 살려주셨네요 감사합니다~ 응원합니다~</li></ul>
+      </div>
+    </section>
+    <section class="card ch-card" id="ch5">
+      <div class="ch-head">
+        <div>
+          <h2>5. <a href="https://www.youtube.com/channel/UCLjkXnbNsjdu7t2Gg6uGUtA/shorts" target="_blank" rel="noopener">개떡상</a></h2>
+          <div class="muted">구독 16만 · 총 영상 267편 · 최근 50편 중앙 75만 · 10만+ 88.0% · 평균 83.5초 · 좋아요 2.65% · 댓글률 0.79/천뷰</div>
+        </div>
+        <span class="badge b-ok">무나레이션 100% (TTS 0 · 육성 0)</span>
+      </div>
+      <div class="grid2">
+        <div class="kv"><b>오디오 실측</b><p>현장 원음(강아지 낑낑·짖음·사람 짧은 감탄 &#x27;어?&#x27;·&#x27;가자&#x27;) + 보컬 없는 맑은 피아노·하모니카 감성 BGM + 오프닝 타자기 효과음 SFX</p></div>
+        <div class="kv"><b>화면 틀 · 자막</b><p>검정 바탕 풀프레임 · 상단 2줄 흰+노랑 제목 · 영상 중앙부 타자기식 한 줄 자막 + 동물 속마음 스티커(&#x27;멍~&#x27;, &#x27;응?&#x27;) + **고정 댓글 풀스토리**(제작자 직접 작성)</p></div>
+        <div class="kv"><b>0~3초 첫 훅</b><p>0.4초부터 도로에 주저앉은 백구/멍한 보더콜리 뒷모습 + 3초 타자기 SFX 정적 여백으로 시선 고정 → 60~166초 완결 서사 + 엔딩 후속/고정 댓글로 댓글 읽는 동안 루프 재생 유도</p></div>
+        <div class="kv"><b>감정 회로</b><p>먹먹함·눈물·인간애(&#x27;남은 견생 행복하거라&#x27;, &#x27;학생 감사해요&#x27;) + 고정 댓글 정독 체류시간 폭발</p></div>
+      </div>
+      <figure class="sheet">
+        <img src="./assets/img_06.jpg" alt="개떡상 프레임 대조 시트" loading="lazy">
+        <figcaption>실제 다운로드 프레임 6시점 대조 (TOP1 · TOP2 vs BOT1 — 직접 육안·청취 검증 완료)</figcaption>
+      </figure>
+      <div class="grid2 tbl-wrap">
+        <div>
+          <h3 class="green">TOP 5 (내부 성공군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num green'>1015만</td><td class='num'>128s</td><td><a href='https://www.youtube.com/shorts/WvXhwIp5X9g' target='_blank' rel='noopener'>1년만에 바뀐 백구의 모습을 보자 울컥한 학생의 놀라운 행동</a></td></tr><tr><td class='num green'>1014만</td><td class='num'>60s</td><td><a href='https://www.youtube.com/shorts/2RZFtO3JUEw' target='_blank' rel='noopener'>쎄한 느낌에 따라갔더니.. 강아지들 촉이 놀라운 이유</a></td></tr><tr><td class='num green'>628만</td><td class='num'>166s</td><td><a href='https://www.youtube.com/shorts/D170VJGKjPY' target='_blank' rel='noopener'>새끼를 맡긴 어미 개, 다시 찾아가서 만났더니.. 감동 ㅠㅠ</a></td></tr><tr><td class='num green'>491만</td><td class='num'>139s</td><td><a href='https://www.youtube.com/shorts/RdHNqDA4ivk' target='_blank' rel='noopener'>뼈만 남은 강아지에게 찾아온 기적 같은 감동 스토리</a></td></tr><tr><td class='num green'>446만</td><td class='num'>31s</td><td><a href='https://www.youtube.com/shorts/9i6yA_Ob5tY' target='_blank' rel='noopener'>위험에 처한 강아지를 보자 학생이 보인 놀라운 행동</a></td></tr></tbody></table>
+        </div>
+        <div>
+          <h3 class="red">BOT 5 (내부 반증군)</h3>
+          <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>제목</th></tr></thead><tbody><tr><td class='num red'>4.1만</td><td class='num'>59s</td><td><a href='https://www.youtube.com/shorts/axNFWf2XHqI' target='_blank' rel='noopener'>반려견에게 위로받았던 주인이 홈캠을 돌려보고 울컥한 이유</a></td></tr><tr><td class='num red'>4.2만</td><td class='num'>64s</td><td><a href='https://www.youtube.com/shorts/Rq3xdbVHRWE' target='_blank' rel='noopener'>러닝 중 갑자기 나타난 유기견, 입양해 달라며 쫓아오는데..</a></td></tr><tr><td class='num red'>4.6만</td><td class='num'>45s</td><td><a href='https://www.youtube.com/shorts/E831EZPHGrw' target='_blank' rel='noopener'>강아지의 행동을 본 경찰관이 쎄한 느낌이 들어 따라갔더니..</a></td></tr><tr><td class='num red'>4.8만</td><td class='num'>27s</td><td><a href='https://www.youtube.com/shorts/89s6UUJJ5O4' target='_blank' rel='noopener'>엄마가 한눈판 사이 대참사.. 주인보다 빨랐던 반려견의 놀라운 행동</a></td></tr><tr><td class='num red'>5.0만</td><td class='num'>54s</td><td><a href='https://www.youtube.com/shorts/DgrIZ166V_s' target='_blank' rel='noopener'>CCTV에 찍힌 리트리버의 놀라운 행동. 주인이 집을 비워도 항상 든든한 이유</a></td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="callout"><b>내부 반증 결론:</b> TOP5(446만~1,015만): 60~166초(4/5편)의 &#x27;1년 후 재회/촉/어미의 부탁/기적 변화&#x27; 강한 시간·감정 낙차 + 제작자 고정 댓글 비하인드(5,920~16,610 좋아요!). BOT5(4.0만~4.9만): 27~64초로 상대적으로 짧고 홈캠 위로·단순 일상 등 극적 낙차·비포애프터가 약함.</div>
+      <div class="cmt-box">
+        <h4>실제 인기 댓글 원문 (감정 회로 실증)</h4>
+        <ul><li><span class='like'>좋아요 5,920</span> <b>@개떡상dream2</b>: 소세지를 챙겨준 학생이 고마웠던 백구는 꼬리를 흔들려고 했지만,   자신의 꼬리가 흔들리지 않는 모습을 바라봤습니다.   학생은 그 순간 백구를 도와줘야겠다는 결심을 했습니다.   백구를 치료해 주려고 했지만 시골 병원에서는 해줄 수 있는 게 많이 없</li><li><span class='like'>좋아요 5,457</span> <b>@채티맘</b>: 학생 감사해요 백구에게 사랑받을 기회를 안겨줘서요..</li><li><span class='like'>좋아요 6,221</span> <b>@이경애-p6f</b>: 남은 견생 행복 하거라 구해주셔서 감사합니다 불쌍해서 눈물납니다  가슴이 넘 아파요</li><li><span class='like'>좋아요 2,287</span> <b>@행복-c8i</b>: 감사합니다..따뜻한 사람들❤ 당신들의 앞날에 행복이 가득하기를..❤</li><li><span class='like'>좋아요 1.7만</span> <b>@개떡상dream2</b>: 리트리버와 보더콜리 견주는 슈나우저 주인이 강아지를 잃어버린 줄 알았습니다.  견주는 자꾸 따라오는 강아지가 혹시나 자신의 반려견에게 물리기라도 할까 봐 걱정되었습니다.   그러나 반려견들의 행동을 본 견주는   반려견들이 강아지를 집으로 데려가자는 </li><li><span class='like'>좋아요 7,935</span> <b>@EESOLogy</b>: &quot;야! 우리 따라와! 집 찾아줄게!  우리랑 가자! &quot; 이랬나봐 ㅠㅠㅠ 너무 귀엽다. 애들이 데려온 강쥐 모른 체 하지 않고 같이 데려간 주인도 마음이 너무 예뻐요</li></ul>
+      </div>
+    </section>
+
+  <section class="card" id="hiya">
+    <h2>③ 히야(본인) 39.9초 병목 진단 — TOP8 vs BOT8</h2>
+    <div class="muted">최근 50편(48시간 이내 신규 3편 제외 47편 기준) · 중앙 조회수 4,324 · 10만+ 1편(2.0%) · 좋아요율 2.48% · 평균 길이 39.9초</div>
+    <figure class="sheet">
+      <img src="./assets/img_07.jpg" alt="히야 TOP1 vs BOT1 프레임 대조">
+      <figcaption>히야 TOP1(17.1만)은 실제 바디캠·감동 서사 덕분에 50초임에도 터졌지만, BOT1(83회)은 어두운 화면+AI식 상투 제목+중복 패턴으로 피드 노출 자체가 끊김.</figcaption>
+    </figure>
+    <div class="grid2">
+      <div>
+        <h3 class="green">히야 TOP 8</h3>
+        <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>좋아요</th><th>제목</th></tr></thead><tbody><tr><td class='num green'>17만</td><td class='num'>50s</td><td class='num'>2,881</td><td><a href='https://www.youtube.com/shorts/xshH90LyTCM' target='_blank' rel='noopener'>임무 중 총상을 입고 병실에 누운 경찰관을 찾아온 K9 경찰견 파트너의 눈물 재회 #경찰견 #경찰관 #K</a></td></tr><tr><td class='num green'>9.4만</td><td class='num'>43s</td><td class='num'>2,482</td><td><a href='https://www.youtube.com/shorts/pfXihze1Rzw' target='_blank' rel='noopener'>고속도로 한복판에 쓰러진 개가 2차 사고 당할까 봐 차를 세웠더니 살아있었다</a></td></tr><tr><td class='num green'>7.5만</td><td class='num'>45s</td><td class='num'>516</td><td><a href='https://www.youtube.com/shorts/zNfFJrPPaII' target='_blank' rel='noopener'>통제 불가 폭주견 먹식이 고치려고 매일 산책시켰더니 벌어진 보호자 인생 역전 근황 #먹식이 #개는훌륭하다</a></td></tr><tr><td class='num green'>7.1만</td><td class='num'>47s</td><td class='num'>1,021</td><td><a href='https://www.youtube.com/shorts/bJzzRbRk78I' target='_blank' rel='noopener'>낮에는 아기 염소들 침대가 되어주던 순둥이 목양견이 야생 곰 앞에 서자 벌어진 일 #목양견 #그레이트피레</a></td></tr><tr><td class='num green'>3.9만</td><td class='num'>40s</td><td class='num'>727</td><td><a href='https://www.youtube.com/shorts/A7JakkRKFyo' target='_blank' rel='noopener'>미국 CIA 폭발물 탐지견 훈련 도중 대놓고 파업해서 해고당한 강아지 루루의 반전 근황 #CIA #탐지견</a></td></tr><tr><td class='num green'>1.2만</td><td class='num'>48s</td><td class='num'>575</td><td><a href='https://www.youtube.com/shorts/lWqbovkVCO4' target='_blank' rel='noopener'>왕복 900km를 달려가 쓰러진 대형 골든 리트리버를 구조해 살려낸 감동 실화 #골든리트리버 #유기견구조</a></td></tr><tr><td class='num green'>1.1만</td><td class='num'>34s</td><td class='num'>207</td><td><a href='https://www.youtube.com/shorts/FFzDTbrjAS0' target='_blank' rel='noopener'>&quot;어차피 내 개도 아닌데..&quot; 세상을 떠난 주인을 매일 건물 앞에서 기다리던 골든 리트리버의 감동 결말</a></td></tr><tr><td class='num green'>9,829</td><td class='num'>34s</td><td class='num'>151</td><td><a href='https://www.youtube.com/shorts/wM_zo5gOqdI' target='_blank' rel='noopener'>&quot;35도면 사실상 어렵습니다..&quot; 아기 강아지 살리려 천 리 길을 달려온 주인과 수의사가 만든 기적</a></td></tr></tbody></table>
+      </div>
+      <div>
+        <h3 class="red">히야 BOT 8</h3>
+        <table class="mini"><thead><tr><th>조회</th><th>길이</th><th>좋아요</th><th>제목</th></tr></thead><tbody><tr><td class='num red'>83</td><td class='num'>36s</td><td class='num'>2</td><td><a href='https://www.youtube.com/shorts/vFfbHcvlHp4' target='_blank' rel='noopener'>밤길 차 옆에 쓰러져 못 일어나던 유기견.. 시골 수의사가 끝까지 포기하지 않았더니 일어난 기적</a></td></tr><tr><td class='num red'>94</td><td class='num'>26s</td><td class='num'>2</td><td><a href='https://www.youtube.com/shorts/MQlu1YJ_sW0' target='_blank' rel='noopener'>축 늘어져 다들 포기하려던 아기 강아지.. 수의사가 2시간 동안 끝까지 매달렸더니 일어난 기적</a></td></tr><tr><td class='num red'>129</td><td class='num'>24s</td><td class='num'>3</td><td><a href='https://www.youtube.com/shorts/jcN-QWQCJcA' target='_blank' rel='noopener'>옛날 목숨을 구해준 은혜를 평생 잊지 않은 누렁이.. 가족 식사 자리에서 보인 뭉클한 태도</a></td></tr><tr><td class='num red'>1,158</td><td class='num'>26s</td><td class='num'>4</td><td><a href='https://www.youtube.com/shorts/sLJkR-x7yVw' target='_blank' rel='noopener'>축 늘어져 다들 포기하려던 아기 강아지.. 수의사가 2시간 동안 끝까지 매달렸더니 일어난 기적</a></td></tr><tr><td class='num red'>1,167</td><td class='num'>31s</td><td class='num'>15</td><td><a href='https://www.youtube.com/shorts/j9S6HtI-K9g' target='_blank' rel='noopener'>사람 눈만 마주쳐도 공포에 떨던 길가 어미 누렁이.. 사랑으로 품어줬더니 시야에서 한 걸음도 안 떨어집니</a></td></tr><tr><td class='num red'>1,182</td><td class='num'>47s</td><td class='num'>3</td><td><a href='https://www.youtube.com/shorts/tgba8PU26Eg' target='_blank' rel='noopener'>맹견 로트와일러가 이빨 보이며 낮게 으르렁거릴 때 숨겨진 소름 돋는 반전 진실 #로트와일러 #로티럼블 #</a></td></tr><tr><td class='num red'>1,192</td><td class='num'>24s</td><td class='num'>7</td><td><a href='https://www.youtube.com/shorts/6r2gzawzNhI' target='_blank' rel='noopener'>경찰견이 되어 헤어졌던 웰시코기가 인파 속에서 옛 주인을 단번에 알아보고 보인 감동 반응</a></td></tr><tr><td class='num red'>1,271</td><td class='num'>39s</td><td class='num'>22</td><td><a href='https://www.youtube.com/shorts/qMgSXBySd2A' target='_blank' rel='noopener'>새벽에 갑자기 아기 기저귀를 입에 물고 방 밖으로 끌어당긴 입양 핏불의 소름 돋는 진실 #핏불 #영웅견 </a></td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="callout callout-warn">
+      <b>히야 5대 병목 진단:</b>
+      <ol style="margin:6px 0 0;padding-left:20px;">
+        <li><b>39.9초 데드존:</b> TOP8 중 4편이 이미 45~50초로 긴 편! 반대로 24~36초 짧은 감동(BOT8에 6편 몰림)은 감동이 쌓이기 전에 끝나 버림. 인기 댓글 1위(pfXihze1Rzw, 69♥)도 <b>"후속 얘기 좀 올려주세요. 이대로 끊기면 ㅠㅠ"</b>.</li>
+        <li><b>화면 낭비(흰 상단 22% + 검은 하단 23%):</b> 벤치마크 5곳 중 4곳이 검정 바탕 풀프레임+큰 영상 창인데 히야는 절반만 영상으로 채움.</li>
+        <li><b>뉴스식 2줄 설명 자막 + 외국 고유명사:</b> "미국 오번 경찰서 웹 시스트렁크 경관은..."처럼 보도문으로 시작 → 비관심자는 1초 만에 스와이프.</li>
+        <li><b>보컬 팝송 BGM:</b> TOP1에 유명 영어 팝 보컬곡(<i>A Thousand Years</i>)을 깔아 현장 울음/감탄 목소리를 가림. 즐겁개·개떡상은 <b>무보컬 피아노/기타</b>만 깐다.</li>
+        <li><b>중복·AI 상투 제목 & 고정 댓글 부재:</b> BOT8에 <b>동일 제목 중복 업로드</b>(MQlu1YJ_sW0 94뷰 ↔ sLJkR-x7yVw 1,158뷰)와 '소름 돋는 반전 진실', '끝까지 포기하지 않았더니 일어난 기적' 반복. 개떡상처럼 <b>업로드 후 제작자 고정 댓글 비하인드</b>를 달아 체류시간(댓글 정독 중 루프)을 확보해야 함.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card" id="redesign">
+    <h2>④ 히야 채널 실전 개편 설계도 (선택지 A / B / C + Before → After 3편)</h2>
+    <p class="muted">아래 3가지 개편안 중 원하는 방향을 체크해 하단 전송 버튼으로 보내주세요(초기 0개 선택 · localStorage 자동 저장).</p>
+    <div class="opt-grid">
+  <label class="opt-card" data-opt="PLAN_A">
+    <input type="checkbox" class="opt-chk" value="PLAN_A" data-label="A안: 무나레이션 유지 + 장편 감동·구조(65~95초) + 검정 풀프레임 개편">
+    <div class="opt-body">
+      <div class="opt-top"><span class="badge b-rec">추천 1안</span> <b>A안: 무나레이션 유지 + 장편 감동·구조(65~95초) + 검정 풀프레임 개편</b></div>
+      <p>즐겁개(88%·81초)·개떡상(88%·84초) 공식 그대로 이식. 보컬 팝송 대신 인스트루멘탈 피아노/어쿠스틱 BGM + 1인칭 시점 1줄 자막 + 상단 흰바 제거 + 업로드 후 고정 댓글 비하인드 추가.</p>
+    </div>
+  </label>
+  <label class="opt-card" data-opt="PLAN_B">
+    <input type="checkbox" class="opt-chk" value="PLAN_B" data-label="B안: 무나레이션 유지 + 2트랙(초단타 16~22초 웃긴/반전 + 장편 70~100초 감동)">
+    <div class="opt-body">
+      <div class="opt-top"><span class="badge b-info">2트랙 병행</span> <b>B안: 무나레이션 유지 + 2트랙(초단타 16~22초 웃긴/반전 + 장편 70~100초 감동)</b></div>
+      <p>39.9초 어중간한 중간 지대를 완전 폐기. 웃긴/충돌/서열 소재는 납작개·라온이네·똥꾸뇨옹처럼 16~22초, 구조/재회 실화는 즐겁개·개떡상처럼 70~100초로 이원화.</p>
+    </div>
+  </label>
+  <label class="opt-card" data-opt="PLAN_C">
+    <input type="checkbox" class="opt-chk" value="PLAN_C" data-label="C안: 짧은 TTS 도입 테스트 (장편 70~90초 중 0~4초 훅만 육성/TTS 1줄)">
+    <div class="opt-body">
+      <div class="opt-top"><span class="badge b-info">실험 대안</span> <b>C안: 짧은 TTS 도입 테스트 (장편 70~90초 중 0~4초 훅만 육성/TTS 1줄)</b></div>
+      <p>5대 벤치마크 전원이 무나레이션이지만, 만약 해외 뉴스 바디캠 등 맥락 설명이 필요한 편만 테스트로 0~4초 도입 1문장 음성 훅을 A/B 비교 실험.</p>
+    </div>
+  </label></div>
+
+    <h3 style="margin-top:20px;">추천 1안(A안) 핵심 규격 요약</h3>
+    <table class="mini">
+      <thead><tr><th>항목</th><th>현재 히야</th><th>개편안 (A안 · 추천)</th></tr></thead>
+      <tbody>
+        <tr><td><b>오디오</b></td><td>무나레이션 + 보컬 영어 팝송(현장음 매몰)</td><td><b>무나레이션 유지</b> + 무보컬 피아노/어쿠스틱 기타 BGM(-24~-27dB) + 현장 원음 선명 보존 + 오프닝 SFX(타자기/발소리)</td></tr>
+        <tr><td><b>러닝타임</b></td><td>평균 39.9초 (데드존)</td><td><b>65~95초 완결 서사</b> (위기→거절/고비→구조→변신·재회·근황 풀스토리)</td></tr>
+        <tr><td><b>화면 틀</b></td><td>상단 흰 바(22%) + 작은 영상(55%) + 하단 검은 띠(23%)</td><td><b>검정 바탕 풀프레임</b> · 영상 창 <b>70~80% 대형 확대</b> · 상단 2줄 흰+노랑(또는 연두) 중앙 제목(각 11~13자, 배지 없음)</td></tr>
+        <tr><td><b>자막 문체</b></td><td>뉴스식 2줄("미국 오번 경찰서 경관은...")</td><td><b>1줄 초단문 1인칭 시점</b>("총 맞아 병실에 누운 3일째" / "(저기요... 누구 없어요)") — 지명·영문 풀네임 뒤로 빼기</td></tr>
+        <tr><td><b>체류 치트키</b></td><td>고정 댓글 없음</td><td>업로드 후 <b>제작자 고정 댓글</b>에 팩트·후속 근황 3~4줄 직접 작성(영상 본문 자막엔 '댓글' 단어 금지)</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:22px;">히야 기존 저조작 3편 Before → After 구체 리라이팅</h3>
+
+    <div class="ba-card">
+      <div><b>사례 1:</b> <a href="https://www.youtube.com/shorts/vFfbHcvlHp4" target="_blank" rel="noopener">vFfbHcvlHp4</a> (83뷰 · 36초 · BOT1) — 밤길 차 옆 쓰러진 열사병 유기견</div>
+      <div class="ba-grid">
+        <div class="ba-before">
+          <b class="red">BEFORE (83뷰 · AI식 제목 + 36초 요약)</b><br>
+          · 상단: 밤길 쓰러진 유기견 / 밤새 살려낸 기적..<br>
+          · 유튜브: 밤길 차 옆에 쓰러져 못 일어나던 유기견.. 시골 수의사가 끝까지 포기하지 않았더니 일어난 기적<br>
+          · 오프닝: 어두운 화면 + "한밤중 차 옆 도로변에 쓰러져 숨만 겨우 쉬던 유기견이 있었어요"<br>
+          · 문제: 제목에 '기적' 결말 스포 + 36초 안에 너무 급히 완결
+        </div>
+        <div class="ba-after">
+          <b class="green">AFTER (A안 적용 · 72초 완결 서사)</b><br>
+          · 상단(흰+노랑): <b>차 옆에 쓰러진 개 / 수의사가 멈춘 이유</b><br>
+          · 유튜브: 한밤중 차 옆에 쓰러져 숨만 겨우 쉬던 개를 본 시골 수의사가 가게 문까지 닫고 한 행동 #강아지구조 #감동실화 #유기견<br>
+          · 0~3초 오프닝: 물 붓는 손+거친 숨 원음 선타격 + 1줄 <b>"이미 몸이 굳어 가던 밤"</b><br>
+          · 전개: 0~10초(위기 원음+체온 숫자) → 10~35초(밤새 간호·실패 고비) → 35~58초(고개 들던 반전 순간) → 58~72초(완치 후 인사 + 주인 오열 여운)<br>
+          · 오디오: 무보컬 잔잔한 피아노 + 강아지 숨/물소리 원음
+        </div>
+      </div>
+    </div>
+
+    <div class="ba-card">
+      <div><b>사례 2:</b> <a href="https://www.youtube.com/shorts/tFh3x7dXSWQ" target="_blank" rel="noopener">tFh3x7dXSWQ</a> (2,562뷰 · 40초) — 피자 통째로 물고 도망친 어미 유기견</div>
+      <div class="ba-grid">
+        <div class="ba-before">
+          <b class="red">BEFORE (2,562뷰 · 제목에 '6마리 새끼' 스포)</b><br>
+          · 유튜브: 피자를 통째로 물고 전력 질주해 도망친 떠돌이 개를 뒤쫓아갔다가 발견한 6마리 새끼들의 반전<br>
+          · 문제: 클릭하기 전에 결말('6마리 새끼')을 이미 다 말해 버려 호기심 0% + 40초 컷
+        </div>
+        <div class="ba-after">
+          <b class="green">AFTER (A안 적용 · 70초 미스터리→눈물 반전)</b><br>
+          · 상단(흰+노랑): <b>피자 한 판 훔쳐 / 한 입도 안 먹은 개</b><br>
+          · 유튜브: 피자를 통째로 물고 도망친 떠돌이 개를 끝까지 따라가 보니 수풀 속에서 벌어진 일 #모성애 #유기견 #감동실화<br>
+          · 0~3초 오프닝: 피자 물고 전력 질주하는 뒷모습 + <b>"그날 밤 피자가 통째로 사라졌다"</b> (타자기 SFX)<br>
+          · 전개: 추격(15s) → 수풀 진입 긴장(15s) → <b>"자기 입엔 한 조각도 안 넣었다"</b> + 6마리 새끼 등장(20s) → 구조·입양 근황(20s)<br>
+          · 고정 댓글: 어미·새끼 6마리 실제 입양 이후 근황 3줄
+        </div>
+      </div>
+    </div>
+
+    <div class="ba-card">
+      <div><b>사례 3:</b> <a href="https://www.youtube.com/shorts/tgba8PU26Eg" target="_blank" rel="noopener">tgba8PU26Eg</a> (1,182뷰 · 47초) — 이빨 보이며 낮게 으르렁거리는 로트와일러</div>
+      <div class="ba-grid">
+        <div class="ba-before">
+          <b class="red">BEFORE (1,182뷰 · 47초 상식 설명)</b><br>
+          · 유튜브: 맹견 로트와일러가 이빨 보이며 낮게 으르렁거릴 때 숨겨진 소름 돋는 반전 진실 #강아지상식<br>
+          · 문제: "소름 돋는 반전 진실" 상투어 + 초단타 웃음/충격 소재를 47초로 늘려 지루함
+        </div>
+        <div class="ba-after">
+          <b class="green">AFTER (B안 초단타 트랙 예시 · 19초 루프)</b><br>
+          · 상단(흰+노랑): <b>이빨 드러낸 맹견 / 주인이 웃는 이유</b><br>
+          · 유튜브: 이빨 보이며 맹수처럼 으르렁대는 로트와일러를 주인이 더 껴안아 준 이유 #로트와일러 #반전 #강아지<br>
+          · 0~3초 오프닝: <b>낮은 으르렁 원음 직격!</b> + 큰 중앙 자막 <b>"지금 당장 물 것 같은데..."</b><br>
+          · 전개: 4~12초(손 내밀자 표정 유지한 채 엉덩이 흔듦) → 12~19초(<b>"화난 거 아님, 기분 최고일 때 나오는 소리"</b>) + 바로 첫 프레임 루프
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky-bar">
+  <div class="bar-in">
+    <button type="button" id="btnAll">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" id="btnNone">☐ 전체 해제</button>
+    <input type="text" id="memo" placeholder="추가 메모 (예: A안으로 다음 3편 바로 적용 / 보컬 BGM 빼기 등)">
+    <button type="button" id="btnSend" class="primary">선택 전송</button>
+    <span id="st" class="muted">0개 선택됨</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  const LS_KEY = "hiya_bench_deep_20261224_v1";
+  const chks = Array.from(document.querySelectorAll(".opt-chk"));
+  const memoEl = document.getElementById("memo");
+  const stEl = document.getElementById("st");
+
+  function syncUI() {
+    let cnt = 0;
+    chks.forEach(c => {
+      const card = c.closest(".opt-card");
+      if (c.checked) { cnt++; card.classList.add("on"); }
+      else card.classList.remove("on");
+    });
+    stEl.textContent = cnt + "개 선택됨";
+    stEl.style.color = cnt > 0 ? "#86efac" : "#93a4bd";
+  }
+
+  function saveState() {
+    try {
+      const ids = chks.filter(c => c.checked).map(c => c.value);
+      localStorage.setItem(LS_KEY, JSON.stringify({ ids, memo: memoEl.value }));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      const set = new Set(obj.ids || []);
+      chks.forEach(c => { c.checked = set.has(c.value); });
+      if (typeof obj.memo === "string") memoEl.value = obj.memo;
+    } catch (e) {}
+  }
+
+  chks.forEach(c => c.addEventListener("change", () => { syncUI(); saveState(); }));
+  memoEl.addEventListener("input", saveState);
+
+  document.getElementById("btnAll").addEventListener("click", () => {
+    chks.forEach(c => { c.checked = true; });
+    syncUI(); saveState();
+  });
+  document.getElementById("btnNone").addEventListener("click", () => {
+    chks.forEach(c => { c.checked = false; });
+    syncUI(); saveState();
+  });
+
+  document.getElementById("btnSend").addEventListener("click", async () => {
+    const picked = chks.filter(c => c.checked).map(c => "- " + c.dataset.label);
+    const memo = memoEl.value.trim();
+    if (!picked.length && !memo) {
+      stEl.textContent = "1개 이상 선택하거나 메모를 입력하세요";
+      stEl.style.color = "#fcd34d";
+      return;
+    }
+    const lines = ["채널: 히야", "[히야 5대 벤치마크 본질해부 개편 선택]"];
+    if (picked.length) lines.push(...picked);
+    if (memo) lines.push("메모: " + memo);
+    const payload = lines.join("\n");
+    stEl.textContent = "전송 중...";
+    stEl.style.color = "#7dd3fc";
+    try {
+      const res = await fetch("http://127.0.0.1:8788/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: payload })
+      });
+      if (!res.ok) {
+        stEl.textContent = "전송 실패 (HTTP " + res.status + ")";
+        stEl.style.color = "#f87171";
+        return;
+      }
+      stEl.textContent = "전송 완료! (" + picked.length + "개 선택 전달됨)";
+      stEl.style.color = "#4ade80";
+    } catch (err) {
+      stEl.textContent = "전송 서버(8788) 연결 실패 — 클립보드 복사 시도";
+      stEl.style.color = "#fcd34d";
+      try { await navigator.clipboard.writeText(payload); } catch (e) {}
+    }
+  });
+
+  loadState();
+  syncUI();
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-batch-1798335603 -->

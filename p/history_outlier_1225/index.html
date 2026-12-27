@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어권 역사 신생 아웃라이어 30곳 실측 스캔 &amp; AI 회피 패턴 분석 (2026-12-25)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #131823;
+    --panel2: #192030;
+    --border: #263147;
+    --text: #eef2f7;
+    --muted: #94a3b8;
+    --gold: #f59e0b;
+    --red: #ef4444;
+    --green: #10b981;
+    --blue: #38bdf8;
+    --purple: #a855f7;
+    --cyan: #06b6d4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    line-height: 1.58; padding-bottom: 110px;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 30px 22px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 26px; }
+  .pill {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: .01em;
+  }
+  .pill-gold { background: rgba(245,158,11,.15); color: #fcd34d; border: 1px solid rgba(245,158,11,.35); }
+  .pill-red { background: rgba(239,68,68,.15); color: #fca5a5; border: 1px solid rgba(239,68,68,.35); }
+  .pill-green { background: rgba(16,185,129,.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); }
+  .pill-blue { background: rgba(56,189,248,.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,.35); }
+  .pill-purple { background: rgba(168,85,247,.15); color: #d8b4fe; border: 1px solid rgba(168,85,247,.35); }
+  h1 { font-size: 30px; margin: 12px 0 10px; letter-spacing: -0.03em; line-height: 1.25; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0; max-width: 1080px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+  .summary-banner {
+    background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(56,189,248,.09));
+    border: 1px solid rgba(56,189,248,.35); border-radius: 16px;
+    padding: 18px 22px; margin: 20px 0 24px; font-size: 14.5px;
+  }
+  .summary-banner strong { color: #fff; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 28px; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 27px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+  .kpi .desc { font-size: 12.5px; color: var(--muted); }
+
+  .sec-title {
+    font-size: 22px; font-weight: 800; margin: 42px 0 14px; display: flex; align-items: center; gap: 10px;
+    border-left: 4px solid var(--gold); padding-left: 12px; letter-spacing: -0.02em;
+  }
+  .sec-title.red { border-color: var(--red); }
+  .sec-title.green { border-color: var(--green); }
+  .sec-title.blue { border-color: var(--blue); }
+  .sec-title.purple { border-color: var(--purple); }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: var(--panel2); color: #cbd5e1; font-weight: 700; font-size: 12px; white-space: nowrap; }
+  tr:hover td { background: rgba(255,255,255,.025); }
+  .bar-wrap { width: 100%; max-width: 110px; height: 7px; background: #232c3d; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .verdict-pill {
+    display: inline-block; padding: 4px 9px; border-radius: 8px; border: 1px solid; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+
+  /* Filter & Search controls */
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .tab {
+    padding: 7px 13px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--border);
+    color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: .15s;
+  }
+  .tab.active, .tab:hover { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
+  .ctrl-right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type="search"], select {
+    background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 12px; border-radius: 10px; font-family: inherit; font-size: 13px;
+  }
+  .db-thumb { width: 128px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; display: block; border: 1px solid #334155; }
+  .ai-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .ai-badge.good { background: rgba(16,185,129,.16); color: #6ee7b7; }
+  .ai-badge.gem { background: rgba(245,158,11,.18); color: #fde68a; }
+  .ai-badge.mid { background: rgba(56,189,248,.16); color: #7dd3fc; }
+  .ai-badge.warn { background: rgba(249,115,22,.2); color: #fdba74; }
+  .ai-badge.bad { background: rgba(239,68,68,.2); color: #fca5a5; }
+  .mult-big { font-size: 15px; font-weight: 800; color: #fcd34d; }
+
+  /* HE 4-thumb strip */
+  .he-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .he-thumb { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .he-thumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .he-cap { padding: 10px 12px; }
+
+  /* Counter-evidence pairs */
+  .pairs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .pair-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .pair-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair-side { position: relative; background: #0e131d; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .pair-side.win { border-color: rgba(16,185,129,.55); }
+  .pair-side.lose { border-color: rgba(239,68,68,.55); }
+  .pair-side img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .badge-top {
+    position: absolute; top: 6px; left: 6px; font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px;
+    background: rgba(0,0,0,.78);
+  }
+  .badge-top.green { color: #6ee7b7; border: 1px solid #10b981; }
+  .badge-top.red { color: #fca5a5; border: 1px solid #ef4444; }
+  .pair-cap { padding: 8px 10px; font-size: 12px; }
+  .ptit { font-weight: 700; margin-bottom: 4px; color: #f8fafc; line-height: 1.3; }
+  .pwhy { color: #cbd5e1; font-size: 11.8px; line-height: 1.4; }
+
+  /* Comments */
+  .cm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cm-col { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .cm-col.red { border-top: 3px solid var(--red); }
+  .cm-col.green { border-top: 3px solid var(--green); }
+  .cm-col.gold { border-top: 3px solid var(--gold); }
+  .cm-col h3 { margin: 0 0 12px; font-size: 15px; }
+  .cm-item { background: var(--panel2); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; border: 1px solid #263147; }
+  .cm-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .cm-like { color: #fbbf24; font-weight: 700; }
+  .cm-orig { font-size: 12.5px; color: #f1f5f9; font-style: italic; margin-bottom: 4px; }
+  .cm-ko { font-size: 12px; color: #93c5fd; }
+
+  /* GPT ban box */
+  .ban-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .ban-box { background: rgba(239,68,68,.07); border: 1px solid rgba(239,68,68,.3); border-radius: 12px; padding: 14px; font-size: 13px; }
+  .ban-box h4 { margin: 0 0 6px; color: #fca5a5; font-size: 14px; }
+
+  /* Strategy & Rewrites & Pilots */
+  .track-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .track-box { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .track-box.a { border-top: 4px solid var(--green); }
+  .track-box.b { border-top: 4px solid var(--blue); }
+  .track-box.c { border-top: 4px solid var(--gold); }
+  .track-box h3 { margin: 4px 0 10px; font-size: 18px; }
+  .track-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #dbeafe; }
+  .track-box li { margin-bottom: 6px; }
+  .rw-old { background: rgba(239,68,68,.09); border: 1px solid rgba(239,68,68,.25); padding: 8px 10px; border-radius: 8px; font-size: 12.5px; }
+  .rw-new { background: rgba(16,185,129,.09); border: 1px solid rgba(16,185,129,.3); padding: 8px 10px; border-radius: 8px; font-size: 12.5px; }
+
+  .pilots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pilot-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .pilot-tit { font-size: 14.5px; font-weight: 800; color: #fff; line-height: 1.35; }
+  .pilot-meta { font-size: 12.5px; color: #cbd5e1; }
+  .pick-lbl { margin-top: auto; padding-top: 8px; font-size: 12.5px; color: #fcd34d; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; }
+
+  .action-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; background: rgba(11,14,20,.95);
+    border-top: 1px solid var(--border); backdrop-filter: blur(8px);
+    padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 99;
+  }
+  .btn {
+    padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel2);
+    color: var(--text); font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn-primary { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
+  #toast {
+    position: fixed; bottom: 72px; right: 24px; background: #1e293b; color: #fff; border: 1px solid var(--gold);
+    padding: 10px 16px; border-radius: 10px; font-size: 13px; display: none; z-index: 120;
+  }
+  @media (max-width: 1080px) {
+    .kpi-grid, .he-grid, .cm-grid, .ban-grid, .track-grid, .pilots-grid, .pairs-grid { grid-template-columns: 1fr; }
+    .pair-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="pill pill-gold">2026-12-25 LIVE yt-dlp 실측 스캔 · 34개 영어 쿼리 · 105개 채널 정밀 측정 · 댓글 285건</span>
+    <h1>🌍 영어권 역사 신생 아웃라이어 30곳 실측 분석 &amp; AI 회피 패턴 리포트</h1>
+    <p class="sub">
+      <code>HistoryEssays</code>의 현재 성적과 2026년 12월 현재 유튜브에서 실제로 구독자 대비 <strong>4배~432배</strong> 터지고 있는 영어권 역사·다큐 채널 <strong>30곳(신규 발굴 28곳)</strong>을
+      전수 측정하고, <strong>썸네일 육안 비교 · 같은 채널 내부 실패작 반증 · 실제 시청자 원문 댓글</strong>으로 진짜 흥행 본질을 해부했습니다.
+    </p>
+  </header>
+
+  <div class="summary-banner">
+    <strong>💡 오늘 실측으로 뒤집힌 핵심 발견 1줄:</strong>
+    2026년 영어권의 정답은 “AI를 무조건 숨겨라”가 아니었습니다. 시청자가 극혐하는 건 <strong>① 어두운 황갈색 AI 유화 슬라이드쇼 ② ChatGPT 문체/농담 대본 ③ 실영상이 있는데 AI로 덮은 게으름 ④ 거짓 <code>[NO AI]</code> 표기</strong>입니다.
+    반대로 <strong>진짜 <code>[NO AI]</code> 2D/손그림</strong>, <strong>근현대 실사 아카이브·벡터 도식</strong>, <strong>투명 공개형 <code>AI Gem</code>(카메라 없는 시대 복원)</strong> 3가지 길만 폭발적으로 살아남았습니다.
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">@HistoryEssays 최신 실측 (2026-12-25)</div>
+      <div class="val" style="color:var(--red)">평균 48.0회</div>
+      <div class="desc">구독 2명 · 10편 · 중앙 25회 · 최저 3회(베를린/나폴레옹) · 한 달간 +4회 정체</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">신생 아웃라이어 스캔 모수</div>
+      <div class="val" style="color:var(--blue)">30개 채널</div>
+      <div class="desc">기존 11/23 리포트 미포함 신규 28개 (93.3%) · 썸네일 64장 육안 확인</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">발굴 최고 아웃라이어 배수</div>
+      <div class="val" style="color:var(--green)">432.8x</div>
+      <div class="desc">Pilot Pulse 432.8x (5편 740만) · Watch Historical Events 270x (1개월 270만) · Bodhi 98.8x</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">수집·분석한 실제 원문 댓글</div>
+      <div class="val" style="color:var(--gold)">285건</div>
+      <div class="desc">11개 대표 영상 상위 댓글 추출 · “AI slop vs AI gem”·GPT 대본 적발 직접 증거</div>
+    </div>
+  </div>
+
+  <!-- 1. @HistoryEssays 진단 -->
+  <h2 class="sec-title red">1. @HistoryEssays 현주소 재실측 (2026-11-23 vs 2026-12-25)</h2>
+  <div class="card">
+    <p style="margin-top:0;font-size:14px;">
+      11월 23일 분석 당시 10편 평균 <strong>44회</strong>였던 <code>@HistoryEssays</code>가 한 달이 지난 오늘(12월 25일) <strong>평균 48.0회(구독 2명)</strong>로 사실상 완전 정지 상태입니다.
+      4개 대표 썸네일을 2026년 승자들과 나란히 놓고 보면 이유가 0.5초 만에 보입니다:
+      <strong>유일하게 111회를 찍은 카를로스 2세만 ‘극단적 표정의 인물 얼굴 + 명확한 상징물(십자가)’</strong>을 가졌고, 나머지 3편(3~11회)은 암흑 방/복도/황갈색 AI 삽화입니다.
+    </p>
+    <div class="he-grid">
+    <div class="he-thumb" style="border-color:#ef444488">
+      <img src="./assets/img_01.jpg" alt="베를린 장벽 (최신)">
+      <div class="he-cap">
+        <div class="row-between"><strong>베를린 장벽 (최신)</strong><span style="color:#ef4444;font-weight:800">3회</span></div>
+        <div class="muted small">암흑 방 + 낡은 전화기. 인물/감정/사건 직관성 0%.</div>
+      </div>
+    </div>
+    <div class="he-thumb" style="border-color:#ef444488">
+      <img src="./assets/img_02.jpg" alt="링컨 암살">
+      <div class="he-cap">
+        <div class="row-between"><strong>링컨 암살</strong><span style="color:#ef4444;font-weight:800">11회</span></div>
+        <div class="muted small">암흑 복도 + 문/의자(&#x27;EMPTY&#x27;). 제목 안 보면 공포게임 메뉴 같음.</div>
+      </div>
+    </div>
+    <div class="he-thumb" style="border-color:#ef444488">
+      <img src="./assets/img_03.jpg" alt="나폴레옹">
+      <div class="he-cap">
+        <div class="row-between"><strong>나폴레옹</strong><span style="color:#ef4444;font-weight:800">3회</span></div>
+        <div class="muted small">전형적 황갈색 AI 그래픽노블 + 이미 1만 번 다룬 교과서 주제.</div>
+      </div>
+    </div>
+    <div class="he-thumb" style="border-color:#10b98188">
+      <img src="./assets/img_04.jpg" alt="카를로스 2세 (최고)">
+      <div class="he-cap">
+        <div class="row-between"><strong>카를로스 2세 (최고)</strong><span style="color:#10b981;font-weight:800">111회</span></div>
+        <div class="muted small">유일하게 &#x27;충격 표정 얼굴 + 십자가&#x27;가 있어 타 편 대비 10~37배 선전!</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 2. 6대 포맷 클러스터 비교 -->
+  <h2 class="sec-title blue">2. 6대 포맷 클러스터 실측 비교 (썸네일 육안 분류 기준)</h2>
+  <div class="card" style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>포맷 클러스터</th>
+          <th>최고작 배수 중앙값<br>(최고치)</th>
+          <th>최근 10편<br>중앙배수</th>
+          <th>AI 슬롭 회피력<br>(대중 클릭력)</th>
+          <th>1인 제작 효율</th>
+          <th>예상 RPM · YPP 안전성</th>
+          <th>권장 판정</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><strong style="color:#10b981">① 2D 캐릭터·손그림 [NO AI]</strong><br><span class="muted small">11개 채널 · Fun History, Serious History Compilations, A. J. Merrick</span></td>
+        <td><strong>19.8x</strong><br><span class="muted small">최고 93.8x</span>
+          <div class="bar-wrap"><div class="bar-fill" style="width:86%;background:#10b981"></div></div>
+        </td>
+        <td><strong>1.74x</strong><br><span class="muted small">최근10편 중앙÷구독</span></td>
+        <td><strong>95%</strong><br><span class="muted small">최상</span></td>
+        <td>★★★★☆</td>
+        <td>중상 (에버그린·안전)</td>
+        <td><span class="verdict-pill" style="border-color:#10b98155;color:#10b981">최고 추천(트랙 A 핵심)</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#38bdf8">② 근현대 실사 아카이브 다큐</strong><br><span class="muted small">7개 채널 · Pilot Pulse, Watch Historical Events, Footprints of The Frontier</span></td>
+        <td><strong>8.5x</strong><br><span class="muted small">최고 432.8x</span>
+          <div class="bar-wrap"><div class="bar-fill" style="width:37%;background:#38bdf8"></div></div>
+        </td>
+        <td><strong>0.69x</strong><br><span class="muted small">최근10편 중앙÷구독</span></td>
+        <td><strong>88%</strong><br><span class="muted small">상</span></td>
+        <td>★★★★☆</td>
+        <td>상 (타이탄로그 이식 최적)</td>
+        <td><span class="verdict-pill" style="border-color:#38bdf855;color:#38bdf8">최고 추천(트랙 B 핵심)</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#a855f7">③ 일상 비교·생존 (Then vs Now)</strong><br><span class="muted small">3개 채널 · Historidame, Premodernist, Western Pioneer</span></td>
+        <td><strong>16.5x</strong><br><span class="muted small">최고 20.9x</span>
+          <div class="bar-wrap"><div class="bar-fill" style="width:72%;background:#a855f7"></div></div>
+        </td>
+        <td><strong>0.91x</strong><br><span class="muted small">최근10편 중앙÷구독</span></td>
+        <td><strong>86%</strong><br><span class="muted small">최상</span></td>
+        <td>★★★☆☆</td>
+        <td>중상 (광고 안전)</td>
+        <td><span class="verdict-pill" style="border-color:#a855f755;color:#a855f7">소재 각도 결합 필수</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#f59e0b">④ 투명 AI 복원·타임트래블·3D</strong><br><span class="muted small">4개 채널 · Deconstructed, Thomas Relives History, Matt Reconstructs History</span></td>
+        <td><strong>15.6x</strong><br><span class="muted small">최고 22.2x</span>
+          <div class="bar-wrap"><div class="bar-fill" style="width:68%;background:#f59e0b"></div></div>
+        </td>
+        <td><strong>1.21x</strong><br><span class="muted small">최근10편 중앙÷구독</span></td>
+        <td><strong>82%</strong><br><span class="muted small">상 (조건부)</span></td>
+        <td>★★☆☆☆~★★★</td>
+        <td>중상 (공개시 안전)</td>
+        <td><span class="verdict-pill" style="border-color:#f59e0b55;color:#f59e0b">카메라 없는 시대만 제한</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#06b6d4">⑤ 경제·국가흥망·데이터 설명서</strong><br><span class="muted small">2개 채널 · Adam&#x27;s Axiom, Alt Simplified</span></td>
+        <td><strong>22.9x</strong><br><span class="muted small">최고 33.2x</span>
+          <div class="bar-wrap"><div class="bar-fill" style="width:100%;background:#06b6d4"></div></div>
+        </td>
+        <td><strong>0.04x</strong><br><span class="muted small">최근10편 중앙÷구독</span></td>
+        <td><strong>96%</strong><br><span class="muted small">최상</span></td>
+        <td>★★★★★</td>
+        <td>최상 (금융·경제 RPM)</td>
+        <td><span class="verdict-pill" style="border-color:#06b6d455;color:#06b6d4">트랙 A+B 공통 치트키</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#ef4444">⑥ 경고군 (어두운 유화/위장 NO AI)</strong><br><span class="muted small">3개 채널 · Bodhi, HistoryAtWar, Medieval Times Discovered</span></td>
+        <td><strong>4.8x</strong><br><span class="muted small">최고 98.8x</span>
+          <div class="bar-wrap"><div class="bar-fill" style="width:21%;background:#ef4444"></div></div>
+        </td>
+        <td><strong>0.14x</strong><br><span class="muted small">최근10편 중앙÷구독</span></td>
+        <td><strong>10%</strong><br><span class="muted small">최하 (즉시 스킵)</span></td>
+        <td>★★★★★</td>
+        <td>하 (YPP/재방문 위험)</td>
+        <td><span class="verdict-pill" style="border-color:#ef444455;color:#ef4444">즉시 탈출 대상</span></td>
+      </tr></tbody>
+    </table>
+    <p class="muted small" style="margin:10px 0 0;">
+      ※ <code>⑥ 경고군</code>의 ‘최고작 배수’가 높아 보이는 건 <code>Bodhi(98.8x)</code>가 <code>Nils History</code> 썸네일을 복제해 단발성 클릭을 얻었기 때문. 하지만 댓글에서 GPT 대본·AI 이미지가 즉시 적발됐고, 같은 구간의 <code>Medieval Times Discovered</code>는 구독 14.9만 명에 최근 10편 중앙값이 <strong>3,700뷰(0.02x)</strong>로 붕괴했습니다.
+    </p>
+  </div>
+
+  <!-- 3. 30개 채널 인터랙티브 DB -->
+  <h2 class="sec-title green">3. 영어권 역사 신생 아웃라이어 30곳 전체 실측 DB</h2>
+  <div class="card">
+    <div class="controls">
+      <button class="tab active" data-cluster="all" onclick="setCluster('all', this)">전체 (30)</button>
+      <button class="tab" data-cluster="2d_noai" onclick="setCluster('2d_noai', this)">① 2D·NO AI</button>
+      <button class="tab" data-cluster="modern_doc" onclick="setCluster('modern_doc', this)">② 근현대 아카이브</button>
+      <button class="tab" data-cluster="daily_comp" onclick="setCluster('daily_comp', this)">③ 일상비교·생존</button>
+      <button class="tab" data-cluster="ai_gem" onclick="setCluster('ai_gem', this)">④ 투명 AI Gem·3D</button>
+      <button class="tab" data-cluster="econ_data" onclick="setCluster('econ_data', this)">⑤ 경제·데이터</button>
+      <button class="tab" data-cluster="ai_warn" onclick="setCluster('ai_warn', this)">⑥ 경고 대조군</button>
+      <div class="ctrl-right">
+        <input type="search" id="searchBox" placeholder="채널명·제목·키워드 검색..." oninput="renderTable()">
+        <select id="sortBox" onchange="renderTable()">
+          <option value="max_mult">정렬: 최고 배수 순</option>
+          <option value="med_mult">정렬: 최근 중앙배수 순</option>
+          <option value="top_views">정렬: 최고 조회수 순</option>
+          <option value="subs">정렬: 구독자 적은 순</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>대표 썸네일</th>
+            <th>채널명 / 기간 / 편수</th>
+            <th>포맷 / AI 판정</th>
+            <th>구독자</th>
+            <th>대표 대박 영상 · 조회수</th>
+            <th>최고 배수</th>
+            <th>최근10편 중앙</th>
+            <th>관찰 메모</th>
+          </tr>
+        </thead>
+        <tbody id="dbBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. 내부 실패작 반증 검증 -->
+  <h2 class="sec-title purple">4. 내부 실패작 반증 검증 — 같은 채널인데 왜 60배~2,960배가 갈렸나?</h2>
+  <p class="muted" style="margin-top:-6px;font-size:14px;">
+    <code>channel-deep-analysis</code> 핵심 검증입니다. “포맷이 좋아서 떴다”는 착각을 깨기 위해, <strong>똑같은 채널·똑같은 제작자가 만든 최고 흥행작(초록) vs 최저 실패작(빨강)</strong> 10쌍을 썸네일째 1:1 대조했습니다.
+  </p>
+  <div class="pairs-grid">
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Bodhi</strong>
+        <span class="pill pill-gold">같은 채널 내부 격차 515배</span>
+        <span class="muted small">구독 5,210 · 최근10편 중앙 95,000 (18.23x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 515,000뷰 (98.8x)</div>
+          <img src="./assets/img_05.jpg" alt="The Deeper We Dig Into History, the Stranger It Gets (No AI)">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=d3UdQsnBsiw" target="_blank">The Deeper We Dig Into History, the Stranger It Gets (No AI)</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> ‘3850 years ago’ 시간충격 + 미스터리 유적 3구(고감정 앵커)</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 1,000뷰</div>
+          <img src="./assets/img_06.jpg" alt="We Can Finally Read Ancient Rome’s Lost Library (No AI)">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=BBVSC8egino" target="_blank">We Can Finally Read Ancient Rome’s Lost Library (No AI)</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> 어두운 청/적 대리석 두상 + 해독 불가 그리스 문자 벽(학술서 느낌)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Nils History</strong>
+        <span class="pill pill-gold">같은 채널 내부 격차 63.6배</span>
+        <span class="muted small">구독 114,000 · 최근10편 중앙 355,500 (3.12x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 4,200,000뷰 (36.8x)</div>
+          <img src="./assets/img_07.jpg" alt="The First Civilization in the World Was Rather Strange">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=NHSg9NPPRuw" target="_blank">The First Civilization in the World Was Rather Strange</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> 충격받은 표정의 수메르 점토상 + 거대한 ‘6340 years ago’</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 66,000뷰</div>
+          <img src="./assets/img_08.jpg" alt="The Lost Superpower of the Ancient World (No AI)">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=IX-XyaA6brE" target="_blank">The Lost Superpower of the Ancient World (No AI)</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> ‘erased from history’ + 흔한 백인 토킹헤드 남자(차별성 0)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>History with Dave</strong>
+        <span class="pill pill-gold">같은 채널 내부 격차 850배</span>
+        <span class="muted small">구독 89,200 · 최근10편 중앙 79,000 (0.89x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 3,400,000뷰 (38.1x)</div>
+          <img src="./assets/img_09.jpg" alt="The ENTIRE History of Medieval Europe (NO AI)">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=kVEldvGXg4w" target="_blank">The ENTIRE History of Medieval Europe (NO AI)</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> 선명한 유럽 지도 + 2D 바이킹 + ‘1000 YEARS IN 20 MINUTES’</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 4,000뷰</div>
+          <img src="./assets/img_10.jpg" alt="How Bread turned Ancient Humans into Slaves (NO AI)">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=HIRk-4iX5L0" target="_blank">How Bread turned Ancient Humans into Slaves (NO AI)</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> 흰 바탕에 검은 스틱맨 + 식빵 한 조각(호기심 스케일 붕괴)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Historidame</strong>
+        <span class="pill pill-gold">같은 채널 내부 격차 345.7배</span>
+        <span class="muted small">구독 134,000 · 최근10편 중앙 83,500 (0.62x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 2,800,000뷰 (20.9x)</div>
+          <img src="./assets/img_11.jpg" alt="Early Playgrounds Were Terrifying">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=jNrSMLUi3ps" target="_blank">Early Playgrounds Were Terrifying</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> 실제 ‘Then | Now’ 놀이터 비교(시청자 본인 기억 즉시 자극)</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 8,100뷰</div>
+          <img src="./assets/img_12.jpg" alt="Resurrectionists: Men Who Made a Living Stealing Corpses">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=v7azOitRkWU" target="_blank">Resurrectionists: Men Who Made a Living Stealing Corpses</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> 흑백 어두운 판화 + ‘THE WORST CRIME?’(먼 과거·무관심 소재)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Adam&#x27;s Axiom</strong>
+        <span class="pill pill-gold">같은 채널 내부 격차 2,960배</span>
+        <span class="muted small">구독 42,200 · 최근10편 중앙 786 (0.02x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 1,400,000뷰 (33.2x)</div>
+          <img src="./assets/img_13.jpg" alt="Every Major Economic Theory Explained in 20 Minutes">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=dQ_UPQa3CUE" target="_blank">Every Major Economic Theory Explained in 20 Minutes</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> 흑백 경제학자 초상 그리드 + 깔끔한 ‘ECONOMICS 101’ (보편 거시 질문)</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 473뷰</div>
+          <img src="./assets/img_14.jpg" alt="Every Trick Home Depot Uses to Make You Spend More">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=IPtCXnzr_cU" target="_blank">Every Trick Home Depot Uses to Make You Spend More</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> ‘EVERY HOME DEPOT TRICK’ 난잡한 마트 상품 클립아트 나열</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Medieval Times Discovered</strong>
+        <span class="pill pill-gold">같은 채널 내부 격차 166.9배 (그러나 둘 다 정체)</span>
+        <span class="muted small">구독 149,000 · 최근10편 중앙 3,700 (0.02x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 317,000뷰 (2.1x)</div>
+          <img src="./assets/img_15.jpg" alt="How Medieval Outlaws Survived Freezing Winters in Forests">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=K8KlkIt9k2g" target="_blank">How Medieval Outlaws Survived Freezing Winters in Forests</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> 중세 숲속 생존 (인간 추위 공감) — 그래도 중앙값 3,700뷰로 추락!</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 1,900뷰</div>
+          <img src="./assets/img_16.jpg" alt="How Black Death gave Europeans a mutant gene that now blocks HIV">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=O0lKETMdrdI" target="_blank">How Black Death gave Europeans a mutant gene that now blocks HIV</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> ‘Black Death DNA’ + DNA 나선/궁정 그림 (교과서 느낌 · 1,900뷰)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Animated History</strong>
+        <span class="pill pill-blue">같은 채널 내부 격차 181.8배</span>
+        <span class="muted small">구독 111,000 · 최근10편 중앙 41,500 (0.37x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 1,400,000뷰 (12.6x)</div>
+          <img src="./assets/img_17.jpg" alt="2000 Years of Israel History in 35 Minutes [NO AI]">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=J8GcGn7QDTQ" target="_blank">2000 Years of Israel History in 35 Minutes [NO AI]</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> ‘37BC | 2026 STOLEN?’ 현역 네타냐후 연결 + [NO AI]</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 7,700뷰</div>
+          <img src="./assets/img_18.jpg" alt="Most Brutal Human Experiments in History [NO AI]">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=yeLGieVCzxQ" target="_blank">Most Brutal Human Experiments in History [NO AI]</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> 복잡한 3분할 ‘BRUTAL EXPERIMENTS’ 콜라주</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Alt Simplified</strong>
+        <span class="pill pill-blue">같은 채널 내부 격차 1,447배</span>
+        <span class="muted small">구독 111,000 · 최근10편 중앙 6,000 (0.05x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 1,400,000뷰 (12.6x)</div>
+          <img src="./assets/img_19.jpg" alt="How Did Singapore Become So Rich? Singapore&#x27;s Economic Secrets">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=WSKLrGJyELE" target="_blank">How Did Singapore Become So Rich? Singapore&#x27;s Economic Secrets</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> ‘HOW DID SINGAPORE BECOME RICH?’ 밝은 마천루 + 돈 호기심</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 967뷰</div>
+          <img src="./assets/img_20.jpg" alt="Which Countries Would Starve First?">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=EJeT_K2JywY" target="_blank">Which Countries Would Starve First?</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> ‘3 DAYS OF FOOD’ 추상적 실루엣 + 막연한 경고</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Thomas Relives History</strong>
+        <span class="pill pill-blue">같은 채널 내부 격차 327.5배</span>
+        <span class="muted small">구독 37,800 · 최근10편 중앙 20,500 (0.54x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 655,000뷰 (17.3x)</div>
+          <img src="./assets/img_21.jpg" alt="The Lockheed Super Constellation Was Luxurious, But Dangerous (AI Reconstruction)">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=1AdjDZQBn4A" target="_blank">The Lockheed Super Constellation Was Luxurious, But Dangerous (AI Reconstruction)</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> ‘BEAUTIFUL BUT DEADLY’ 노스탤지어 여객기(실제 탑승 기억자 결집)</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 2,000뷰</div>
+          <img src="./assets/img_22.jpg" alt="Taum Sauk Dam: How America Built The $1 Billion Dam That Failed in 6 Minutes">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=avWVoY-fFtA" target="_blank">Taum Sauk Dam: How America Built The $1 Billion Dam That Failed in 6 Minutes</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> ‘Taum Sauk Dam’ 생소한 지역 댐 사고</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pair-card">
+      <div class="pair-head">
+        <strong>Matt Reconstructs History</strong>
+        <span class="pill pill-blue">같은 채널 내부 격차 400배</span>
+        <span class="muted small">구독 115,000 · 최근10편 중앙 40,000 (0.35x)</span>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-side win">
+          <div class="badge-top green">🏆 WIN · 1,600,000뷰 (13.9x)</div>
+          <img src="./assets/img_23.jpg" alt="London - 1600s">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=994nGl4m-VM" target="_blank">London - 1600s</a></div>
+            <div class="pwhy"><strong>성공 본질:</strong> ‘London - 1600s’ 밝은 주간 파노라마 (진짜 타임슬립 욕구)</div>
+          </div>
+        </div>
+        <div class="pair-side lose">
+          <div class="badge-top red">📉 LOSE · 4,000뷰</div>
+          <img src="./assets/img_24.jpg" alt="His Master Wanted $800 for His Wife… So He Stole a Warship Instead (True Story)">
+          <div class="pair-cap">
+            <div class="ptit"><a href="https://www.youtube.com/watch?v=lFD_OShXPKA" target="_blank">His Master Wanted $800 for His Wife… So He Stole a Warship Instead (True Story)</a></div>
+            <div class="pwhy"><strong>실패 원인:</strong> 어두운 배 한 척 + 긴 문장 제목(아무도 모르는 인물)</div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+
+  <!-- 5. 실제 댓글 원문 & AI 회피 가이드 -->
+  <h2 class="sec-title red">5. 영어권 시청자 ‘AI 슬롭 vs AI 젬’ 원문 댓글 시그널 &amp; 4축 회피 가이드</h2>
+  <div class="cm-grid">
+    <div class="cm-col red">
+      <h3>🚫 유형 1: ‘[NO AI]’ 위장 표기 → GPT 대본 즉시 적발</h3>
+      
+        <div class="cm-item">
+          <div class="cm-meta"><span>Bodhi · 515K뷰 (98.8x)</span><span class="cm-like">♥ 111</span></div>
+          <div class="cm-orig">“This whole script sounds written by AI :/”</div>
+          <div class="cm-ko">→ 이 대본 전체가 AI가 쓴 것처럼 들리네요 :/</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Bodhi · 515K뷰 (98.8x)</span><span class="cm-like">♥ 73</span></div>
+          <div class="cm-orig">“&quot;No ai&quot; like its not obvious the scripting is chat gpt...”</div>
+          <div class="cm-ko">→ 대본이 ChatGPT인 게 뻔한데 &#x27;No AI&#x27;라니...</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Bodhi · 515K뷰 (98.8x)</span><span class="cm-like">♥ 24</span></div>
+          <div class="cm-orig">“&quot;no AI&quot; AI images everywhere”</div>
+          <div class="cm-ko">→ &#x27;no AI&#x27;라 써놓고 AI 이미지가 온통 도배돼 있네</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Medieval Times Discovered · 중앙 3,700뷰</span><span class="cm-like">♥ 116</span></div>
+          <div class="cm-orig">“Your Ai program really nailed it with all these super super funny jokes. Well done chat gpt.”</div>
+          <div class="cm-ko">→ 네 AI 프로그램이 아주 웃긴 농담을 기가 막히게 짰네. 잘했어 ChatGPT.</div>
+        </div>
+    </div>
+    <div class="cm-col green">
+      <h3>✅ 유형 2: 진짜 인간 손그림/담백 나레이션 → 무조건 클릭 &amp; 극찬</h3>
+      
+        <div class="cm-item">
+          <div class="cm-meta"><span>History with Dave · 3.4M뷰 (38.1x)</span><span class="cm-like">♥ 4,800</span></div>
+          <div class="cm-orig">“You had me at &quot;no AI&quot;”</div>
+          <div class="cm-ko">→ &#x27;no AI&#x27;라는 한 마디에 바로 클릭했습니다.</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Nils History · 4.2M뷰 (36.8x)</span><span class="cm-like">♥ 3,200</span></div>
+          <div class="cm-orig">“Dude, awesome narration — you can’t tear yourself away from listening. In the age of AI slop, this kind of quality is pure gold.”</div>
+          <div class="cm-ko">→ 나레이션 미쳤다, 귀에서 뗄 수가 없네. AI 슬롭 시대에 이런 퀄리티는 순금이다.</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>History with Dave · 3.4M뷰 (38.1x)</span><span class="cm-like">♥ 3,000</span></div>
+          <div class="cm-orig">“...these are HAND DRAWN, it took me about 5 minutes to realize these are not AI drawings, you drew all of this??!!”</div>
+          <div class="cm-ko">→ 이거 손그림이라고?? 5분 지나서야 AI가 아닌 걸 알았다...</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Nils History · 4.2M뷰 (36.8x)</span><span class="cm-like">♥ 300</span></div>
+          <div class="cm-orig">“Can’t tell you how much I appreciate that you use no endless annoying pointless distracting sound effects or background music...”</div>
+          <div class="cm-ko">→ 다른 채널들처럼 의미 없고 산만한 효과음·BGM을 안 깔아줘서 너무 고맙다.</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Historically · 11M뷰</span><span class="cm-like">♥ 115</span></div>
+          <div class="cm-orig">“Thanks for mentioning &quot;no Ai&quot; in the title or else I wouldn&#x27;t have found such a great video. Too many Ai channels are ruining education on Youtube.”</div>
+          <div class="cm-ko">→ 제목에 &#x27;no Ai&#x27; 써줘서 고마워요, 아니면 못 찾았을 거예요. AI 채널들이 교육 유튜브를 망치고 있어요.</div>
+        </div>
+    </div>
+    <div class="cm-col gold">
+      <h3>✨ 유형 3: 투명 공개 ‘AI Gem’ → 정직+교육+볼 수 없던 시대만 면죄부</h3>
+      
+        <div class="cm-item">
+          <div class="cm-meta"><span>Chloe VS History · 타이타닉 브이로그 (3.4M)</span><span class="cm-like">♥ 12,000</span></div>
+          <div class="cm-orig">“This is one of the only videos that used AI purely for education, not for brainrot, not for trickery. Pure education. Well made video.”</div>
+          <div class="cm-ko">→ 뇌절이나 속임수가 아니라 순수 교육을 위해 AI를 쓴 유일한 영상 중 하나. 잘 만들었다.</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Chloe VS History · 타이타닉 브이로그 (3.4M)</span><span class="cm-like">♥ 6,700</span></div>
+          <div class="cm-orig">“Difference between AI slop and AI gem: tons of work and passion.”</div>
+          <div class="cm-ko">→ AI 슬롭과 AI 젬(보석)의 차이: 엄청난 공과 열정.</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Matt Reconstructs History · 1600s 런던 (1.6M)</span><span class="cm-like">♥ 2,900</span></div>
+          <div class="cm-orig">“I&#x27;ll be honest, I&#x27;m not a fan of AI in general. But this is absolutely outstanding and just shows how good AI can be when done correctly. I actually felt like I was in the 1600&#x27;s.”</div>
+          <div class="cm-ko">→ 솔직히 AI 별로 안 좋아하지만, 이건 진짜 제대로 썼다. 1600년대에 있는 기분이었다.</div>
+        </div>
+        <div class="cm-item">
+          <div class="cm-meta"><span>Watch Historical Events · 2011 일본 쓰나미 (2.7M)</span><span class="cm-like">♥ 1</span></div>
+          <div class="cm-orig">“why use so much ki [AI] if there are the original videos?”</div>
+          <div class="cm-ko">→ 원본 실영상이 있는데 대체 왜 AI를 이렇게 많이 쓰나요? (→ 실영상 있는 근현대 사건은 AI 금지!)</div>
+        </div>
+    </div></div>
+  <div class="ban-grid">
+    <div class="ban-box">
+      <h4>🎨 비주얼 4대 금기</h4>
+      어두운 황갈색 AI 유화/웹툰 슬라이드쇼 · 정지 컷 Ken Burns 반복 · 실영상이 존재하는 근현대 사건을 AI로 덮기 · 1989년에 평면TV/종이컵 같은 시대 고증 붕괴.
+    </div>
+    <div class="ban-box">
+      <h4>✍️ 영문 대본 GPT 블랙리스트</h4>
+      <code>"In the shadows of..."</code> · <code>"Little did they know..."</code> · <code>"A chilling reminder..."</code> · 억지 농담 · 문장마다 대구/시적 비유 마무리 → 영어권 원어민이 15초 만에 적발.
+    </div>
+    <div class="ban-box">
+      <h4>🎙️ 목소리·오디오 원칙</h4>
+      기계적 감탄/과장 SFX·시끄러운 BGM 금지! <code>Nils History</code> 댓글(♥300)처럼 <strong>건조하고 또렷한 구어체 + 쉼이 살아 있는 호흡</strong>이 압도적 호평.
+    </div>
+    <div class="ban-box">
+      <h4>🛡️ 거짓 표기·YPP 리스크</h4>
+      AI 대본·AI 그림 쓰면서 제목에 <code>[NO AI]</code> 달면 역풍 폭발(<code>Bodhi</code>). 차라리 <strong>실사 아카이브·2D 데이터/도해·투명한 <code>(AI Reconstruction)</code></strong>으로 정직하게 승부.
+    </div>
+  </div>
+
+  <!-- 6. 최종 전략 비교 & 실전 리라이팅 & 파일럿 6선 -->
+  <h2 class="sec-title green">6. 최종 전략 비교: 기존 채널 리셋 여부 &amp; 트랙 A vs B vs C</h2>
+  <div class="track-grid">
+    <div class="track-box a">
+      <span class="pill pill-green">추천 1 · 고대~근대 세계사 전용</span>
+      <h3>트랙 A: 비AI 도해 · 영수증 UI · 2D 요약</h3>
+      <ul>
+        <li><strong>포맷:</strong> 영수증/물가 장부 UI, 깔끔한 2D 지도/벡터 비교(<code>Then vs Now</code>), 도감형 단면도</li>
+        <li><strong>강점:</strong> AI 슬롭 의심 0%, 경제/생활비 주제 결합 시 RPM 최상, HyperFrames/파이썬 자동화 최적</li>
+        <li><strong>약점:</strong> 2D 캐릭터 애니메이션을 직접 그리려면 공수가 큼 → <strong>캐릭터 대신 UI·도표·지도·실물 사료</strong>로 승부</li>
+      </ul>
+    </div>
+    <div class="track-box b">
+      <span class="pill pill-blue">추천 2 · 타이탄로그 파이프라인 이식</span>
+      <h3>트랙 B: 근현대 실사 아카이브 · 사건/사기 다큐</h3>
+      <ul>
+        <li><strong>포맷:</strong> 실제 뉴스/법정/교신 원음 25~35% + 실제 사진 + 깔끔한 증거 보드/벡터 도식 (<code>Pilot Pulse</code>·<code>DocuReal</code> 결)</li>
+        <li><strong>강점:</strong> 이미 완성된 <code>타이탄로그</code> 제작 노하우 그대로 활용, AI 혐오 원천 차단, 20세기 사건·기업 사기극 고RPM</li>
+        <li><strong>약점:</strong> 고대·중세사는 불가 (카메라·녹음이 있는 1900년대 이후 한정), 원음/자료 라이선스 선별 필수</li>
+      </ul>
+    </div>
+    <div class="track-box c">
+      <span class="pill pill-gold">조건부 보너스 · 실험 트랙</span>
+      <h3>트랙 C: 투명 공개 ‘AI Gem’ (복원·브이로그)</h3>
+      <ul>
+        <li><strong>포맷:</strong> 카메라가 없던 시대의 밝은 주간 복원(<code>1600s London</code>) 또는 1인칭 체험(<code>Titanic Vlog</code>)</li>
+        <li><strong>강점:</strong> 제목에 <code>(AI Reconstruction)</code> 정직 표기 시 반감 ↓, 3개월 65만~340만 뷰 폭발력</li>
+        <li><strong>약점:</strong> AI 영상 생성 비용·크레딧 소모 큼, 고증 오류 1컷마다 댓글 지적. <strong>실영상 있는 현대사는 금지</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;border-color:rgba(245,158,11,.45);">
+    <strong>🔄 기존 <code>@HistoryEssays</code> 채널 유지 vs 새 채널 리셋 판단:</strong>
+    구독자 2명 · 최근 3편 3~11회 · “어두운 유화 에세이”로 시드 프로필이 고착될 위험이 있으나 아직 잃을 기존 시청자가 0명입니다.
+    <strong>① 기존 10편은 비공개/유지한 채 새 포맷 파일럿을 시험</strong>하거나, <strong>② 60초 파일럿으로 방향이 확정되면 아예 채널명·브랜딩부터 1문장 컨셉으로 새로 판(신규 채널)에서 리셋 출발</strong>하는 것이 훨씬 깔끔합니다. (특히 영수증/경제사나 근현대 아카이브로 가면 <code>HistoryEssays</code>라는 이름 자체가 추상적이라 불리합니다.)
+  </div>
+
+  <h2 class="sec-title blue">7. @HistoryEssays 기존 실패작 3편 Before → After 리라이팅</h2>
+  <div class="card" style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:140px;">기존 에피소드</th>
+          <th>BEFORE (현재 3~11회)</th>
+          <th>AFTER (2026 아웃라이어 문법)</th>
+          <th style="width:240px;">바뀐 본질</th>
+        </tr>
+      </thead>
+      <tbody>
+    <tr>
+      <td><strong>베를린 장벽 (현재 3회)</strong></td>
+      <td><div class="rw-old"><strong>제목:</strong> The Middle Manager Who Opened the Berlin Wall Without Orders<br><strong>썸네일:</strong> NO ORDERS (암흑 방 전화기)</div></td>
+      <td><div class="rw-new"><strong>제목:</strong> The 90-Minute Press Conference Mistake That Destroyed a Wall<br><strong>썸네일:</strong> 실제 1989년 기자회견 실사 사진 + 빨간 동그라미 ‘OOPS.’ / 또는 2D 지도 붕괴 카운터</div></td>
+      <td class="small">문학적 표현(‘중간관리자’) 삭제 → 실존 아카이브 사진 + ‘역사상 최악의 기자회견 실수’라는 보편적 부조리 훅</td>
+    </tr>
+    <tr>
+      <td><strong>링컨 암살 (현재 11회)</strong></td>
+      <td><div class="rw-old"><strong>제목:</strong> Why Lincoln&#x27;s Only Guard Went for a Drink<br><strong>썸네일:</strong> EMPTY (암흑 복도·의자)</div></td>
+      <td><div class="rw-new"><strong>제목:</strong> How 5 Different Men Accidentally Left Abraham Lincoln Alone<br><strong>썸네일:</strong> 실제 1865년 극장 도면/좌석 배치도 + 5개 X표시(Pilot Pulse식 깔끔 벡터)</div></td>
+      <td class="small">추상적 빈 복도 대신 ‘한눈에 보이는 보안 구멍 도식’으로 클릭 0.5초 만에 물리적 인과 모순 자극</td>
+    </tr>
+    <tr>
+      <td><strong>나폴레옹 모스크바 (현재 3회)</strong></td>
+      <td><div class="rw-old"><strong>제목:</strong> Napoleon Wasn&#x27;t Beaten by Winter. Something Smaller Got There First.<br><strong>썸네일:</strong> 황갈색 AI 그림 + 돋보기 벌레</div></td>
+      <td><div class="rw-new"><strong>제목:</strong> 422,000 Left. 100,000 Reached Moscow. Before It Even Snowed.<br><strong>썸네일:</strong> 미나르(Minard) 실제 1812 진군 데이터 차트 모션 + 현대 미군 병참 비용과 비교(영수증/그래프)</div></td>
+      <td class="small">AI 유화 완전 폐기 → 인류 역사상 가장 유명한 실제 데이터 차트(미나르 그래프)를 현대 모션그래픽으로 해부</td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title gold">8. 20분 본편 전에 먼저 검증할 ‘60초 파일럿’ 신규 기획 6선</h2>
+  <p class="muted" style="margin-top:-6px;font-size:14px;">
+    20분짜리 엔진을 먼저 짜지 말고, 아래 후보 중 끌리는 <strong>트랙 A 1개 + 트랙 B 1개</strong>의 썸네일과 첫 60초만 뽑아 실제 피드 경쟁력과 원어민 대본 톤을 선검증하는 것을 추천합니다.
+  </p>
+  <div class="pilots-grid">
+    <div class="pilot-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="pill pill-green">A1 · 트랙 A · 경제/영수증 UI</span>
+      </div>
+      <div class="pilot-tit">Could You Survive 1920s New York on $22 a Week? (Exact Ledger)</div>
+      <div class="pilot-meta"><strong>썸네일:</strong> 영수증 UI: RENT $7 / FOOD $6 / LEFT -$1 (실제 1923 미 노동통계국 자료)</div>
+      <div class="pilot-meta muted">AI 슬롭 0% · 고RPM 경제/생활비 · HyperFrames 자동화 최적</div>
+      <label class="pick-lbl"><input type="checkbox" class="pilot-pick" value="[A1] Could You Survive 1920s New York on $22 a Week? (Exact Ledger)"> 60초 파일럿 후보로 선택</label>
+    </div>
+    <div class="pilot-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="pill pill-green">A2 · 트랙 A · 2D 생존/비교 도해</span>
+      </div>
+      <div class="pilot-tit">Why You Would Not Survive 48 Hours in a 1600s London Hospital</div>
+      <div class="pilot-meta"><strong>썸네일:</strong> 흰 배경 ‘Then | Now’ 병원 침대·도구 비교 (Historidame + 도감 공식)</div>
+      <div class="pilot-meta muted">비역사 대중도 1초 만에 몸/위생 공포로 클릭 · 2D 깔끔 벡터</div>
+      <label class="pick-lbl"><input type="checkbox" class="pilot-pick" value="[A2] Why You Would Not Survive 48 Hours in a 1600s London Hospital"> 60초 파일럿 후보로 선택</label>
+    </div>
+    <div class="pilot-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="pill pill-green">A3 · 트랙 A · 2D 초압축 지도 설명서</span>
+      </div>
+      <div class="pilot-tit">The Entire History of Money in 15 Minutes (Why Paper Beats Gold)</div>
+      <div class="pilot-meta"><strong>썸네일:</strong> 비비드 2D 지도/아이콘 타임라인 + ‘15 MINUTES’ (History with Dave 공식)</div>
+      <div class="pilot-meta muted">교과서 정치사 탈피 · 보편 돈 키워드 · 글로벌 에버그린</div>
+      <label class="pick-lbl"><input type="checkbox" class="pilot-pick" value="[A3] The Entire History of Money in 15 Minutes (Why Paper Beats Gold)"> 60초 파일럿 후보로 선택</label>
+    </div>
+    <div class="pilot-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="pill pill-blue">B1 · 트랙 B · 타이탄로그형 실사 아카이브</span>
+      </div>
+      <div class="pilot-tit">The Accountant Who Caught a $65 Billion Lie Everyone Ignored (2008)</div>
+      <div class="pilot-meta"><strong>썸네일:</strong> 실제 인물·문서/차트 스냅샷 + 붉은 형광펜 (DocuReal/Time Of Crime 결)</div>
+      <div class="pilot-meta muted">실사 영상·법정 녹취 원음 30% + HyperFrames 증거 보드 · 최상 RPM</div>
+      <label class="pick-lbl"><input type="checkbox" class="pilot-pick" value="[B1] The Accountant Who Caught a $65 Billion Lie Everyone Ignored (2008)"> 60초 파일럿 후보로 선택</label>
+    </div>
+    <div class="pilot-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="pill pill-blue">B2 · 트랙 B · 근현대 대참사 벡터 도식</span>
+      </div>
+      <div class="pilot-tit">How One 15-Cent Switch Error Killed 121 People (Helios 522)</div>
+      <div class="pilot-meta"><strong>썸네일:</strong> 항공기 압력 스위치 깔끔 2D 벡터 도식 (Pilot Pulse 432x 공식!)</div>
+      <div class="pilot-meta muted">실사 교신 원음(CVR) 확보 가능 · 0.5초 물리적 인과 모순</div>
+      <label class="pick-lbl"><input type="checkbox" class="pilot-pick" value="[B2] How One 15-Cent Switch Error Killed 121 People (Helios 522)"> 60초 파일럿 후보로 선택</label>
+    </div>
+    <div class="pilot-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="pill pill-blue">B3 · 트랙 B · 20세기 사기극/스캔들</span>
+      </div>
+      <div class="pilot-tit">The Fake Country Scam That Fooled Wall Street for 5 Years (Poyais)</div>
+      <div class="pilot-meta"><strong>썸네일:</strong> 실제 1820년대 가짜 지폐·채권 문서 스캔 + 영수증 환산</div>
+      <div class="pilot-meta muted">부조리+돈+실화 아카이브 삼박자 · 경쟁 빈집</div>
+      <label class="pick-lbl"><input type="checkbox" class="pilot-pick" value="[B3] The Fake Country Scam That Fooled Wall Street for 5 Years (Poyais)"> 60초 파일럿 후보로 선택</label>
+    </div></div>
+</div>
+
+<div class="action-bar">
+  <div class="small muted">선택한 파일럿: <strong id="pickCount" style="color:#fcd34d;">0개</strong> · (페이지 닫아도 분석 데이터는 로컬 영구 보존)</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="btn" onclick="toggleAll(true)">☑️ 한꺼번에 모두 고르기</button>
+    <button class="btn" onclick="toggleAll(false)">☐ 전체 해제</button>
+    <button class="btn btn-primary" onclick="sendChoice()">🚀 선택 내용 복사 / 전송</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const DB = [{"channel": "Pilot Pulse", "url": "https://www.youtube.com/channel/UCocSrKT-n-mo6d_qF1FDJ2w", "subs": 17100, "vids": 5, "capped": false, "span": "2020.07~21.10", "top_id": "8K9fUc5O_G0", "top_title": "Tenerife Airport Disaster | Deadliest Crash in Aviation History", "top_views": 7400000, "max_mult": 432.75, "med_views": 38000, "med_mult": 2.22, "bot_id": "kaEgWhuokJE", "bot_title": "Helios Airways Flight 522 | The 737 Doomed by the Flick of a Switch", "bot_views": 16000, "is_old_report": false, "cluster": "modern_doc", "cluster_label": "② 근현대 대참사·아카이브", "format_tag": "항공 참사 도식 + 원음/교신 분석", "ai_tag": "🗂️ 도식+실제사건", "ai_class": "good", "note": "단 5편으로 740만 뷰(432.8x!). 테네리페 충돌 도식화 — 깔끔한 2D 벡터 1장으로 압도적 직관성.", "thumb": "./assets/img_25.jpg", "top_url": "https://www.youtube.com/watch?v=8K9fUc5O_G0"}, {"channel": "Watch Historical Events", "url": "https://www.youtube.com/channel/UCBsnbJa5_dFTbS5DTZAhwIQ", "subs": 10000, "vids": 12, "capped": false, "span": "2026.11~26.12", "top_id": "yjJ-7zetwJA", "top_title": "The Costliest Natural Disaster in History: Japan's 2011 Tsunami", "top_views": 2700000, "max_mult": 270.0, "med_views": 133000, "med_mult": 13.3, "bot_id": "ddQoioGRPcQ", "bot_title": "The True Story of Thanksgiving 1621   4K", "bot_views": 583, "is_old_report": false, "cluster": "modern_doc", "cluster_label": "② 근현대 대참사·아카이브", "format_tag": "분 단위 대참사 (2011 쓰나미 등)", "ai_tag": "⚠️ 실영상 존재시 AI 반감", "ai_class": "warn", "note": "불과 1개월(2026.11.25~) · 12편으로 270만(270x). 단 댓글 지적: '원본 영상 있는데 왜 AI 쓰나'.", "thumb": "./assets/img_26.jpg", "top_url": "https://www.youtube.com/watch?v=yjJ-7zetwJA"}, {"channel": "Bodhi", "url": "https://www.youtube.com/channel/UCa5EuTq3MY1Eqsag220227Q", "subs": 5210, "vids": 14, "capped": false, "span": "2026.09~26.12", "top_id": "d3UdQsnBsiw", "top_title": "The Deeper We Dig Into History, the Stranger It Gets (No AI)", "top_views": 515000, "max_mult": 98.85, "med_views": 95000, "med_mult": 18.23, "bot_id": "BBVSC8egino", "bot_title": "We Can Finally Read Ancient Rome’s Lost Library (No AI)", "bot_views": 1000, "is_old_report": false, "cluster": "ai_warn", "cluster_label": "⑥ 위장 NO AI 경고", "format_tag": "신비주의 유적 + [No AI] 표기", "ai_tag": "⚠️ 댓글 적발(GPT대본)", "ai_class": "warn", "note": "Nils History 썸네일 구도(3850 years ago) 복제로 3개월 98.8x 폭발. 단 댓글에서 ChatGPT 대본·AI 이미지 적발.", "thumb": "./assets/img_05.jpg", "top_url": "https://www.youtube.com/watch?v=d3UdQsnBsiw"}, {"channel": "Fun History", "url": "https://www.youtube.com/channel/UCzGOgrMVgeDJdQgjhijmSnQ", "subs": 128000, "vids": 2, "capped": false, "span": "2024.12~26.03", "top_id": "5Pm_s2wzxo0", "top_title": "423 Years of American History in 13 Minutes", "top_views": 12000000, "max_mult": 93.75, "med_views": 7500000, "med_mult": 58.59, "bot_id": "KnviRvdmFTc", "bot_title": "The History of the World in 20 Minutes", "bot_views": 3000000, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·초압축 코믹", "format_tag": "1492 vs Today 2D 코믹 요약", "ai_tag": "🎨 2D 코믹 비AI", "ai_class": "good", "note": "단 2편으로 구독 12.8만 · 최고 1,200만(93.8x). 과거-현대 직관 대비 + 'Oops...' 유머.", "thumb": "./assets/img_27.jpg", "top_url": "https://www.youtube.com/watch?v=5Pm_s2wzxo0"}, {"channel": "Serious History Compilations", "url": "https://www.youtube.com/channel/UCT-pU2Zws7R3noGajqZfiOg", "subs": 32400, "vids": 13, "capped": false, "span": "2026.06~26.12", "top_id": "CwJGd819z4o", "top_title": "2 Hours of Animated History to Fall Asleep to (NO AI)", "top_views": 2000000, "max_mult": 61.73, "med_views": 311000, "med_mult": 9.6, "bot_id": "5729sEYV31Q", "bot_title": "2 Hours of History Stories to Watch While You Eat [NO AI]", "bot_views": 71000, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·수면 합본 [NO AI]", "format_tag": "2시간 애니메이션 합본 (NO AI)", "ai_tag": "✅ [NO AI] 전면에 강조", "ai_class": "good", "note": "6개월 13편으로 중앙값 31.1만(9.6x). 썸네일에 거대한 'NO AI' 배지를 전면에 박아 신뢰 선점.", "thumb": "./assets/img_28.jpg", "top_url": "https://www.youtube.com/watch?v=CwJGd819z4o"}, {"channel": "A. J. Merrick", "url": "https://www.youtube.com/channel/UC3VDnzwOEwpcOwcjIUeReww", "subs": 93100, "vids": 33, "capped": false, "span": "2017.01~26.09", "top_id": "VcnSsEVsrf0", "top_title": "History of Britain in 20 Minutes", "top_views": 4900000, "max_mult": 52.63, "med_views": 24500, "med_mult": 0.26, "bot_id": "XZe2UW6OCTU", "bot_title": "How To Win The Olympics in 15 minutes", "bot_views": 1800, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·초압축 코믹", "format_tag": "2D 지도+캐릭터 20분 요약", "ai_tag": "🎨 2D 비AI", "ai_class": "good", "note": "비비드한 2D 지도+캐릭터 'History of Britain in 20 Minutes' 단일 히트 490만.", "thumb": "./assets/img_29.jpg", "top_url": "https://www.youtube.com/watch?v=VcnSsEVsrf0"}, {"channel": "History with Dave", "url": "https://www.youtube.com/channel/UCrFfcsFcqaK-wsZoDy3gGkw", "subs": 89200, "vids": 10, "capped": false, "span": "2025.07~26.12", "top_id": "kVEldvGXg4w", "top_title": "The ENTIRE History of Medieval Europe (NO AI)", "top_views": 3400000, "max_mult": 38.12, "med_views": 79000, "med_mult": 0.89, "bot_id": "HIRk-4iX5L0", "bot_title": "How Bread turned Ancient Humans into Slaves (NO AI)", "bot_views": 4000, "is_old_report": true, "cluster": "2d_noai", "cluster_label": "① 2D·손그림 [NO AI]", "format_tag": "100% 손그림 지도+2D 캐릭터", "ai_tag": "✅ [NO AI] 수작업 극찬", "ai_class": "good", "note": "10편 중 중세 유럽(NO AI) 340만(38.1x). 댓글 좋아요 1위(♥4,800): 'You had me at no AI'.", "thumb": "./assets/img_09.jpg", "top_url": "https://www.youtube.com/watch?v=kVEldvGXg4w"}, {"channel": "Nils History", "url": "https://www.youtube.com/channel/UC-CzFjDbVlqH_mHK-oBy45Q", "subs": 114000, "vids": 18, "capped": false, "span": "2026.08~26.12", "top_id": "NHSg9NPPRuw", "top_title": "The First Civilization in the World Was Rather Strange", "top_views": 4200000, "max_mult": 36.84, "med_views": 355500, "med_mult": 3.12, "bot_id": "IX-XyaA6brE", "bot_title": "The Lost Superpower of the Ancient World (No AI)", "bot_views": 66000, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·인간 나레이션", "format_tag": "시간충격 썸네일 + 담백 인간 보이스", "ai_tag": "🌿 비AI 호평(♥3,200)", "ai_class": "good", "note": "4.5개월·18편으로 420만 뷰. '불필요한 SFX/BGM 없는 담백한 인간 나레이션'에 극찬 쇄도.", "thumb": "./assets/img_07.jpg", "top_url": "https://www.youtube.com/watch?v=NHSg9NPPRuw"}, {"channel": "Adam's Axiom", "url": "https://www.youtube.com/channel/UC9ZRaMRtVgYRfBc-ojzzTnQ", "subs": 42200, "vids": 22, "capped": false, "span": "2024.12~26.11", "top_id": "dQ_UPQa3CUE", "top_title": "Every Major Economic Theory Explained in 20 Minutes", "top_views": 1400000, "max_mult": 33.18, "med_views": 786, "med_mult": 0.02, "bot_id": "IPtCXnzr_cU", "bot_title": "Every Trick Home Depot Uses to Make You Spend More", "bot_views": 473, "is_old_report": false, "cluster": "econ_data", "cluster_label": "⑤ 경제·국가흥망·데이터", "format_tag": "흑백 인물 그리드 ECONOMICS 101", "ai_tag": "📊 깔끔 도표·인물 사진", "ai_class": "good", "note": "최고 140만(33.2x) vs 내부 실패작 473뷰(2,960배 격차!). 주제가 '보편 거시 경제'냐로 생사 갈림.", "thumb": "./assets/img_13.jpg", "top_url": "https://www.youtube.com/watch?v=dQ_UPQa3CUE"}, {"channel": "Deconstructed", "url": "https://www.youtube.com/channel/UCje6-Yak9u1msy5l7sE9pBA", "subs": 446000, "vids": 29, "capped": false, "span": "2023.08~26.12", "top_id": "bmvxRMYxlhE", "top_title": "How the Colosseum Actually Worked", "top_views": 9900000, "max_mult": 22.2, "med_views": 841500, "med_mult": 1.89, "bot_id": "h0QgbdcYlYo", "bot_title": "How Did Submarines Work 160 Years Ago?", "bot_views": 69000, "is_old_report": true, "cluster": "ai_gem", "cluster_label": "④ 투명 AI 복원·3D", "format_tag": "역사 건축 3D 단면도·작동 원리", "ai_tag": "🧊 3D CAD/모션", "ai_class": "good", "note": "29편 중앙값 84.2만 · 콜로세움 단면도 990만(22.2x). 압도적 AI 슬롭 회피력·고RPM.", "thumb": "./assets/img_30.jpg", "top_url": "https://www.youtube.com/watch?v=bmvxRMYxlhE"}, {"channel": "Historidame", "url": "https://www.youtube.com/channel/UCWt6E1T6VXQ_FWvrzBdXGiQ", "subs": 134000, "vids": 44, "capped": true, "span": "2024.03~26.12", "top_id": "jNrSMLUi3ps", "top_title": "Early Playgrounds Were Terrifying", "top_views": 2800000, "max_mult": 20.9, "med_views": 83500, "med_mult": 0.62, "bot_id": "v7azOitRkWU", "bot_title": "Resurrectionists: Men Who Made a Living Stealing Corpses", "bot_views": 8100, "is_old_report": false, "cluster": "daily_comp", "cluster_label": "③ 일상 비교·생존 체험", "format_tag": "Then vs Now 실사 대비 (놀이터)", "ai_tag": "📸 실제 옛/현대 사진", "ai_class": "good", "note": "280만 뷰(20.9x) — 내부 실패작(어두운 판화 범죄사 8,100뷰) 대비 345배 차이!", "thumb": "./assets/img_11.jpg", "top_url": "https://www.youtube.com/watch?v=jNrSMLUi3ps"}, {"channel": "Auralis", "url": "https://www.youtube.com/channel/UCgGIpjeMg0xxqBT3wkUfvXA", "subs": 157000, "vids": 26, "capped": false, "span": "2024.07~26.12", "top_id": "xkVa1LQhb00", "top_title": "The Wonder of Whales | For Sleep Documentary (No AI Used)", "top_views": 3100000, "max_mult": 19.75, "med_views": 118500, "med_mult": 0.75, "bot_id": "k6N1Xb-7iTA", "bot_title": "Cosmic Perfection Won’t Last | For Sleep Documentary (No AI Used)", "bot_views": 29000, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 비AI 수면 다큐", "format_tag": "깔끔 실사 사진 수면 다큐 (No AI)", "ai_tag": "✅ (No AI) 명시", "ai_class": "good", "note": "26편 310만 뷰(19.8x). 과장 없는 고요한 수면형 다큐 + (No AI) 신뢰 포지셔닝.", "thumb": "./assets/img_31.jpg", "top_url": "https://www.youtube.com/watch?v=xkVa1LQhb00"}, {"channel": "Thomas Relives History", "url": "https://www.youtube.com/channel/UCeaJ37P2B1QUGgsI0RyFugw", "subs": 37800, "vids": 45, "capped": true, "span": "2026.09~26.12", "top_id": "1AdjDZQBn4A", "top_title": "The Lockheed Super Constellation Was Luxurious, But Dangerous (AI Reconstruction)", "top_views": 655000, "max_mult": 17.33, "med_views": 20500, "med_mult": 0.54, "bot_id": "avWVoY-fFtA", "bot_title": "Taum Sauk Dam: How America Built The $1 Billion Dam That Failed in 6 Minutes", "bot_views": 2000, "is_old_report": false, "cluster": "ai_gem", "cluster_label": "④ 투명 AI 복원·3D", "format_tag": "근현대 항공기 (AI Reconstruction)", "ai_tag": "✨ 투명 공개형 AI Gem", "ai_class": "gem", "note": "3개월·3.8만 구독 · 65.5만(17.3x). 제목에 (AI Reconstruction) 정직 명시 + 시니어 노스탤지어 타깃.", "thumb": "./assets/img_21.jpg", "top_url": "https://www.youtube.com/watch?v=1AdjDZQBn4A"}, {"channel": "Premodernist", "url": "https://www.youtube.com/channel/UC2xHMABk_sX2aC14-D7OhIw", "subs": 424000, "vids": 27, "capped": false, "span": "2020.08~26.07", "top_id": "-aSdFrPnlRg", "top_title": "Advice for time traveling to medieval Europe", "top_views": 7000000, "max_mult": 16.51, "med_views": 384000, "med_mult": 0.91, "bot_id": "x3MoJTCWUHg", "bot_title": "The last Genghis Khan Day video", "bot_views": 106000, "is_old_report": false, "cluster": "daily_comp", "cluster_label": "③ 일상 비교·생존 체험", "format_tag": "시간여행 생존 가이드 (중세 유럽)", "ai_tag": "📜 양피지 삽화/고증", "ai_class": "good", "note": "27편 최고 700만(16.5x). 'Advice for time traveling' — 현대인 눈높이 2인칭 화법 교과서.", "thumb": "./assets/img_32.jpg", "top_url": "https://www.youtube.com/watch?v=-aSdFrPnlRg"}, {"channel": "Chat History Compilations", "url": "https://www.youtube.com/channel/UC2TsKs8KgTLPZf5d0hcJcGQ", "subs": 256000, "vids": 37, "capped": false, "span": "2025.07~26.12", "top_id": "gT66JQYWdZE", "top_title": "Go To Sleep While I Teach You History Facts for Two Hours", "top_views": 4100000, "max_mult": 16.02, "med_views": 1300000, "med_mult": 5.08, "bot_id": "BlcqveUqHP4", "bot_title": "Two Hours of Spooky Scary History Facts and Stories [NO AI]", "bot_views": 498000, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·수면 합본 [NO AI]", "format_tag": "고대비 2D 캐릭터 수면 다큐", "ai_tag": "✅ [NO AI] 브랜드화", "ai_class": "good", "note": "37편 중앙값 130만(5.08x)! '잠들면서 듣는 역사' 롱런 포맷으로 안정적 시청지속시간 확보.", "thumb": "./assets/img_33.jpg", "top_url": "https://www.youtube.com/watch?v=gT66JQYWdZE"}, {"channel": "Kelevin", "url": "https://www.youtube.com/channel/UCSr1IfJpfmMu1UBZcQYgR8A", "subs": 315000, "vids": 45, "capped": true, "span": "2024.09~26.12", "top_id": "ngprAYfRrnY", "top_title": "Ancient Myths That Turned Out To Be True", "top_views": 4400000, "max_mult": 13.97, "med_views": 754500, "med_mult": 2.4, "bot_id": "_599PLq9Fgg", "bot_title": "The Craziest Scenarios The Military Is Prepared For", "bot_views": 31000, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·밝은 일러스트", "format_tag": "원색 2D 만화형 미스터리/신화", "ai_tag": "🎨 2D 밝은 톤", "ai_class": "good", "note": "어두운 황갈색 AI 톤 정반대의 원색 2D 만화 썸네일. 최근 10편 중앙값 75.5만(2.4x).", "thumb": "./assets/img_34.jpg", "top_url": "https://www.youtube.com/watch?v=ngprAYfRrnY"}, {"channel": "Matt Reconstructs History", "url": "https://www.youtube.com/channel/UCAcoda6jlC-xpxGhwW7yFZw", "subs": 115000, "vids": 22, "capped": false, "span": "2025.12~26.12", "top_id": "994nGl4m-VM", "top_title": "London - 1600s", "top_views": 1600000, "max_mult": 13.91, "med_views": 40000, "med_mult": 0.35, "bot_id": "lFD_OShXPKA", "bot_title": "His Master Wanted $800 for His Wife… So He Stole a Warship Instead (True Story)", "bot_views": 4000, "is_old_report": false, "cluster": "ai_gem", "cluster_label": "④ 투명 AI 복원·3D", "format_tag": "과거 도시 주간 실사풍 복원 (1600s)", "ai_tag": "✨ AI Gem 호평(♥2,900)", "ai_class": "gem", "note": "1년·22편 160만. 댓글: 'AI 싫어하지만 이건 예외, 1600년대 런던에 진짜 있는 것 같다'.", "thumb": "./assets/img_23.jpg", "top_url": "https://www.youtube.com/watch?v=994nGl4m-VM"}, {"channel": "Animated History", "url": "https://www.youtube.com/channel/UCLuIudjbquBATgqkIJxQi6A", "subs": 111000, "vids": 27, "capped": false, "span": "2025.10~26.12", "top_id": "J8GcGn7QDTQ", "top_title": "2000 Years of Israel History in 35 Minutes [NO AI]", "top_views": 1400000, "max_mult": 12.61, "med_views": 41500, "med_mult": 0.37, "bot_id": "yeLGieVCzxQ", "bot_title": "Most Brutal Human Experiments in History [NO AI]", "bot_views": 7700, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·손그림 [NO AI]", "format_tag": "2D 시사 연결 타임라인 [NO AI]", "ai_tag": "✅ [NO AI] 표기", "ai_class": "good", "note": "'37BC | 2026 STOLEN?'처럼 현역 정치인(네타냐후)과 고대를 엮어 비관심층 클릭 확보.", "thumb": "./assets/img_17.jpg", "top_url": "https://www.youtube.com/watch?v=J8GcGn7QDTQ"}, {"channel": "Alt Simplified", "url": "https://www.youtube.com/channel/UCLiRGHCMGB14Pw0yEqLM2fQ", "subs": 111000, "vids": 43, "capped": true, "span": "2020.09~26.12", "top_id": "WSKLrGJyELE", "top_title": "How Did Singapore Become So Rich? Singapore's Economic Secrets", "top_views": 1400000, "max_mult": 12.61, "med_views": 6000, "med_mult": 0.05, "bot_id": "EJeT_K2JywY", "bot_title": "Which Countries Would Starve First?", "bot_views": 967, "is_old_report": false, "cluster": "econ_data", "cluster_label": "⑤ 경제·국가흥망·데이터", "format_tag": "싱가포르 부의 비밀 (밝은 스카이라인)", "ai_tag": "📊 실사+인포그래픽", "ai_class": "good", "note": "최고 140만(12.6x) vs 실패작 967뷰(1,447배 격차!). 고RPM 경제사 주제 + 선명한 질문형 타이포.", "thumb": "./assets/img_19.jpg", "top_url": "https://www.youtube.com/watch?v=WSKLrGJyELE"}, {"channel": "Western Pioneer", "url": "https://www.youtube.com/channel/UCGBu32GyPsksireTKrId4Fg", "subs": 76500, "vids": 45, "capped": true, "span": "2024.11~26.12", "top_id": "evosx1_kvg0", "top_title": "I Built an 1800s Cabin Alone to See How Pioneers Really Lived", "top_views": 911000, "max_mult": 11.91, "med_views": 199500, "med_mult": 2.61, "bot_id": "COpPSRY4jCw", "bot_title": "Learning the hard way: Corn, Crows, and Scare Crows | Quiet History", "bot_views": 12000, "is_old_report": false, "cluster": "daily_comp", "cluster_label": "③ 일상 비교·생존 체험", "format_tag": "직접 1800년대 통나무집 체험", "ai_tag": "🎥 100% 실사 체험", "ai_class": "good", "note": "중앙값 20만(2.61x) 초안정. (얼굴/실사 제작 난이도 높지만 '진짜 경험' 수요 실증.)", "thumb": "./assets/img_35.jpg", "top_url": "https://www.youtube.com/watch?v=evosx1_kvg0"}, {"channel": "Footprints of The Frontier", "url": "https://www.youtube.com/channel/UCAxo1JlTahtaxnyZOFWZRIg", "subs": 61800, "vids": 45, "capped": true, "span": "2025.03~26.12", "top_id": "UAc0o9X6YNE", "top_title": "Cocaine Cowboys: A History of Coke in the Old Wild West...", "top_views": 653000, "max_mult": 10.57, "med_views": 2300, "med_mult": 0.04, "bot_id": "7o-WmLf6D9E", "bot_title": "What Were “Freak Shows” REALLY Like in the Old West?", "bot_views": 846, "is_old_report": false, "cluster": "modern_doc", "cluster_label": "② 근현대 대참사·아카이브", "format_tag": "흑백 아카이브 사진 + 강렬한 훅", "ai_tag": "🗂️ 흑백 실사 아카이브", "ai_class": "mid", "note": "'COWBOY COCAINE' 흑백 실사 썸네일 65.3만(10.6x). 단 중앙값 2,300으로 소재 편차 극심.", "thumb": "./assets/img_36.jpg", "top_url": "https://www.youtube.com/watch?v=UAc0o9X6YNE"}, {"channel": "Time Of Crime", "url": "https://www.youtube.com/channel/UCKpDuKeDrGSpSblyOHUK0-A", "subs": 153000, "vids": 45, "capped": true, "span": "2026.03~26.12", "top_id": "gIZkfae__So", "top_title": "This Case Is So Wild Netflix Made a Movie About It. The Bizarre Story of Michelle Hadley", "top_views": 1300000, "max_mult": 8.5, "med_views": 69500, "med_mult": 0.45, "bot_id": "60i2tAtys3w", "bot_title": "He Evaded Justice for 43 Years... Then Something Unexpected Happened", "bot_views": 18000, "is_old_report": false, "cluster": "modern_doc", "cluster_label": "② 근현대 대참사·아카이브", "format_tag": "실화 사건/재판 실사 스냅샷", "ai_tag": "🗂️ 실제 인물사진", "ai_class": "good", "note": "9개월 15.3만 구독·최고 130만. 실제 피고인 표정 + 'EVEN THE JUDGE WAS SHOCKED' 직관 카피.", "thumb": "./assets/img_37.jpg", "top_url": "https://www.youtube.com/watch?v=gIZkfae__So"}, {"channel": "DocuReal", "url": "https://www.youtube.com/channel/UCmWP4f7x5sO4EaJvmCAi0vw", "subs": 226000, "vids": 44, "capped": true, "span": "2026.02~26.12", "top_id": "RPxDDBQsuWg", "top_title": "Capturing Gaddafi: Minute by Minute | Full Film", "top_views": 1700000, "max_mult": 7.52, "med_views": 157000, "med_mult": 0.69, "bot_id": "Hd0_EnI5trQ", "bot_title": "Tupac Shakur: The Shooting That Shook Hip-Hop", "bot_views": 6000, "is_old_report": false, "cluster": "modern_doc", "cluster_label": "② 근현대 대참사·아카이브", "format_tag": "근현대 인물/작전 Minute by Minute", "ai_tag": "🗂️ 실사 보도사진", "ai_class": "good", "note": "10개월간 22.6만 구독·최고 170만. 실제 사진+붉은/검정 정통 다큐 타이포(타이탄로그형 인접).", "thumb": "./assets/img_38.jpg", "top_url": "https://www.youtube.com/watch?v=RPxDDBQsuWg"}, {"channel": "Chloe VS History", "url": "https://www.youtube.com/channel/UCZB1r1In9RfE7tpVrYgcjLQ", "subs": 453000, "vids": 9, "capped": false, "span": "—~26.11", "top_id": "HZRdKlOHogk", "top_title": "I time travelled to the Titanic 1912! (Vlog)", "top_views": 3400000, "max_mult": 7.51, "med_views": 895000, "med_mult": 1.98, "bot_id": "WZeT91jsFTw", "bot_title": "I visited Pompeii during its last 48 hours!", "bot_views": 324000, "is_old_report": false, "cluster": "ai_gem", "cluster_label": "④ 투명 AI 복원·3D", "format_tag": "1인칭 타임트래블 셀카 Vlog", "ai_tag": "✨ AI Gem 극찬(♥12,000)", "ai_class": "gem", "note": "단 9편·45.3만 구독 · 중앙값 89.5만! 'AI slop vs AI gem'의 정점(타이타닉 1912 브이로그).", "thumb": "./assets/img_39.jpg", "top_url": "https://www.youtube.com/watch?v=HZRdKlOHogk"}, {"channel": "Historically", "url": "https://www.youtube.com/channel/UCoZd78hRUdxxsuGiABuHF_A", "subs": 1700000, "vids": 23, "capped": false, "span": "2023.05~26.12", "top_id": "EHLI2WZUtXs", "top_title": "The ENTIRE History of ROME [No AI]", "top_views": 11000000, "max_mult": 6.47, "med_views": 2950000, "med_mult": 1.74, "bot_id": "ZoyhgaNw4eM", "bot_title": "The Notorious Dalton HEIST [No AI]", "bot_views": 1000000, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·초압축 [NO AI]", "format_tag": "2D 귀여운 캐릭터 로마사 [No AI]", "ai_tag": "✅ [NO AI] 대형 기준점", "ai_class": "good", "note": "23편 중앙값 295만 · 최저 영상도 100만. [No AI] 대형 성공 표준(벤치마크).", "thumb": "./assets/img_40.jpg", "top_url": "https://www.youtube.com/watch?v=EHLI2WZUtXs"}, {"channel": "Bernard", "url": "https://www.youtube.com/channel/UC_FStSURaDad8-xo6jH1j4Q", "subs": 410000, "vids": 45, "capped": true, "span": "2026.03~26.12", "top_id": "z3tRvJNMd1U", "top_title": "Why It Sucks to Be a Breeding Slave (in Ancient Rome)", "top_views": 2200000, "max_mult": 5.37, "med_views": 135000, "med_mult": 0.33, "bot_id": "14wmv7v58kM", "bot_title": "Why It Sucks to Be a Nanjing Boy (The Massacre of 1937)", "bot_views": 67000, "is_old_report": false, "cluster": "2d_noai", "cluster_label": "① 2D·원색 만화형", "format_tag": "'Why It Sucks to Be ~' 고대 생존", "ai_tag": "🎨 2D 풍자 스타일", "ai_class": "mid", "note": "9개월간 41만 구독자 급성장. 강렬한 제목 훅(본능·금기)이 클릭 견인. 단 수위 리스크 주의.", "thumb": "./assets/img_41.jpg", "top_url": "https://www.youtube.com/watch?v=z3tRvJNMd1U"}, {"channel": "HistoryAtWar", "url": "https://www.youtube.com/channel/UCq7D-a9X2qiIm5AVLJr-wiw", "subs": 229000, "vids": 45, "capped": true, "span": "2026.03~26.12", "top_id": "BLog0_T3YNA", "top_title": "What the Germans Went Through in Normandy's First Days (UNCENSORED FOOTAGE)", "top_views": 1100000, "max_mult": 4.8, "med_views": 33000, "med_mult": 0.14, "bot_id": "HZmHzkOy2Bg", "bot_title": "The Frozen Bloodbath: When Finland Destroyed Stalin's Divisions", "bot_views": 7200, "is_old_report": false, "cluster": "ai_warn", "cluster_label": "⑥ 어두운 AI유화 경고", "format_tag": "전쟁 회고 유화 합성 + 인용구", "ai_tag": "⚠️ 중앙값 0.14x 정체", "ai_class": "warn", "note": "9개월 22.9만이나 최근 중앙값 3.3만(0.14x). 전쟁 레드오션+노란딱지/피로도 동시 직격.", "thumb": "./assets/img_42.jpg", "top_url": "https://www.youtube.com/watch?v=BLog0_T3YNA"}, {"channel": "The Mystery Abyss", "url": "https://www.youtube.com/channel/UCVp68NDqAm_0s7pbC3XP24w", "subs": 152000, "vids": 45, "capped": true, "span": "2025.05~26.12", "top_id": "wVri4gn4wrc", "top_title": "The Hwaseong Murders | The Serial Killer Case That Haunted South Korea for 30 Years", "top_views": 699000, "max_mult": 4.6, "med_views": 209000, "med_mult": 1.38, "bot_id": "WRNvBqrlWQI", "bot_title": "El Satánico | Colombia's Satanic Serial Killer", "bot_views": 30000, "is_old_report": false, "cluster": "modern_doc", "cluster_label": "② 근현대 대참사·아카이브", "format_tag": "세계 미제 사건 실사/아카이브", "ai_tag": "🗂️ 실사+미니멀 연출", "ai_class": "good", "note": "중앙값 20.9만(1.38x) 매우 안정적. 화성 연쇄살인(69.9만) 등 글로벌 실화 다큐.", "thumb": "./assets/img_43.jpg", "top_url": "https://www.youtube.com/watch?v=wVri4gn4wrc"}, {"channel": "KirTop - Archaeology", "url": "https://www.youtube.com/channel/UCWOkV53dAW3zpDMzoqDMpCw", "subs": 34100, "vids": 45, "capped": true, "span": "2026.08~26.12", "top_id": "YPplztu5_Y4", "top_title": "100 Finds in Permafrost That Shocked the Entire World", "top_views": 139000, "max_mult": 4.08, "med_views": 16000, "med_mult": 0.47, "bot_id": "M7wjTRPZ0JY", "bot_title": "The Real Story of Human Evolution (It’s Not What You Think)", "bot_views": 573, "is_old_report": false, "cluster": "modern_doc", "cluster_label": "② 근현대 대참사·아카이브", "format_tag": "영구동토 실물 발굴 사진 리스트", "ai_tag": "🗂️ 실제 발굴 사진", "ai_class": "mid", "note": "4개월 신생(3.4만). 실제 발굴 사진 앵커로 13.9만(4.1x) 확보. 리스트형은 이탈 편차 큼.", "thumb": "./assets/img_44.jpg", "top_url": "https://www.youtube.com/watch?v=YPplztu5_Y4"}, {"channel": "Medieval Times Discovered", "url": "https://www.youtube.com/channel/UCyWu1tIrHSMmserB-U5NV_g", "subs": 149000, "vids": 45, "capped": true, "span": "2026.01~26.12", "top_id": "K8KlkIt9k2g", "top_title": "How Medieval Outlaws Survived Freezing Winters in Forests", "top_views": 317000, "max_mult": 2.13, "med_views": 3700, "med_mult": 0.02, "bot_id": "O0lKETMdrdI", "bot_title": "How Black Death gave Europeans a mutant gene that now blocks HIV", "bot_views": 1900, "is_old_report": false, "cluster": "ai_warn", "cluster_label": "⑥ 어두운 AI유화 경고", "format_tag": "어두운 중세 생존 유화 슬라이드쇼", "ai_tag": "🚨 AI 슬롭 조롱(중앙 3.7천)", "ai_class": "bad", "note": "구독 14.9만인데 최근 중앙값 겨우 3,700(0.02x!). 댓글 ♥116: 'Well done chat gpt'.", "thumb": "./assets/img_15.jpg", "top_url": "https://www.youtube.com/watch?v=K8KlkIt9k2g"}];
+let currentCluster = "all";
+
+function fmtNum(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
+  if (n >= 1000) return (n / 1000).toFixed(1) + "K";
+  return String(n);
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function setCluster(c, btn) {
+  currentCluster = c;
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderTable();
+}
+
+function renderTable() {
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  const sortKey = document.getElementById("sortBox").value;
+  let items = DB.filter(r => {
+    if (currentCluster !== "all" && r.cluster !== currentCluster) return false;
+    if (!q) return true;
+    return (r.channel + " " + r.top_title + " " + r.format_tag + " " + r.note + " " + r.cluster_label).toLowerCase().includes(q);
+  });
+  items.sort((a, b) => sortKey === "subs" ? a.subs - b.subs : b[sortKey] - a[sortKey]);
+
+  const tbody = document.getElementById("dbBody");
+  tbody.innerHTML = items.map(r => `
+    <tr>
+      <td><a href="${esc(r.top_url)}" target="_blank"><img class="db-thumb" src="${esc(r.thumb)}" alt="${esc(r.channel)}"></a></td>
+      <td>
+        <a href="${esc(r.url)}" target="_blank"><strong>${esc(r.channel)}</strong></a>
+        ${r.is_old_report ? '<span class="pill pill-purple" style="padding:1px 6px;font-size:10px;margin-left:4px;">기존기준</span>' : '<span class="pill pill-green" style="padding:1px 6px;font-size:10px;margin-left:4px;">신규</span>'}
+        <div class="muted small">${esc(r.span)} · ${r.vids}${r.capped ? "+" : ""}편</div>
+      </td>
+      <td>
+        <div class="small" style="font-weight:700;margin-bottom:3px;">${esc(r.cluster_label)}</div>
+        <span class="ai-badge ${esc(r.ai_class)}">${esc(r.ai_tag)}</span>
+      </td>
+      <td style="white-space:nowrap;">${fmtNum(r.subs)}</td>
+      <td style="max-width:260px;">
+        <a href="${esc(r.top_url)}" target="_blank" style="color:#f1f5f9;font-weight:700;font-size:12.5px;">${esc(r.top_title)}</a>
+        <div class="muted small">${fmtNum(r.top_views)}뷰 (최저 ${fmtNum(r.bot_views)})</div>
+      </td>
+      <td style="white-space:nowrap;"><span class="mult-big">${r.max_mult.toFixed(1)}x</span></td>
+      <td style="white-space:nowrap;">${fmtNum(r.med_views)}<div class="muted small">${r.med_mult.toFixed(2)}x</div></td>
+      <td class="small" style="max-width:260px;color:#cbd5e1;">${esc(r.note)}</td>
+    </tr>
+  `).join("");
+}
+
+function updatePickCount() {
+  const n = document.querySelectorAll(".pilot-pick:checked").length;
+  document.getElementById("pickCount").textContent = n + "개";
+}
+document.querySelectorAll(".pilot-pick").forEach(cb => cb.addEventListener("change", updatePickCount));
+
+function toggleAll(flag) {
+  document.querySelectorAll(".pilot-pick").forEach(cb => { cb.checked = flag; });
+  updatePickCount();
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => { el.style.display = "none"; }, 3000);
+}
+
+async function sendChoice() {
+  const picks = Array.from(document.querySelectorAll(".pilot-pick:checked")).map(cb => "- " + cb.value);
+  if (!picks.length) {
+    showToast("먼저 파일럿 후보를 1개 이상 선택해 주세요.");
+    return;
+  }
+  const text = ["채널: 역사채널", "[영어권 역사 리부트 파일럿 선택]", ...picks].join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {}
+  try {
+    const r = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: {"Content-Type": "text/plain; charset=utf-8"},
+      body: text,
+    });
+    if (r && r.ok) {
+      showToast("✅ 선택 내용을 전송 + 클립보드 복사했습니다!");
+      return;
+    }
+  } catch (e) {}
+  showToast("📋 클립보드에 복사했습니다! 대화창에 붙여넣어 주세요.");
+}
+
+renderTable();
+</script>
+</body>
+</html>
+
+<!-- agy-batch-1798335603 -->

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>히야 A+B안 미확정 6편 완성 확인 (2026-12-25)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b0f17; --panel: #131926; --panel2: #1a2234; --border: #273248;
+  --text: #eef2f8; --muted: #94a3b8;
+  --green: #34d399; --cyan: #38bdf8; --amber: #fbbf24; --purple: #c084fc;
+}
+body {
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.48;
+  padding: 20px 18px 124px;
+}
+.wrap { max-width: 1460px; margin: 0 auto; }
+header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+  border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px;
+}
+header h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+header h1 span { color: var(--green); }
+.sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.pill {
+  font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+  background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.4); color: var(--green);
+}
+.info-banner {
+  background: rgba(52,211,153,.09); border: 1px solid rgba(52,211,153,.35);
+  border-radius: 12px; padding: 11px 15px; margin-bottom: 18px;
+  font-size: 13px; color: #d1fae5;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 15px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.card.st-like { border-color: rgba(52,211,153,.9); box-shadow: 0 0 0 1px rgba(52,211,153,.28); }
+.card.st-fix  { border-color: rgba(251,191,36,.9); box-shadow: 0 0 0 1px rgba(251,191,36,.28); }
+.card.st-hold { border-color: rgba(148,163,184,.75); }
+.c-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+}
+.code-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.code {
+  font-size: 13.5px; font-weight: 900; padding: 3px 9px; border-radius: 8px;
+  background: var(--panel2); border: 1px solid var(--border); color: #fff;
+}
+.track-a {
+  font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  background: rgba(192,132,252,.16); border: 1px solid rgba(192,132,252,.5); color: #e9d5ff;
+}
+.track-b {
+  font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  background: rgba(56,189,248,.16); border: 1px solid rgba(56,189,248,.5); color: #bae6fd;
+}
+.track-new {
+  font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+  background: rgba(52,211,153,.2); border: 1px solid rgba(52,211,153,.7); color: #a7f3d0;
+}
+.track-ban {
+  font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  background: rgba(248,113,113,.2); border: 1px solid rgba(248,113,113,.65); color: #fecaca;
+}
+.ban-box {
+  margin-top: auto; padding: 10px 8px; text-align: center; border-radius: 9px;
+  font-size: 12.5px; font-weight: 900;
+  background: rgba(248,113,113,.15); border: 1px solid rgba(248,113,113,.6); color: #fecaca;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.badges span {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  background: var(--panel2); color: #cbd5e1; border: 1px solid var(--border);
+}
+.yt-title { font-size: 15.5px; font-weight: 800; color: #f8fafc; line-height: 1.38; }
+.vid-box {
+  width: 100%; max-height: 520px; aspect-ratio: 9 / 16; background: #000;
+  border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+  margin: 0 auto;
+}
+.vid-box video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+.src-line { font-size: 11.5px; color: var(--muted); word-break: break-all; }
+.src-line a { color: var(--cyan); text-decoration: none; }
+.src-line a:hover { text-decoration: underline; }
+details {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 9px;
+  padding: 7px 10px;
+}
+details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: #cbd5e1; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▸ "; color: var(--cyan); }
+details[open] summary::before { content: "▾ "; }
+pre.meta {
+  white-space: pre-wrap; word-break: break-word; font-family: "Consolas", "Malgun Gothic", monospace;
+  font-size: 11.5px; color: #dbeafe; margin-top: 7px; max-height: 190px; overflow: auto;
+  background: rgba(0,0,0,.28); padding: 8px; border-radius: 6px;
+}
+.pin-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 7px; }
+.copy-btn {
+  background: rgba(192,132,252,.18); border: 1px solid rgba(192,132,252,.55); color: #f3e8ff;
+  border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.copy-btn:hover { filter: brightness(1.12); }
+.vote-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; }
+.vbtn {
+  border: 1px solid var(--border); background: var(--panel2); color: #e2e8f0;
+  border-radius: 9px; padding: 9px 6px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  transition: all .12s;
+}
+.vbtn:hover { filter: brightness(1.12); }
+.vbtn.like.active { background: rgba(52,211,153,.2); border-color: var(--green); color: #a7f3d0; }
+.vbtn.fix.active  { background: rgba(251,191,36,.2); border-color: var(--amber); color: #fde68a; }
+.vbtn.hold.active { background: rgba(148,163,184,.22); border-color: #cbd5e1; color: #f1f5f9; }
+.memo {
+  width: 100%; background: #0d1320; border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px;
+}
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: rgba(11,15,23,.95); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border); padding: 12px 16px;
+}
+.bottom-inner {
+  max-width: 1460px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+}
+.act {
+  background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 9px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.act:hover { border-color: var(--cyan); }
+#cnt { font-size: 12.5px; font-weight: 800; color: #e2e8f0; min-width: 150px; }
+#globalMemo {
+  flex: 1; min-width: 220px; background: #0d1320; border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 9px 11px; font-size: 12.5px;
+}
+#st { font-size: 12px; font-weight: 700; min-width: 140px; }
+#sendBtn {
+  background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
+  border-radius: 9px; padding: 10px 16px; font-size: 13px; font-weight: 900; cursor: pointer;
+}
+#sendBtn:hover { filter: brightness(1.08); }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>히야 <span>A+B안 미확정 6편 완성 확인</span> (2026-12-25)</h1>
+      <div class="sub">검정 풀프레임(y260~1660) · 무나레이션 · 트랙 A 장편 감동(피아노 + 고정댓글) &amp; 트랙 B 초단타 반전(밝음)</div>
+    </div>
+    <div class="pill">미확정 6편만 표시 (HA03·HA02 타이핑 반영 · HB05~07 신규 · HB01 v2)</div>
+  </header>
+
+  <div class="info-banner" style="background:rgba(56,189,248,.11);border-color:rgba(56,189,248,.45);color:#e0f2fe;margin-bottom:10px;">
+    ✨ <b>HA03·HA02</b> 타자기 한 글자씩 타이핑 효과 반영 완료 + 비-대행사 트랙 B <b>HB05·HB06·HB07</b> 3편 신규 완성 + <b>HB01 v2</b> (미확정 6편만 표시 · HA01 배포 완료 및 HB02~04 폐기 항목 제거됨).
+  </div>
+
+  <div class="info-banner">
+    ✅ <b>👍 좋아</b>를 눌러 전송하면 <code>대기폴더_보내기.py</code>가 <code>G:\내 드라이브\영상작업\히야\대기</code>로 자동 복사하고 바이트 일치 검증까지 완료합니다.
+    (장편 3편의 <b>고정 댓글</b>은 업로드 후 유튜브 스튜디오에서 붙여 넣어 고정하세요.)
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button class="act" id="allLikeBtn">☑️ 한꺼번에 모두 좋아</button>
+    <button class="act" id="clearBtn">☐ 전체 해제</button>
+    <span id="cnt">좋아 0 · 수정 0 · 보류 0</span>
+    <input type="text" id="globalMemo" placeholder="전체 메모 (예: 수정 지시나 업로드 순서)">
+    <span id="st"></span>
+    <button id="sendBtn">선택 전송 (좋아는 대기폴더 자동 배포) ➔</button>
+  </div>
+</div>
+
+<script>
+window.__ITEMS__ = [{"code": "HA03", "track_label": "✨ 방금 완성 (타이핑 효과 · SHINE↔귀세움 · GeoBeats)", "track_cls": "track-new", "yt_title": "생애 첫 장난감을 선물 받은 거리 출신 구조견이 뺏길까 봐 몰래 구석에 숨긴 행동 #유기견 #첫장난감 #강아지구조 #감동실화 #rescuedog #dogstory", "file_name": "[히야] 첫 장난감 받더니 구석으로 숨긴 개.mp4", "dur": 54.8, "size_mb": 63.39, "lufs": -14.0, "url": "https://www.youtube.com/watch?v=xc-Ubj9zrGI", "mp4_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HA03\\out\\[히야] 첫 장난감 받더니 구석으로 숨긴 개.mp4", "txt_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HA03\\out\\[히야] 첫 장난감 받더니 구석으로 숨긴 개.txt", "video_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HA03/out/%5B%ED%9E%88%EC%95%BC%5D%20%EC%B2%AB%20%EC%9E%A5%EB%82%9C%EA%B0%90%20%EB%B0%9B%EB%8D%94%EB%8B%88%20%EA%B5%AC%EC%84%9D%EC%9C%BC%EB%A1%9C%20%EC%88%A8%EA%B8%B4%20%EA%B0%9C.mp4?mtime=1798189610", "poster_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HA03/out/%5B%ED%9E%88%EC%95%BC%5D%20%EC%B2%AB%20%EC%9E%A5%EB%82%9C%EA%B0%90%20%EB%B0%9B%EB%8D%94%EB%8B%88%20%EA%B5%AC%EC%84%9D%EC%9C%BC%EB%A1%9C%20%EC%88%A8%EA%B8%B4%20%EA%B0%9C.jpg?mtime=1798189611", "txt_content": "[제목]\n생애 첫 장난감을 선물 받은 거리 출신 구조견이 뺏길까 봐 몰래 구석에 숨긴 행동 #유기견 #첫장난감 #강아지구조 #감동실화 #rescuedog #dogstory\n\n[설명]\n길 위에서 홀로 살아남아 평생 자기 물건이 없던 거리 출신 구조견 레너드.\n새 가족에게 처음 선물 받은 폭신한 인형을 누가 뺏어 갈까 봐 침대 밑 구석에 꼭 숨겨 지켰는데요.\n이제 아무도 뺏지 않는다는 걸 배워 가는 따뜻한 이야기입니다.\n\n[해시태그]\n#유기견 #첫장난감 #강아지구조 #감동실화 #반려견 #히야 #shorts\n\n[원본]\nhttps://www.youtube.com/watch?v=xc-Ubj9zrGI", "pin_content": "2026년 11월 말 공개된 거리 출신 구조견 레너드(Leonard)의 이야기예요.\n길 위에서 오래 버티다 보니 생애 첫 인형을 받자마자 뺏길까 봐 침대 밑에 숨기기 시작했대요.\n가족들은 혼내지 않고 언제든 꺼내 놀 수 있도록 조심스레 기다려 주었다고 합니다.\n지금은 장난감을 지키는 대신 가족 무릎에 기대 쉬는 법을 배워 가는 중이에요."}, {"code": "HB05", "track_label": "✨ 신규 완성 (트랙 B · VarietyWes 761만)", "track_cls": "track-new", "yt_title": "잠깐 잔소리 들은 허스키가 세상 억울한 표정으로 오열하듯 집안을 울린 순간 #허스키 #강아지하울링 #웃긴강아지 #반려견 #husky #funnydog", "file_name": "[히야] 억울함 폭발한 허스키 결국 집안을 울렸다.mp4", "dur": 17.7, "size_mb": 14.46, "lufs": -14.0, "url": "https://www.youtube.com/watch?v=YNaMdnDP0Z8", "mp4_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HB05\\out\\[히야] 억울함 폭발한 허스키 결국 집안을 울렸다.mp4", "txt_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HB05\\out\\[히야] 억울함 폭발한 허스키 결국 집안을 울렸다.txt", "video_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HB05/out/%5B%ED%9E%88%EC%95%BC%5D%20%EC%96%B5%EC%9A%B8%ED%95%A8%20%ED%8F%AD%EB%B0%9C%ED%95%9C%20%ED%97%88%EC%8A%A4%ED%82%A4%20%EA%B2%B0%EA%B5%AD%20%EC%A7%91%EC%95%88%EC%9D%84%20%EC%9A%B8%EB%A0%B8%EB%8B%A4.mp4?mtime=1798189859", "poster_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HB05/out/%5B%ED%9E%88%EC%95%BC%5D%20%EC%96%B5%EC%9A%B8%ED%95%A8%20%ED%8F%AD%EB%B0%9C%ED%95%9C%20%ED%97%88%EC%8A%A4%ED%82%A4%20%EA%B2%B0%EA%B5%AD%20%EC%A7%91%EC%95%88%EC%9D%84%20%EC%9A%B8%EB%A0%B8%EB%8B%A4.jpg?mtime=1798189860", "txt_content": "[제목]\n잠깐 잔소리 들은 허스키가 세상 억울한 표정으로 오열하듯 집안을 울린 순간 #허스키 #강아지하울링 #웃긴강아지 #반려견 #husky #funnydog\n\n[설명]\n딱히 혼난 것도 아닌데 세상에서 가장 억울한 얼굴로 입을 떼기 시작한 시베리안 허스키.\n점점 높아지는 목청으로 온 집안을 콘서트홀처럼 울려 버렸는데요.\n표정부터 성량까지 숨길 수 없는 허스키 특유의 드라마틱한 하루입니다.\n\n[해시태그]\n#허스키 #강아지하울링 #웃긴강아지 #반려견 #시베리안허스키 #히야 #shorts\n\n[원본]\nhttps://www.youtube.com/watch?v=YNaMdnDP0Z8", "pin_content": ""}, {"code": "HB06", "track_label": "✨ 신규 완성 (트랙 B · SLUMS 395만)", "track_cls": "track-new", "yt_title": "바닥에 구멍 뚫린 3D 착시 러그를 깔아줬더니 강아지들이 단체로 고장난 순간 #강아지 #3D러그 #시바견 #웃긴강아지 #dogreaction #funnydogs", "file_name": "[히야] 3D 러그 깔았더니 강아지들 완전 고장.mp4", "dur": 18.9, "size_mb": 13.39, "lufs": -14.2, "url": "https://www.youtube.com/watch?v=iuIT5wc-7AQ", "mp4_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HB06\\out\\[히야] 3D 러그 깔았더니 강아지들 완전 고장.mp4", "txt_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HB06\\out\\[히야] 3D 러그 깔았더니 강아지들 완전 고장.txt", "video_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HB06/out/%5B%ED%9E%88%EC%95%BC%5D%203D%20%EB%9F%AC%EA%B7%B8%20%EA%B9%94%EC%95%98%EB%8D%94%EB%8B%88%20%EA%B0%95%EC%95%84%EC%A7%80%EB%93%A4%20%EC%99%84%EC%A0%84%20%EA%B3%A0%EC%9E%A5.mp4?mtime=1798189911", "poster_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HB06/out/%5B%ED%9E%88%EC%95%BC%5D%203D%20%EB%9F%AC%EA%B7%B8%20%EA%B9%94%EC%95%98%EB%8D%94%EB%8B%88%20%EA%B0%95%EC%95%84%EC%A7%80%EB%93%A4%20%EC%99%84%EC%A0%84%20%EA%B3%A0%EC%9E%A5.jpg?mtime=1798189912", "txt_content": "[제목]\n바닥에 구멍 뚫린 3D 착시 러그를 깔아줬더니 강아지들이 단체로 고장난 순간 #강아지 #3D러그 #시바견 #웃긴강아지 #dogreaction #funnydogs\n\n[설명]\n거실 바닥이 뻥 뚫린 것처럼 보이는 3D 착시 러그를 깔아 본 집사.\n강아지들은 복도에서부터 발을 멈추더니 결국 벽에 붙어 피하고, 올라가서는 완전 고장 나 버렸는데요.\n눈앞의 착시와 현실 사이에서 혼란에 빠진 귀여운 반응입니다.\n\n[해시태그]\n#강아지 #3D러그 #시바견 #웃긴강아지 #반려견 #히야 #shorts\n\n[원본]\nhttps://www.youtube.com/watch?v=iuIT5wc-7AQ", "pin_content": ""}, {"code": "HB07", "track_label": "✨ 신규 완성 (트랙 B · Captain Rango 267만 · 교차편집)", "track_cls": "track-new", "yt_title": "옆에서 자던 강아지가 방귀를 뀌자 참을성 폭발한 고양이가 즉각 냥펀치 응징한 순간 #강아지 #고양이 #냥펀치 #웃긴동물 #catvsdog #funnycat", "file_name": "[히야] 자다 방귀 뀐 강아지 옆 고양이 즉각 응징.mp4", "dur": 16.8, "size_mb": 11.69, "lufs": -14.4, "url": "https://www.youtube.com/watch?v=Ctl8vNzro2s", "mp4_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HB07\\out\\[히야] 자다 방귀 뀐 강아지 옆 고양이 즉각 응징.mp4", "txt_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HB07\\out\\[히야] 자다 방귀 뀐 강아지 옆 고양이 즉각 응징.txt", "video_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HB07/out/%5B%ED%9E%88%EC%95%BC%5D%20%EC%9E%90%EB%8B%A4%20%EB%B0%A9%EA%B7%80%20%EB%80%90%20%EA%B0%95%EC%95%84%EC%A7%80%20%EC%98%86%20%EA%B3%A0%EC%96%91%EC%9D%B4%20%EC%A6%89%EA%B0%81%20%EC%9D%91%EC%A7%95.mp4?mtime=1798189946", "poster_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HB07/out/%5B%ED%9E%88%EC%95%BC%5D%20%EC%9E%90%EB%8B%A4%20%EB%B0%A9%EA%B7%80%20%EB%80%90%20%EA%B0%95%EC%95%84%EC%A7%80%20%EC%98%86%20%EA%B3%A0%EC%96%91%EC%9D%B4%20%EC%A6%89%EA%B0%81%20%EC%9D%91%EC%A7%95.jpg?mtime=1798189947", "txt_content": "[제목]\n옆에서 자던 강아지가 방귀를 뀌자 참을성 폭발한 고양이가 즉각 냥펀치 응징한 순간 #강아지 #고양이 #냥펀치 #웃긴동물 #catvsdog #funnycat\n\n[설명]\n평화롭게 나란히 쉬고 있던 강아지와 고양이.\n강아지가 잠결에 조용히 방귀를 뀌자 옆에 있던 고양이가 냄새를 맡은 듯 표정이 굳더니 바로 앞발을 올려 즉각 응징하는데요.\n아무 영문도 모르고 자다 깬 강아지 표정이 압권입니다.\n\n[해시태그]\n#강아지 #고양이 #냥펀치 #웃긴동물 #반려동물 #히야 #shorts\n\n[원본]\nhttps://www.youtube.com/watch?v=Ctl8vNzro2s", "pin_content": ""}, {"code": "HB01", "track_label": "✨ 수정 완료 (v2 · 고양이↔강아지 교차 10컷 · Kyle Block)", "track_cls": "track-b", "yt_title": "자기보다 세 배 큰 대형견 앞에서 샴고양이가 정색하고 양손 펀치 날린 순간 #고양이 #대형견 #서열정리 #웃긴동물 #catvsdog #funnycat", "file_name": "[히야] 덩치 세 배 개 앞에 고양이 주먹이 떴다.mp4", "dur": 19.2, "size_mb": 22.64, "lufs": -14.3, "url": "https://www.youtube.com/watch?v=0mJAxq9toYQ", "mp4_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HB01\\out\\[히야] 덩치 세 배 개 앞에 고양이 주먹이 떴다.mp4", "txt_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HB01\\out\\[히야] 덩치 세 배 개 앞에 고양이 주먹이 떴다.txt", "video_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HB01/out/%5B%ED%9E%88%EC%95%BC%5D%20%EB%8D%A9%EC%B9%98%20%EC%84%B8%20%EB%B0%B0%20%EA%B0%9C%20%EC%95%9E%EC%97%90%20%EA%B3%A0%EC%96%91%EC%9D%B4%20%EC%A3%BC%EB%A8%B9%EC%9D%B4%20%EB%96%B4%EB%8B%A4.mp4?mtime=1798186819", "poster_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HB01/out/%5B%ED%9E%88%EC%95%BC%5D%20%EB%8D%A9%EC%B9%98%20%EC%84%B8%20%EB%B0%B0%20%EA%B0%9C%20%EC%95%9E%EC%97%90%20%EA%B3%A0%EC%96%91%EC%9D%B4%20%EC%A3%BC%EB%A8%B9%EC%9D%B4%20%EB%96%B4%EB%8B%A4.jpg?mtime=1798186819", "txt_content": "[제목]\n자기보다 세 배 큰 대형견 앞에서 샴고양이가 정색하고 양손 펀치 날린 순간 #고양이 #대형견 #서열정리 #웃긴동물 #catvsdog #funnycat\n\n[설명]\n체급이 세 배나 차이나는 대형견 아나톨리안 셰퍼드 앞에서 한 치도 물러서지 않은 샴고양이.\n조용히 누워 눈치를 보더니 갑자기 벌떡 일어나 양손 펀치를 날리기 시작하는데요.\n결국 이 집 서열 1위가 누구인지 확실하게 보여 준 순간입니다.\n\n[해시태그]\n#고양이 #대형견 #서열정리 #웃긴동물 #샴고양이 #히야 #shorts\n\n[원본]\nhttps://www.youtube.com/watch?v=0mJAxq9toYQ", "pin_content": ""}, {"code": "HA02", "track_label": "✨ 방금 완성 (타이핑 효과 · 트랙 A · The Dodo)", "track_cls": "track-a", "yt_title": "거리에 떠돌던 대형 유기견이 보호소 고아 새끼 강아지들을 친자식처럼 품어 키운 사연 #유기견 #대형견 #보호소 #강아지육아 #shelterdog #gentlegiant", "file_name": "[히야] 보호소에 온 대형견 새끼들 곁으로 갔다.mp4", "dur": 55.6, "size_mb": 68.9, "lufs": -14.0, "url": "https://www.youtube.com/watch?v=yIT1NCSA884", "mp4_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HA02\\out\\[히야] 보호소에 온 대형견 새끼들 곁으로 갔다.mp4", "txt_deploy": "C:\\Users\\pcom\\agy-work\\제작\\히야_AB안_20261225\\HA02\\out\\[히야] 보호소에 온 대형견 새끼들 곁으로 갔다.txt", "video_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HA02/out/%5B%ED%9E%88%EC%95%BC%5D%20%EB%B3%B4%ED%98%B8%EC%86%8C%EC%97%90%20%EC%98%A8%20%EB%8C%80%ED%98%95%EA%B2%AC%20%EC%83%88%EB%81%BC%EB%93%A4%20%EA%B3%81%EC%9C%BC%EB%A1%9C%20%EA%B0%94%EB%8B%A4.mp4?mtime=1798189799", "poster_url": "file:///C:/Users/pcom/agy-work/%EC%A0%9C%EC%9E%91/%ED%9E%88%EC%95%BC_AB%EC%95%88_20261225/HA02/out/%5B%ED%9E%88%EC%95%BC%5D%20%EB%B3%B4%ED%98%B8%EC%86%8C%EC%97%90%20%EC%98%A8%20%EB%8C%80%ED%98%95%EA%B2%AC%20%EC%83%88%EB%81%BC%EB%93%A4%20%EA%B3%81%EC%9C%BC%EB%A1%9C%20%EA%B0%94%EB%8B%A4.jpg?mtime=1798189800", "txt_content": "[제목]\n거리에 떠돌던 대형 유기견이 보호소 고아 새끼 강아지들을 친자식처럼 품어 키운 사연 #유기견 #대형견 #보호소 #강아지육아 #shelterdog #gentlegiant\n\n[설명]\n들판에서 홀로 발견돼 보호소에 들어온 대형 유기견 지나.\n보호소에서 엄마를 잃은 7마리 고아 새끼 강아지들을 만나자 마치 친자식처럼 조용히 품어 돌보기 시작했는데요.\n겉모습과 달리 누구보다 온순했던 지나가 임시보호 가정에서 새 가족을 기다리는 따뜻한 이야기입니다.\n\n[해시태그]\n#유기견 #대형견 #보호소 #강아지육아 #감동실화 #히야 #shorts\n\n[원본]\nhttps://www.youtube.com/watch?v=yIT1NCSA884", "pin_content": "영상 속 대형견 이름은 지나(Xena)예요.\n들판에서 구조돼 보호소에 들어왔을 때 겉모습과 달리 누구보다 온순한 성격이었다고 해요.\n엄마를 잃은 7마리 고아 새끼 강아지들을 친자식처럼 세심하게 돌봐 모두를 놀라게 했답니다.\n새끼들이 모두 입양된 뒤 지나는 임시보호 가정에서 집 생활에 적응하며 새 가족을 기다리고 있어요."}];
+(function() {
+  const ITEMS = window.__ITEMS__;
+  const STORE_KEY = "hiya_ab7_review_20261225_v4";
+  let votes = {};
+  let memos = {};
+  let globalMemo = "";
+
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (s) {
+      if (s.votes) votes = s.votes;
+      if (s.memos) memos = s.memos;
+      if (typeof s.globalMemo === "string") globalMemo = s.globalMemo;
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ votes, memos, globalMemo })); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function updateCount() {
+    let like = 0, fix = 0, hold = 0;
+    ITEMS.forEach(it => {
+      const v = votes[it.code];
+      if (v === "좋아") like++;
+      else if (v === "수정") fix++;
+      else if (v === "보류") hold++;
+    });
+    document.getElementById("cnt").textContent = "좋아 " + like + " · 수정 " + fix + " · 보류 " + hold;
+  }
+
+  function render() {
+    document.getElementById("grid").innerHTML = ITEMS.map(it => {
+      const v = votes[it.code] || "";
+      const cardCls = v === "좋아" ? "st-like" : (v === "수정" ? "st-fix" : (v === "보류" ? "st-hold" : ""));
+      const durStr = it.dur != null ? it.dur + "초" : "-";
+      const sizeStr = it.size_mb != null ? it.size_mb + "MB" : "-";
+      const lufsStr = it.lufs != null ? it.lufs + " LUFS" : "";
+      const srcHtml = it.url
+        ? "<div class='src-line'>원본: <a href='" + esc(it.url) + "' target='_blank' rel='noopener'>" + esc(it.url) + "</a></div>"
+        : "";
+      const pinHtml = it.pin_content
+        ? "<details><summary>고정 댓글 비하인드 (_고정댓글.txt)</summary>" +
+            "<div class='pin-head'><span style='font-size:11px;color:#cbd5e1;'>업로드 후 고정 댓글로 사용</span>" +
+            "<button type='button' class='copy-btn' data-copy-pin='" + esc(it.code) + "'>고정댓글 복사</button></div>" +
+            "<pre class='meta'>" + esc(it.pin_content) + "</pre></details>"
+        : "";
+
+      const isBan = it.track_cls === "track-ban";
+      const voteHtml = isBan
+        ? "<div class='ban-box'>⛔ ViralHog 영구 폐기 (배포 차단)</div>"
+        : "<div class='vote-row'>" +
+            "<button class='vbtn like" + (v === "좋아" ? " active" : "") + "' data-v='좋아' data-c='" + esc(it.code) + "'>👍 좋아</button>" +
+            "<button class='vbtn fix" + (v === "수정" ? " active" : "") + "' data-v='수정' data-c='" + esc(it.code) + "'>🛠 수정</button>" +
+            "<button class='vbtn hold" + (v === "보류" ? " active" : "") + "' data-v='보류' data-c='" + esc(it.code) + "'>⏸ 보류</button>" +
+          "</div>";
+
+      return (
+        "<article class='card " + cardCls + "' data-code='" + esc(it.code) + "'>" +
+          "<div class='c-head'>" +
+            "<div class='code-group'>" +
+              "<span class='code'>" + esc(it.code) + "</span>" +
+              "<span class='" + esc(it.track_cls) + "'>" + esc(it.track_label) + "</span>" +
+            "</div>" +
+            "<div class='badges'>" +
+              "<span>" + esc(durStr) + "</span>" +
+              "<span>" + esc(sizeStr) + "</span>" +
+              (lufsStr ? "<span>" + esc(lufsStr) + "</span>" : "") +
+            "</div>" +
+          "</div>" +
+          "<div class='yt-title'>" + esc(it.yt_title) + "</div>" +
+          "<div class='vid-box'><video controls preload='metadata' playsinline poster='" + esc(it.poster_url) + "' src='" + esc(it.video_url) + "'></video></div>" +
+          srcHtml +
+          "<details><summary>메타(.txt) 원문 보기</summary><pre class='meta'>" + esc(it.txt_content) + "</pre></details>" +
+          pinHtml +
+          voteHtml +
+          "<input type='text' class='memo' data-m='" + esc(it.code) + "' value='" + esc(memos[it.code] || "") + "' placeholder='[" + esc(it.code) + "] 수정/보류 메모'>" +
+        "</article>"
+      );
+    }).join("");
+
+    document.querySelectorAll(".vbtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = btn.getAttribute("data-c");
+        const nv = btn.getAttribute("data-v");
+        if (votes[c] === nv) delete votes[c]; else votes[c] = nv;
+        save(); render(); updateCount();
+      });
+    });
+    document.querySelectorAll("[data-copy-pin]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const c = btn.getAttribute("data-copy-pin");
+        const it = ITEMS.find(x => x.code === c);
+        if (!it || !it.pin_content) return;
+        try {
+          await navigator.clipboard.writeText(it.pin_content);
+          const old = btn.textContent;
+          btn.textContent = "복사됨!";
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        } catch (e) {
+          setSt("클립보드 복사 실패", false);
+        }
+      });
+    });
+    document.querySelectorAll("[data-m]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        memos[inp.getAttribute("data-m")] = inp.value;
+        save();
+      });
+    });
+    updateCount();
+  }
+
+  document.getElementById("allLikeBtn").addEventListener("click", () => {
+    ITEMS.forEach(it => { votes[it.code] = "좋아"; });
+    save(); render();
+  });
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    votes = {};
+    save(); render();
+  });
+  const gm = document.getElementById("globalMemo");
+  gm.value = globalMemo;
+  gm.addEventListener("input", () => { globalMemo = gm.value; save(); });
+
+  function setSt(msg, ok) {
+    const el = document.getElementById("st");
+    el.textContent = msg;
+    el.style.color = ok ? "#34d399" : "#f87171";
+  }
+
+  document.getElementById("sendBtn").addEventListener("click", async () => {
+    const chosen = ITEMS.filter(it => votes[it.code]);
+    if (!chosen.length) { setSt("최소 1편을 선택해 주세요.", false); return; }
+    const lines = ["채널: 히야"];
+    chosen.forEach(it => {
+      const v = votes[it.code];
+      const m = (memos[it.code] || "").trim();
+      if (v === "좋아") {
+        lines.push("- [" + it.code + "] 좋아 | " + it.yt_title + " | " + it.mp4_deploy + " | " + it.txt_deploy);
+      } else {
+        lines.push("- [" + it.code + "] " + v + " | " + it.yt_title + (m ? " | 메모: " + m : ""));
+      }
+    });
+    if (globalMemo.trim()) lines.push("전체 메모: " + globalMemo.trim());
+
+    setSt("전송 중...", true);
+    try {
+      const res = await fetch("http://127.0.0.1:8788/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: lines.join("\n") })
+      });
+      if (!res.ok) {
+        setSt("전송 실패 (HTTP " + res.status + ")", false);
+        return;
+      }
+      setSt("전송 완료! (" + chosen.length + "편 처리됨 · 좋아는 대기폴더 자동 배포)", true);
+    } catch (e) {
+      setSt("전송 서버 연결 실패 (127.0.0.1:8788 확인 필요)", false);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-batch-1798335603 -->
