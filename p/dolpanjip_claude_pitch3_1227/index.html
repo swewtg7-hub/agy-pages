@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[돌판집] 클로드 기획 후보 3선 · 2026-12-27</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--txt:#e8eaf0;--sub:#9ca3af;--yel:#F7FF3C;--acc:#7dd3fc;--ok:#86efac;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:14px;line-height:1.55}
+header{padding:20px 24px 8px}
+h1{font-size:20px;margin:0 0 6px}
+.lead{color:var(--sub);font-size:13px}
+.bar{position:sticky;top:0;z-index:5;background:#0f1115ee;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{background:#232836;color:var(--txt);border:1px solid #3a4152;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+button:hover{background:#2d3344}
+button.primary{background:#2563eb;border-color:#2563eb}
+button.pick.active{background:#16a34a;border-color:#16a34a}
+#st{color:var(--ok);font-size:13px;margin-left:6px}
+#count{color:var(--yel);font-weight:700}
+main{padding:16px 24px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+article.sel{border-color:#16a34a;box-shadow:0 0 0 2px #16a34a55}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#273046;color:#cbd5e1}
+.tag.id{background:#1d4ed8;color:#fff;font-weight:700}
+.tag.A{background:#7c2d12;color:#fed7aa}.tag.B{background:#3b0764;color:#e9d5ff}
+.group{font-weight:700;font-size:15px;margin:4px 0 10px}
+.prev{position:relative;border-radius:10px;overflow:hidden;background:#000}
+.prev .head{position:absolute;left:0;right:0;top:0;padding:12px 8px 26px;text-align:center;background:linear-gradient(#000c,#0000);pointer-events:none}
+.prev .l1{color:var(--yel);font-weight:900;font-size:22px;-webkit-text-stroke:1.2px #000;text-shadow:0 0 3px #000,0 0 3px #000}
+.prev .l2{color:#fff;font-weight:800;font-size:15px;-webkit-text-stroke:.6px #000;text-shadow:0 0 3px #000}
+.prev img{display:block;width:100%}
+.prev a.ov{position:absolute;right:8px;bottom:8px;background:#000b;color:#fff;padding:5px 10px;border-radius:8px;text-decoration:none;font-size:12px}
+.titles{margin:10px 0}
+.titles label{display:block;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.titles label small{color:var(--sub)}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.box h3{margin:0 0 6px;font-size:13px;color:var(--acc)}
+.one{background:#10251a;border-color:#14532d}
+.cm{background:#0b0d12;border-radius:8px;padding:8px 10px;margin-bottom:6px;white-space:pre-wrap}
+.cm b{color:#e5e7eb}.cm .lk{color:var(--warn);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{border-bottom:1px solid var(--line);padding:5px 4px;vertical-align:top;text-align:left}
+th{color:var(--sub);font-weight:600}
+td.k{white-space:nowrap;color:#cbd5e1}
+.ty{font-weight:700}.ty.O{color:#fdba74}.ty.N{color:#c4b5fd}.ty.C{color:#86efac}
+.ask{background:#2a1f05;border-color:#854d0e}
+details summary{cursor:pointer;color:var(--acc)}
+a{color:var(--acc)}
+textarea,input[type=text]{width:100%;background:#0b0d12;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px;font-size:13px}
+#fallback{display:none;margin:0 24px 16px}
+.drop{margin:0 24px 30px;color:var(--sub);font-size:13px}
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<header>
+  <h1>[돌판집] 클로드 기획 후보 3선 · 순혈 K-POP 아이돌 · 1초 공감형</h1>
+  <div class="lead">2026-12-27 · maker(클로드) 전담 · 영상 다운로드·TTS·렌더 안 함 · 조회수·베댓은 yt-dlp 메타데이터 실측.<br>
+  반영: '혹평' 프레임 0 · 억지 찬양/'100% 생라이브' 0 · 뻔한 기준 대신 눈·귀로 1초 만에 공감되는 격차만.</div>
+</header>
+<div class="bar">
+  <button id="allBtn" type="button">☑️ 한꺼번에 모두 고르기</button>
+  <button id="clearBtn" type="button">선택 모두 해제</button>
+  <button id="sendBtn" class="primary" type="button">고른 기획 보내기</button>
+  <span>고름 <span id="count">0</span>개</span>
+  <span id="st"></span>
+</div>
+<div id="fallback" class="box"><h3>보내기가 안 됐어요 — 아래 글을 복사해 붙여 넣어 주세요 (이미 복사도 시도했어요)</h3><textarea id="fbText" rows="10" readonly></textarea></div>
+<main id="grid"></main>
+<div class="box" style="margin:0 24px 16px"><h3>전체 메모 (선택)</h3><textarea id="globalMemo" rows="3" placeholder="전체에 붙일 말"></textarea></div>
+<div class="drop" id="drop"></div>
+<script>
+const STORE_KEY = "dolpanjip_claude_pitch3_20261227_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const PAYLOAD_HEAD = ["채널: 돌판집", "유형: 돌판집 클로드 기획 후보 3선 선정"];
+const MD_PATH = "C:\\Users\\pcom\\agy-work\\기획\\돌판집_클로드기획_후보3선_20261227.md";
+const COMMON_CHECKS = [["'혹평' · '논란' 프레임", "0건 — 제목·대본·카드 어디에도 없음"], ["억지 '라이브 강자' 딱지", "0건"], ["오해 소지 '100% 생라이브'", "0건 — 라이브 평가 문장 자체를 안 씀"], ["근거 없는 수치", "0건 — 숫자는 전부 공식 영상 제목·올린 날·실측 조회수/좋아요에서 옴"], ["나레이션·자막의 '댓글' 낱말 · '~씨' · 뉴스체", "0건 (반응은 카드로만)"], ["제목 금지어 '찐' · 꼬리 2개+ · 약한 끝말(정체·비하인드·사건·특징·순간·것·한마디)", "0건"], ["미세 '출처:' · 분홍 알약 배지", "0개"]];
+const CANDS = [{"id": "C1", "track": "A", "durationSec": 22.5, "trackLabel": "트랙 A · 22.5초 · 무TTS 원음 직격 완주형", "group": "아일릿 (ILLIT) — 그룹 전체 (윤아·민주·모카·원희·이로하)", "gates": ["2개 세계관 충돌 (자석 애기 ↔ 체포하는 언니들)", "반전 (본인들이 '이젠 안 귀엽다' 선언)"], "titles": [{"l1": "데뷔 땐 뽀송 애기였는데", "l2": "이젠 어른 다 된 아일릿", "note": "1번 — 지시서의 사용자 방향 그대로 (13자 · 13자)"}, {"l1": "데뷔 땐 뽀송 애기였는데", "l2": "이젠 안 귀엽다는 아일릿ㅋㅋ", "note": "대안 — 2025 곡 제목 'NOT CUTE ANYMORE' 인용 (13자 · 15자)"}], "thumbId": "TEKyEQL-S8o", "viewsMeta": "데뷔 1,928만 → 2025 619만 → 2026 2,113만 (공식 4K 3편)", "oneSec": "같은 다섯 명이 2024년 '자석' 손동작 → 2025년 'I'm not cute anymore'를 부르며 웃다가 정색 → 2026년 '체포하겠어'로 표정부터 달라진 모습이 6~7초씩 바로 이어 붙는다. 아이돌을 몰라도 화면만 보면 '애기였는데 언니들 됐네ㅋㅋ'가 1초에 온다. 노래 제목 자체가 'NOT CUTE ANYMORE'라 설명이 필요 없다.", "sources": [{"label": "M2 — [최초공개] ILLIT 'Magnetic' (4K)", "url": "https://www.youtube.com/watch?v=TEKyEQL-S8o", "views": "19,281,344회", "date": "2024-03-25", "res": "3840×2160"}, {"label": "KBS Kpop — [뮤뱅 원테이크 4K] 'NOT CUTE ANYMORE'", "url": "https://www.youtube.com/watch?v=2zdR-L6EekI", "views": "6,188,117회", "date": "2025-11-28", "res": "3840×2160"}, {"label": "KBS Kpop — [뮤뱅 원테이크 4K HDR] '체포하겠어'", "url": "https://www.youtube.com/watch?v=Tj0TGHLW0QE", "views": "21,128,747회", "date": "2026-10-30", "res": "3840×2160"}, {"label": "(참고) HYBE LABELS — 'NOT CUTE ANYMORE' 공식 MV (베댓 출처)", "url": "https://www.youtube.com/watch?v=x_RYZsOfpKY", "views": "83,666,371회", "date": "2025-11-24", "res": "3520×2160"}], "comments": [{"author": "@azularrr", "likes": 59000, "text": "\"im not cute anymore\"\nsays while being the cutest things ever", "src": "공식 MV (x_RYZsOfpKY) 1위"}, {"author": "@aprilpark1397", "likes": 4200, "text": "전설의 데뷔곡 반열에 오를만하다고 봄", "src": "Magnetic 최초공개 (TEKyEQL-S8o)"}], "script": [{"t": "0.0–6.5", "type": "O", "src": "Magnetic 최초공개 4K", "what": "후렴 '자석' 손동작 단체 컷 — 0.0초부터 노래 원음 (확인판으로 원본 초 확정)", "sub": "2024 데뷔 'Magnetic'"}, {"t": "6.5–13.5", "type": "O", "src": "뮤뱅 원테이크 NCA 4K · 1:28~1:35 부근", "what": "'I'm not cute anymore' 부르며 웃다가 바로 정색하는 단체 컷 (베댓 861 '1:32 they smile and then go back to their straight face')", "sub": "2025 'NOT CUTE ANYMORE' → 가사 자막 'I'm not cute anymore' (제작 전 청취로 확인)"}, {"t": "7.0–13.0", "type": "카드", "src": "@azularrr 59,000", "what": "실측 베댓 카드 1개 (t0 7.0 · t1 13.0 · scale 0.8 · top 1540)", "sub": ""}, {"t": "13.5–21.0", "type": "O", "src": "뮤뱅 원테이크 체포하겠어 4K HDR", "what": "도입부 표정 변화 → 단체 안무 (베댓 335 '도입부 표정 변화에 치인다'). 원희 혼자 클로즈업은 쓰지 않음 — 원희 4편과 겹침", "sub": "2026 '체포하겠어'"}, {"t": "21.0–22.5", "type": "O", "src": "Magnetic 최초공개 4K", "what": "첫 장면 자석 포즈 1.5초 → 0.0초로 루프", "sub": ""}], "make": "엔진 idoltam.py 무TTS(N=0) 모드 · segments 전부 O(len 6.5/7.0/7.5/1.5) · cards 는 t0/t1 직접 시각. 원본 3편 모두 4K라 상반신 1.6~2배 확대해도 선명. 방송 로고·곡명 상자는 창 밖으로.", "checks": [["2024 데뷔 직후 '아류·표절' 다툼", "0건 — Magnetic 영상 베댓에 그 얘기(2,300)가 있지만 카드·대본에 안 씀"], ["'안 귀엽다' 단정", "0건 — 노래 제목·가사 인용만. 해외 5.9만 베댓도 '그 말 하면서 제일 귀여움'이라 오히려 맞물림"], ["원희 4편과 겹침", "체포하겠어 1위(7,500 '원희 웃는거')·6위(1,300 '원희 웃다가 0.1초만에 정색') 베댓이 원희 장면이지만, 원희 4편 '카메라 0.1초 변신'과 겹쳐 단독 클로즈업은 빼고 단체 컷만"], ["외모·몸매·노출 평가", "0건 — '뽀송/어른'은 분위기 비교만"], ["'어른 다 된' 표현", "막내 이로하가 2008년생으로 알려져 있어(제작 전 공식 프로필로 재확인) 국내 민법 성년(만 19세) 전이다 → 아래 '물어볼 것' 1번"]], "asks": ["2줄을 1번 '이젠 어른 다 된 아일릿'(사용자 방향 그대로)으로 갈지, 대안 '이젠 안 귀엽다는 아일릿ㅋㅋ'로 갈지 정해 주세요. 1번은 막내가 아직 만 19세 전이라 '어른' 말꼬리를 잡는 반응이 드물게 나올 수 있습니다. 대안은 노래 제목을 인용한 것이라 트집 잡을 데가 없습니다. 고르신 대로 만듭니다."], "sameAngle": "간이 검색(일반 검색 2개어)에서 'Magnetic→NOT CUTE ANYMORE→체포하겠어' 3단 비교 쇼츠는 못 찾음. 빈집검증.py(5개어+)는 안 돌려서 '빈집'이라고 단정하지 않음 — 고르시면 제작 전에 돌림."}, {"id": "C2", "track": "A", "durationSec": 22, "trackLabel": "트랙 A · 22초 · 무TTS 원음 직격 완주형", "group": "트와이스 (TWICE) — 9명", "gates": ["위계·서열 배신 (응원 소리 하나 → 10년 차 정상)", "2개 세계관 충돌 (2015 데뷔 무대 ↔ 2025 10주년 같은 노래)"], "titles": [{"l1": "팬 혼자 응원하던 데뷔곡", "l2": "10년 뒤 트와이스 근황", "note": "1번 (13자 · 13자)"}, {"l1": "응원 소리 작던 데뷔 무대", "l2": "10년 뒤 트와이스 근황", "note": "대안 — 0:02 원음을 들어 보고 여러 목소리면 이쪽 (13자 · 13자)"}], "thumbId": "vYkGpOeqp4g", "viewsMeta": "데뷔 무대 2,003만 → 10주년 무대 464만 (공식 · 4K)", "oneSec": "귀로 1초. 2015년 엠카 데뷔 무대 첫 2초에 관객석 응원법 목소리가 거의 하나만 들린다(해외 베댓 2.1만·1.1만·5천이 같은 곳을 짚음). 바로 이어 10년 뒤 같은 노래를 같은 9명이 그대로 춘다. 지금 트와이스가 얼마나 큰지는 누구나 아니까 '그때는 이랬다고?'가 저절로 나온다. 안무가 같아 화면 차이도 바로 보인다.", "sources": [{"label": "Mnet K-POP — TWICE 'Like OOH-AHH' Debut stage M COUNTDOWN 151022", "url": "https://www.youtube.com/watch?v=vYkGpOeqp4g", "views": "20,026,351회", "date": "2015-10-22", "res": "1920×1080"}, {"label": "TWICE 공식 — 'OOH-AHH하게' Live Stage @ 2025 TWICE FANMEETING [10VE UNIVERSE]", "url": "https://www.youtube.com/watch?v=904UMBcnaC4", "views": "4,642,513회", "date": "2025-11-03", "res": "3840×2160"}, {"label": "(보조) SBSKPOP — 《Debut Stage》 OOH-AHH하게 @인기가요 20151025", "url": "https://www.youtube.com/watch?v=8HXIMGrLeZU", "views": "5,852,979회", "date": "2015-10-25", "res": "1920×1080"}], "comments": [{"author": "@뿅74", "likes": 3400, "text": "진짜 좋다 편곡 안하고 댄스브레이크같은거 추가 안하고\n아예 쌩으로 데뷔곡 불러주는거 너무 좋다\n뭐 편곡 잘하면 좋기야 하겠지만 오래된 팬들은 편곡버전보다\n이렇게 아예 원곡으로 불러주면 진짜 행복해짐", "src": "10주년 무대 (904UMBcnaC4) 1위"}, {"author": "@gyuriousjang563", "likes": 21000, "text": "I hope that fangirl who's doing the fanchant at 0:02 is having a nice day", "src": "데뷔 무대 (vYkGpOeqp4g) 1위"}], "script": [{"t": "0.0–6.0", "type": "O", "src": "엠카 데뷔 무대 0:00~0:06", "what": "도입부 · 관객석 응원법 목소리(0:02) — 0.0초부터 원음", "sub": "2015 데뷔 무대"}, {"t": "0.8–5.8", "type": "카드(선택)", "src": "@gyuriousjang563 21,000", "what": "보조 카드 — 영어 원문 그대로. 빼도 됨", "sub": ""}, {"t": "6.0–12.0", "type": "O", "src": "10VE UNIVERSE 4K", "what": "같은 도입부 · 9명 · 객석 함성", "sub": "10년 뒤 · 같은 노래"}, {"t": "7.0–12.0", "type": "카드", "src": "@뿅74 3,400", "what": "실측 베댓 카드 1개 (t0 7.0 · t1 12.0 · scale 0.8 · top 1540)", "sub": ""}, {"t": "12.0–17.0", "type": "O", "src": "2015 ↔ 2025", "what": "후렴 'OOH-AHH하게' 같은 동작을 2.5초씩 맞붙임 (같은 박자에서 칼컷)", "sub": ""}, {"t": "17.0–22.0", "type": "O", "src": "10VE UNIVERSE 4K", "what": "엔딩 포즈 + 함성 → 2015 첫 장면으로 루프", "sub": ""}], "make": "엔진 idoltam.py 무TTS(N=0) · segments 전부 O(len 6.0/6.0/2.5/2.5/5.0) · cards t0/t1. 엠카 2015 화면 왼쪽 위 로고·곡명 상자는 창 밖으로. 2025는 4K라 얼굴 확대 여유 있음.", "checks": [["'팬 혼자' 말", "베댓 다수(2.1만·1.1만·5천·4,600)가 '0:02 혼자 응원법'을 짚은 것에 근거. 제작 전 원음을 직접 들어 여러 목소리면 1줄을 대안으로 바꿈 → '물어볼 것' 2번"], ["'10년'", "2015-10 데뷔 → 2025-10 팬미팅(공식 영상 2025-11-03 올림)"], ["멤버 활동 중단 이력", "0건 — 언급 안 함. '9명 그대로'는 공식 영상 화면 + 베댓(2,200 '10 years, members all remain intact')"], ["라이브 실력 평가", "0건 — 카드는 '편곡 없이 원곡 그대로' 원문만"], ["외모 비교", "0건 — '늙었다/그대로' 같은 외모 말을 쓰지 않음"]], "asks": ["1줄 '팬 혼자 응원하던 데뷔곡'은 2015 데뷔 무대 0:02 원음을 제작 전에 들어 보고 확정하겠습니다. 응원 목소리가 여럿이면 대안 '응원 소리 작던 데뷔 무대'로 바꿔도 될지 알려 주세요."], "sameAngle": "간이 검색(한·영 3개어)에서 '데뷔 무대 응원법 → 10주년 같은 노래' 쇼츠는 못 찾음. 빈집검증.py 미실행 — '빈집' 단정 안 함."}, {"id": "C3", "track": "B", "durationSec": 47, "trackLabel": "트랙 B · 46~49초 · 연차 비교 · 교차 팬덤형 (Harin 반말 전달체)", "group": "아이오아이 (I.O.I) — 2015 프로듀스101 연습생 → 2026 재결합", "gates": ["위계·서열 배신 (101 연습생 중 하나 → 10년 뒤 음방 1위)", "연차 비교 (2015 → 2016 → 2026)"], "titles": [{"l1": "픽미 부르던 프듀 연습생들", "l2": "10년 지나도 그대로ㅋㅋ", "note": "1번 — 1초 공감(그대로)을 앞에 (14자 · 13자)"}, {"l1": "픽미 부르던 프듀 연습생들", "l2": "10년 뒤 음방 1위 찍음", "note": "대안 — 반전(1위)을 앞에 (14자 · 14자)"}], "thumbId": "M3rg-rh6MPo", "viewsMeta": "2015 PICK ME 5,482만 → 2026 뮤뱅 122만 · 음중 583만 · 1위 117만", "oneSec": "'픽미 픽미 픽미 업'은 아이돌을 안 봐도 아는 노래다. 2015년 연습생들이 무대 가득 손가락질하던 그 노래를 10년 뒤 같은 사람들이 다시 부르는데 얼굴이 그대로다. 2026년 음중 1위 베댓(1만)도 '다들 하나도 안 늙어서 재결합이 아니라 그냥 컴백한 기분'이다. 마지막에 '음악중심 1위' 반전을 한 번 더 건다.", "sources": [{"label": "Mnet K-POP — Produce101 'PICK ME' M COUNTDOWN 151217", "url": "https://www.youtube.com/watch?v=M3rg-rh6MPo", "views": "54,815,810회", "date": "2015-12-17", "res": "1920×1080"}, {"label": "KBS Kpop — 뮤직뱅크 I.O.I 너무너무너무 (2016)", "url": "https://www.youtube.com/watch?v=xRhEG3eqInk", "views": "5,067,751회", "date": "2016-10-28", "res": "1920×1080"}, {"label": "KBS Kpop — Pick Me + Dream Girls + 너무너무너무 (뮤직뱅크 260522)", "url": "https://www.youtube.com/watch?v=YsKsLFEIrfU", "views": "1,223,561회", "date": "2026-05-22", "res": "1920×1080"}, {"label": "MBCkpop — I.O.I '갑자기' 쇼! 음악중심 260523", "url": "https://www.youtube.com/watch?v=5olSAzpqZsQ", "views": "5,833,958회", "date": "2026-05-23", "res": "1920×1080"}, {"label": "MBCkpop — [음악중심 미방분] 7월 1주차 1위 I.O.I '갑자기' 260704", "url": "https://www.youtube.com/watch?v=DAisKP7BZGM", "views": "1,165,329회", "date": "2026-07-04", "res": "1920×1080"}], "comments": [{"author": "@제민-w1d", "likes": 10000, "text": "다들 하나도 안 늙어서 재결합이 아니라 그냥 컴백 한 기분임", "src": "음악중심 갑자기 (5olSAzpqZsQ) 1위"}, {"author": "@콜라-t5b", "likes": 151, "text": "10년이 지나도 그대로네", "src": "뮤뱅 2026 메들리 (YsKsLFEIrfU)"}], "script": [{"t": "0.0–5.5", "type": "O", "src": "PICK ME 엠카 2015", "what": "후렴 'Pick me pick me pick me up' 손가락 동작 — 0.0초 원음", "sub": "픽미 픽미 픽미 업 (← 가사 자막은 제작 전 청취 확인)"}, {"type": "N", "tts": "이 노래 기억나? 프로듀스 백일 연습생들이 부르던 픽미인데,", "subs": ["이 노래 기억나?", "프로듀스101 연습생들이", "부르던 픽미인데"], "emph": "", "src": "PICK ME 엠카 2015", "what": "훗날 I.O.I 멤버가 잡힌 컷 (확인판에서 얼굴 대조 필수)"}, {"type": "N", "tts": "여기서 뽑힌 아이오아이는, 일 년도 안 돼 흩어졌는데", "subs": ["여기서 뽑힌 아이오아이는", "1년도 안 돼 흩어졌는데"], "emph": "1년도 안 돼", "src": "뮤뱅 2016 너무너무너무", "what": "2016 활동 무대"}, {"t": "≈2.5초", "type": "O", "src": "뮤뱅 2016 너무너무너무", "what": "후렴 원음", "sub": ""}, {"type": "N", "tts": "십 년 뒤, 그 노래를 다시 꺼냈더니", "subs": ["10년 뒤", "그 노래를 다시 꺼냈더니"], "emph": "", "src": "뮤뱅 2026 메들리", "what": "메들리 시작"}, {"t": "≈8.0초", "type": "O", "src": "뮤뱅 2026 메들리", "what": "Pick Me 구간 → 다시 모여 너무너무너무 (같은 손가락 동작 맞춤)", "sub": ""}, {"type": "N", "tts": "보는 사람들은, 재결합이 아니라 그냥 컴백 같다는데", "subs": ["보는 사람들은", "재결합이 아니라", "그냥 컴백 같다는데"], "emph": "그냥 컴백", "src": "음중 2026 갑자기", "what": "카드 @제민-w1d 1만 (from_sub '보는 사람들은' · hold 0.8)"}, {"t": "≈5.0초", "type": "O", "src": "음중 2026 갑자기", "what": "후렴 원음", "sub": ""}, {"type": "N", "tts": "신곡 갑자기로, 음악중심 일 위까지 찍었다고", "subs": ["신곡 '갑자기'로", "음악중심 1위까지 찍었다고"], "emph": "1위까지", "src": "음중 1위 미방분 260704", "what": "1위 발표 화면"}, {"t": "≈6.5초 + 1.5초", "type": "O", "src": "음중 1위 미방분 → PICK ME 2015", "what": "1위 앵콜 원음 → 마지막 1.5초 2015 손가락 컷으로 루프", "sub": ""}], "make": "엔진 idoltam.py(나레이션 있는 편) 또는 덕칼럼형 talkitup — Harin normal 7.6음절/초. 나레이션 다섯 줄 ≈ 15.8초 + 원음 ≈ 29초 + 쉼 ≈ 46~49초. 카드는 from_sub(나레이션 덩어리)에 건다. 0.0초는 원음, 끝도 원음(루프).", "checks": [["재결합 인원", "2026년 무대는 9명(베댓 3,600 '9명 다'), 2016년 활동 인원과 다름 → '완전체'·인원수·불참 멤버 언급 0건"], ["'1년도 안 돼 흩어졌는데'", "2016-05 데뷔 → 2017-01 마지막 공연(공개된 활동 기간). 흩어진 까닭은 말 안 함"], ["'처음이자 마지막 음중'", "안 씀 — 9,700 베댓이 있지만 2016 출연 기록을 확인 못 함"], ["공중파 출연 제한 이야기", "안 씀 — KBS 영상 베댓 5,000이지만 확인 안 된 다툼 소재"], ["'국민 프로듀서가 뽑은'", "안 씀 — 프로듀스 투표 조작 판결 소재라 '여기서 뽑힌'으로만"], ["'음악중심 1위'", "MBCkpop 공식 영상 제목 «7월 1주차 1위 I.O.I 갑자기»(2026-07-04)"]], "asks": ["2줄을 1번 '10년 지나도 그대로ㅋㅋ'(1초 공감 쪽)로 할지, 대안 '10년 뒤 음방 1위 찍음'(반전 쪽)으로 할지 골라 주세요."], "sameAngle": "간이 검색(2개어)에서 'PICK ME 연습생 → 10년 뒤 음중 1위' 연차 비교 쇼츠는 못 찾음(1위 소감 직캠 1편뿐). 빈집검증.py 미실행 — '빈집' 단정 안 함."}];
+const DROPPED = [["엔시티 드림 — 'Chewing Gum' 데뷔(2016) vs 10주년 파티 같은 곡(2026, 공식 83만)", "2026년 활동 영상이 6명 표기, '6드림' 반응. 7명이던 데뷔 무대와 나란히 두면 '한 명 어디 갔냐'를 부르니 뺌"], ["2015 데뷔 동기 '데뷔곡 10년 뒤' TOP4 (세븐틴 아낀다·여자친구 유리구슬·오마이걸 큐피드)", "10년 뒤 무대가 직캠뿐이고 공식 16:9 원본이 없어 4개를 못 채움"], ["아일릿 2026 SBS 가요대전", "아일릿이 안 나옴. 'NOT CUTE ANYMORE' 가요대전 무대는 2025-12-25 것이라 2026 최신은 '체포하겠어'(뮤뱅 4K)로 바꿈"]];
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];});}
+function load(){try{const v=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(v&&typeof v==="object")return v;}catch(e){}return {sel:{},title:{},memo:{},globalMemo:""};}
+let state=load();
+state.sel=state.sel||{};state.title=state.title||{};state.memo=state.memo||{};
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+
+function scriptHtml(c){
+  let h='<table><tr><th>'+(c.track==="A"?"시각":"차례")+'</th><th>칸</th><th>'+(c.track==="A"?"화면·소리":"읽는 글 / 원음")+'</th><th>화면 글</th></tr>';
+  c.script.forEach(function(r,i){
+    if(r.type==="N"){
+      const subs=r.subs.map(esc).join(" / ")+(r.emph?' · <span style="color:#f87171">빨강 «'+esc(r.emph)+'»</span>':"");
+      h+='<tr><td class="k">'+(i+1)+'</td><td class="ty N">N</td><td>«'+esc(r.tts)+'»<br><small style="color:#9ca3af">'+esc(r.src)+' — '+esc(r.what)+'</small></td><td>'+subs+'</td></tr>';
+    }else{
+      const cls=r.type.indexOf("카드")===0?"C":"O";
+      h+='<tr><td class="k">'+esc(r.t||(i+1))+'</td><td class="ty '+cls+'">'+esc(r.type)+'</td><td>'+esc(r.what)+'<br><small style="color:#9ca3af">'+esc(r.src)+'</small></td><td>'+esc(r.sub||"—")+'</td></tr>';
+    }
+  });
+  return h+'</table>';
+}
+function checksHtml(c){
+  let h='<table>';
+  COMMON_CHECKS.concat(c.checks).forEach(function(x){h+='<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td></tr>';});
+  return h+'</table>';
+}
+function cardHtml(c){
+  const sel=!!state.sel[c.id];
+  const ti=state.title[c.id]||0;
+  const t=c.titles[ti]||c.titles[0];
+  const url=c.sources[0].url;
+  let titles='';
+  c.titles.forEach(function(x,k){
+    titles+='<label><input type="radio" name="t_'+esc(c.id)+'" data-title="'+esc(c.id)+'" value="'+k+'"'+(k===ti?" checked":"")+'> <b>'+esc(x.l1)+'</b> / <b>'+esc(x.l2)+'</b><br><small>'+esc(x.note)+'</small></label>';
+  });
+  let srcs='<table><tr><th>영상</th><th>조회수</th><th>올린 날</th><th>해상도</th></tr>';
+  c.sources.forEach(function(s){srcs+='<tr><td><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></td><td class="k">'+esc(s.views)+'</td><td class="k">'+esc(s.date)+'</td><td class="k">'+esc(s.res)+'</td></tr>';});
+  srcs+='</table>';
+  let cms='';
+  c.comments.forEach(function(m){cms+='<div class="cm"><b>'+esc(m.author)+'</b> · 좋아요 <span class="lk">'+Number(m.likes).toLocaleString()+'</span> <small style="color:#9ca3af">('+esc(m.src)+')</small>\n'+esc(m.text)+'</div>';});
+  let asks='';c.asks.forEach(function(a){asks+='<li>'+esc(a)+'</li>';});
+  return '<article id="card_'+esc(c.id)+'" class="'+(sel?"sel":"")+'">'+
+    '<div class="tags"><span class="tag id">'+esc(c.id)+'</span><span class="tag '+esc(c.track)+'">'+esc(c.trackLabel)+'</span>'+c.gates.map(function(g){return '<span class="tag">'+esc(g)+'</span>';}).join("")+'</div>'+
+    '<div class="group">'+esc(c.group)+'</div>'+
+    '<div class="prev"><div class="head"><div class="l1">'+esc(t.l1)+'</div><div class="l2">'+esc(t.l2)+'</div></div>'+
+    '<img src="https://i.ytimg.com/vi/'+esc(c.thumbId)+'/hqdefault.jpg" alt="'+esc(c.id)+' 공식 썸네일" loading="lazy">'+
+    '<a class="ov" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">↗ 유튜브에서 바로 보기</a></div>'+
+    '<div style="color:#9ca3af;font-size:12px;margin-top:6px">'+esc(c.viewsMeta)+'</div>'+
+    '<div class="titles">'+titles+'</div>'+
+    '<div class="box one"><h3>1초 공감 포인트</h3>'+esc(c.oneSec)+'</div>'+
+    '<div class="box"><h3>대본 초안 전문</h3>'+scriptHtml(c)+'<div style="margin-top:6px;color:#9ca3af;font-size:12px">제작 메모: '+esc(c.make)+'</div></div>'+
+    '<div class="box"><h3>실측 베댓 (원문 그대로)</h3>'+cms+'</div>'+
+    '<details class="box"><summary>공식 16:9 원본 '+c.sources.length+'편 (실측 조회수·올린 날·해상도)</summary>'+srcs+'</details>'+
+    '<div class="box"><h3>여론·팩트 공격 방어 체크</h3>'+checksHtml(c)+'<div style="margin-top:6px;color:#9ca3af;font-size:12px">같은 관점: '+esc(c.sameAngle)+'</div></div>'+
+    '<div class="box ask"><h3>물어볼 것</h3><ul style="margin:0;padding-left:18px">'+asks+'</ul></div>'+
+    '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="pick'+(sel?" active":"")+'" data-pick="'+esc(c.id)+'">'+(sel?"✅ 고름":"이 기획으로")+'</button></div>'+
+    '<input type="text" style="margin-top:8px" data-memo="'+esc(c.id)+'" value="'+esc(state.memo[c.id]||"")+'" placeholder="'+esc(c.id)+' 메모 (선택)">'+
+  '</article>';
+}
+function render(){
+  document.getElementById("grid").innerHTML=CANDS.map(cardHtml).join("");
+  document.getElementById("globalMemo").value=state.globalMemo||"";
+  let d='<b>찾다가 뺀 것</b><ul>';DROPPED.forEach(function(x){d+='<li><b>'+esc(x[0])+'</b> — '+esc(x[1])+'</li>';});
+  document.getElementById("drop").innerHTML=d+'</ul>';
+  count();
+}
+function count(){document.getElementById("count").textContent=CANDS.filter(function(c){return state.sel[c.id];}).length;}
+function payload(){
+  const picked=CANDS.filter(function(c){return state.sel[c.id];});
+  const L=PAYLOAD_HEAD.slice();
+  L.push("선택요약: 고름 "+picked.length+"개 / 후보 "+CANDS.length+"개");
+  L.push("");L.push("[고름]");
+  picked.forEach(function(c){
+    const ti=state.title[c.id]||0;const t=c.titles[ti]||c.titles[0];
+    L.push("- "+c.id+" ["+c.trackLabel.split(" · ").slice(0,2).join("·")+"] "+c.group+" | "+t.l1+" / "+t.l2+" (제목 "+(ti===0?"1번":"대안")+")");
+    if(state.memo[c.id])L.push("  메모: "+state.memo[c.id]);
+  });
+  if(state.globalMemo){L.push("");L.push("[전체 메모]");L.push(state.globalMemo);}
+  L.push("");L.push("기획 문서: "+MD_PATH);
+  return L.join("\n");
+}
+function setSt(s){document.getElementById("st").textContent=s;}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){return false;}}
+document.addEventListener("click",function(e){
+  const b=e.target.closest("[data-pick]");
+  if(b){const id=b.getAttribute("data-pick");state.sel[id]=!state.sel[id];save();render();return;}
+});
+document.addEventListener("change",function(e){
+  const r=e.target.closest("[data-title]");
+  if(r){state.title[r.getAttribute("data-title")]=Number(r.value);save();render();}
+});
+document.addEventListener("input",function(e){
+  const m=e.target.closest("[data-memo]");
+  if(m){state.memo[m.getAttribute("data-memo")]=m.value;save();}
+  if(e.target.id==="globalMemo"){state.globalMemo=e.target.value;save();}
+});
+document.getElementById("allBtn").addEventListener("click",function(){CANDS.forEach(function(c){state.sel[c.id]=true;});save();render();setSt("3개 모두 골랐어요");});
+document.getElementById("clearBtn").addEventListener("click",function(){state.sel={};save();render();setSt("선택을 모두 풀었어요");});
+document.getElementById("sendBtn").addEventListener("click",async function(){
+  const n=CANDS.filter(function(c){return state.sel[c.id];}).length;
+  if(!n){setSt("먼저 '이 기획으로'를 하나 이상 눌러 주세요");return;}
+  const text=payload();
+  const copied=await copyText(text);
+  setSt("보내는 중…");
+  try{
+    const res=await fetch(SEND_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})});
+    if(res.ok){setSt("보냈어요 ("+n+"개)"+(copied?" · 복사도 됨":""));document.getElementById("fallback").style.display="none";}
+    else{throw new Error("HTTP "+res.status);}
+  }catch(err){
+    setSt("보내기 실패("+err.message+") — 아래 글을 붙여 넣어 주세요"+(copied?" · 이미 복사됨":""));
+    document.getElementById("fbText").value=text;document.getElementById("fallback").style.display="block";
+  }
+});
+render();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798342995 -->
