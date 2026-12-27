@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[돌판집] 클로드 새 후보 5선 · 2026-12-27</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--txt:#e8eaf0;--sub:#9ca3af;--yel:#F7FF3C;--acc:#7dd3fc;--ok:#86efac;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:14px;line-height:1.55}
+header{padding:20px 24px 8px}
+h1{font-size:20px;margin:0 0 6px}
+.lead{color:var(--sub);font-size:13px}
+.bar{position:sticky;top:0;z-index:5;background:#0f1115ee;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{background:#232836;color:var(--txt);border:1px solid #3a4152;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+button:hover{background:#2d3344}
+button.primary{background:#2563eb;border-color:#2563eb}
+button.pick.active{background:#16a34a;border-color:#16a34a}
+#st{color:var(--ok);font-size:13px;margin-left:6px}
+#count{color:var(--yel);font-weight:700}
+main{padding:16px 24px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+article.sel{border-color:#16a34a;box-shadow:0 0 0 2px #16a34a55}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#273046;color:#cbd5e1}
+.tag.id{background:#1d4ed8;color:#fff;font-weight:700}
+.tag.A{background:#7c2d12;color:#fed7aa}.tag.B{background:#3b0764;color:#e9d5ff}
+.group{font-weight:700;font-size:15px;margin:4px 0 10px}
+.prev{position:relative;border-radius:10px;overflow:hidden;background:#000}
+.prev .head{position:absolute;left:0;right:0;top:0;padding:12px 8px 26px;text-align:center;background:linear-gradient(#000c,#0000);pointer-events:none}
+.prev .l1{color:var(--yel);font-weight:900;font-size:22px;-webkit-text-stroke:1.2px #000;text-shadow:0 0 3px #000,0 0 3px #000}
+.prev .l2{color:#fff;font-weight:800;font-size:15px;-webkit-text-stroke:.6px #000;text-shadow:0 0 3px #000}
+.prev img{display:block;width:100%}
+.prev a.ov{position:absolute;right:8px;bottom:8px;background:#000b;color:#fff;padding:5px 10px;border-radius:8px;text-decoration:none;font-size:12px}
+.titles{margin:10px 0}
+.titles label{display:block;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.titles label small{color:var(--sub)}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.box h3{margin:0 0 6px;font-size:13px;color:var(--acc)}
+.one{background:#10251a;border-color:#14532d}
+.cm{background:#0b0d12;border-radius:8px;padding:8px 10px;margin-bottom:6px;white-space:pre-wrap}
+.cm b{color:#e5e7eb}.cm .lk{color:var(--warn);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{border-bottom:1px solid var(--line);padding:5px 4px;vertical-align:top;text-align:left}
+th{color:var(--sub);font-weight:600}
+td.k{white-space:nowrap;color:#cbd5e1}
+.ty{font-weight:700}.ty.O{color:#fdba74}.ty.N{color:#c4b5fd}.ty.C{color:#86efac}
+.ask{background:#2a1f05;border-color:#854d0e}
+details summary{cursor:pointer;color:var(--acc)}
+a{color:var(--acc)}
+textarea,input[type=text]{width:100%;background:#0b0d12;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px;font-size:13px}
+#fallback{display:none;margin:0 24px 16px}
+.drop{margin:0 24px 30px;color:var(--sub);font-size:13px}
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<header>
+  <h1>[돌판집] 클로드 새 후보 5선 · 순혈 K-POP 아이돌 · 웃음·돌발·충돌</h1>
+  <div class="lead">2026-12-27 · maker(클로드) 전담 · 영상 다운로드·TTS·렌더 안 함 · 조회수·베댓은 yt-dlp 메타데이터 실측.<br>
+  반영: 데뷔↔현재 회상·무대 이어붙이기·잔잔한 미담 0편 · 축 1(선후배 충돌)·축 2(무대·생방 돌발)·축 3(예능 본캐) 분산 · '혹평/논란' 0 · '라이브 강자' 0.</div>
+</header>
+<div class="bar">
+  <button id="allBtn" type="button">☑️ 한꺼번에 모두 고르기</button>
+  <button id="clearBtn" type="button">선택 모두 해제</button>
+  <button id="sendBtn" class="primary" type="button">고른 기획 보내기</button>
+  <span>고름 <span id="count">0</span>개</span>
+  <span id="st"></span>
+</div>
+<div id="fallback" class="box"><h3>보내기가 안 됐어요 — 아래 글을 복사해 붙여 넣어 주세요 (이미 복사도 시도했어요)</h3><textarea id="fbText" rows="10" readonly></textarea></div>
+<main id="grid"></main>
+<div class="box" style="margin:0 24px 16px"><h3>전체 메모 (선택)</h3><textarea id="globalMemo" rows="3" placeholder="전체에 붙일 말"></textarea></div>
+<div class="drop" id="drop"></div>
+<script>
+const STORE_KEY = "dolpanjip_claude_new5_20261227_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const PAYLOAD_HEAD = ["채널: 돌판집", "유형: 돌판집 클로드 새 후보 5선 선정"];
+const MD_PATH = "C:\\Users\\pcom\\agy-work\\기획\\돌판집_클로드기획_새후보5선_20261227.md";
+const COMMON_CHECKS = [["'혹평' · '논란' 프레임", "0건 — 제목·대본·카드 어디에도 없음"], ["억지 '라이브 강자' · '100% 생라이브'", "0건 — 라이브 실력 평가 문장 자체를 안 씀"], ["'데뷔 vs 현재' · 'N년 전 vs 지금' · 무대 이어붙이기 · 잔잔한 미담", "0편 (C1·C2·C3 폐기 원인 재발 0)"], ["근거 없는 수치", "0건 — 숫자는 공식 영상 제목·올린 날·yt-dlp 실측 조회수/좋아요에서만"], ["나레이션·자막의 '댓글' 낱말 · '~씨' · 뉴스체", "0건 (반응은 카드로만)"], ["제목 금지어 '찐' · 꼬리 2개+ · 약한 끝말(정체·비하인드·사건·특징·순간·것·한마디)", "0건"], ["미세 '출처:' · 분홍 알약 배지", "0개"], ["박나래 · 비아이돌(배우·트로트·일반인) 주인공 · 과거 사생활 재소환 · 저작권 강경 대행사 원본", "0건 — 원본은 전부 방송사·소속사·주최 매체 공식 채널"]];
+const CANDS = [{"id": "D1", "track": "A", "durationSec": 22.5, "trackLabel": "트랙 A · 22.5초 · 무TTS 원음 직격 완주형 · 축 3", "group": "투모로우바이투게더 (TXT) 수빈 — 자컨 'TO DO X TXT' EP.162 그라운드 배틀", "gates": ["축 3 — 비하인드 본캐 / 현실 반응", "돌발 (촬영감독님 꽈당)"], "titles": [{"l1": "촬영감독님 넘어지자", "l2": "수빈이 돌아와서 한 말ㅋㅋ", "note": "1번 (10자 · 14자) — 펀치 대사는 숨김"}, {"l1": "넘어진 감독님 보고", "l2": "다시 뛰어온 수빈ㅋㅋ", "note": "대안 (10자 · 11자)"}], "thumbId": "f1G8UGq2Ot4", "viewsMeta": "공식 TXT 채널 237만 회 · 4K · 2025-09-22", "oneSec": "수빈을 쫓던 촬영감독님이 0.0초에 그대로 넘어지고 화면이 휘청인다. 아이돌을 몰라도 '사람 넘어짐'은 1초 만에 웃긴다. 그런데 수빈이 게임을 멈추고 돌아와서 '다쳤어요, 아니면 창피해요?'를 묻고, 감독님은 '제발 가 주세요..'. 걱정과 드립이 한 문장에 같이 들어 있어 비관심자도 끝까지 본다. 해외 베댓 1위급(2,300)이 바로 이 대사.", "sources": [{"label": "TOMORROW X TOGETHER OFFICIAL — [TO DO X TXT] EP.162 그라운드 배틀", "url": "https://www.youtube.com/watch?v=f1G8UGq2Ot4", "views": "2,371,152회", "date": "2025-09-22", "res": "3840×2160"}], "comments": [{"author": "@sandhanitizer5", "likes": 2300, "text": "21:32 soobin to the staff who fall:\n\"are you hurt? or just embarrassed\" 😂😭", "src": "EP.162 베댓 2위"}, {"author": "@auge.n_blick", "likes": 496, "text": "21:32 \"가주세요 제발..\"  진짜ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅠㅠ 개뿜었네", "src": "EP.162 한국어 시각 베댓 1위"}, {"author": "@jinsoob08", "likes": 496, "text": "21:17 The cameraman tripped while going after soobin but soobin came back and comforted him, asked him if he's ok or is he embarrassed, thankfully the cameraman was not hurt and just embarrassed…", "src": "EP.162 (사실 확인용 — 다치지 않음)"}], "script": [{"t": "0.0–4.0", "type": "O", "src": "EP.162 21:13~21:17", "what": "수빈 쫓던 촬영감독님이 넘어지며 화면이 휘청 — 0.0초부터 원음(발소리·비명·웃음)", "sub": "— (원음만)"}, {"t": "4.0–10.5", "type": "O", "src": "EP.162 21:17~21:24", "what": "멤버·스태프 웃음 터짐 → 수빈이 게임 멈추고 감독님 쪽으로 돌아옴", "sub": "원음 대사 그대로 (받아쓰기로 확정)"}, {"t": "6.0–12.0", "type": "카드", "src": "@sandhanitizer5 2,300", "what": "실측 베댓 카드 (t0 6.0 · t1 12.0)", "sub": ""}, {"t": "10.5–17.5", "type": "O", "src": "EP.162 21:25~21:33", "what": "수빈 질문 → 감독님 '가주세요 제발..' — 두 박자는 실제 말한 때에 맞춰 앞말→뒷말 나눠 띄움", "sub": "«(수빈 질문 — 원음 청취로 확정)» → «가주세요 제발..»"}, {"t": "17.5–21.0", "type": "O", "src": "EP.162 21:33~21:37", "what": "수빈 '화이팅' 하고 다시 뛰어감 (베댓 292 'went on saying fighting')", "sub": "원음 그대로"}, {"t": "17.0–21.0", "type": "카드", "src": "@auge.n_blick 496", "what": "한국어 베댓 카드 (t0 17.0 · t1 21.0)", "sub": ""}, {"t": "21.0–22.5", "type": "O", "src": "EP.162 21:12~21:13.5", "what": "넘어지기 직전 1.5초 → 0.0초로 루프", "sub": ""}], "make": "idoltam.py 무TTS(N=0) · segments 전부 O · cards t0/t1 직접 시각. 원본 4K라 9:16 창으로 잘라도 선명. 받아쓰기는 faster-whisper(로컬)로 수빈 실제 대사만 확정.", "checks": [["스태프 조롱 프레임", "0건 — 다치지 않았다는 베댓(496) 확인, 수빈이 돌아와 챙기는 흐름으로만"], ["수빈 대사 각색", "영문 번역 베댓 기반 → 한국어 원음 받아쓰기로 확정 전엔 자막 안 박음"], ["외모·키·몸무게 언급", "0건 (같은 편 23:22 '살쪘다' 구간은 안 씀)"]], "asks": ["촬영감독님 얼굴이 몇 프레임 보입니다(공식 영상에 그대로 나옴). 얼굴 클로즈업은 피하고 넘어지는 동작 위주로 자를 생각인데 괜찮을까요?"], "sameAngle": "빈집검증.py 6개어(KR): 상위 5편이 전부 TXT 공식 자컨 본편·옛 팬 모음 — 이 장면만 다룬 쇼츠는 검색에 안 잡힘."}, {"id": "D2", "track": "A", "durationSec": 23, "trackLabel": "트랙 A · 23초 · 무TTS 원음 직격 완주형 · 축 2", "group": "에스파 (aespa) — 2025 ASEA 수상소감 '에스포'", "gates": ["축 2 — 생방 돌발 · 마이크 · 현웃", "레전드 대처 (닝닝 '아리가또 고자이마스' 마무리)"], "titles": [{"l1": "수상소감 하다가", "l2": "그룹 이름 틀린 에스파ㅋㅋ", "note": "1번 (8자 · 14자) — '에스포'는 원음으로만 공개"}, {"l1": "생방 수상소감에서", "l2": "웃참 실패한 에스파", "note": "대안 (9자 · 10자)"}], "thumbId": "-HkEkNHBUFA", "viewsMeta": "주최 매체 뉴스엔 공식 1080p · 2025-05-30 (같은 장면 리액션 직캠 75.6만)", "oneSec": "자기 그룹 이름을 '에스포'라고 말하는 순간 0.0초. 누구나 아는 실수라 1초에 터진다. 닝닝이 먼저 웃음이 터지고, 윈터가 수습하러 마이크를 잡았다가 또 빵 터지고, 마지막엔 중국인 멤버 닝닝이 일본어로 '아리가또 고자이마스'로 마무리. 실수 → 웃참 실패 → 엉뚱한 대처가 20초 안에 세 번 연달아 온다.", "sources": [{"label": "뉴스엔(Newsen) — [ASEA2025] 에스파 THE PLATINUM 수상소감 (0:55 부근)", "url": "https://www.youtube.com/watch?v=-HkEkNHBUFA", "views": "5,384회", "date": "2025-05-30", "res": "1920×1080"}, {"label": "(베댓 출처·영상 안 씀) 달고나CAM — 에스포? 수상소감 웃참 실패 Reaction 4K", "url": "https://www.youtube.com/watch?v=bJBztw4macs", "views": "756,040회", "date": "2025-05-29", "res": "3840×2160"}], "comments": [{"author": "@hahahannahdul", "likes": 1500, "text": "Im sorry how can't someone can hold their laughs i burst out after winter came to speak and also broke into laugh😂😂😂", "src": "리액션 직캠 베댓 1위"}, {"author": "@MicheaLaudia", "likes": 1400, "text": "Ningning out of nowhere said arigato gozaimaisu is killing me lmao,", "src": "리액션 직캠 베댓 2위"}, {"author": "@isfp____", "likes": 579, "text": "에스포 기다리고 있었읍니다…", "src": "리액션 직캠 한국어 베댓 1위"}], "script": [{"t": "0.0–4.5", "type": "O", "src": "뉴스엔 0:50~0:55", "what": "카리나 소감 중 '에스포' — 0.0초 원음 직격", "sub": "말한 그대로 «…에스포…» (청취로 확정)"}, {"t": "4.5–10.5", "type": "O", "src": "뉴스엔 0:55~1:01", "what": "닝닝 웃음 터짐 → 멤버들 줄줄이 웃참 실패", "sub": "—"}, {"t": "5.0–11.0", "type": "카드", "src": "@isfp____ 579", "what": "한국어 베댓 카드 (t0 5.0 · t1 11.0)", "sub": ""}, {"t": "10.5–16.5", "type": "O", "src": "뉴스엔 1:01~1:07", "what": "윈터가 수습하려 마이크 잡았다가 또 빵 터짐", "sub": "원음 그대로"}, {"t": "16.5–21.5", "type": "O", "src": "뉴스엔 1:07~1:12", "what": "닝닝 '아리가또 고자이마스'로 마무리 + 객석 웃음", "sub": "«아리가또 고자이마스»"}, {"t": "16.5–21.5", "type": "카드", "src": "@MicheaLaudia 1,400", "what": "베댓 카드 (t0 16.5 · t1 21.5)", "sub": ""}, {"t": "21.5–23.0", "type": "O", "src": "뉴스엔 0:49~0:50.5", "what": "'에스포' 직전 1.5초 → 루프", "sub": ""}], "make": "idoltam.py 무TTS(N=0). 원본 1080p 무대 와이드라 9:16 창은 말하는 멤버를 따라 팬(path). 시상식 하단 자막·로고는 ban 으로 창 밖에.", "checks": [["'태도' 지적 소수 반응 (원본 아래 '態度悪い' 3 · 다른 업로드 '인성' 16)", "0건 반영 — '프로답지 못' 같은 판단 문장 안 씀. 웃음만 보여 줌. 베댓 1,300 'unprofessional 아니라 행복한 순간' 결"], ["공식 원본", "ASEA 주최 매체 뉴스엔 공식 업로드(1080p). 리액션 직캠(달고나CAM)은 베댓 출처로만, 영상은 안 씀"], ["화자 이름", "'에스포'=카리나, 수습=윈터, 마무리=닝닝 — 영상으로 한 번 더 대조 후 자막에 이름 안 박음"]], "asks": ["2025년 5월 밈이라 같은 장면 쇼츠가 이미 몇 편 있습니다(@bananamilk 4.1만 회 등 · 큰 채널 100만+ 쇼츠는 검색에 안 잡힘). 그래도 이 장면으로 갈까요?"], "sameAngle": "빈집검증.py 6개어(KR): 상위는 에스파 공식 MV들. 같은 장면 쇼츠는 소형(4.1만 · 1천대)만 확인 → '완전 빈집'은 아님."}, {"id": "D3", "track": "A", "durationSec": 23, "trackLabel": "트랙 A · 23초 · 무TTS 원음 직격 완주형 · 축 1", "group": "에이티즈 (ATEEZ) 민기·우영 × 이즈나 방지민 (MC) — KBS '방금 만났는데 반말부터 하라고요' EP.8", "gates": ["축 1 — 선후배 서열 역전 (후배 MC 쇼에 선배가 MC석 차지)", "돌발 케미 (진행자 탈주)"], "titles": [{"l1": "막내 MC가 도망가자", "l2": "MC석 차지한 에이티즈", "note": "1번 (10자 · 12자)"}, {"l1": "반말 쇼 진행하던 후배", "l2": "선배들 기에 눌려 탈주ㅋㅋ", "note": "대안 (11자 · 14자)"}], "thumbId": "_lZVNihaskk", "viewsMeta": "KBS Kpop 공식 200만 회 · 1080p · 2026-11-12", "oneSec": "선배한테 반말로 진행해야 하는 후배 MC가 결국 의자를 박차고 도망가고(0.0초), 민기가 기다렸다는 듯 MC석에 앉아 진행을 시작한다. '진행자가 도망가고 게스트가 진행'이라는 그림이 설명 없이 1초에 읽힌다. 이어서 '눈 크세요' 한마디에 둘이 동시에 말없이 쳐다보는 장면이 한 번 더 웃긴다.", "sources": [{"label": "KBS Kpop — ATEEZ 대선배님과의 예능 천재만재 훈련! | 방금 만났는데 반말부터 하라고요 EP.8", "url": "https://www.youtube.com/watch?v=_lZVNihaskk", "views": "2,007,978회", "date": "2026-11-12", "res": "1920×1080"}], "comments": [{"author": "@thinkwhileinblue", "likes": 2500, "text": "Mingi didn't think twice when Jae-min ran away he immediately replaced himself as MC 😭😭😭😭", "src": "EP.8 베댓"}, {"author": "@dororongdorong", "likes": 2400, "text": "명절에 진상 사촌오빠들 미리온거같아", "src": "EP.8 한국어 베댓"}, {"author": "@teez_collarbone", "likes": 3900, "text": "브레이크 걸어줄 사람이 없는 에이티즈가 얼마나 위험한지 제대로 알게 됐어ㅋㅋㅋㅋㅋ", "src": "EP.8 베댓 1위"}], "script": [{"t": "0.0–4.5", "type": "O", "src": "EP.8 6:06~6:10 (베댓 '6:09 냅다 나가는거')", "what": "지민이 벌떡 일어나 세트 밖으로 탈주 — 0.0초 원음", "sub": "원음 대사 그대로"}, {"t": "4.5–11.0", "type": "O", "src": "EP.8 6:10~6:17", "what": "민기가 바로 MC석에 앉아 진행 시작 · 우영 맞장구", "sub": "원음 대사 그대로 (받아쓰기로 확정)"}, {"t": "5.0–11.0", "type": "카드", "src": "@dororongdorong 2,400", "what": "한국어 베댓 카드 (t0 5.0 · t1 11.0)", "sub": ""}, {"t": "11.0–17.0", "type": "O", "src": "EP.8 7:38~7:44 (베댓 98·59·35 '7:42 크세요 눈')", "what": "'눈 크세요' → 민기·우영 동시에 말없이 쳐다봄", "sub": "«(지민) …눈 크세요» → 정적"}, {"t": "17.0–21.5", "type": "O", "src": "EP.8 12:09~12:13", "what": "우영 '오늘 잠 엄청 잘 자겠다' (베댓 40 'You're gonna sleep so well tonight')", "sub": "원음 그대로"}, {"t": "17.0–21.5", "type": "카드", "src": "@thinkwhileinblue 2,500", "what": "베댓 카드 (t0 17.0 · t1 21.5)", "sub": ""}, {"t": "21.5–23.0", "type": "O", "src": "EP.8 6:04.5~6:06", "what": "탈주 직전 1.5초 → 루프", "sub": ""}], "make": "idoltam.py 무TTS(N=0). 세 명이 한 화면이라 컷마다 말하는 사람에게 창을 맞춤(path). 시각은 베댓 기준이라 확인판에서 컷 경계를 장면 전환 감지로 확정.", "checks": [["선배가 후배 괴롭힘 프레임", "0건 — '사촌오빠들'·'브레이크 없는 에이티즈' 결의 장난으로만. 지민이 웃는 컷으로 마무리"], ["설렘·연애 프레임 (28:02 '설레게' 베댓)", "0건 — 그 구간 안 씀. 출연자 나이와 상관없이 남녀 설렘 장면 배제"], ["화자 이름 추측", "자막에 이름 안 박음 — 원음 자막만"]], "asks": ["0.0초를 '지민 탈주'(1번)로 열지, '눈 크세요 → 동시 응시'로 열지 — 지금 초안은 탈주로 엽니다."], "sameAngle": "빈집검증.py 6개어(KR): 5만+ 17편이 전부 KBS 공식 본편·다른 회차. 방송사 아닌 유튜버 쇼츠 0편."}, {"id": "D4", "track": "B", "durationSec": 50, "trackLabel": "트랙 B · 50초 · Harin 반말 전달체 · 교차 팬덤 TOP4 · 무대 현장 돌발", "group": "1위 트로피 수난 TOP4 — 태용 · 아이브 · 프로미스나인 · 전소미 (순위 = 공식 원본 실측 조회수)", "gates": ["축 2 — 현장 돌발 (트로피 파손)", "4개 팬덤 동시 소환 (SM · 스타쉽 · 어센드 · 더블랙레이블)"], "titles": [{"l1": "1위 받자마자", "l2": "트로피부터 부서진 아이돌 TOP4", "note": "1번 (7자 · 17자 → 줄 길면 '트로피 박살 TOP4'로)"}, {"l1": "1위 트로피 받고", "l2": "3분 만에 박살 TOP4", "note": "대안 (8자 · 11자)"}], "thumbId": "TEZJ1g-wmQo", "viewsMeta": "1위 전소미 269만 · 2위 프로미스나인 37만 · 3위 아이브 31만 · 4위 태용 3.3만 (전부 방송사 공식)", "oneSec": "'1위 = 트로피 들고 감격'이라는 뻔한 그림이 0.0초에 깨진다. 트로피 머리가 뚝 떨어지고, 구슬이 굴러가고, 손에서 부서진다. 아이돌을 몰라도 '귀한 걸 받자마자 부숨'은 1초에 웃기다. 네 번 다 생방·앵콜 현장 원음이라 매번 당황한 표정이 진짜다.", "sources": [{"label": "1위 · M2 — [MPD직캠] 전소미 1위 앵콜 직캠 4K 'What You Waiting For' @엠카 2020.8.6", "url": "https://www.youtube.com/watch?v=TEZJ1g-wmQo", "views": "2,692,905회", "date": "2020-08-06", "res": "3840×2160"}, {"label": "2위 · KBS Kpop — [4K] 프로미스나인 'LIKE YOU BETTER' 뮤직뱅크 1위 앵콜직캠", "url": "https://www.youtube.com/watch?v=s2JVml7e2Tk", "views": "371,304회", "date": "2025-07-04", "res": "3840×2160"}, {"label": "3위 · THE K-POP — IVE, THE SHOW CHOICE! [THE SHOW 220906]", "url": "https://www.youtube.com/watch?v=l7Vimuxj8do", "views": "314,157회", "date": "2022-09-06", "res": "1920×1080"}, {"label": "4위 · KBS Kpop — [4K] 태용 'WYLD' 뮤직뱅크 1위 앵콜직캠", "url": "https://www.youtube.com/watch?v=nE8yvgbnxDo", "views": "32,735회", "date": "2026-05-29", "res": "3840×2160"}, {"label": "(보조) Mnet K-POP — 'SOMI' What You Waiting For 앵콜 Full ver.", "url": "https://www.youtube.com/watch?v=eTBzyvJktEg", "views": "90,105회", "date": "2020-08-10", "res": "1920×1080"}], "comments": [{"author": "@goretti-2462", "likes": 13000, "text": "Somi: Get's first trophy.\n\nAlso Somi: Breaks first trophy.", "src": "1위 전소미 M2 직캠 베댓 1위"}, {"author": "@julitas3826", "likes": 7100, "text": "The back dancer who repaired the trophy was adorable. She looked so kind.", "src": "1위 전소미 M2 직캠"}, {"author": "@nwyrrywn900", "likes": 182, "text": "Less than 3 minutes after receiving the trophy, Jiheon broke the trophy 😂😭", "src": "2위 프로미스나인 KBS 앵콜직캠"}, {"author": "@기프나슬프나", "likes": 184, "text": "5:06 지헌이 프롬으론 많이 안울었다더니 부셔진 트로피 안고 오열중 ㅋㅋㅋㅋㅋㅋㅋㅋㅋ", "src": "2위 프로미스나인 KBS 앵콜직캠"}, {"author": "@S2four13", "likes": 634, "text": "gotta love how the trophy just fell apart while gaeul was doing her speech and wonyoung just presenting the globe like \"look look i didnt break it it broke on its own!\"", "src": "3위 아이브 THE SHOW"}, {"author": "@dontbedesserts", "likes": 153, "text": "My idol really is rock solid... can't say the same about the trophy lmao.", "src": "4위 태용 KBS 앵콜직캠"}], "script": [{"type": "O", "t": "0.0–3.0", "src": "3위 THE SHOW 0:52~0:55", "what": "가을 소감 중 트로피 구슬이 '툭' — 모두 얼음 (원음 직격 · 1위 스포 안 함)", "sub": "—"}, {"type": "N", "tts": "1위 하자마자, 트로피부터 부서진 아이돌들 있어. 4위부터 간다.", "subs": ["1위 하자마자", "트로피부터 부서진 아이돌들", "4위부터 간다"], "emph": "트로피부터", "src": "—", "what": "좌상단 1~4위 리스트 등장"}, {"type": "N", "tts": "4위 태용. 트로피를 내려놓다가 한 번, 주우려다 또 한 번.", "subs": ["4위 태용", "내려놓다가 한 번", "주우려다 또 한 번"], "emph": "또 한 번", "src": "4위 태용 KBS 260529", "what": "트로피 깨지는 앵콜 컷"}, {"type": "O", "t": "4위", "src": "태용 앵콜직캠", "what": "다시 주우려다 윗부분이 또 빠지는 원음 · 당황 표정 (카드 @dontbedesserts 153)", "sub": "원음 그대로"}, {"type": "N", "tts": "3위 아이브. 가을이 소감 말하는데 구슬이 빠졌고, 원영이는 그걸 그대로 들어 보였어.", "subs": ["3위 아이브", "소감 중에 구슬이 툭", "그걸 그대로 들어 보인 원영"], "emph": "그대로", "src": "3위 THE SHOW 220906", "what": "구슬 빠짐 → 유진 놀람 → 원영 구슬 들어 보임"}, {"type": "O", "t": "3위", "src": "THE SHOW 0:54~1:00", "what": "원영이 빠진 구슬을 카메라에 내미는 컷 (카드 @S2four13 634)", "sub": "—"}, {"type": "N", "tts": "2위 프로미스나인. 트로피 받고 3분도 안 돼서, 지헌이 손에서 부서졌어.", "subs": ["2위 프로미스나인", "받고 3분도 안 돼서", "지헌이 손에서 부서짐"], "emph": "3분도 안 돼서", "src": "2위 KBS 250704", "what": "부서지는 컷"}, {"type": "O", "t": "2위", "src": "프로미스나인 앵콜직캠 5:06 부근", "what": "부서진 트로피 안고 우는 지헌 (베댓 184 '부셔진 트로피 안고 오열중ㅋㅋ' · 카드 182)", "sub": "—"}, {"type": "N", "tts": "대망의 1위 전소미. 첫 1위 트로피를, 받은 그날 머리부터 떨어뜨렸어.", "subs": ["1위 전소미", "첫 1위 트로피를", "받은 그날 머리부터"], "emph": "머리부터", "src": "1위 M2 200806", "what": "트로피 윗부분 떨어지는 컷"}, {"type": "O", "t": "1위", "src": "M2 직캠 1:52 · 3:26 부근", "what": "트로피 머리 뚝 → 백댄서가 주워서 끼워 줌 → 소미 웃음 (카드 @goretti-2462 13,000)", "sub": "원음 그대로"}, {"type": "N", "tts": "트로피는 부서져도, 1위는 안 부서지지.", "subs": ["트로피는 부서져도", "1위는 안 부서지지"], "emph": "1위는", "src": "—", "what": "마무리"}, {"type": "O", "t": "루프", "src": "THE SHOW 0:51~0:52.5", "what": "구슬 빠지기 직전 1.5초 → 0.0초로 루프", "sub": ""}], "make": "idoltam.py N>0 · talkitup.py 음성(Harin · request_tempo 1.6) · 좌상단 1~4위 진행 리스트(B1 방식). 순위 기준은 '공식 원본 실측 조회수' — 순위 시비 방어. 앵콜직캠 4편 모두 세로로 잘라도 얼굴 중앙.", "checks": [["태용 앵콜 중 방송 욕설 보도(해외 기사)", "그 소리 구간 0초 사용 — 제작 전 원음 청취로 위치 확인 후 잘라 냄"], ["'누가 부쉈냐' 단정", "아이브는 '구슬이 빠졌다'로만(원영이 부쉈다 안 씀). 지헌·소미·태용은 베댓·영상으로 손에서 부서진 것 확인"], ["전소미 '첫 1위'", "M2 영상 제목 'No.1 Encore' + 베댓 13,000 'first trophy' 근거 — 제작 전 공식 1위 기록으로 한 번 더 확인, 다르면 '그날 받은 트로피'로 바꿈"], ["순위 시비", "순위 = 실측 조회수라고 설명란에 적음 (실력·인기 평가 아님)"]], "asks": ["1번 2줄이 17자로 깁니다. 그대로 둘지(사용자 확정 시 title_ok_by_user), 대안 '3분 만에 박살 TOP4'로 줄일지 골라 주세요.", "아이브가 D5 1위(레이)에도 나옵니다. D4·D5를 같이 고르시면 아이브가 두 편에 나옵니다."], "sameAngle": "빈집검증.py 7개어(KR): 5만+ 3편이 전부 82MAJOR 곡 '트로피' MV·무대(제목만 같음). 트로피 파손 TOP 쇼츠 0편."}, {"id": "D5", "track": "B", "durationSec": 52, "trackLabel": "트랙 B · 52초 · Harin 반말 전달체 · 교차 팬덤 TOP4 · 예능 본캐", "group": "본인은 진지했는데 다 터진 TOP4 — 엔하이픈 정원 · 롱샷 률 · 하츠투하츠 에이나 · 아이브 레이 (순위 = 공식 원본 실측 조회수)", "gates": ["축 3 — 예능 본캐 / 무해한 한 방", "4개 팬덤 동시 소환 (빌리프랩 · 모어비전 · SM · 스타쉽)"], "titles": [{"l1": "본인은 진지했는데", "l2": "스튜디오 뒤집은 아이돌 TOP4", "note": "1번 (9자 · 15자)"}, {"l1": "웃기려던 게 아닌데", "l2": "레전드 된 아이돌 TOP4", "note": "대안 (10자 · 12자)"}], "thumbId": "LJ8RHdRo7j0", "viewsMeta": "1위 레이(런닝맨) 323만 · 2위 에이나(아는형님) 143만 · 3위 률 85만 · 4위 정원 70만 (전부 방송사 공식)", "oneSec": "0.0초에 롱샷 률이 다리가 저려 일어나지도 못하고 주저앉는다(베댓 1,500). 이어서 '누나가 얼굴에 낙서한 날 성악설을 믿게 됐다', '애국가 불러서 합격 — 그럼~ 비주얼이잖아', 그리고 유재석이 띄워 준 질문에 진지하게 '패애~쓰'. 넷 다 웃기려고 한 말이 아니라 진심이라 더 웃기고, 말 한마디라 아이돌을 몰라도 바로 알아듣는다.", "sources": [{"label": "1위 · SBS — 런닝맨 아이브(IVE) 하이라이트 (29:22 '패애~쓰')", "url": "https://www.youtube.com/watch?v=LJ8RHdRo7j0", "views": "3,228,489회", "date": "2023-01-30", "res": "1920×1080"}, {"label": "2위 · JTBC Voyage — 첫 오디션에서 애국가 부르고 합격한 하츠투하츠 에이나 | 아는 형님", "url": "https://www.youtube.com/watch?v=41H3k_gQirU", "views": "1,426,389회", "date": "2026-03-15", "res": "1920×1080"}, {"label": "3위 · KBS Kpop — 방금 만났는데 반말부터 하라고요 EP.10 #LNGSHOT (26:33 다리 저림)", "url": "https://www.youtube.com/watch?v=G6LO-ZvZ994", "views": "848,637회", "date": "2026-11-21", "res": "1920×1080"}, {"label": "4위 · KBS Kpop — 방금 만났는데 반말부터 하라고요 EP.11 #ENHYPEN", "url": "https://www.youtube.com/watch?v=QTmM9THV6f4", "views": "695,042회", "date": "2026-11-26", "res": "1920×1080"}], "comments": [{"author": "@SVTmcarat0526", "likes": 3700, "text": "진심 이번 런닝맨은 김레이가 다 찢었다..초반 네 글자라서..부터 시작해서 세상 무해하고 장꾸미 있는 패애쓰에…", "src": "1위 레이 런닝맨 베댓 1위"}, {"author": "@닉네임-i4e", "likes": 3200, "text": "에이나 그럼~ 비주얼이잖아~💕 하는거 개좋음 본인 예쁜거 너무잘알고 저렇게 얘기하는거ㅋㅋㅋ", "src": "2위 에이나 아는형님 베댓 2위"}, {"author": "@ichigoboy5858", "likes": 1500, "text": "I bet Ryul had cramps in his legs the entire time 😂", "src": "3위 률 EP.10"}, {"author": "@ARMYENGENE7-s2z", "likes": 459, "text": "lmao jungwon said that when his older sister drew on his face, that was when he started believing people are born evil 😂😂😂😂😂", "src": "4위 정원 EP.11"}], "script": [{"type": "O", "t": "0.0–3.0", "src": "3위 EP.10 26:30~26:33", "what": "률이 일어나려다 다리 저려 주저앉음 — 원음 직격 (1위 스포 안 함)", "sub": "—"}, {"type": "N", "tts": "본인은 진짜 진지했는데, 스튜디오가 뒤집어진 아이돌들 있어. 4위부터.", "subs": ["본인은 진짜 진지했는데", "스튜디오 뒤집은 아이돌들", "4위부터"], "emph": "진지했는데", "src": "—", "what": "좌상단 1~4위 리스트 등장"}, {"type": "N", "tts": "4위 엔하이픈 정원. 사람은 원래 악하다고 믿게 된 계기가 있대.", "subs": ["4위 엔하이픈 정원", "사람은 원래 악하다고", "믿게 된 계기"], "emph": "원래 악하다고", "src": "4위 EP.11", "what": "정원 클로즈업"}, {"type": "O", "t": "4위", "src": "EP.11 (시각 미확인 — 받아쓰기로 찾음)", "what": "정원 원음 '어릴 때 누나가 제 얼굴에 낙서를…' (카드 @ARMYENGENE7-s2z 459)", "sub": "원음 그대로 (청취로 확정)"}, {"type": "N", "tts": "3위 롱샷 률. 무표정으로 웃기더니, 끝날 때까지 다리가 저렸대.", "subs": ["3위 롱샷 률", "무표정으로 웃기더니", "끝까지 다리 저림"], "emph": "다리", "src": "3위 EP.10", "what": "무표정 드립 컷"}, {"type": "O", "t": "3위", "src": "EP.10 끝부분", "what": "마지막 인사 때 엉덩이도 못 떼는 률 (베댓 32 'couldn't even lift his butt at the end' · 카드 1,500)", "sub": "—"}, {"type": "N", "tts": "2위 하츠투하츠 에이나. 첫 오디션에서 애국가 불렀는데 붙었대. 비결을 물어보니까.", "subs": ["2위 하츠투하츠 에이나", "첫 오디션에 애국가", "비결을 물어보니까"], "emph": "애국가", "src": "2위 아는 형님", "what": "에이나 클로즈업"}, {"type": "O", "t": "2위", "src": "아는 형님 (0:12 부근 · 베댓 166 '0:12 비주얼이라니')", "what": "에이나 원음 «그럼~ 비주얼이잖아~» → 형님들 반응 (카드 @닉네임-i4e 3,200)", "sub": "«그럼~ 비주얼이잖아~»"}, {"type": "N", "tts": "대망의 1위 아이브 레이. 유재석이 넘겨 준 질문에, 진심으로 이렇게 답했어.", "subs": ["1위 아이브 레이", "유재석이 넘겨 준 질문에", "진심으로 한 대답"], "emph": "진심으로", "src": "1위 런닝맨", "what": "레이 클로즈업"}, {"type": "O", "t": "1위", "src": "런닝맨 29:22~29:34", "what": "레이 «패애~쓰» → 전원 폭소 → 레이만 왜 웃는지 모름 (베댓 519 · 카드 @SVTmcarat0526 3,700)", "sub": "«패애~쓰»"}, {"type": "O", "t": "루프", "src": "EP.10 26:29~26:30.5", "what": "률 주저앉기 직전 1.5초 → 루프", "sub": ""}], "make": "idoltam.py N>0 · Harin(request_tempo 1.6) · 좌상단 순위 리스트. 정원 대사 시각은 베댓에 없어서 EP.11 받아쓰기(faster-whisper 로컬)로 찾고, 못 찾으면 4위를 같은 회차 다른 한 방으로 바꾸기 전에 먼저 여쭙니다.", "checks": [["에이나 '비주얼' 발언 자랑 프레임", "본인 농담 원음만 — 나레이션은 '비결을 물어보니까'까지만. 외모 평가 문장 0"], ["레이 '외국인이라 모름' 식 프레임", "0건 — '진심으로 한 대답'으로만. 국적 언급 0"], ["정원 가족 언급", "본인이 방송에서 웃으며 한 일화만, 누나 신상 0"], ["순위 시비", "순위 = 실측 조회수 (설명란에 적음)"]], "asks": ["4위 정원 장면은 베댓에 시각이 없어 제작 전 받아쓰기로 찾아야 합니다. 못 찾으면 무엇으로 바꿀지 그때 여쭙겠습니다.", "아이브가 D4(3위)에도 나옵니다. 둘 다 고르시면 아이브가 두 편에 나옵니다."], "sameAngle": "빈집검증.py 6개어(KR): 상위는 런닝맨 공식 라이브·하이라이트 · 레이 단독 공식 쇼츠(152만 '토크 차단봉'). '본인 진지 → 다 터짐' 교차 팬덤 TOP 쇼츠는 0편."}];
+const DROPPED = [["빅뱅 2026 MAMA 리액션캠 (후배들 반응 · Mnet 156만)", "베댓 상위가 '카메라 각도가 별로'(1,600 · 391 · 314)라 반응 장면 자체가 약함 + A1(CL×올데프·같은 MAMA 선배 무대)과 결이 겹침"], ["베스티 × 전현무 (2026 가요대축제 · 566만)", "베댓 1~6위가 전현무 비판(17,000~5,900) → 부정 여론 프레임 위험 + 베스티 기제작 여러 편"], ["엔믹스 '별별별' 1위 앵콜 반주 끊김 '워'", "기제작 '엔믹스 생라이브'와 같은 결(라이브 실력)로 읽힘"], ["올데프 영서 MAMA 삑사리", "아팠던 컨디션 얘기라 웃음 소재로 쓰면 공격받음"], ["리센느 미나미 '삐끼삐끼' (아는 형님 120만)", "미나미가 A3·B1에 이미 나옴 (같은 인물 반복)"], ["있지 2019 인기가요 4관왕 트로피 파손", "방송사 공식 원본을 못 찾음 (팬 업로드만)"], ["하츠투하츠 지우 복화술 (아는 형님 68만)", "D5 에이나와 같은 그룹·같은 회차 → 한 편에 한 팀 원칙으로 뺌"]];
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];});}
+function load(){try{const v=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(v&&typeof v==="object")return v;}catch(e){}return {sel:{},title:{},memo:{},globalMemo:""};}
+let state=load();
+state.sel=state.sel||{};state.title=state.title||{};state.memo=state.memo||{};
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+
+function scriptHtml(c){
+  let h='<table><tr><th>'+(c.track==="A"?"시각":"차례")+'</th><th>칸</th><th>'+(c.track==="A"?"화면·소리":"읽는 글 / 원음")+'</th><th>화면 글</th></tr>';
+  c.script.forEach(function(r,i){
+    if(r.type==="N"){
+      const subs=r.subs.map(esc).join(" / ")+(r.emph?' · <span style="color:#f87171">빨강 «'+esc(r.emph)+'»</span>':"");
+      h+='<tr><td class="k">'+(i+1)+'</td><td class="ty N">N</td><td>«'+esc(r.tts)+'»<br><small style="color:#9ca3af">'+esc(r.src)+' — '+esc(r.what)+'</small></td><td>'+subs+'</td></tr>';
+    }else{
+      const cls=r.type.indexOf("카드")===0?"C":"O";
+      h+='<tr><td class="k">'+esc(r.t||(i+1))+'</td><td class="ty '+cls+'">'+esc(r.type)+'</td><td>'+esc(r.what)+'<br><small style="color:#9ca3af">'+esc(r.src)+'</small></td><td>'+esc(r.sub||"—")+'</td></tr>';
+    }
+  });
+  return h+'</table>';
+}
+function checksHtml(c){
+  let h='<table>';
+  COMMON_CHECKS.concat(c.checks).forEach(function(x){h+='<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td></tr>';});
+  return h+'</table>';
+}
+function cardHtml(c){
+  const sel=!!state.sel[c.id];
+  const ti=state.title[c.id]||0;
+  const t=c.titles[ti]||c.titles[0];
+  const url=c.sources[0].url;
+  let titles='';
+  c.titles.forEach(function(x,k){
+    titles+='<label><input type="radio" name="t_'+esc(c.id)+'" data-title="'+esc(c.id)+'" value="'+k+'"'+(k===ti?" checked":"")+'> <b>'+esc(x.l1)+'</b> / <b>'+esc(x.l2)+'</b><br><small>'+esc(x.note)+'</small></label>';
+  });
+  let srcs='<table><tr><th>영상</th><th>조회수</th><th>올린 날</th><th>해상도</th></tr>';
+  c.sources.forEach(function(s){srcs+='<tr><td><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></td><td class="k">'+esc(s.views)+'</td><td class="k">'+esc(s.date)+'</td><td class="k">'+esc(s.res)+'</td></tr>';});
+  srcs+='</table>';
+  let cms='';
+  c.comments.forEach(function(m){cms+='<div class="cm"><b>'+esc(m.author)+'</b> · 좋아요 <span class="lk">'+Number(m.likes).toLocaleString()+'</span> <small style="color:#9ca3af">('+esc(m.src)+')</small>\n'+esc(m.text)+'</div>';});
+  let asks='';c.asks.forEach(function(a){asks+='<li>'+esc(a)+'</li>';});
+  return '<article id="card_'+esc(c.id)+'" class="'+(sel?"sel":"")+'">'+
+    '<div class="tags"><span class="tag id">'+esc(c.id)+'</span><span class="tag '+esc(c.track)+'">'+esc(c.trackLabel)+'</span>'+c.gates.map(function(g){return '<span class="tag">'+esc(g)+'</span>';}).join("")+'</div>'+
+    '<div class="group">'+esc(c.group)+'</div>'+
+    '<div class="prev"><div class="head"><div class="l1">'+esc(t.l1)+'</div><div class="l2">'+esc(t.l2)+'</div></div>'+
+    '<img src="https://i.ytimg.com/vi/'+esc(c.thumbId)+'/hqdefault.jpg" alt="'+esc(c.id)+' 공식 썸네일" loading="lazy">'+
+    '<a class="ov" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">↗ 유튜브에서 바로 보기</a></div>'+
+    '<div style="color:#9ca3af;font-size:12px;margin-top:6px">'+esc(c.viewsMeta)+'</div>'+
+    '<div class="titles">'+titles+'</div>'+
+    '<div class="box one"><h3>1초 도파민 / 웃음 포인트</h3>'+esc(c.oneSec)+'</div>'+
+    '<div class="box"><h3>실제 대본 초안</h3>'+scriptHtml(c)+'<div style="margin-top:6px;color:#9ca3af;font-size:12px">제작 메모: '+esc(c.make)+'</div></div>'+
+    '<div class="box"><h3>실측 베댓 (원문 그대로)</h3>'+cms+'</div>'+
+    '<details class="box"><summary>공식 16:9 원본 '+c.sources.length+'편 (실측 조회수·올린 날·해상도)</summary>'+srcs+'</details>'+
+    '<div class="box"><h3>여론·팩트 공격 방어 체크</h3>'+checksHtml(c)+'<div style="margin-top:6px;color:#9ca3af;font-size:12px">같은 관점: '+esc(c.sameAngle)+'</div></div>'+
+    '<div class="box ask"><h3>물어볼 것</h3><ul style="margin:0;padding-left:18px">'+asks+'</ul></div>'+
+    '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="pick'+(sel?" active":"")+'" data-pick="'+esc(c.id)+'">'+(sel?"✅ 고름":"이 기획으로")+'</button></div>'+
+    '<input type="text" style="margin-top:8px" data-memo="'+esc(c.id)+'" value="'+esc(state.memo[c.id]||"")+'" placeholder="'+esc(c.id)+' 메모 (선택)">'+
+  '</article>';
+}
+function render(){
+  document.getElementById("grid").innerHTML=CANDS.map(cardHtml).join("");
+  document.getElementById("globalMemo").value=state.globalMemo||"";
+  let d='<b>찾다가 뺀 것</b><ul>';DROPPED.forEach(function(x){d+='<li><b>'+esc(x[0])+'</b> — '+esc(x[1])+'</li>';});
+  document.getElementById("drop").innerHTML=d+'</ul>';
+  count();
+}
+function count(){document.getElementById("count").textContent=CANDS.filter(function(c){return state.sel[c.id];}).length;}
+function payload(){
+  const picked=CANDS.filter(function(c){return state.sel[c.id];});
+  const L=PAYLOAD_HEAD.slice();
+  L.push("선택요약: 고름 "+picked.length+"개 / 후보 "+CANDS.length+"개");
+  L.push("");L.push("[고름]");
+  picked.forEach(function(c){
+    const ti=state.title[c.id]||0;const t=c.titles[ti]||c.titles[0];
+    L.push("- "+c.id+" ["+c.trackLabel.split(" · ").slice(0,2).join("·")+"] "+c.group+" | "+t.l1+" / "+t.l2+" (제목 "+(ti===0?"1번":"대안")+")");
+    if(state.memo[c.id])L.push("  메모: "+state.memo[c.id]);
+  });
+  if(state.globalMemo){L.push("");L.push("[전체 메모]");L.push(state.globalMemo);}
+  L.push("");L.push("기획 문서: "+MD_PATH);
+  return L.join("\n");
+}
+function setSt(s){document.getElementById("st").textContent=s;}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){return false;}}
+document.addEventListener("click",function(e){
+  const b=e.target.closest("[data-pick]");
+  if(b){const id=b.getAttribute("data-pick");state.sel[id]=!state.sel[id];save();render();return;}
+});
+document.addEventListener("change",function(e){
+  const r=e.target.closest("[data-title]");
+  if(r){state.title[r.getAttribute("data-title")]=Number(r.value);save();render();}
+});
+document.addEventListener("input",function(e){
+  const m=e.target.closest("[data-memo]");
+  if(m){state.memo[m.getAttribute("data-memo")]=m.value;save();}
+  if(e.target.id==="globalMemo"){state.globalMemo=e.target.value;save();}
+});
+document.getElementById("allBtn").addEventListener("click",function(){CANDS.forEach(function(c){state.sel[c.id]=true;});save();render();setSt(CANDS.length+"개 모두 골랐어요");});
+document.getElementById("clearBtn").addEventListener("click",function(){state.sel={};save();render();setSt("선택을 모두 풀었어요");});
+document.getElementById("sendBtn").addEventListener("click",async function(){
+  const n=CANDS.filter(function(c){return state.sel[c.id];}).length;
+  if(!n){setSt("먼저 '이 기획으로'를 하나 이상 눌러 주세요");return;}
+  const text=payload();
+  const copied=await copyText(text);
+  setSt("보내는 중…");
+  try{
+    const res=await fetch(SEND_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})});
+    if(res.ok){setSt("보냈어요 ("+n+"개)"+(copied?" · 복사도 됨":""));document.getElementById("fallback").style.display="none";}
+    else{throw new Error("HTTP "+res.status);}
+  }catch(err){
+    setSt("보내기 실패("+err.message+") — 아래 글을 붙여 넣어 주세요"+(copied?" · 이미 복사됨":""));
+    document.getElementById("fbText").value=text;document.getElementById("fallback").style.display="block";
+  }
+});
+render();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798357576 -->
