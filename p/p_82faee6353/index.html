@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M63+M64 장동민 결합 기획 — 각도 고르기 (잼있쓔)</title>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #131c31; --panel2: #0f172a; --line: #293548;
+    --txt: #f1f5f9; --mut: #94a3b8; --acc: #38bdf8; --pink: #f472b6;
+    --ok: #10b981; --warn: #f59e0b; --bad: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--txt); padding-bottom: 110px; line-height: 1.5; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 18px 16px 32px; }
+  /* 얇은 1줄 원본 링크 칩 (상단 6칸 분석 박스·중복 비교표 없음) */
+  .src-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 12px; font-size: 12.5px; margin-bottom: 10px;
+  }
+  .src-chip {
+    background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.35);
+    color: #bae6fd; padding: 3px 9px; border-radius: 6px; text-decoration: none; font-weight: 600;
+  }
+  .src-chip.safe { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.4); color: #6ee7b7; }
+  .risk-strip {
+    background: rgba(244,63,94,.11); border: 1px solid rgba(244,63,94,.45);
+    border-radius: 10px; padding: 9px 14px; font-size: 12.5px; color: #fecdd3; margin-bottom: 12px;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button.btn {
+    border: 1px solid var(--line); background: #1e293b; color: var(--txt);
+    padding: 8px 13px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px;
+  }
+  button.btn:hover { background: #273449; }
+  button.btn-primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  button.btn-primary:hover { background: #0369a1; }
+  button.btn-ok { background: #059669; border-color: #34d399; color: #fff; }
+  .card {
+    background: var(--panel); border: 2px solid var(--line); border-radius: 14px;
+    padding: 18px; margin-bottom: 18px; cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .card.selected { border-color: #38bdf8; background: #16243d; box-shadow: 0 0 0 2px rgba(56,189,248,.22); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chk { width: 20px; height: 20px; accent-color: #38bdf8; cursor: pointer; }
+  .code { font-family: monospace; background: #0f172a; border: 1px solid #38bdf8; color: #7dd3fc; padding: 2px 8px; border-radius: 6px; font-weight: 800; font-size: 13px; }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .b-rec { background: rgba(56,189,248,.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,.45); }
+  .b-j1 { background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid rgba(244,63,94,.5); }
+  .b-safe { background: rgba(16,185,129,.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,.5); }
+  .b-warn { background: rgba(245,158,11,.2); color: #fde68a; border: 1px solid rgba(245,158,11,.5); }
+  .title-sim {
+    background: #000; border: 1px solid #334155; border-radius: 10px;
+    padding: 10px 16px; text-align: center; min-width: 245px;
+  }
+  .title-sim .l1 { color: #fff; font-weight: 900; font-size: 17px; letter-spacing: -0.3px; }
+  .title-sim .l2 { color: #f472b6; font-weight: 900; font-size: 17px; letter-spacing: -0.3px; }
+  .title-sim .cnt { font-size: 11px; color: #94a3b8; margin-top: 3px; font-family: monospace; }
+  .hook-reverse-box {
+    background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px;
+  }
+  .risk-note {
+    background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.35);
+    border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; font-size: 12.5px; color: #fde68a;
+  }
+  .risk-note.safe { background: rgba(16,185,129,.08); border-color: rgba(16,185,129,.35); color: #a7f3d0; }
+  .meta-line { font-size: 12.5px; color: #cbd5e1; margin-bottom: 10px; }
+  .meta-line a { color: #7dd3fc; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; background: var(--panel2); border-radius: 8px; overflow: hidden; }
+  th, td { border: 1px solid var(--line); padding: 8px 9px; text-align: left; vertical-align: top; }
+  th { background: #1e293b; color: #cbd5e1; font-weight: 700; }
+  .tp { display: inline-block; font-family: monospace; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+  .tp-n { background: rgba(56,189,248,.2); color: #7dd3fc; }
+  .tp-o { background: rgba(244,114,182,.2); color: #f9a8d4; }
+  .subs { color: #94a3b8; font-size: 11.5px; font-family: monospace; margin-top: 3px; }
+  .card-comment-wrap { margin-top: 8px; }
+  .card-comment-input {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: #0b1220; color: var(--txt); font-size: 12.5px;
+  }
+  .card-comment-input:focus { outline: none; border-color: var(--acc); }
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(15,23,42,.96); border-top: 1px solid var(--line);
+    padding: 12px 18px; backdrop-filter: blur(8px);
+  }
+  .bottom-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .memo-input {
+    flex: 1; min-width: 220px; padding: 8px 11px; border-radius: 8px;
+    border: 1px solid var(--line); background: #0b1220; color: var(--txt); font-size: 13px;
+  }
+  #st { font-size: 12.5px; font-weight: 700; min-height: 18px; }
+  .st-ok { color: #34d399; } .st-err { color: #fb7185; } .st-info { color: #7dd3fc; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <!-- 얇은 1줄 원본 링크 칩 -->
+  <div class="src-strip">
+    <b>원본:</b>
+    <a class="src-chip" href="https://youtube.com/shorts/CDz-zxMsPpw" target="_blank">M63 비둘기 신고 170.2만</a>
+    <a class="src-chip" href="https://youtube.com/shorts/Cb1ZfZ_Eqx4" target="_blank">M64 조류 연대책임 88.6만</a>
+    <a class="src-chip" href="https://youtu.be/AQUWDVR7UPs" target="_blank">16:9 비디오스타 EP.221 (09:33~11:30)</a>
+    <a class="src-chip" href="https://youtu.be/JZ1RQVYcmZc" target="_blank">16:9 개콘 495회(확인필요)</a>
+    <a class="src-chip safe" href="https://youtu.be/J6Jqk6W-C5o" target="_blank">안전 웹예능 꼰대희 845만</a>
+    <a class="src-chip safe" href="https://youtu.be/G9L-CIeFGeE" target="_blank">안전 짠한형 311만</a>
+  </div>
+
+  <!-- J1 핵심 리스크 선제 경고 -->
+  <div class="risk-strip">
+    <b>⚠️ <code>잼있쓔.md</code> J1 블랙리스트 선제 경고:</b>
+    M64 원본(<b>KBS2 개그콘서트 할매가 뿔났다</b>)은 <b>지상파 KBS 정면 해당</b>, M63 원본(<b>MBC every1 비디오스타 EP.221</b>)은 <b>MBC 계열 + 박나래 등장 컷(금지 인물!) 실측 확인</b>.
+    남의 3차 세로 쇼츠 재크롭 금지. 지상파 결합(<b>A1·A2·A4</b>) 시 <b>5~7초 분할 + 해설 브릿지 + 박나래 0% 크롭 + 비공개 소유권 사전테스트</b> 필수, 무위험 직행은 <b>A3(웹예능 100%)</b> 선택!
+  </div>
+
+  <!-- 상단 툴바 -->
+  <div class="toolbar">
+    <div style="font-size:14px;"><b>채널: 잼있쓔</b> · M63+M64 장동민 결합 각도 4안 (복수 선택 · 현재 <span id="topCnt">0</span>개)</div>
+    <div class="toolbar-btns">
+      <button type="button" class="btn" id="btnAllTop">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn" id="btnNoneTop">☐ 전체 해제</button>
+    </div>
+  </div>
+
+  <div id="cards"></div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="toolbar-btns">
+      <button type="button" class="btn" id="btnAllBot">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="btn" id="btnNoneBot">☐ 전체 해제</button>
+    </div>
+    <input type="text" id="globalMemo" class="memo-input" placeholder="전체 수정 지시·메모 (예: A1과 A3 둘 다 비교 제작 등)">
+    <button type="button" class="btn btn-primary" id="btnSend">선택한 기획안 agy에 바로 보내기 ➔ (<span id="botCnt">0</span>)</button>
+    <div id="st" class="st-info">초기 선택: 0개</div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "jam_m63m64_pick_20261227";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const CHANNEL_NAME = "잼있쓔";
+
+const ANGLES = [
+  {
+    id: "A1",
+    name: "동물협회 신고 실화 × 조류 연대책임 교차 (베댓 파생)",
+    badges: [
+      { cls: "b-rec", txt: "★ 베댓 파생 추천" },
+      { cls: "b-j1", txt: "⚠️ J1 지상파(KBS·MBC) 주의" },
+      { cls: "b-warn", txt: "박나래 컷 0% 제거 필수" }
+    ],
+    t1: "조류 군기 잡다가",
+    t2: "동물협회 신고당함",
+    hookRef: "170만 조회수 M63/M64 베댓('진짜 코미디는 고발한 동물협회'): [황당한 사건 결과 선공개] + [\"이게 실화라고요?\"]",
+    hookN1: "개그하다 동물협회에 진짜로 신고당한 장동민의 조류 연대책임, 보신 적 있나요?",
+    hookVisual: "0.0~1.5s 비둘기 모형 없는 허공 때리기 클로즈업(단독샷) + 상단 타이틀 ➔ 1.5~3.0s 개콘 할매 집합 포즈 빠른 전환",
+    risk: "KBS(M64)·MBC every1(M63) 원본 주의: ① 3차 세로 쇼츠 재크롭 금지 ② 16:9 공식 원본에서 5~7초 이하 분할 + J4 해설 브릿지 20% 결합 ③ 비디오스타 박나래 리액션 컷 100% 제외(장동민 단독샷 크롭) ④ 비공개 업로드 소유권 주장 테스트 후 공개.",
+    riskSafe: false,
+    sources: '<a href="https://youtu.be/AQUWDVR7UPs" target="_blank">AQUWDVR7UPs</a> (09:44~11:30) + <a href="https://youtu.be/wmjmUinMyts" target="_blank">할매가 뿔났다 FULL</a> (조류 연대책임 컷 수동 확인 필요)',
+    ytTitle: "비둘기 개그하다 동물협회에 신고당한 장동민 레전드 실화 #장동민 #개그콘서트 #예능",
+    hashtags: "#장동민 #조류연대책임 #할매가뿔났다 #옹달샘 #예능레전드 #잼있쓔",
+    cues: [
+      { no: "01", type: "N", text: "개그하다 동물협회에 진짜로 신고당한 장동민의 조류 연대책임, 보신 적 있나요?", subs: ["개그하다", "동물협회에", "진짜 신고당한", "조류 연대책임"], info: "AQUWDVR7UPs 09:44~09:47 장동민 단독 샷 + 상단 타이틀 고정" },
+      { no: "02", type: "O", text: "(개콘 할매 원음) 어떤 놈인지 모르니까 산에 사는 새는 다 모여. 양 날개 좌우로 나란히. 한 놈 때문에 맞는 거야.", subs: ["산에 사는 새는", "다 모여", "양 날개 나란히", "한 놈 때문에"], info: "M64 16:9 원본 5~6초 분할 · 유세윤·장동민 투샷 · 중앙 1.47×" },
+      { no: "03", type: "N", text: "모형도 없이 맨손으로 열연했는데, 다음 주 방송에 동물협회 항의가 들어온 겁니다. 심지어 시청자 반응은 협회장이 새대가리냐며 뒤집어졌죠.", subs: ["모형도 없이", "맨손 열연했는데", "동물협회 항의", "반응은 폭발"], info: "AQUWDVR7UPs 10:50~11:08 (박나래 컷 제외!) · 베댓 카드 @상록수-l5w 좋아요 2,100" },
+      { no: "04", type: "O", text: "(비디오스타 원음) 제작진이 비둘기 유해동물 지정 기사를 들고 나왔어. 나오면서 '비둘기 유해동물 지정됐습니다, 패도 돼!'", subs: ["유해동물 지정", "기사 들고 나와서", "패도 돼!"], info: "AQUWDVR7UPs 11:22~11:30 · 장동민 얼굴 1.47× 타이트 크롭" },
+      { no: "05", type: "N", text: "진짜 코미디는 개그맨이 아니라 이걸 진심으로 신고한 협회였네요.", subs: ["진짜 코미디는", "신고한 협회였네요"], info: "베댓 @kikarale 좋아요 1,900 · 웃음 직후 0.3초 칼컷" }
+    ]
+  },
+  {
+    id: "A2",
+    name: "천연기념물 올빼미 vs 유해동물 비둘기 (법령 개그 2연타)",
+    badges: [
+      { cls: "b-j1", txt: "⚠️ J1 지상파(KBS·MBC) 주의" },
+      { cls: "b-warn", txt: "5~7초 컷 분할 필수" }
+    ],
+    t1: "신고당한 다음 주에",
+    t2: "합법 선언한 광기",
+    hookRef: "규제·역전 반전 공식: [고발당한 직후] + [오히려 법으로 정당화한 대반전] 선공개",
+    hookN1: "비둘기 때렸다고 고발당하자마자 법령 들고 와서 합법 선언한 개그맨, 들어보셨나요?",
+    hookVisual: "0.0~1.5s '비둘기 폭행' 기사 토크 클로즈업 ➔ 1.5~3.0s 올빼미 '천연기념물이라 못 때려' 반전 컷",
+    risk: "KBS·MBC 계열 원본 사용 리스크 있음. 박나래 리액션 컷 100% 배제 + J4 해설 브릿지 20% + 비공개 사전테스트 필수.",
+    riskSafe: false,
+    sources: '<a href="https://youtu.be/d57gAINnIWs" target="_blank">d57gAINnIWs</a> (01:38~01:55) + <a href="https://youtu.be/wmjmUinMyts" target="_blank">할매가 뿔났다 FULL</a>',
+    ytTitle: "동물협회 고발 직후 합법 선언해버린 장동민 미친 순발력ㅋㅋ #장동민 #비둘기 #개그",
+    hashtags: "#장동민 #유해동물 #천연기념물 #할매가뿔났다 #예능 #잼있쓔",
+    cues: [
+      { no: "01", type: "N", text: "비둘기 때렸다고 고발당하자마자 법령 들고 와서 합법 선언한 개그맨, 들어보셨나요?", subs: ["비둘기 고발당하자", "법령 들고 와서", "합법 선언한 광기"], info: "d57gAINnIWs 01:38~01:42 단독샷" },
+      { no: "02", type: "O", text: "(개콘 원음) 올빼미, 넌 왜 눈을 부라려? 에이 천연기념물이라 때릴 수도 없고. 억울하면 천연기념물 찾든가.", subs: ["올빼미 넌", "천연기념물이라", "억울하면 찾든가"], info: "M64 16:9 원본 6초 컷 · 할매 표정 클로즈업" },
+      { no: "03", type: "N", text: "동물협회 신고로 폭행 기사까지 났지만, 제작진이 아예 다른 기사 한 장을 건넸습니다.", subs: ["폭행 기사까지 났지만", "제작진이 건넨", "기사 한 장"], info: "d57gAINnIWs 01:42~01:45 · 베댓 카드 @hanpak7544 좋아요 90" },
+      { no: "04", type: "O", text: "(비디오스타 원음) 비둘기 유해동물 지정됐습니다! 까 패도 돼!", subs: ["유해동물 지정", "까 패도 돼!"], info: "d57gAINnIWs 01:46~01:51 · 박나래 컷 제외" },
+      { no: "05", type: "N", text: "천연기념물은 봐주고 비둘기는 법으로 두들긴 철저한 준법 개그네요.", subs: ["천연기념물은 봐주고", "철저한 준법 개그네요"], info: "클로징 펀치 · 0.3초 칼컷" }
+    ]
+  },
+  {
+    id: "A3",
+    name: "J1 무위험 안전 웹예능 100% — 장동민 광기 3연타 (전환안)",
+    badges: [
+      { cls: "b-safe", txt: "★ J1 블랙리스트 0건 (안전)" },
+      { cls: "b-safe", txt: "박나래 0% · 16:9 공식 1080p/1440p" }
+    ],
+    t1: "개콘 망했다던 형님",
+    t2: "대기업 줄 세운 썰",
+    hookRef: "와따마·숏구리vv 이미지 배신 공식: [거친 욕쟁이·망한 개그맨] ↔ [천재 사업가·대기업 줄 세움] 반전 대비",
+    hookN1: "개그콘서트 망해서 돈 빌려달라던 장동민이, 진짜로 대기업을 줄 세운 비결 아시나요?",
+    hookVisual: "0.0~1.5s 꼰대희 앞 거친 광기 토크 1.47× ➔ 1.5~3.0s 지식인사이드 대기업 계약 진지 톤 컷 전환",
+    risk: "안전 100%: KBS·MBC·SBS·JTBC·tvN 및 박나래 등장 컷 0건. 잼있쓔 표준 엔진(jamissyu_engine.py) 원음 100% 무위험 양산 가능.",
+    riskSafe: true,
+    sources: '<a href="https://youtu.be/J6Jqk6W-C5o" target="_blank">꼰대희 845만</a> + <a href="https://youtu.be/G9L-CIeFGeE" target="_blank">짠한형 311만</a> + <a href="https://youtu.be/ZYJK8NY1xqA" target="_blank">지식인사이드 235만</a>',
+    ytTitle: "개콘 망해서 돈 빌려달라던 장동민이 대기업 줄 세운 반전 근황 #장동민 #꼰대희 #웹예능",
+    hashtags: "#장동민 #꼰대희 #짠한형 #지식인사이드 #웹예능 #잼있쓔",
+    cues: [
+      { no: "01", type: "N", text: "개그콘서트 망해서 돈 빌려달라던 장동민이, 진짜로 대기업을 줄 세운 비결 아시나요?", subs: ["개콘 망했다던", "장동민이", "대기업 줄 세운 비결"], info: "꼰대희 J6Jqk6W-C5o 초반 호통 컷 1.47× (앞단 프레임 시트 확인 후 최종 타임코드 확정)" },
+      { no: "02", type: "O", text: "(꼰대희 원음) 선배님 개콘 망해서 돈 좀 빌려주이소 — 욕쟁이·선후배 티키타카 펀치 구간 12초", subs: ["개콘 망해서", "돈 좀 빌려주이소", "선후배 티키타카"], info: "J6Jqk6W-C5o 1920×1080 원음 100% · J5 무음 0.2초 절단 + 1.12×" },
+      { no: "03", type: "O", text: "(짠한형 원음) 독박투어 팀 폭로전 — 자기 얘기만 하다 박살나는 광기 토크 14초", subs: ["자기 얘기만 하다", "박살나는 광기 토크"], info: "G9L-CIeFGeE 2560×1440 원음 100% · 1.47× 여유 크롭" },
+      { no: "04", type: "O", text: "(지식인사이드 원음) 비웃음 받던 아이디어 하나로 대기업 줄 세운 핵심 승부수 14초", subs: ["비웃음 받던 아이디어", "대기업 줄 세움"], info: "ZYJK8NY1xqA 1920×1080 원음 100%" },
+      { no: "05", type: "N", text: "무대 위엔 욕쟁이, 무대 밖에선 특허 승부사라니 반전도 이 정도면 반칙이네요.", subs: ["무대 위엔 욕쟁이", "밖에선 특허 승부사", "반전도 반칙이네요"], info: "엔딩 펀치 · 0.3초 칼컷" }
+    ]
+  },
+  {
+    id: "A4",
+    name: "최민식도 배운 할매 연기 × 고발 반전 (입체 확장)",
+    badges: [
+      { cls: "b-j1", txt: "⚠️ J1 지상파(KBS·MBC) 주의" },
+      { cls: "b-warn", txt: "박나래 컷 0% 제거 필수" }
+    ],
+    t1: "최민식도 배운 연기",
+    t2: "고발당한 웃긴 이유",
+    hookRef: "권위자 인정(최민식) × 황당 사건(고발) 충돌 훅: M64 댓글 '@Aoji-Man 최민식도 인정함' 직접 파생",
+    hookN1: "대배우 최민식까지 배우고 싶다던 장동민 연기, 왜 동물협회에 고발당했을까요?",
+    hookVisual: "0.0~1.5s 최민식 언급 토크(AQUWDVR7UPs 09:33) ➔ 1.5~3.0s M64 조류 집합 신들린 연기 컷",
+    risk: "KBS·MBC 계열 원본 주의 + 박나래 등장 컷 100% 제거 필수. 연기대상 상 주고 고발하라는 베댓 포인트로 마무리.",
+    riskSafe: false,
+    sources: '<a href="https://youtu.be/AQUWDVR7UPs" target="_blank">AQUWDVR7UPs</a> (09:33~10:55) + <a href="https://youtu.be/0NpbQ1WMxQQ" target="_blank">0NpbQ1WMxQQ</a> (최민식 후속) + M64',
+    ytTitle: "최민식도 배웠다는 장동민 연기, 고발당한 진짜 이유ㅋㅋ #장동민 #최민식 #개그콘서트",
+    hashtags: "#장동민 #최민식 #할매가뿔났다 #조류연대책임 #예능 #잼있쓔",
+    cues: [
+      { no: "01", type: "N", text: "대배우 최민식까지 배우고 싶다던 장동민 연기, 왜 동물협회에 고발당했을까요?", subs: ["대배우 최민식도", "배우고 싶다던 연기", "왜 고발당했을까"], info: "AQUWDVR7UPs 09:33~09:39 단독샷" },
+      { no: "02", type: "O", text: "(비디오스타 원음) 깡냉이 주고, 동네 비둘기 다 불러 와! 똑바로 서, 까딱까딱대지 말고!", subs: ["깡냉이 주고", "동네 비둘기 불러 와", "까딱까딱대지 말고"], info: "AQUWDVR7UPs 10:00~10:20 중 6초 압축 · 박나래 컷 제외" },
+      { no: "03", type: "O", text: "(개콘 원음) 모가지 힘 딱 줘. 깃털 바짝 걷어. 왜 감싸!", subs: ["모가지 힘 딱 줘", "깃털 바짝 걷어"], info: "M64 16:9 원본 6초 컷 · 방청객 폭소 컷" },
+      { no: "04", type: "N", text: "시청자들은 연기대상에서 상 주고 고발하라며 배꼽을 잡았죠. 그 정도로 허공에다 진짜 비둘기를 소환한 겁니다.", subs: ["상 주고 고발하라며", "배꼽 잡은 반응", "진짜 비둘기 소환"], info: "베댓 카드 @greemmon 좋아요 67 · @Aoji-Man 좋아요 85" },
+      { no: "05", type: "N", text: "아무것도 없는 빈손으로 협회까지 움직인 연기력, 이건 인정할 수밖에 없네요.", subs: ["빈손으로 협회 움직인", "연기력은 인정이네요"], info: "클로징 펀치 · 0.3초 칼컷" }
+    ]
+  }
+];
+
+let state = { selected: [], comments: {}, globalMemo: "" };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && Array.isArray(saved.selected)) {
+    state.selected = saved.selected;
+    state.comments = saved.comments || {};
+    state.globalMemo = saved.globalMemo || "";
+  }
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function(ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch];
+  });
+}
+
+function updateCounts() {
+  const n = state.selected.length;
+  document.getElementById("topCnt").textContent = n;
+  document.getElementById("botCnt").textContent = n;
+  document.querySelectorAll(".card").forEach(function(el) {
+    const id = el.getAttribute("data-id");
+    const on = state.selected.indexOf(id) >= 0;
+    el.classList.toggle("selected", on);
+    const chk = el.querySelector(".chk");
+    if (chk) chk.checked = on;
+  });
+}
+
+function setStatus(msg, cls) {
+  const st = document.getElementById("st");
+  st.textContent = msg;
+  st.className = cls || "st-info";
+}
+
+function render() {
+  const root = document.getElementById("cards");
+  root.innerHTML = ANGLES.map(function(a) {
+    const len1 = a.t1.length, len2 = a.t2.length, sum = len1 + len2;
+    const badgeHtml = a.badges.map(function(b) {
+      return '<span class="badge ' + b.cls + '">' + esc(b.txt) + '</span>';
+    }).join(" ");
+    const rows = a.cues.map(function(c) {
+      const tp = c.type === "N" ? '<span class="tp tp-n">[N]</span>' : '<span class="tp tp-o">[O]</span>';
+      return '<tr>'
+        + '<td style="width:42px;text-align:center;font-weight:700;">' + esc(c.no) + '</td>'
+        + '<td style="width:52px;text-align:center;">' + tp + '</td>'
+        + '<td>' + esc(c.text) + '<div class="subs">subs: ' + esc(JSON.stringify(c.subs)) + '</div></td>'
+        + '<td style="width:280px;color:#cbd5e1;">' + esc(c.info) + '</td>'
+        + '</tr>';
+    }).join("");
+    const cval = esc(state.comments[a.id] || "");
+    return '<div class="card" data-id="' + esc(a.id) + '">'
+      + '<div class="card-head">'
+      +   '<div style="flex:1;min-width:280px;">'
+      +     '<div class="card-title-row">'
+      +       '<input type="checkbox" class="chk" data-id="' + esc(a.id) + '">'
+      +       '<span class="code">' + esc(a.id) + '</span>'
+      +       '<b style="font-size:17px;">' + esc(a.name) + '</b>'
+      +     '</div>'
+      +     '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">' + badgeHtml + '</div>'
+      +   '</div>'
+      +   '<div class="title-sim">'
+      +     '<div class="l1">' + esc(a.t1) + '</div>'
+      +     '<div class="l2">' + esc(a.t2) + '</div>'
+      +     '<div class="cnt">' + len1 + '자 / ' + len2 + '자 · 합 ' + sum + '자 (OK)</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="risk-note ' + (a.riskSafe ? "safe" : "") + '"><b>리스크/대응:</b> ' + esc(a.risk) + '</div>'
+      + '<div class="hook-reverse-box">'
+      +   '<div style="font-weight:700;color:#38bdf8;margin-bottom:4px;">🎯 3초 훅 역공학 (Reverse Engineering) <span style="font-size:11px;font-family:monospace;background:rgba(56,189,248,.2);padding:1px 6px;border-radius:4px;">N1 자동 대입</span></div>'
+      +   '<div style="color:#cbd5e1;">'
+      +     '<b>[바이럴 훅 구조]</b> ' + esc(a.hookRef) + '<br>'
+      +     '<b>[N1 적용 대본]</b> "' + esc(a.hookN1) + '"<br>'
+      +     '<b>[시각 연출 호흡]</b> ' + esc(a.hookVisual)
+      +   '</div>'
+      + '</div>'
+      + '<div class="meta-line"><b>16:9 원본:</b> ' + a.sources + '<br><b>제목 후보:</b> ' + esc(a.ytTitle) + ' · <span style="color:#94a3b8;">' + esc(a.hashtags) + '</span></div>'
+      + '<table><thead><tr><th>구획</th><th>구문</th><th>대본 / 원본 오디오 / subs 쪼개기</th><th>타임코드 / 크롭 / 베댓 카드</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      + '<div class="card-comment-wrap">'
+      +   '<input type="text" class="card-comment-input" data-id="' + esc(a.id) + '" value="' + cval + '" placeholder="[' + esc(a.id) + '] 개별 수정 지시·코멘트 입력" onclick="event.stopPropagation()">'
+      + '</div>'
+      + '</div>';
+  }).join("");
+
+  document.getElementById("globalMemo").value = state.globalMemo || "";
+
+  document.querySelectorAll(".card").forEach(function(el) {
+    el.addEventListener("click", function(ev) {
+      if (ev.target.closest("a") || ev.target.closest(".card-comment-input")) return;
+      const id = el.getAttribute("data-id");
+      if (ev.target.classList.contains("chk")) {
+        if (ev.target.checked) {
+          if (state.selected.indexOf(id) < 0) state.selected.push(id);
+        } else {
+          state.selected = state.selected.filter(function(x) { return x !== id; });
+        }
+      } else {
+        const idx = state.selected.indexOf(id);
+        if (idx >= 0) state.selected.splice(idx, 1);
+        else state.selected.push(id);
+      }
+      saveState();
+      updateCounts();
+      setStatus("선택됨: " + (state.selected.length ? state.selected.join(", ") : "0개"), "st-info");
+    });
+  });
+
+  document.querySelectorAll(".card-comment-input").forEach(function(inp) {
+    inp.addEventListener("input", function() {
+      state.comments[inp.getAttribute("data-id")] = inp.value;
+      saveState();
+    });
+  });
+
+  updateCounts();
+}
+
+function selectAll() {
+  state.selected = ANGLES.map(function(a) { return a.id; });
+  saveState();
+  updateCounts();
+  setStatus("전체 선택됨 (" + state.selected.length + "개)", "st-info");
+}
+
+function selectNone() {
+  state.selected = [];
+  saveState();
+  updateCounts();
+  setStatus("전체 해제됨 (0개)", "st-info");
+}
+
+document.getElementById("btnAllTop").addEventListener("click", selectAll);
+document.getElementById("btnAllBot").addEventListener("click", selectAll);
+document.getElementById("btnNoneTop").addEventListener("click", selectNone);
+document.getElementById("btnNoneBot").addEventListener("click", selectNone);
+document.getElementById("globalMemo").addEventListener("input", function(e) {
+  state.globalMemo = e.target.value;
+  saveState();
+});
+
+document.getElementById("btnSend").addEventListener("click", async function() {
+  if (!state.selected.length) {
+    setStatus("먼저 1개 이상의 각도 카드를 선택하세요.", "st-err");
+    return;
+  }
+  const lines = [
+    "채널: " + CHANNEL_NAME,
+    "소재: M63+M64 장동민 비둘기 신고 실화 × 조류 연대책임 결합 기획",
+    ""
+  ];
+  state.selected.forEach(function(id) {
+    const a = ANGLES.find(function(x) { return x.id === id; });
+    if (!a) return;
+    lines.push("- [" + a.id + "] 선택 | " + a.t1 + " / " + a.t2 + " | " + a.name);
+    const cm = (state.comments[id] || "").trim();
+    if (cm) lines.push("  코멘트: " + cm);
+  });
+  if ((state.globalMemo || "").trim()) {
+    lines.push("");
+    lines.push("전체 메모: " + state.globalMemo.trim());
+  }
+  const payload = { text: lines.join("\n") };
+  setStatus("전송 중...", "st-info");
+  try {
+    const res = await fetch(SEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      setStatus("전송 실패 (HTTP " + res.status + ") — agy_send_server.py 실행 여부를 확인하세요.", "st-err");
+      return;
+    }
+    setStatus("✅ agy로 전송 완료 (" + state.selected.join(", ") + ")", "st-ok");
+  } catch (err) {
+    setStatus("전송 서버 연결 실패: " + err.message, "st-err");
+  }
+});
+
+render();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798379434 -->
