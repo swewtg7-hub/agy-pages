@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 클로드 C1·C2·C3 완성 확인 (2026-12-27)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b0e14; --panel: #141925; --panel2: #1c2333; --border: #2a3348;
+  --text: #f1f5f9; --muted: #94a3b8;
+  --green: #34d399; --bad: #f87171; --cyan: #38bdf8; --yellow: #f7ff3c; --lime: #a3ff4d; --amber: #fbbf24;
+}
+body {
+  font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.48;
+  padding: 20px 18px 130px;
+}
+.wrap { max-width: 1380px; margin: 0 auto; }
+header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+  border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px;
+}
+header h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+header h1 span { color: var(--lime); }
+.sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.pill {
+  font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+  background: rgba(52,211,153,.14); border: 1px solid rgba(52,211,153,.45); color: #a7f3d0;
+}
+.v2-banner {
+  background: linear-gradient(90deg, rgba(251,191,36,.16), rgba(163,255,77,.12));
+  border: 1.5px solid rgba(251,191,36,.55); border-radius: 12px;
+  padding: 12px 15px; margin-bottom: 14px; font-size: 13px; color: #fef3c7;
+}
+.v2-banner strong { color: #fde047; }
+.top-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 16px; padding: 11px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+}
+.top-note { font-size: 12.2px; color: #cbd5e1; }
+.btn-grp { display: flex; gap: 8px; flex-wrap: wrap; }
+.act {
+  background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 8px 13px; font-size: 12.8px; font-weight: 800; cursor: pointer;
+}
+.act:hover { border-color: var(--cyan); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 15px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.card.is-v2 { border-color: rgba(251,191,36,.5); }
+.card.st-like { border-color: rgba(52,211,153,.9); box-shadow: 0 0 0 1px rgba(52,211,153,.3); }
+.card.st-bad { border-color: rgba(248,113,113,.85); opacity: 0.78; }
+.c-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.code-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.code {
+  font-size: 13.5px; font-weight: 900; padding: 3px 9px; border-radius: 8px;
+  background: #14532d; border: 1px solid #22c55e; color: #dcfce7;
+}
+.badge-v2 {
+  font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 6px;
+  background: rgba(251,191,36,.2); border: 1px solid rgba(251,191,36,.65); color: #fde047;
+}
+.badge-mode {
+  font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  background: rgba(163,255,77,.12); border: 1px solid rgba(163,255,77,.4); color: #d9f99d;
+}
+.metrics { display: flex; flex-wrap: wrap; gap: 5px; }
+.metrics span {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  background: var(--panel2); color: #cbd5e1; border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.metrics span.ok { color: #6ee7b7; border-color: rgba(52,211,153,.4); }
+.yt-title { font-size: 15.5px; font-weight: 800; color: #f8fafc; line-height: 1.38; }
+.sub-line { font-size: 12px; color: var(--muted); }
+.chg-box {
+  background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.38);
+  border-radius: 9px; padding: 9px 11px; font-size: 11.6px; color: #fef3c7; line-height: 1.5;
+}
+.chg-box .chg-ttl { font-weight: 900; color: #fde047; margin-bottom: 4px; font-size: 12px; }
+.chg-box ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+.vid-box {
+  width: 100%; background: #000; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border); display: flex; justify-content: center;
+}
+.vid-box video { width: 100%; max-height: 540px; display: block; background: #000; object-fit: contain; }
+details {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 9px;
+  padding: 8px 11px;
+}
+details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: #cbd5e1; user-select: none; }
+pre.meta {
+  white-space: pre-wrap; word-break: break-word; font-family: "Consolas", "Malgun Gothic", monospace;
+  font-size: 11.4px; color: #dbeafe; margin-top: 8px; max-height: 210px; overflow: auto;
+  background: rgba(0,0,0,.3); padding: 8px; border-radius: 6px;
+}
+.chk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; }
+.chk-item { display: block; background: #0d111a; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; text-decoration: none; color: #cbd5e1; font-size: 10.5px; }
+.chk-item img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
+.chk-item span { display: block; padding: 3px 6px; text-align: center; }
+.vote-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
+.vbtn {
+  border: 1px solid var(--border); background: var(--panel2); color: #e2e8f0;
+  border-radius: 9px; padding: 9px 7px; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.vbtn:hover { filter: brightness(1.12); }
+.vbtn.like.active { background: rgba(52,211,153,.22); border-color: var(--green); color: #a7f3d0; }
+.vbtn.bad.active { background: rgba(248,113,113,.22); border-color: var(--bad); color: #fecaca; }
+.memo {
+  width: 100%; background: #0d1320; border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.2px; font-family: inherit;
+}
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: rgba(11,14,20,.96); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border); padding: 12px 16px;
+}
+.bottom-inner {
+  max-width: 1380px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+}
+#cnt { font-size: 12.8px; font-weight: 800; color: var(--lime); min-width: 140px; }
+#globalMemo {
+  flex: 1; min-width: 220px; background: #0d1320; border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; font-family: inherit;
+}
+#st { width: 100%; font-size: 12px; font-weight: 700; min-height: 16px; }
+#sendBtn {
+  background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
+  border-radius: 9px; padding: 10px 18px; font-size: 13px; font-weight: 900; cursor: pointer;
+}
+#sendBtn:disabled { opacity: 0.55; cursor: not-allowed; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span>돌판집</span> 클로드 C1 · C2 · C3 완성 확인</h1>
+      <div class="sub">2026-12-27 · 아일릿 / 트와이스 / 아이오아이 · C1·C2 무TTS 원음 루프 · C3 Harin 7.6음절/초 반말 전달체 · GPU h264_nvenc 1회 렌더</div>
+    </div>
+    <div class="pill">3편 렌더 완료 · 대기폴더 미투입</div>
+  </header>
+
+  <div class="v2-banner">
+    <strong>처음 고른 것과 달라진 점</strong> — 제목·각도·대본 문장은 고르신 그대로입니다. 카드마다 «달라진 점» 상자에 장면 선택·읽기 보정만 적었습니다.
+  </div>
+
+  <div class="top-bar">
+    <div class="top-note">초기 선택 0개 (새 저장 키) · 미세 출처·분홍 알약 배지 0개 · <strong>좋아</strong> 선택 전송 시 <code>agy_send_server.py</code> 자동 배포 규격으로 전송됩니다.</div>
+    <div class="btn-grp">
+      <button type="button" class="act" id="allLikeTopBtn">☑️ 한꺼번에 모두 좋아</button>
+      <button type="button" class="act" id="clearTopBtn">☐ 전체 해제</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button type="button" class="act" id="allLikeBtn">☑️ 한꺼번에 모두 좋아</button>
+    <button type="button" class="act" id="clearBtn">☐ 전체 해제</button>
+    <span id="cnt">선택 0개 (👍 0 · 👎 0)</span>
+    <input type="text" id="globalMemo" placeholder="전체 메모 (예: 3편 모두 바로 대기 배포 진행)">
+    <button type="button" id="sendBtn">🚀 전송</button>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "dolpanjip_claude_c1c2c3_20261227_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+window.__ITEMS__ = [{"code": "C1", "folder": "illit_not_cute_3stage", "badge": "트랙 A · 무TTS(N=0) · 22.00s · -11.2 LUFS", "note": "2024 'Magnetic' → 2025 'NOT CUTE ANYMORE' → 2026 '체포하겠어' → 첫 장면으로 이어지는 루프 1.5초 · 원희 단독 클로즈업 0 (의상으로 확인) · 카드 @azularrr 5.9만 (7.0~13.0초)", "yt_title": "데뷔 땐 뽀송 애기였는데 이젠 안 귀엽다는 아일릿ㅋㅋ", "title_lines": ["데뷔 땐 뽀송 애기였는데", "이젠 안 귀엽다는 아일릿ㅋㅋ"], "dur": 22.0, "v_dur": 22.0, "a_dur": 22.0, "va_diff": 0.0, "res": "1080×1920", "size_mb": 43.09, "mp4_deploy": "C:\\talkitup\\work\\illit_not_cute_3stage\\[돌판집] 데뷔 땐 뽀송 애기였는데 이젠 안 귀엽다는 아일릿ㅋㅋ.mp4", "txt_deploy": "C:\\talkitup\\work\\illit_not_cute_3stage\\[돌판집] 데뷔 땐 뽀송 애기였는데 이젠 안 귀엽다는 아일릿ㅋㅋ.txt", "video_url": "file:///C:/talkitup/work/illit_not_cute_3stage/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EB%8D%B0%EB%B7%94%20%EB%95%90%20%EB%BD%80%EC%86%A1%20%EC%95%A0%EA%B8%B0%EC%98%80%EB%8A%94%EB%8D%B0%20%EC%9D%B4%EC%A0%A0%20%EC%95%88%20%EA%B7%80%EC%97%BD%EB%8B%A4%EB%8A%94%20%EC%95%84%EC%9D%BC%EB%A6%BF%E3%85%8B%E3%85%8B.mp4", "poster_url": "./assets/img_01.jpg", "txt_content": "[제목]\n데뷔 땐 뽀송 애기였는데 이젠 안 귀엽다는 아일릿ㅋㅋ\n\n[제목 후보 5개]\n1. 데뷔 땐 뽀송 애기였는데 이젠 안 귀엽다는 아일릿ㅋㅋ\n2. 'Magnetic'부터 '체포하겠어'까지 무대마다 달라진 아일릿\n3. 자석 손동작 하던 아일릿이 'NOT CUTE ANYMORE' 부르기까지\n4. 2024 데뷔 무대 vs 2026 '체포하겠어' 아일릿 무대 비교\n5. 안 귀엽다고 노래하는데 더 귀엽다는 아일릿 반응\n\n[설명]\n2024년 데뷔곡 'Magnetic', 2025년 'NOT CUTE ANYMORE', 2026년 '체포하겠어'까지 아일릿 무대 세 장면을 이어 봤습니다. 이제 안 귀엽다고 노래하는데 그게 더 귀엽다는 반응이 이어졌습니다.\n\n[해시태그]\n#아일릿 #ILLIT #Magnetic #NOTCUTEANYMORE #체포하겠어 #윤아 #민주 #모카 #원희 #이로하 #돌판집 #shorts\n", "checks": [{"name": "CUT1.jpg", "url": "./assets/img_02.jpg"}, {"name": "CUT2.jpg", "url": "./assets/img_03.jpg"}, {"name": "CUT3.jpg", "url": "./assets/img_04.jpg"}, {"name": "CUT4.jpg", "url": "./assets/img_05.jpg"}], "changes": ["제목·각도 그대로(대안 제목 «이젠 안 귀엽다는 아일릿ㅋㅋ»)", "기획 초안의 «체포하겠어 도입부 표정» 대신 후렴 «체포하겠어» 단체 장면(7.5초) — 원희 단독 장면을 피하려고", "Magnetic 시작을 후렴 «You You · like it's magnetic» 단체 장면(44.7초)으로 — 36~44초는 원희 단독·3인 중심이라"], "is_v2": false}, {"code": "C2", "folder": "twice_debut_10yr_oohahh", "badge": "트랙 A · 무TTS(N=0) · 21.77s · -11.3 LUFS", "note": "2015 엠카 데뷔 전주(평균 -29dB) → 2025 10주년 같은 전주(함성 -16dB) → 후렴 A→B 소리 이어 붙임 → 엔딩 포즈 · 카드 @gyuriousjang563 2.1만 (0.6~5.6초) · @뿅74 3,400 (7.0~12.0초)", "yt_title": "응원 소리 작던 데뷔 무대 10년 뒤 트와이스 근황", "title_lines": ["응원 소리 작던 데뷔 무대", "10년 뒤 트와이스 근황"], "dur": 21.77, "v_dur": 21.767, "a_dur": 21.76, "va_diff": 0.007, "res": "1080×1920", "size_mb": 37.98, "mp4_deploy": "C:\\talkitup\\work\\twice_debut_10yr_oohahh\\[돌판집] 응원 소리 작던 데뷔 무대 10년 뒤 트와이스 근황.mp4", "txt_deploy": "C:\\talkitup\\work\\twice_debut_10yr_oohahh\\[돌판집] 응원 소리 작던 데뷔 무대 10년 뒤 트와이스 근황.txt", "video_url": "file:///C:/talkitup/work/twice_debut_10yr_oohahh/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%9D%91%EC%9B%90%20%EC%86%8C%EB%A6%AC%20%EC%9E%91%EB%8D%98%20%EB%8D%B0%EB%B7%94%20%EB%AC%B4%EB%8C%80%2010%EB%85%84%20%EB%92%A4%20%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4%20%EA%B7%BC%ED%99%A9.mp4", "poster_url": "./assets/img_06.jpg", "txt_content": "[제목]\n응원 소리 작던 데뷔 무대 10년 뒤 트와이스 근황\n\n[제목 후보 5개]\n1. 응원 소리 작던 데뷔 무대 10년 뒤 트와이스 근황\n2. 2015 엠카 데뷔 무대 그대로 10년 뒤 다시 부른 'OOH-AHH하게'\n3. 편곡 없이 원곡 그대로 부른 트와이스 10주년 데뷔곡 무대\n4. 조용하던 데뷔 무대 전주가 10년 뒤 함성으로 바뀐 트와이스\n5. 데뷔곡 'OOH-AHH하게' 2015 vs 2025 같은 동작 이어 보기\n\n[설명]\n2015년 엠카운트다운 데뷔 무대와 2025년 10주년 팬미팅 'OOH-AHH하게' 무대를 이어 봤습니다. 전주부터 함성 크기가 다르고, 편곡 없이 원곡 그대로 불러 줘서 좋다는 반응이 이어졌습니다.\n\n[해시태그]\n#트와이스 #TWICE #OOHAHH하게 #데뷔무대 #10VEUNIVERSE #나연 #정연 #모모 #사나 #지효 #미나 #다현 #채영 #쯔위 #돌판집 #shorts\n", "checks": [{"name": "CUT1.jpg", "url": "./assets/img_07.jpg"}, {"name": "CUT2.jpg", "url": "./assets/img_08.jpg"}, {"name": "CUT3.jpg", "url": "./assets/img_09.jpg"}, {"name": "CUT4.jpg", "url": "./assets/img_10.jpg"}, {"name": "CUT5.jpg", "url": "./assets/img_11.jpg"}], "changes": ["제목·각도 그대로(대안 제목 «응원 소리 작던 데뷔 무대»)", "0:02 응원은 받아쓰기로 낱말이 안 잡혀 음량으로 확인: 2015 전주 평균 -29dB vs 2025 전주 -22dB(함성 최고 -16dB) → «작던» 그대로", "선택 보조 카드(@gyuriousjang563)도 넣음 (0.6~5.6초)"], "is_v2": false}, {"code": "C3", "folder": "ioi_pickme_10yr_1st", "badge": "트랙 B · Harin 나레이션 5줄 · 46.37s · -11.3 LUFS", "note": "0.0초 2015 '픽미' 원음 → 2016 '너무너무너무' → 2026 '픽미' 다시 → '갑자기' → 점수판 1위 순간(7518) → 트로피 앵콜 → 2015 단체 루프 · 카드 @제민-w1d 1만 (나레이션 «보는 사람들은» 에 맞춤)", "yt_title": "픽미 부르던 프듀 연습생들 10년 뒤 음방 1위 찍음", "title_lines": ["픽미 부르던 프듀 연습생들", "10년 뒤 음방 1위 찍음"], "dur": 46.37, "v_dur": 46.367, "a_dur": 46.391, "va_diff": 0.024, "res": "1080×1920", "size_mb": 85.64, "mp4_deploy": "C:\\talkitup\\work\\ioi_pickme_10yr_1st\\[돌판집] 픽미 부르던 프듀 연습생들 10년 뒤 음방 1위 찍음.mp4", "txt_deploy": "C:\\talkitup\\work\\ioi_pickme_10yr_1st\\[돌판집] 픽미 부르던 프듀 연습생들 10년 뒤 음방 1위 찍음.txt", "video_url": "file:///C:/talkitup/work/ioi_pickme_10yr_1st/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%ED%94%BD%EB%AF%B8%20%EB%B6%80%EB%A5%B4%EB%8D%98%20%ED%94%84%EB%93%80%20%EC%97%B0%EC%8A%B5%EC%83%9D%EB%93%A4%2010%EB%85%84%20%EB%92%A4%20%EC%9D%8C%EB%B0%A9%201%EC%9C%84%20%EC%B0%8D%EC%9D%8C.mp4", "poster_url": "./assets/img_12.jpg", "txt_content": "[제목]\n픽미 부르던 프듀 연습생들 10년 뒤 음방 1위 찍음\n\n[제목 후보 5개]\n1. 픽미 부르던 프듀 연습생들 10년 뒤 음방 1위 찍음\n2. 2015 '픽미' 연습생에서 2026 '갑자기' 음악중심 1위까지 아이오아이\n3. 재결합이 아니라 그냥 컴백 같다는 아이오아이 10년 뒤 근황\n4. 10년 만에 다시 부른 '픽미'에 신곡 1위까지 찍은 아이오아이\n5. 하나도 안 늙었다는 아이오아이 '갑자기' 음악중심 1위 앵콜\n\n[설명]\n2015년 프로듀스101 연습생들이 부르던 '픽미'부터 2016년 '너무너무너무', 그리고 10년 뒤 다시 모여 부른 무대와 신곡 '갑자기' 음악중심 1위까지 이어 봤습니다. 재결합이 아니라 그냥 컴백 같다는 반응이 이어졌습니다.\n\n[해시태그]\n#아이오아이 #IOI #픽미 #PICKME #너무너무너무 #갑자기 #Suddenly #프로듀스101 #음악중심 #돌판집 #shorts\n", "checks": [{"name": "CUT1.jpg", "url": "./assets/img_13.jpg"}, {"name": "CUT2.jpg", "url": "./assets/img_14.jpg"}, {"name": "CUT3.jpg", "url": "./assets/img_15.jpg"}, {"name": "CUT4.jpg", "url": "./assets/img_16.jpg"}, {"name": "CUT5.jpg", "url": "./assets/img_17.jpg"}, {"name": "CUT6.jpg", "url": "./assets/img_18.jpg"}, {"name": "CUT7.jpg", "url": "./assets/img_19.jpg"}, {"name": "CUT8.jpg", "url": "./assets/img_20.jpg"}, {"name": "CUT9.jpg", "url": "./assets/img_21.jpg"}], "changes": ["제목·대본 5줄 그대로(대안 제목 «10년 뒤 음방 1위 찍음»)", "TTS 읽기만 «프로듀스 백일»→«프로듀스 일공일»(«100일»로 들려서) · 화면 자막은 «프로듀스101» 그대로", "2015 '픽미'는 단체 장면만 씀(누가 훗날 I.O.I 인지 얼굴로 단정 못 하는 연습생 단독 클로즈업은 뺌)", "길이 46.4초(목표 46~49초)"], "is_v2": false}];
+(function() {
+  const ITEMS = window.__ITEMS__;
+  let state = { votes: {}, memos: {}, globalMemo: "" };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && typeof s === "object") {
+        state.votes = s.votes || {};
+        state.memos = s.memos || {};
+        state.globalMemo = typeof s.globalMemo === "string" ? s.globalMemo : "";
+      }
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function setSt(msg, ok) {
+    const el = document.getElementById("st");
+    el.textContent = msg || "";
+    el.style.color = ok === true ? "#34d399" : (ok === false ? "#f87171" : "#cbd5e1");
+  }
+  function updateCount() {
+    let like = 0, bad = 0;
+    ITEMS.forEach((it) => {
+      if (state.votes[it.code] === "좋아") like += 1;
+      else if (state.votes[it.code] === "별로") bad += 1;
+    });
+    document.getElementById("cnt").textContent = "선택 " + (like + bad) + "개 (👍 " + like + " · 👎 " + bad + ")";
+  }
+  function render() {
+    document.getElementById("grid").innerHTML = ITEMS.map((it) => {
+      const v = state.votes[it.code] || "";
+      const cls = (it.is_v2 ? "is-v2 " : "") + (v === "좋아" ? "st-like" : (v === "별로" ? "st-bad" : ""));
+      const chkHtml = it.checks.map((c) =>
+        "<a class='chk-item' href='" + esc(c.url) + "' target='_blank' rel='noopener noreferrer'>" +
+        "<img src='" + esc(c.url) + "' alt='" + esc(c.name) + "' loading='lazy'>" +
+        "<span>" + esc(c.name) + "</span></a>"
+      ).join("");
+      const chgHtml = (it.changes && it.changes.length)
+        ? ("<div class='chg-box'><div class='chg-ttl'>처음 고른 것과 달라진 점</div><ul>" +
+           it.changes.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>")
+        : "";
+      return (
+        "<article class='card " + cls + "' data-code='" + esc(it.code) + "'>" +
+          "<div class='c-head'>" +
+            "<div class='code-group'>" +
+              "<span class='code'>" + esc(it.code) + "</span>" +
+              (it.is_v2 ? "<span class='badge-v2'>✨ v2 수정됨</span>" : "") +
+              "<span class='badge-mode'>" + esc(it.badge) + "</span>" +
+            "</div>" +
+            "<div class='metrics'>" +
+              "<span>" + esc(it.dur) + "초</span>" +
+              "<span>" + esc(it.size_mb) + "MB</span>" +
+              "<span class='ok'>v-a " + esc(it.va_diff) + "s</span>" +
+              "<span>" + esc(it.res) + "</span>" +
+            "</div>" +
+          "</div>" +
+          "<div class='yt-title'>" + esc(it.yt_title) + "</div>" +
+          "<div class='sub-line'>" + esc(it.note) + " · 상단 2줄: " + esc(it.title_lines[0]) + " / " + esc(it.title_lines[1]) + "</div>" +
+          chgHtml +
+          "<div class='vid-box'><video controls preload='metadata' playsinline poster='" + esc(it.poster_url) + "' src='" + esc(it.video_url) + "'></video></div>" +
+          "<details><summary>확인판 시트 보기 (" + it.checks.length + "컷 · 렌더 전 앞단 검증본)</summary><div class='chk-grid'>" + chkHtml + "</div></details>" +
+          "<details><summary>업로드 메타(.txt) 미리보기 (원본 URL 0건)</summary><pre class='meta'>" + esc(it.txt_content) + "</pre></details>" +
+          "<div class='vote-row'>" +
+            "<button type='button' class='vbtn like" + (v === "좋아" ? " active" : "") + "' data-v='좋아' data-c='" + esc(it.code) + "'>👍 좋아</button>" +
+            "<button type='button' class='vbtn bad" + (v === "별로" ? " active" : "") + "' data-v='별로' data-c='" + esc(it.code) + "'>👎 별로</button>" +
+            "<button type='button' class='vbtn' data-v='' data-c='" + esc(it.code) + "'>해제</button>" +
+          "</div>" +
+          "<input type='text' class='memo' data-m='" + esc(it.code) + "' value='" + esc(state.memos[it.code] || "") + "' placeholder='[" + esc(it.code) + "] 개별 메모 (선택)'>" +
+        "</article>"
+      );
+    }).join("");
+    document.getElementById("globalMemo").value = state.globalMemo || "";
+    updateCount();
+  }
+
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button.vbtn");
+    if (!btn) return;
+    const c = btn.getAttribute("data-c");
+    const nv = btn.getAttribute("data-v");
+    if (!nv) delete state.votes[c];
+    else if (state.votes[c] === nv) delete state.votes[c];
+    else state.votes[c] = nv;
+    save(); render(); setSt("");
+  });
+  document.addEventListener("input", (ev) => {
+    const t = ev.target;
+    if (t.dataset && t.dataset.m) {
+      state.memos[t.dataset.m] = t.value;
+      save();
+    } else if (t.id === "globalMemo") {
+      state.globalMemo = t.value;
+      save();
+    }
+  });
+  function setAllLike() {
+    ITEMS.forEach((it) => { state.votes[it.code] = "좋아"; });
+    save(); render(); setSt("3편 모두 👍 좋아로 표시했습니다.", true);
+  }
+  function clearAll() {
+    state.votes = {};
+    save(); render(); setSt("선택을 모두 해제했습니다.");
+  }
+  document.getElementById("allLikeTopBtn").addEventListener("click", setAllLike);
+  document.getElementById("allLikeBtn").addEventListener("click", setAllLike);
+  document.getElementById("clearTopBtn").addEventListener("click", clearAll);
+  document.getElementById("clearBtn").addEventListener("click", clearAll);
+
+  document.getElementById("sendBtn").addEventListener("click", async () => {
+    const chosen = ITEMS.filter((it) => state.votes[it.code]);
+    if (!chosen.length) {
+      setSt("최소 1편을 선택해 주세요.", false);
+      return;
+    }
+    const lines = ["채널: 돌판집"];
+    chosen.forEach((it) => {
+      const v = state.votes[it.code];
+      const m = (state.memos[it.code] || "").trim();
+      if (v === "좋아") {
+        lines.push("- [" + it.code + "] 좋아 | " + it.yt_title + " | " + it.mp4_deploy + " | " + it.txt_deploy);
+      } else {
+        lines.push("- [" + it.code + "] " + v + " | " + it.yt_title + (m ? " | 메모: " + m : ""));
+      }
+    });
+    if ((state.globalMemo || "").trim()) lines.push("전체 메모: " + state.globalMemo.trim());
+
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    setSt("전송 중...", true);
+    try {
+      const res = await fetch(SEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: lines.join("\n") })
+      });
+      if (!res.ok) {
+        setSt("전송 실패 (HTTP " + res.status + ")", false);
+      } else {
+        setSt("전송 완료! (" + chosen.length + "편 전송됨)", true);
+      }
+    } catch (err) {
+      setSt("전송 서버 연결 실패 (127.0.0.1:8788 확인 필요)", false);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798348653 -->
