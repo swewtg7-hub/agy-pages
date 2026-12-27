@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>돌판집 트랙 B 3편 (B1·B2·B3) 완성 확인 보드 (2026-12-27)</title>
+<title>돌판집 트랙 B 3편 (B1·B2 v2 수정 / B3 유지) 완성 확인 보드 (2026-12-27)</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --bg: #0b0e14; --panel: #141925; --panel2: #1c2333; --border: #2a3348;
   --text: #f1f5f9; --muted: #94a3b8;
-  --green: #34d399; --bad: #f87171; --cyan: #38bdf8; --yellow: #f7ff3c; --lime: #a3ff4d;
+  --green: #34d399; --bad: #f87171; --cyan: #38bdf8; --yellow: #f7ff3c; --lime: #a3ff4d; --amber: #fbbf24;
 }
 body {
   font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
@@ -19,7 +19,7 @@ body {
 .wrap { max-width: 1380px; margin: 0 auto; }
 header {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
-  border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px;
 }
 header h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
 header h1 span { color: var(--lime); }
@@ -28,6 +28,12 @@ header h1 span { color: var(--lime); }
   font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
   background: rgba(52,211,153,.14); border: 1px solid rgba(52,211,153,.45); color: #a7f3d0;
 }
+.v2-banner {
+  background: linear-gradient(90deg, rgba(251,191,36,.16), rgba(163,255,77,.12));
+  border: 1.5px solid rgba(251,191,36,.55); border-radius: 12px;
+  padding: 12px 15px; margin-bottom: 14px; font-size: 13px; color: #fef3c7;
+}
+.v2-banner strong { color: #fde047; }
 .top-bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   margin-bottom: 16px; padding: 11px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
@@ -49,6 +55,7 @@ header h1 span { color: var(--lime); }
   padding: 15px; display: flex; flex-direction: column; gap: 10px;
   transition: border-color .15s, box-shadow .15s;
 }
+.card.is-v2 { border-color: rgba(251,191,36,.5); }
 .card.st-like { border-color: rgba(52,211,153,.9); box-shadow: 0 0 0 1px rgba(52,211,153,.3); }
 .card.st-bad { border-color: rgba(248,113,113,.85); opacity: 0.78; }
 .c-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
@@ -56,6 +63,10 @@ header h1 span { color: var(--lime); }
 .code {
   font-size: 13.5px; font-weight: 900; padding: 3px 9px; border-radius: 8px;
   background: #14532d; border: 1px solid #22c55e; color: #dcfce7;
+}
+.badge-v2 {
+  font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 6px;
+  background: rgba(251,191,36,.2); border: 1px solid rgba(251,191,36,.65); color: #fde047;
 }
 .badge-mode {
   font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
@@ -70,6 +81,12 @@ header h1 span { color: var(--lime); }
 .metrics span.ok { color: #6ee7b7; border-color: rgba(52,211,153,.4); }
 .yt-title { font-size: 15.5px; font-weight: 800; color: #f8fafc; line-height: 1.38; }
 .sub-line { font-size: 12px; color: var(--muted); }
+.chg-box {
+  background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.38);
+  border-radius: 9px; padding: 9px 11px; font-size: 11.6px; color: #fef3c7; line-height: 1.5;
+}
+.chg-box .chg-ttl { font-weight: 900; color: #fde047; margin-bottom: 4px; font-size: 12px; }
+.chg-box ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
 .vid-box {
   width: 100%; background: #000; border-radius: 10px; overflow: hidden;
   border: 1px solid var(--border); display: flex; justify-content: center;
@@ -347,14 +364,18 @@ pre.meta {
 <div class="wrap">
   <header>
     <div>
-      <h1><span>돌판집</span> 트랙 B 3편 (B1·B2·B3) 완성 확인</h1>
-      <div class="sub">2026-12-27 · 순혈 K-POP 아이돌 전용 · TOP4 랭킹 / 교차 팬덤 / 연차 비교 · Harin 7.6음절/초 반말 전달체 (GPU h264_nvenc 1회 렌더)</div>
+      <h1><span>돌판집</span> 트랙 B 3편 (B1·B2 v2 수정본) 완성 확인</h1>
+      <div class="sub">2026-12-27 · 순혈 K-POP 아이돌 전용 · TOP4 랭킹 / 교차 팬덤 / 연차 비교 · Harin 7.6음절/초 반말 전달체 (GPU h264_nvenc)</div>
     </div>
-    <div class="pill">3편 제작·납품 완료 · 대기폴더 미투입</div>
+    <div class="pill">B1·B2 v2 재렌더 완료 · B3 유지 · 대기폴더 미투입</div>
   </header>
 
+  <div class="v2-banner">
+    <strong>✨ 방금 수정된 편 (B1 · B2 v2)</strong> — <strong>B1</strong>: 0.0초 오프닝 훅을 4위 주문(비겹침)으로 교체하고 1위 투어스에 답가형 개사 4줄 완결 소절을 배치했습니다. · <strong>B2</strong>: 1위 안유진 구간을 안유진 본인 목소리로 엔딩 직캠 연출을 직접 가르치는 컷으로 교체하고 오인식 자막 삭제 및 TTS <code>피디까지</code> 발음 보정을 마쳤습니다. (<strong>B3</strong>는 v1 그대로 유지 · 각 편 v1은 <code>out_v1_백업\</code>에 보존)
+  </div>
+
   <div class="top-bar">
-    <div class="top-note">초기 선택 0개 · 미세 출처·분홍 알약 배지 0개 · <strong>좋아</strong> 선택 전송 시 <code>agy_send_server.py</code> 자동 배포 규격으로 전송됩니다.</div>
+    <div class="top-note">초기 선택 0개 (<code>v2</code> 신규 키) · 미세 출처·분홍 알약 배지 0개 · <strong>좋아</strong> 선택 전송 시 <code>agy_send_server.py</code> 자동 배포 규격으로 전송됩니다.</div>
     <div class="btn-grp">
       <button type="button" class="act" id="allLikeTopBtn">☑️ 한꺼번에 모두 좋아</button>
       <button type="button" class="act" id="clearTopBtn">☐ 전체 해제</button>
@@ -376,9 +397,9 @@ pre.meta {
 </div>
 
 <script>
-const STORE_KEY = "dolpanjip_trackB_3eps_20261227_v1";
+const STORE_KEY = "dolpanjip_trackB_3eps_20261227_v2";
 const SEND_URL = "http://127.0.0.1:8788/send";
-window.__ITEMS__ = [{"code": "B1", "folder": "top4_2026_yearend_cover", "badge": "54.00s · -11.2 LUFS · 좌상단 1~4위 순위판", "note": "4위 주문 → 3위 으르렁 → 2위 Perfect Man → 1위 투어스 연애의 조건(4K) · 앞단 16컷 검증", "yt_title": "원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4", "title_lines": ["원곡 팬덤까지 항복시킨", "2026 연말 커버 TOP4"], "dur": 54.0, "v_dur": 54.0, "a_dur": 53.995, "va_diff": 0.005, "res": "1080×1920", "size_mb": 103.04, "mp4_deploy": "C:\\talkitup\\work\\top4_2026_yearend_cover\\[돌판집] 원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4.mp4", "txt_deploy": "C:\\talkitup\\work\\top4_2026_yearend_cover\\[돌판집] 원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4.txt", "video_url": "file:///C:/talkitup/work/top4_2026_yearend_cover/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%9B%90%EA%B3%A1%20%ED%8C%AC%EB%8D%A4%EA%B9%8C%EC%A7%80%20%ED%95%AD%EB%B3%B5%EC%8B%9C%ED%82%A8%202026%20%EC%97%B0%EB%A7%90%20%EC%BB%A4%EB%B2%84%20TOP4.mp4", "poster_url": "./assets/img_01.jpg", "txt_content": "[제목]\n원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4\n\n[제목 후보 5개]\n1. 원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4\n2. 남녀 성별 뒤집고 1,310만 뷰 터뜨린 2026 연말 커버 모음\n3. KBS가 본방 전 긴급 선공개한 투어스부터 리센느·하투하까지\n4. 45만에서 1,310만까지 계단식으로 터진 연말 레전드 커버 TOP4\n5. 음향 논란 뚫은 주문부터 베스티 개사까지 2026 연말 커버 랭킹\n\n[설명]\n2026년 연말 무대에서 남녀 성별을 뒤집어 선곡해 원곡 팬덤까지 사로잡은 레전드 커버 TOP4를 정리했습니다. 이서·규진·미나미의 주문, 하츠투하츠의 으르렁, 리센느의 퍼펙트맨, 그리고 KBS가 본방 전 선공개한 투어스의 연애의 조건까지 한 번에 만나보세요.\n\n[해시태그]\n#투어스 #TWS #리센느 #RESCENE #하츠투하츠 #Hearts2Hearts #아이브 #이서 #엔믹스 #규진 #미나미 #연말커버 #돌판집 #shorts\n", "checks": [{"name": "N1a_R4.jpg", "url": "./assets/img_02.jpg"}, {"name": "N1b_R4.jpg", "url": "./assets/img_03.jpg"}, {"name": "N2a_R3.jpg", "url": "./assets/img_04.jpg"}, {"name": "N2b_R3.jpg", "url": "./assets/img_05.jpg"}, {"name": "N3a_R2.jpg", "url": "./assets/img_06.jpg"}, {"name": "N3b_R2.jpg", "url": "./assets/img_07.jpg"}, {"name": "N4a_R1.jpg", "url": "./assets/img_08.jpg"}, {"name": "N4b_R1.jpg", "url": "./assets/img_09.jpg"}, {"name": "N5a_R1.jpg", "url": "./assets/img_10.jpg"}, {"name": "N5b_R1.jpg", "url": "./assets/img_11.jpg"}, {"name": "O0_TWS_HOOK.jpg", "url": "./assets/img_12.jpg"}, {"name": "O1_R4.jpg", "url": "./assets/img_13.jpg"}, {"name": "O2_R3.jpg", "url": "./assets/img_14.jpg"}, {"name": "O3a_R2.jpg", "url": "./assets/img_15.jpg"}, {"name": "O3b_R2.jpg", "url": "./assets/img_16.jpg"}, {"name": "O4_R1.jpg", "url": "./assets/img_17.jpg"}]}, {"code": "B2", "folder": "top4_no_celeb_disease", "badge": "51.80s · -11.4 LUFS · 좌상단 1~4위 순위판", "note": "4위 세븐틴 법정 → 3위 BTS 진 → 2위 해원 뉴스룸·워크돌 → 1위 안유진 지락실 · 앞단 14컷 검증", "yt_title": "연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4", "title_lines": ["연예인 병 0% 본캐 붕괴", "PD도 손든 아이돌 TOP4"], "dur": 51.8, "v_dur": 51.8, "a_dur": 51.797, "va_diff": 0.003, "res": "1080×1920", "size_mb": 58.39, "mp4_deploy": "C:\\talkitup\\work\\top4_no_celeb_disease\\[돌판집] 연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4.mp4", "txt_deploy": "C:\\talkitup\\work\\top4_no_celeb_disease\\[돌판집] 연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4.txt", "video_url": "file:///C:/talkitup/work/top4_no_celeb_disease/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%97%B0%EC%98%88%EC%9D%B8%20%EB%B3%91%200%25%20%EB%B3%B8%EC%BA%90%20%EB%B6%95%EA%B4%B4%20PD%EB%8F%84%20%EC%86%90%EB%93%A0%20%EC%95%84%EC%9D%B4%EB%8F%8C%20TOP4.mp4", "poster_url": "./assets/img_18.jpg", "txt_content": "[제목]\n연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4\n\n[제목 후보 5개]\n1. 연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4\n2. 22년 차 나영석 PD한테 엔딩 직캠 가르친 안유진부터 해원·진·세븐틴\n3. 월드스타인데 몸개그·법정 꽁트·뉴스룸까지 접수한 본캐 붕괴 아이돌\n4. 이미지 관리 1도 없이 제작진까지 멘붕시킨 아이돌 레전드 TOP4\n5. 세븐틴·BTS 진·엔믹스 해원·아이브 안유진 예능 본캐 TOP4\n\n[설명]\n카메라 앞에서 연예인 병 0%로 본캐를 봉인 해제하며 PD와 제작진까지 두 손 들게 만든 아이돌 TOP4를 모았습니다. 세븐틴 법정 꽁트, 방탄소년단 진의 아재 개그와 몸개그, 엔믹스 해원의 워크돌과 생방송 뉴스룸 기상캐스터, 그리고 22년 차 나영석 PD에게 엔딩 직캠 연출을 가르친 아이브 안유진까지 한 번에 확인하세요.\n\n[해시태그]\n#안유진 #아이브 #IVE #해원 #엔믹스 #NMIXX #진 #BTS #방탄소년단 #세븐틴 #SEVENTEEN #돌판집 #shorts\n", "checks": [{"name": "N1a_SVT.jpg", "url": "./assets/img_19.jpg"}, {"name": "N1b_SVT.jpg", "url": "./assets/img_20.jpg"}, {"name": "N2a_JIN.jpg", "url": "./assets/img_21.jpg"}, {"name": "N2b_JIN.jpg", "url": "./assets/img_22.jpg"}, {"name": "N3a_HW_W.jpg", "url": "./assets/img_23.jpg"}, {"name": "N3b_HW_N.jpg", "url": "./assets/img_24.jpg"}, {"name": "N4a_YJ.jpg", "url": "./assets/img_25.jpg"}, {"name": "N4b_YJ.jpg", "url": "./assets/img_26.jpg"}, {"name": "N5_YJ.jpg", "url": "./assets/img_27.jpg"}, {"name": "O0_YUJIN_HOOK.jpg", "url": "./assets/img_28.jpg"}, {"name": "O1_SVT.jpg", "url": "./assets/img_29.jpg"}, {"name": "O2_JIN.jpg", "url": "./assets/img_30.jpg"}, {"name": "O3_HW_N.jpg", "url": "./assets/img_31.jpg"}, {"name": "O4_YJ.jpg", "url": "./assets/img_32.jpg"}]}, {"code": "B3", "folder": "top4_4thgen_debut_vs_now", "badge": "51.66s · -11.3 LUFS · 순위판 + DEBUT/NOW 배지", "note": "4위 르세라핌 → 3위 엔믹스 → 2위 아이브 → 1위 에스파 (연차 비교) · 앞단 19컷 검증", "yt_title": "데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4", "title_lines": ["데뷔 초 vs 현재 극과 극", "4세대 여돌 무대 TOP4"], "dur": 51.66, "v_dur": 51.633, "a_dur": 51.658, "va_diff": 0.025, "res": "1080×1920", "size_mb": 90.5, "mp4_deploy": "C:\\talkitup\\work\\top4_4thgen_debut_vs_now\\[돌판집] 데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4.mp4", "txt_deploy": "C:\\talkitup\\work\\top4_4thgen_debut_vs_now\\[돌판집] 데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4.txt", "video_url": "file:///C:/talkitup/work/top4_4thgen_debut_vs_now/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EB%8D%B0%EB%B7%94%20%EC%B4%88%20vs%20%ED%98%84%EC%9E%AC%20%EA%B7%B9%EA%B3%BC%20%EA%B7%B9%204%EC%84%B8%EB%8C%80%20%EC%97%AC%EB%8F%8C%20%EB%AC%B4%EB%8C%80%20TOP4.mp4", "poster_url": "./assets/img_33.jpg", "txt_content": "[제목]\n데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4\n\n[제목 후보 5개]\n1. 데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4\n2. 혹평받던 데뷔곡에서 2026 생라이브까지 뒤집은 4세대 걸그룹\n3. 에스파·아이브·엔믹스·르세라핌 4~6년 차 성장 레전드 비교\n4. 데뷔 4년 만에 초대형 페스티벌부터 킬링보이스까지 장악한 여돌\n5. 2020~2022 데뷔 vs 2026 현재 극과 극 무대 TOP4\n\n[설명]\n4세대 대표 걸그룹 4팀의 데뷔 초 무대와 2026년 현재 무대를 한눈에 비교했습니다. 르세라핌의 쇼케이스부터 일본 초대형 페스티벌까지, 엔믹스의 난해곡 데뷔에서 불후의 명곡 생라이브 역주행까지, 아이브의 ELEVEN에서 킬링보이스까지, 그리고 에스파의 블랙맘바부터 100% 생라이브 무대까지 극과 극 성장을 정리했습니다.\n\n[해시태그]\n#에스파 #aespa #아이브 #IVE #엔믹스 #NMIXX #르세라핌 #LESSERAFIM #4세대여돌 #돌판집 #shorts\n", "checks": [{"name": "N1a_LSF_D.jpg", "url": "./assets/img_34.jpg"}, {"name": "N1b_LSF_N.jpg", "url": "./assets/img_35.jpg"}, {"name": "N2a_NMX_D.jpg", "url": "./assets/img_36.jpg"}, {"name": "N2b_NMX_N.jpg", "url": "./assets/img_37.jpg"}, {"name": "N3a_IVE_D.jpg", "url": "./assets/img_38.jpg"}, {"name": "N3b_IVE_N.jpg", "url": "./assets/img_39.jpg"}, {"name": "N4a_AES_D.jpg", "url": "./assets/img_40.jpg"}, {"name": "N4b_AES_N.jpg", "url": "./assets/img_41.jpg"}, {"name": "N5a_AES_W.jpg", "url": "./assets/img_42.jpg"}, {"name": "N5b_AES_N.jpg", "url": "./assets/img_43.jpg"}, {"name": "O0_IVE_HOOK.jpg", "url": "./assets/img_44.jpg"}, {"name": "O1a_LSF_D.jpg", "url": "./assets/img_45.jpg"}, {"name": "O1b_LSF_N.jpg", "url": "./assets/img_46.jpg"}, {"name": "O2a_NMX_D.jpg", "url": "./assets/img_47.jpg"}, {"name": "O2b_NMX_N.jpg", "url": "./assets/img_48.jpg"}, {"name": "O3a_IVE_D.jpg", "url": "./assets/img_49.jpg"}, {"name": "O3b_IVE_N.jpg", "url": "./assets/img_50.jpg"}, {"name": "O4a_AES_D.jpg", "url": "./assets/img_51.jpg"}, {"name": "O4b_AES_N.jpg", "url": "./assets/img_52.jpg"}]}];
+window.__ITEMS__ = [{"code": "B1", "folder": "top4_2026_yearend_cover", "badge": "57.90s · v2 수정 · -11.2 LUFS · 좌상단 1~4위 순위판", "note": "4위 주문 → 3위 으르렁 → 2위 Perfect Man → 1위 투어스 연애의 조건(4K 답가 개사) · 앞단 16컷 검증", "yt_title": "원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4", "title_lines": ["원곡 팬덤까지 항복시킨", "2026 연말 커버 TOP4"], "dur": 57.9, "v_dur": 57.9, "a_dur": 57.899, "va_diff": 0.001, "res": "1080×1920", "size_mb": 111.22, "mp4_deploy": "C:\\talkitup\\work\\top4_2026_yearend_cover\\[돌판집] 원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4.mp4", "txt_deploy": "C:\\talkitup\\work\\top4_2026_yearend_cover\\[돌판집] 원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4.txt", "video_url": "file:///C:/talkitup/work/top4_2026_yearend_cover/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%9B%90%EA%B3%A1%20%ED%8C%AC%EB%8D%A4%EA%B9%8C%EC%A7%80%20%ED%95%AD%EB%B3%B5%EC%8B%9C%ED%82%A8%202026%20%EC%97%B0%EB%A7%90%20%EC%BB%A4%EB%B2%84%20TOP4.mp4?v=2", "poster_url": "file:///C:/talkitup/work/top4_2026_yearend_cover/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%9B%90%EA%B3%A1%20%ED%8C%AC%EB%8D%A4%EA%B9%8C%EC%A7%80%20%ED%95%AD%EB%B3%B5%EC%8B%9C%ED%82%A8%202026%20%EC%97%B0%EB%A7%90%20%EC%BB%A4%EB%B2%84%20TOP4.jpg?v=2", "txt_content": "[제목]\n원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4\n\n[제목 후보 5개]\n1. 원곡 팬덤까지 항복시킨 2026 연말 커버 TOP4\n2. 남녀 성별 뒤집고 1,310만 뷰 터뜨린 2026 연말 커버 모음\n3. KBS가 본방 전 긴급 선공개한 투어스부터 리센느·하투하까지\n4. 45만에서 1,310만까지 계단식으로 터진 연말 레전드 커버 TOP4\n5. 음향 논란 뚫은 주문부터 베스티 개사까지 2026 연말 커버 랭킹\n\n[설명]\n2026년 연말 무대에서 남녀 성별을 뒤집어 선곡해 원곡 팬덤까지 사로잡은 레전드 커버 TOP4를 정리했습니다. 이서·규진·미나미의 주문, 하츠투하츠의 으르렁, 리센느의 퍼펙트맨, 그리고 KBS가 본방 전 선공개한 투어스의 연애의 조건까지 한 번에 만나보세요.\n\n[해시태그]\n#투어스 #TWS #리센느 #RESCENE #하츠투하츠 #Hearts2Hearts #아이브 #이서 #엔믹스 #규진 #미나미 #연말커버 #돌판집 #shorts\n", "checks": [{"name": "N1a_R4.jpg", "url": "./assets/img_01.jpg"}, {"name": "N1b_R4.jpg", "url": "./assets/img_02.jpg"}, {"name": "N2a_R3.jpg", "url": "./assets/img_03.jpg"}, {"name": "N2b_R3.jpg", "url": "./assets/img_04.jpg"}, {"name": "N3a_R2.jpg", "url": "./assets/img_05.jpg"}, {"name": "N3b_R2.jpg", "url": "./assets/img_06.jpg"}, {"name": "N4a_R1.jpg", "url": "./assets/img_07.jpg"}, {"name": "N4b_R1.jpg", "url": "./assets/img_08.jpg"}, {"name": "N5a_R1.jpg", "url": "./assets/img_09.jpg"}, {"name": "N5b_R1.jpg", "url": "./assets/img_10.jpg"}, {"name": "O0_R4_HOOK.jpg", "url": "./assets/img_11.jpg"}, {"name": "O1_R4.jpg", "url": "./assets/img_12.jpg"}, {"name": "O2_R3.jpg", "url": "./assets/img_13.jpg"}, {"name": "O3a_R2.jpg", "url": "./assets/img_14.jpg"}, {"name": "O3b_R2.jpg", "url": "./assets/img_15.jpg"}, {"name": "O4_R1.jpg", "url": "./assets/img_16.jpg"}], "is_v2": true, "changes": ["오프닝(id:0) Before: 투어스 '여자 너밖에 모르는 / 나 그런 남자 여기 있지' (3.60s) → After: 4위 주문 '넌 내게 빠져 / 넌 내게 미쳐' (R4 50.60~55.00s, 4.40s · 1위와 완전 비겹침)", "1위 투어스(id:4) Before: '키는 좀 작아도 / 눈웃음 장착하고' (5.00s) → After: '송혜교보다 예쁘다 할 남자 / 네 성격 받아줄 남자 / 여자 너밖에 모르는 / 나 그런 남자 여기 있지' (R1_4k 14.15~22.25s = 원본 102.25~110.35s, 8.10s)"]}, {"code": "B2", "folder": "top4_no_celeb_disease", "badge": "52.92s · v2 수정 · -11.6 LUFS · 좌상단 1~4위 순위판", "note": "4위 세븐틴 법정 → 3위 BTS 진 → 2위 해원 뉴스룸·워크돌 → 1위 안유진 엔딩직캠 디렉팅 · 앞단 14컷 검증", "yt_title": "연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4", "title_lines": ["연예인 병 0% 본캐 붕괴", "PD도 손든 아이돌 TOP4"], "dur": 52.92, "v_dur": 52.9, "a_dur": 52.921, "va_diff": 0.021, "res": "1080×1920", "size_mb": 57.16, "mp4_deploy": "C:\\talkitup\\work\\top4_no_celeb_disease\\[돌판집] 연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4.mp4", "txt_deploy": "C:\\talkitup\\work\\top4_no_celeb_disease\\[돌판집] 연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4.txt", "video_url": "file:///C:/talkitup/work/top4_no_celeb_disease/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%97%B0%EC%98%88%EC%9D%B8%20%EB%B3%91%200%25%20%EB%B3%B8%EC%BA%90%20%EB%B6%95%EA%B4%B4%20PD%EB%8F%84%20%EC%86%90%EB%93%A0%20%EC%95%84%EC%9D%B4%EB%8F%8C%20TOP4.mp4?v=2", "poster_url": "file:///C:/talkitup/work/top4_no_celeb_disease/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%97%B0%EC%98%88%EC%9D%B8%20%EB%B3%91%200%25%20%EB%B3%B8%EC%BA%90%20%EB%B6%95%EA%B4%B4%20PD%EB%8F%84%20%EC%86%90%EB%93%A0%20%EC%95%84%EC%9D%B4%EB%8F%8C%20TOP4.jpg?v=2", "txt_content": "[제목]\n연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4\n\n[제목 후보 5개]\n1. 연예인 병 0% 본캐 붕괴 PD도 손든 아이돌 TOP4\n2. 22년 차 나영석 PD한테 엔딩 직캠 가르친 안유진부터 해원·진·세븐틴\n3. 월드스타인데 몸개그·법정 꽁트·뉴스룸까지 접수한 본캐 붕괴 아이돌\n4. 이미지 관리 1도 없이 제작진까지 멘붕시킨 아이돌 레전드 TOP4\n5. 세븐틴·BTS 진·엔믹스 해원·아이브 안유진 예능 본캐 TOP4\n\n[설명]\n카메라 앞에서 연예인 병 0%로 본캐를 봉인 해제하며 PD와 제작진까지 두 손 들게 만든 아이돌 TOP4를 모았습니다. 세븐틴 법정 꽁트, 방탄소년단 진의 아재 개그와 몸개그, 엔믹스 해원의 워크돌과 생방송 뉴스룸 기상캐스터, 그리고 22년 차 나영석 PD에게 엔딩 직캠 연출을 가르친 아이브 안유진까지 한 번에 확인하세요.\n\n[해시태그]\n#안유진 #아이브 #IVE #해원 #엔믹스 #NMIXX #진 #BTS #방탄소년단 #세븐틴 #SEVENTEEN #돌판집 #shorts\n", "checks": [{"name": "N1a_SVT.jpg", "url": "./assets/img_17.jpg"}, {"name": "N1b_SVT.jpg", "url": "./assets/img_18.jpg"}, {"name": "N2a_JIN.jpg", "url": "./assets/img_19.jpg"}, {"name": "N2b_JIN.jpg", "url": "./assets/img_20.jpg"}, {"name": "N3a_HW_W.jpg", "url": "./assets/img_21.jpg"}, {"name": "N3b_HW_N.jpg", "url": "./assets/img_22.jpg"}, {"name": "N4a_YJ.jpg", "url": "./assets/img_23.jpg"}, {"name": "N4b_YJ.jpg", "url": "./assets/img_24.jpg"}, {"name": "N5_YJ.jpg", "url": "./assets/img_25.jpg"}, {"name": "O0_YUJIN_HOOK.jpg", "url": "./assets/img_26.jpg"}, {"name": "O1_SVT.jpg", "url": "./assets/img_27.jpg"}, {"name": "O2_JIN.jpg", "url": "./assets/img_28.jpg"}, {"name": "O3_HW_N.jpg", "url": "./assets/img_29.jpg"}, {"name": "O4_YJ.jpg", "url": "./assets/img_30.jpg"}], "is_v2": true, "changes": ["1위 안유진(id:4) Before: R1 28.20~33.60s '엔딩까지 가요 / 장대시 준비해요!' (타 출연자 발화·Whisper 오인식) → After: R1_teach 25.40~31.90s = 원본 165.40~171.90s 안유진 본인 정중앙 '이렇게 모자도 만지고 / 어깨 한 번 넘기고 / 아이컨택이 포인트예요' (6.50s)", "마지막 나레이션(n05) TTS 발음: 'PD까지' → '피디까지' 재생성·귀 청취 완료 (화면 subs는 'PD까지' 유지)"]}, {"code": "B3", "folder": "top4_4thgen_debut_vs_now", "badge": "51.66s · v1 유지 · -11.3 LUFS · 순위판 + DEBUT/NOW 배지", "note": "4위 르세라핌 → 3위 엔믹스 → 2위 아이브 → 1위 에스파 (연차 비교) · 앞단 19컷 검증", "yt_title": "데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4", "title_lines": ["데뷔 초 vs 현재 극과 극", "4세대 여돌 무대 TOP4"], "dur": 51.66, "v_dur": 51.633, "a_dur": 51.658, "va_diff": 0.025, "res": "1080×1920", "size_mb": 90.5, "mp4_deploy": "C:\\talkitup\\work\\top4_4thgen_debut_vs_now\\[돌판집] 데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4.mp4", "txt_deploy": "C:\\talkitup\\work\\top4_4thgen_debut_vs_now\\[돌판집] 데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4.txt", "video_url": "file:///C:/talkitup/work/top4_4thgen_debut_vs_now/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EB%8D%B0%EB%B7%94%20%EC%B4%88%20vs%20%ED%98%84%EC%9E%AC%20%EA%B7%B9%EA%B3%BC%20%EA%B7%B9%204%EC%84%B8%EB%8C%80%20%EC%97%AC%EB%8F%8C%20%EB%AC%B4%EB%8C%80%20TOP4.mp4", "poster_url": "./assets/img_31.jpg", "txt_content": "[제목]\n데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4\n\n[제목 후보 5개]\n1. 데뷔 초 vs 현재 극과 극 4세대 여돌 무대 TOP4\n2. 혹평받던 데뷔곡에서 2026 생라이브까지 뒤집은 4세대 걸그룹\n3. 에스파·아이브·엔믹스·르세라핌 4~6년 차 성장 레전드 비교\n4. 데뷔 4년 만에 초대형 페스티벌부터 킬링보이스까지 장악한 여돌\n5. 2020~2022 데뷔 vs 2026 현재 극과 극 무대 TOP4\n\n[설명]\n4세대 대표 걸그룹 4팀의 데뷔 초 무대와 2026년 현재 무대를 한눈에 비교했습니다. 르세라핌의 쇼케이스부터 일본 초대형 페스티벌까지, 엔믹스의 난해곡 데뷔에서 불후의 명곡 생라이브 역주행까지, 아이브의 ELEVEN에서 킬링보이스까지, 그리고 에스파의 블랙맘바부터 100% 생라이브 무대까지 극과 극 성장을 정리했습니다.\n\n[해시태그]\n#에스파 #aespa #아이브 #IVE #엔믹스 #NMIXX #르세라핌 #LESSERAFIM #4세대여돌 #돌판집 #shorts\n", "checks": [{"name": "N1a_LSF_D.jpg", "url": "./assets/img_32.jpg"}, {"name": "N1b_LSF_N.jpg", "url": "./assets/img_33.jpg"}, {"name": "N2a_NMX_D.jpg", "url": "./assets/img_34.jpg"}, {"name": "N2b_NMX_N.jpg", "url": "./assets/img_35.jpg"}, {"name": "N3a_IVE_D.jpg", "url": "./assets/img_36.jpg"}, {"name": "N3b_IVE_N.jpg", "url": "./assets/img_37.jpg"}, {"name": "N4a_AES_D.jpg", "url": "./assets/img_38.jpg"}, {"name": "N4b_AES_N.jpg", "url": "./assets/img_39.jpg"}, {"name": "N5a_AES_W.jpg", "url": "./assets/img_40.jpg"}, {"name": "N5b_AES_N.jpg", "url": "./assets/img_41.jpg"}, {"name": "O0_IVE_HOOK.jpg", "url": "./assets/img_42.jpg"}, {"name": "O1a_LSF_D.jpg", "url": "./assets/img_43.jpg"}, {"name": "O1b_LSF_N.jpg", "url": "./assets/img_44.jpg"}, {"name": "O2a_NMX_D.jpg", "url": "./assets/img_45.jpg"}, {"name": "O2b_NMX_N.jpg", "url": "./assets/img_46.jpg"}, {"name": "O3a_IVE_D.jpg", "url": "./assets/img_47.jpg"}, {"name": "O3b_IVE_N.jpg", "url": "./assets/img_48.jpg"}, {"name": "O4a_AES_D.jpg", "url": "./assets/img_49.jpg"}, {"name": "O4b_AES_N.jpg", "url": "./assets/img_50.jpg"}], "is_v2": false, "changes": []}];
 (function() {
   const ITEMS = window.__ITEMS__;
   let state = { votes: {}, memos: {}, globalMemo: "" };
@@ -418,17 +439,22 @@ window.__ITEMS__ = [{"code": "B1", "folder": "top4_2026_yearend_cover", "badge":
   function render() {
     document.getElementById("grid").innerHTML = ITEMS.map((it) => {
       const v = state.votes[it.code] || "";
-      const cls = v === "좋아" ? "st-like" : (v === "별로" ? "st-bad" : "");
+      const cls = (it.is_v2 ? "is-v2 " : "") + (v === "좋아" ? "st-like" : (v === "별로" ? "st-bad" : ""));
       const chkHtml = it.checks.map((c) =>
         "<a class='chk-item' href='" + esc(c.url) + "' target='_blank' rel='noopener noreferrer'>" +
         "<img src='" + esc(c.url) + "' alt='" + esc(c.name) + "' loading='lazy'>" +
         "<span>" + esc(c.name) + "</span></a>"
       ).join("");
+      const chgHtml = (it.changes && it.changes.length)
+        ? ("<div class='chg-box'><div class='chg-ttl'>🔧 v1 → v2 수정 내역</div><ul>" +
+           it.changes.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>")
+        : "";
       return (
         "<article class='card " + cls + "' data-code='" + esc(it.code) + "'>" +
           "<div class='c-head'>" +
             "<div class='code-group'>" +
               "<span class='code'>" + esc(it.code) + "</span>" +
+              (it.is_v2 ? "<span class='badge-v2'>✨ v2 수정됨</span>" : "") +
               "<span class='badge-mode'>" + esc(it.badge) + "</span>" +
             "</div>" +
             "<div class='metrics'>" +
@@ -440,6 +466,7 @@ window.__ITEMS__ = [{"code": "B1", "folder": "top4_2026_yearend_cover", "badge":
           "</div>" +
           "<div class='yt-title'>" + esc(it.yt_title) + "</div>" +
           "<div class='sub-line'>" + esc(it.note) + " · 상단 2줄: " + esc(it.title_lines[0]) + " / " + esc(it.title_lines[1]) + "</div>" +
+          chgHtml +
           "<div class='vid-box'><video controls preload='metadata' playsinline poster='" + esc(it.poster_url) + "' src='" + esc(it.video_url) + "'></video></div>" +
           "<details><summary>확인판 시트 보기 (" + it.checks.length + "컷 · 렌더 전 앞단 검증본)</summary><div class='chk-grid'>" + chkHtml + "</div></details>" +
           "<details><summary>업로드 메타(.txt) 미리보기 (원본 URL 0건)</summary><pre class='meta'>" + esc(it.txt_content) + "</pre></details>" +
@@ -534,4 +561,4 @@ window.__ITEMS__ = [{"code": "B1", "folder": "top4_2026_yearend_cover", "badge":
 </body>
 </html>
 
-<!-- agy-pub-1798339913 -->
+<!-- agy-pub-1798342224 -->
