@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌판집 순혈 K-POP 아이돌 2트랙 6선 선택 보드 (2026-12-27)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg: #0c0d11;
+    --surface: #151720;
+    --surface-2: #1f2230;
+    --border: #2c3042;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --cyan: #38bdf8;
+    --amber: #fbbf24;
+    --ok: #34d399;
+    --bad: #f87171;
+    --title-p: #F277DB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 126px;
+    line-height: 1.5;
+  }
+  header {
+    padding: 24px 20px 16px;
+    max-width: 1220px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  h1 .hl { color: #fde047; }
+  .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .discard-note {
+    max-width: 1220px;
+    margin: 12px auto 0;
+    padding: 0 20px;
+  }
+  .discard-box {
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 12px;
+    color: #fecaca;
+  }
+  .toolbar {
+    max-width: 1220px;
+    margin: 14px auto 0;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .toolbar-left { font-size: 12.5px; color: var(--muted); }
+  .toolbar-right { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color .15s, background .15s;
+  }
+  button:hover { border-color: #6b7280; }
+  .track-sec {
+    max-width: 1220px;
+    margin: 22px auto 0;
+    padding: 0 20px;
+  }
+  .track-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cyan);
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .track-head.track-b { border-left-color: var(--amber); }
+  .track-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .track-meta { font-size: 12px; color: #cbd5e1; font-weight: 600; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .card.state-like {
+    border-color: var(--ok);
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.3);
+  }
+  .card.state-dislike {
+    border-color: var(--bad);
+    opacity: 0.7;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #232635;
+    color: #e5e7eb;
+  }
+  .tag-id-a { background: #0c4a6e; border-color: #0284c7; color: #e0f2fe; }
+  .tag-id-b { background: #78350f; border-color: #d97706; color: #fef3c7; }
+  .tag-gate { background: #1e293b; border-color: #475569; color: #fde047; }
+  .tag-dur { background: #111827; border-color: #374151; color: #6ee7b7; }
+  .views-line { font-size: 12px; color: #cbd5e1; font-weight: 700; }
+  .group-line { font-size: 12.5px; color: #e5e7eb; font-weight: 700; }
+  .preview-wrap {
+    background: #000;
+    border: 1px solid #303446;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .preview-header {
+    padding: 13px 10px 10px;
+    text-align: center;
+    background: #000;
+  }
+  .preview-line1 {
+    color: #FEFEFE;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .preview-line2 {
+    color: var(--title-p);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+  .thumb-link {
+    display: block;
+    position: relative;
+    background: #000;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .thumb-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .thumb-overlay {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .struct-box {
+    background: #10121a;
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 12px;
+    color: #e5e7eb;
+  }
+  .struct-box.b { border-left-color: var(--amber); }
+  .struct-title { font-weight: 800; color: #f8fafc; margin-bottom: 4px; font-size: 12px; }
+  .top-list { margin: 4px 0 0; padding-left: 16px; display: grid; gap: 5px; }
+  .top-list li { color: #d1d5db; line-height: 1.4; }
+  .top-list a { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+  .top-list a:hover { text-decoration: underline; }
+  .best-box {
+    background: #10121a;
+    border: 1px solid #262a3b;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 11.8px;
+  }
+  .best-title { font-weight: 800; color: #fde68a; margin-bottom: 4px; }
+  .best-item { margin: 4px 0; color: #d1d5db; }
+  .best-meta { color: #9ca3af; font-size: 11px; font-weight: 700; }
+  .same-box {
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 11.8px;
+    border: 1px solid var(--border);
+    background: #10121a;
+  }
+  .same-box.clean { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.06); }
+  .same-box.warn { border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.08); }
+  .same-head { font-weight: 800; margin-bottom: 2px; }
+  .same-box.clean .same-head { color: #6ee7b7; }
+  .same-box.warn .same-head { color: #fde047; }
+  .ref-list { margin: 4px 0 0; padding-left: 15px; color: #cbd5e1; }
+  .ref-list li { margin: 2px 0; }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .src-details {
+    background: #10121a;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11.8px;
+    color: #cbd5e1;
+  }
+  .src-details summary { cursor: pointer; font-weight: 700; color: #e5e7eb; user-select: none; }
+  .src-links { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+  .card-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; margin-top: auto; }
+  .btn-like.active { background: rgba(52, 211, 153, 0.22); border-color: var(--ok); color: #6ee7b7; }
+  .btn-dislike.active { background: rgba(248, 113, 113, 0.22); border-color: var(--bad); color: #fca5a5; }
+  .memo-input {
+    width: 100%;
+    background: #0d0f16;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+  }
+  .memo-input:focus { outline: none; border-color: var(--cyan); }
+  .sticky-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(13, 15, 22, 0.96);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    padding: 12px 20px;
+    z-index: 20;
+  }
+  .sticky-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .count-pill { font-size: 13px; font-weight: 800; color: #fde047; white-space: nowrap; }
+  #globalMemo {
+    flex: 1;
+    min-width: 220px;
+    background: #151720;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  #sendBtn {
+    background: #fde047;
+    color: #0b0d10;
+    border-color: #fde047;
+    font-weight: 800;
+    padding: 10px 18px;
+    white-space: nowrap;
+  }
+  #sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+  #st { width: 100%; font-size: 12px; color: #cbd5e1; min-height: 16px; }
+  #st.ok { color: var(--ok); font-weight: 700; }
+  #st.err { color: var(--bad); font-weight: 700; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<header>
+  <div class="brand-row">
+    <h1><span class="hl">돌판집</span> 순혈 K-POP 아이돌 2트랙 6선 선택 보드</h1>
+    <div style="font-size:12px;color:#9ca3af;">2026-12-27 · 순혈 아이돌 100% · yt-dlp 실측 · 같은 관점 검증 완료</div>
+  </div>
+  <p class="subtitle">초기 선택 0개 · 미세 출처·분홍 알약 배지 0개 · 30~38초 죽음의 계곡 폐기 → 18~26초 무TTS 직격 / 45~55초 TOP4 이원화</p>
+</header>
+
+<div class="discard-note">
+  <div class="discard-box"><strong>전량 폐기 안내:</strong> 어제(2026-12-26) 기존 5선(수지·성우 4인방·임영웅·투컷·티아라)은 순혈 아이돌 및 2트랙 기준 위반으로 전량 폐기되었습니다. 아래 6선은 100% 현역·대표 K-POP 아이돌 전용입니다.</div>
+</div>
+
+<div class="toolbar">
+  <div class="toolbar-left">선택 및 메모는 브라우저 localStorage에 자동 저장됩니다. (전송 시 영상·텍스트 파일 경로 미포함)</div>
+  <div class="toolbar-right">
+    <button type="button" id="selectAllTopBtn">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" id="clearAllTopBtn">☐ 전체 해제</button>
+  </div>
+</div>
+
+<section class="track-sec">
+  <div class="track-head">
+    <h2>트랙 A · 18~26초 무TTS 원음 직격 (A1~A3)</h2>
+    <span class="track-meta">목표 APV 85%+ · 아이돌탐정/현장반응 단타 · 0.0초 원음 직격 · TTS 0%</span>
+  </div>
+  <div class="grid" id="gridTrackA"></div>
+</section>
+
+<section class="track-sec">
+  <div class="track-head track-b">
+    <h2>트랙 B · 45~55초 TOP4~5·교차팬덤 (B1~B3)</h2>
+    <span class="track-meta">목표 AVD 25초+ · 인물쇼츠팅/덕칼럼형 · 다수 팬덤 동시 소환 · 좌측 1~4위 고정</span>
+  </div>
+  <div class="grid" id="gridTrackB"></div>
+</section>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <span class="count-pill" id="selCount">선택 0개 (👍 0 · 👎 0)</span>
+    <button type="button" id="selectAllBtn">☑️ 모두 고르기</button>
+    <button type="button" id="clearAllBtn">☐ 전체 해제</button>
+    <input type="text" id="globalMemo" placeholder="전체 메모 (예: A3·B1 우선 제작, B3는 4K 무대 비교 강조)">
+    <button type="button" id="sendBtn">🚀 전송</button>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "dolpanjip_pureidol_2track_20261227_v1";
+const SEND_URL = "http://127.0.0.1:8788/send";
+const CANDIDATES = [
+  {
+    "id": "A1",
+    "track": "A",
+    "durationSec": 22,
+    "group": "2NE1 CL × 올데이프로젝트(애니·타잔·우찬) + 대성",
+    "gates": ["위계·서열 배신", "2개 세계관 충돌"],
+    "line1": "17년차 CL이 입사 막내?",
+    "line2": "신인 선배들 전원 멘붕ㅋㅋ",
+    "thumbId": "29QmWiBtiNc",
+    "viewsMeta": "168.3만회 · 2026-12-04 · 1080p",
+    "hookTitle": "0.0초 원음 직격 (무TTS · 루프 완주)",
+    "hookText": "0.0초부터 17년 차 대선배 CL을 '입사 막내'로 불러야 하는 신인 올데프(애니·우찬·타잔)의 동공 지진·고장 난 리액션과 CL의 여유로운 짬바 원음을 TTS 0%로 직격, 마지막 대선배 포스 한 방으로 루프 연결.",
+    "topItems": [],
+    "topComments": [
+      {"author": "@D-Lable", "likes": 3400, "text": "채린이🍒 린정할 수 밖에 없는 아이코닉함. 방송도 많이 늘었구나 우리 린채. 구십살까지 같이 재밌게 놀아보자💨"},
+      {"author": "@eeeeeeecho-i1z", "likes": 1400, "text": "애니 채린언니 앞에서 진짜 애기가 되는구나 ㅋㅋㅋㅋㅋㅋ 채린언니 바라기 왜이리 귀엽냐"}
+    ],
+    "sameAngle": {
+      "level": "warn",
+      "head": "후보 15편 중 유사 선후배 짤 2편 (수요 검증 · 서열 역전 22초 진입)",
+      "queries": "CL 올데이프로젝트 막내 선배 · 씨엘 올데프 집대성 서열 (1달)",
+      "refs": [
+        {"channel": "퀸 베일리", "title": "CL 대선배님께 잡도리 당하는 #올데이프로젝트 ㅋㅋㅋㅋ", "views": "104.7만회", "pub": "2026-12-07", "url": "https://www.youtube.com/shorts/d8l17Vy9utk"},
+        {"channel": "퀸 베일리", "title": "CL 선배님을 친언니처럼 여겼던 애니 #올데이프로젝트", "views": "37.7만회", "pub": "2026-12-04", "url": "https://www.youtube.com/shorts/8Y4Qmhdbtu0"}
+      ]
+    },
+    "sources": [
+      {"label": "집대성 — 빈집대성 ep.12 CL×올데프 (1,682,906회 · 1080p)", "url": "https://www.youtube.com/watch?v=29QmWiBtiNc"},
+      {"label": "SBS Entertainment — CL×타잔×우찬 Hello Bi+ches (207,148회 · 12/25)", "url": "https://www.youtube.com/watch?v=D8y-puIc1Lk"}
+    ],
+    "cropPlan": "집대성 1920×1080 공식 풀버전 하단 자막 완전 절단 + CL·애니·우찬·타잔 표정 180%+ 얼굴 클로즈업 교차, 원음 100% 유지."
+  },
+  {
+    "id": "A2",
+    "track": "A",
+    "durationSec": 21,
+    "group": "베이비몬스터 (루카·파리타·아사·아현·라미·로라·치키타)",
+    "gates": ["무대 사고·돌발·논쟁 반전"],
+    "line1": "음향 망한 가요대전 생방",
+    "line2": "핸드마이크로 찢은 베몬ㄷㄷ",
+    "thumbId": "EfV8FMt0-nw",
+    "viewsMeta": "307.8만회 · 2026-12-25 · 1080p",
+    "hookTitle": "0.0초 원음 직격 (무TTS · 루프 완주)",
+    "hookText": "설명 0초, 0.0초부터 핸드마이크 뚫고 나오는 아현·파리타 생라이브 애드리브와 루카·치키타 댄스브레이크 폭발 구간 + 관객 환호 현장 원음을 21초로 칼압축해 무한 루프 유도.",
+    "topItems": [],
+    "topComments": [
+      {"author": "@heyitsbellaluna", "likes": 5200, "text": "FINALLYYYY A DANCE BREAK THAT RUKA DESERVES AAAAAA OUR GIRLS BE PLAYFUL AND SLAYING THAT GAYO DAEJEON STAGE ON..."},
+      {"author": "@letsbaemon", "likes": 5100, "text": "베이비몬스터는 확실히 베이비몬스터네… 가요대전은 그냥 베몬이 주인공이다. 라이브도 라이브지만 무대를 즐기는 게 눈에 보여서 보는 사람까지 신나게 만드는 게 진짜 베몬의 매력인 듯."}
+    ],
+    "sameAngle": {
+      "level": "warn",
+      "head": "후보 27편 중 단순 무대 짤 2편 (음향 논란 돌파 각도 미진입)",
+      "queries": "베이비몬스터 2026 가요대전 라이브 · 베몬 가요대전 음향 핸드마이크 (1주)",
+      "refs": [
+        {"channel": "베몬업", "title": "라이브로 찢은 베몬 2026 가요대전", "views": "13.4만회", "pub": "2026-12-25", "url": "https://www.youtube.com/shorts/LTLPsVO-Z_I"},
+        {"channel": "BAEMON LOUDER", "title": "이번에도 가요대전 레전드 갱신한 베이비몬스터 라이브", "views": "4.5만회", "pub": "2026-12-26", "url": "https://www.youtube.com/shorts/afyzJIkaFNU"}
+      ]
+    },
+    "sources": [
+      {"label": "SBS Entertainment — BABYMONSTER CHOOM + SUGAR HONEY ICE TEA (3,077,560회 · 1080p)", "url": "https://www.youtube.com/watch?v=EfV8FMt0-nw"}
+    ],
+    "cropPlan": "SBS 1920×1080 공식 무대 로고·가사 자막 0px 절단 + 멤버 상반신·표정 타이트 클로즈업(YuNet 얼굴 중앙 고정), 원음 생라이브 100% 직격."
+  },
+  {
+    "id": "A3",
+    "track": "A",
+    "durationSec": 20,
+    "group": "르세라핌 김채원 × 리센느 미나미 (+ 이무진 리액션)",
+    "gates": ["2개 세계관 충돌", "위계·서열 배신(웃참)"],
+    "line1": "김채원·미나미 꽁냥 친목에",
+    "line2": "옆에서 넋 나간 이무진ㅋㅋ",
+    "thumbId": "9sA1oJq8VD4",
+    "viewsMeta": "57.2만회 · 2026-12-22 · 4K",
+    "hookTitle": "0.0초 원음 직격 (무TTS · 루프 완주)",
+    "hookText": "0.0초부터 김채원·미나미의 꽁냥 친목 원음 직격 → 17:31 바로 옆에서 소외돼 굳어버린 이무진 표정 200%+ 클로즈업 컷 교차 → 듀엣 하모니 반전 3초로 20초 루프 완주.",
+    "topItems": [],
+    "topComments": [
+      {"author": "@ryu.x_x1", "likes": 821, "text": "데바데랑 밤비라니 진짜 곡선정 미쳤다ㅠㅠ 연말에 김채원 미나미 조합을 볼 수 있음에 감사합니다...."},
+      {"author": "@하위-v4y", "likes": 807, "text": "17:31 쌈나미 친목하는데 이무진 표정ㅋㅋㅋㅋㅋㅋ"}
+    ],
+    "sameAngle": {
+      "level": "clean",
+      "head": "같은 관점 0편 (후보 26편 중 17:31 이무진 소외 표정 완전 빈집)",
+      "queries": "김채원 미나미 이무진 표정 · 쌈나미 리무진서비스 친목 (1달)",
+      "refs": [
+        {"channel": "최애한컷", "title": "무대에서 미나미를 이렇게 부르면 생기는 일ㅋㅋ", "views": "9.3만회", "pub": "2026-12-24", "url": "https://www.youtube.com/shorts/3JcragmsBo4"},
+        {"channel": "차가운", "title": "미나미 귀가 예쁘다니까 양쪽에서 한 짝씩ㅋㅋ #리센느", "views": "4.3만회", "pub": "2026-12-24", "url": "https://www.youtube.com/shorts/CjYqPo3tZ4w"}
+      ]
+    },
+    "sources": [
+      {"label": "KBS Kpop — 리무진서비스 EP.248 김채원×미나미 (572,159회 · 3840×1634 4K)", "url": "https://www.youtube.com/watch?v=9sA1oJq8VD4"}
+    ],
+    "cropPlan": "KBS Kpop 4K 공식 원본으로 3인 얼굴 각각 200%+ 확대 크롭해도 초선명. 하단 방송 자막 0px 절단, 17:31 핵심 구간 원음 100% 직격."
+  },
+  {
+    "id": "B1",
+    "track": "B",
+    "durationSec": 52,
+    "group": "투어스 · 리센느 · 하츠투하츠 · 이서(IVE)×규진(NMIXX)×미나미(RESCENE)",
+    "gates": ["2개 세계관 충돌", "위계·서열 배신"],
+    "line1": "원곡 팬덤까지 항복시킨",
+    "line2": "2026 연말 커버 TOP4",
+    "thumbId": "SMwdcuPJn68",
+    "viewsMeta": "45만→46만→185만→1,310만 (공식 1080p~8K)",
+    "hookTitle": "TOP4 계단식 구성 (남녀 성별 뒤집기 커버)",
+    "hookText": "",
+    "topItems": [
+      {"rank": "4위", "text": "이서×규진×미나미 — 동방신기 주문 (45.6만회 · 12/25)", "url": "https://www.youtube.com/watch?v=WHBO5jQANlc"},
+      {"rank": "3위", "text": "하츠투하츠 — EXO 으르렁 (46.6만회 · 12/24)", "url": "https://www.youtube.com/watch?v=5yrpAZPdEZo"},
+      {"rank": "2위", "text": "리센느 — 신화 Perfect Man (185.4만회 · 12/24)", "url": "https://www.youtube.com/watch?v=AC5Rc-SK18g"},
+      {"rank": "1위", "text": "투어스 — 베스티 연애의 조건 (1,310.2만회 · 8K · 12/14)", "url": "https://www.youtube.com/watch?v=SMwdcuPJn68"}
+    ],
+    "topComments": [
+      {"author": "@yzzvu", "likes": 21000, "text": "아니 kbs도 이건 아니다 싶었는지 선공개 한거 개웃김 투어스 붐은 제대로 왔다"},
+      {"author": "@ehdidokwms", "likes": 13000, "text": "개사도 개사지만 투어스 아니었으면 이 정도 감동 안 나왔음. 저 기럭지에 저 나이에 저 얼굴에 남돌가뭄이라는 시기에 대문 박찼던 청순연하남컨셉 출신 이라는 이력의 남돌이라 가능했던 얘기임."},
+      {"author": "@엔시티재현와이프", "likes": 4100, "text": "리센느 전원 개존예그룹 축하드립니다"}
+    ],
+    "sameAngle": {
+      "level": "clean",
+      "head": "남녀 성별 역전 계단식 TOP4 0편 (후보 56편 중 일반 모음 2편)",
+      "queries": "2026 연말 아이돌 커버 TOP · 투어스 연애의조건 리센느 퍼펙트맨 하츠투하츠 (1달)",
+      "refs": [
+        {"channel": "만물상자", "title": "다른 아이돌들도 넋 놓고 바라본 2026 연말 레전드 무대 TOP3", "views": "13.1만회", "pub": "2026-12-25", "url": "https://www.youtube.com/shorts/_TnAr1YNnfs"},
+        {"channel": "이슈레이더", "title": "2026년 연말 난리 난 K팝 레전드 무대 TOP5 #엔믹스", "views": "7.5만회", "pub": "2026-12-20", "url": "https://www.youtube.com/shorts/-apnh_0LMpE"}
+      ]
+    },
+    "sources": [
+      {"label": "4위 SBS — 이서×규진×미나미 주문 (455,808회 · 1080p)", "url": "https://www.youtube.com/watch?v=WHBO5jQANlc"},
+      {"label": "4위 보조 SBSKPOP — 주문 (335,568회 · 1080p)", "url": "https://www.youtube.com/watch?v=Eb7LfphXmgc"},
+      {"label": "3위 SBS — 하츠투하츠 으르렁 (465,723회 · 1080p)", "url": "https://www.youtube.com/watch?v=5yrpAZPdEZo"},
+      {"label": "3위 보조 SBSKPOP 4K — 으르렁 (434,474회 · 4K)", "url": "https://www.youtube.com/watch?v=FVY9dMB2pVE"},
+      {"label": "2위 SBS — 리센느 Perfect Man (1,853,974회 · 1080p)", "url": "https://www.youtube.com/watch?v=AC5Rc-SK18g"},
+      {"label": "1위 KBS Kpop 8K — 투어스 연애의 조건 (13,102,442회 · 8K)", "url": "https://www.youtube.com/watch?v=SMwdcuPJn68"}
+    ],
+    "cropPlan": "4순위 전원 공식 16:9(1080p~8K) 확보. 순위당 10~12초(핵심 원음 4~5초 + 반말 브릿지), 방송 로고·곡명 자막 절단, 좌측 1~4위 고정 리스트."
+  },
+  {
+    "id": "B2",
+    "track": "B",
+    "durationSec": 52,
+    "group": "아이브 안유진 · 엔믹스 해원 · BTS 진 · 세븐틴(승관·도겸·호시 등)",
+    "gates": ["위계·서열 배신", "무대 사고·돌발·논쟁 반전"],
+    "line1": "연예인 병 0% 본캐 붕괴",
+    "line2": "PD도 손든 아이돌 TOP4",
+    "thumbId": "p_RuxdoKDhs",
+    "viewsMeta": "268만~986만회 (공식 1080p 4팀)",
+    "hookTitle": "TOP4 구성 (제작진·PD가 포기한 본캐 붕괴)",
+    "hookText": "",
+    "topItems": [
+      {"rank": "4위", "text": "세븐틴 — 고잉세븐틴 EP.72 법정 꽁트 (986.2만회)", "url": "https://www.youtube.com/watch?v=bA7XCoBsIDs"},
+      {"rank": "3위", "text": "BTS 진 — 달려라 석진 EP.30 본캐 (446.0만회)", "url": "https://www.youtube.com/watch?v=0_bkdqBvEjc"},
+      {"rank": "2위", "text": "엔믹스 해원 — 워크돌·JTBC 뉴스룸 기상캐스터 (375.3만회)", "url": "https://www.youtube.com/watch?v=x2B5WFLHgtI"},
+      {"rank": "1위", "text": "아이브 안유진 — 나영석 PD한테 직캠 연출 코칭 (532.0만회)", "url": "https://www.youtube.com/watch?v=p_RuxdoKDhs"}
+    ],
+    "topComments": [
+      {"author": "@분당칼잡이", "likes": 34000, "text": "아니 얘는 못하는게 뭐야?ㅋㅋㅋㅋㅋㅋㅋㅋ"},
+      {"author": "@이긴경은-win", "likes": 24000, "text": "다음시즌도 해원이 하길 바라는 사람———>"},
+      {"author": "@Yu-yw3rr", "likes": 4700, "text": "출연자들이 제작진한테 연출 설명해주는게 첨보는 재미임ㅋㅋ... 영석이형 어리둥절해 하는것도 ㄹㅇㅋㅋㅋㅋㅋㅋㅋ"},
+      {"author": "@oegoigi-e4p", "likes": 3800, "text": "아미는 아니지만 진의 건강한 정신에 반해서 여기까정 왔네용"}
+    ],
+    "sameAngle": {
+      "level": "warn",
+      "head": "주의: 대형 검증 광맥 3편 존재 (라인업·PD 포기 각도 전면 교체)",
+      "queries": "연예인 병 없는 아이돌 TOP · 아이돌 본캐 예능 TOP4 (전체)",
+      "refs": [
+        {"channel": "K-인정", "title": "‘연예인병이 없어야만‘ 나온다는 명장면들", "views": "1,351.5만회", "pub": "2026-07-21", "url": "https://www.youtube.com/shorts/NrvI6UPJXBI"},
+        {"channel": "인물쇼츠팅", "title": "아이돌이 연예인 병 없으면 생기는 일 TOP5", "views": "1,334.9만회", "pub": "2026-09-12", "url": "https://www.youtube.com/shorts/yrvbuo9rrmI"},
+        {"channel": "아이돌마켓팅", "title": "연예인 병 1도 없는 아이돌 TOP4", "views": "506.9만회", "pub": "2026-12-08", "url": "https://www.youtube.com/shorts/9XBtDV-KqqM"}
+      ]
+    },
+    "sources": [
+      {"label": "4위 SEVENTEEN — GOING SEVENTEEN EP.72 (9,862,083회 · 1080p)", "url": "https://www.youtube.com/watch?v=bA7XCoBsIDs"},
+      {"label": "4위 보조 TEO — 살롱드립2 EP.74 승관·도겸 (2,682,195회 · 1080p)", "url": "https://www.youtube.com/watch?v=B1H2NiCLBZ0"},
+      {"label": "3위 BANGTANTV — 달려라 석진 EP.30 (4,460,087회 · 1080p)", "url": "https://www.youtube.com/watch?v=0_bkdqBvEjc"},
+      {"label": "2위 워크맨 — 워크돌 이삭토스트 해원 (3,752,639회 · 1080p)", "url": "https://www.youtube.com/watch?v=x2B5WFLHgtI"},
+      {"label": "2위 보조 JTBC News — 워크돌 해원 뉴스룸 (2,819,170회 · 1080p)", "url": "https://www.youtube.com/watch?v=f1zF4aYeOdw"},
+      {"label": "1위 tvN D ENT — 지락실 안유진 나PD 코칭 (5,320,466회 · 1080p)", "url": "https://www.youtube.com/watch?v=p_RuxdoKDhs"}
+    ],
+    "cropPlan": "4팀 전부 공식 16:9 1080p 확보. 방송 자막·로고 완전 절단 + 표정 180%+ 클로즈업, 순위당 0.0초 원음 4~5초(speed 1.25) + 짧은 반말 브릿지."
+  },
+  {
+    "id": "B3",
+    "track": "B",
+    "durationSec": 50,
+    "group": "에스파 · 아이브 · 엔믹스 · 르세라핌 (4세대 4대 여돌)",
+    "gates": ["무대 사고·돌발·논쟁 반전", "연차 비교"],
+    "line1": "데뷔 초 vs 현재 극과 극",
+    "line2": "4세대 여돌 무대 TOP4",
+    "thumbId": "OZytLLasceA",
+    "viewsMeta": "105만~2,345만회 (데뷔+현재 8편 1080p~4K)",
+    "hookTitle": "DEBUT vs NOW 연차 비교 TOP4 (팀당 4초→6초)",
+    "hookText": "",
+    "topItems": [
+      {"rank": "4위", "text": "르세라핌 — 2022 FEARLESS → 2026 일본 페스티벌 라이브", "url": "https://www.youtube.com/watch?v=BgaOjtPOhLk"},
+      {"rank": "3위", "text": "엔믹스 — 2022 O.O 혹평 → 2026 불후의 명곡 4K 생라이브", "url": "https://www.youtube.com/watch?v=KW6yRFh0x2E"},
+      {"rank": "2위", "text": "아이브 — 2021 ELEVEN → 2026 딩고 킬링보이스 4K 올킬", "url": "https://www.youtube.com/watch?v=nz4lquCTsuw"},
+      {"rank": "1위", "text": "에스파 — 2020 Black Mamba → Whiplash 4K·생라이브", "url": "https://www.youtube.com/watch?v=OZytLLasceA"}
+    ],
+    "topComments": [
+      {"author": "@lopwuyq", "likes": 15000, "text": "아이브가 4세대 탑이 맞는듯.. 데뷔 4년됐는데 히트곡이 이렇게 많고 거기다 연간1위, 대상까지 받은 곡도 있고"},
+      {"author": "@qqwer05", "likes": 3500, "text": "노래 존내 난해한데 신나긴 개신남. 그리고 파워풀한 느낌의 춤이라 보기 좋다"},
+      {"author": "@묘러버", "likes": 1500, "text": "오늘 이 방송으로 헤레나데 음원차트 급상승중임 ㅋㅋㅋㅋ"},
+      {"author": "@emilydcardoso", "likes": 1900, "text": "FINALLY 100% LIVE VOCALS giselle lokks so happy"}
+    ],
+    "sameAngle": {
+      "level": "clean",
+      "head": "4세대 4팀 통합 연차 비교 TOP4 0편 (후보 14편 · 완전 빈집)",
+      "queries": "4세대 걸그룹 데뷔초 현재 비교 TOP · 에스파 아이브 르세라핌 엔믹스 데뷔초 현재 (전체)",
+      "refs": [
+        {"channel": "해달특파원", "title": "5세대 여자아이돌 광고개수 TOP4", "views": "76.8만회", "pub": "2026-09-07", "url": "https://www.youtube.com/shorts/X6LPDVicFA4"},
+        {"channel": "연예부기자 다람이", "title": "진짜 의외라는 4세대 여돌 인기 순위 TOP6", "views": "48.9만회", "pub": "2024-05-19", "url": "https://www.youtube.com/shorts/l6DcsVu1c-Q"}
+      ]
+    },
+    "sources": [
+      {"label": "4위 데뷔 LE SSERAFIM — FEARLESS 쇼케이스 (13,529,210회 · 1080p)", "url": "https://www.youtube.com/watch?v=HoQsrReqmyo"},
+      {"label": "4위 현재 LE SSERAFIM — 2026 COUNTDOWN JAPAN (1,439,388회 · 1080p)", "url": "https://www.youtube.com/watch?v=BgaOjtPOhLk"},
+      {"label": "3위 데뷔 SBSKPOP — NMIXX O.O (3,799,134회 · 1080p)", "url": "https://www.youtube.com/watch?v=jbrW8qbQGok"},
+      {"label": "3위 현재 KBS 4K — NMIXX Heavy Serenade (3,058,042회 · 4K)", "url": "https://www.youtube.com/watch?v=KW6yRFh0x2E"},
+      {"label": "3위 보조 M2 4K — NMIXX 1위 앵콜 (835,729회 · 4K)", "url": "https://www.youtube.com/watch?v=rKg9I4mVLVc"},
+      {"label": "2위 데뷔 ALL THE K-POP 4K — IVE ELEVEN (1,055,066회 · 4K)", "url": "https://www.youtube.com/watch?v=rq3OANobp8E"},
+      {"label": "2위 현재 딩고 4K — IVE 킬링보이스 (8,363,480회 · 4K)", "url": "https://www.youtube.com/watch?v=nz4lquCTsuw"},
+      {"label": "2위 보조 SBS — IVE 2026 가요대전 (799,087회 · 1080p)", "url": "https://www.youtube.com/watch?v=jdzkWrOFe-E"},
+      {"label": "1위 데뷔 aespa — Black Mamba (20,922,528회 · 1080p)", "url": "https://www.youtube.com/watch?v=Ky5RT5oGg0w"},
+      {"label": "1위 현재 SBSKPOP 4K — aespa Whiplash 단독샷캠 (23,450,603회 · 4K)", "url": "https://www.youtube.com/watch?v=OZytLLasceA"},
+      {"label": "1위 보조 KBS Kpop — aespa LEMONADE 생라이브 (5,674,952회 · 1080p)", "url": "https://www.youtube.com/watch?v=1nfQ5Csw2Tc"}
+    ],
+    "cropPlan": "4팀×(데뷔+현재) 8편+ 전부 공식 16:9(1080p~4K). 팀당 데뷔 4초→현재 6초 칼전환 + 짧은 연도 자막(2020→2026), 로고·곡명 자막 0px 절단."
+  }
+];
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return { items: parsed.items || {}, globalMemo: parsed.globalMemo || "" };
+    }
+  } catch (e) {}
+  return { items: {}, globalMemo: "" };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getItem(id) {
+  if (!state.items[id]) state.items[id] = { vote: "", memo: "" };
+  return state.items[id];
+}
+
+function esc(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function setStatus(msg, kind) {
+  const el = document.getElementById("st");
+  el.textContent = msg || "";
+  el.className = kind || "";
+}
+
+function updateCounts() {
+  let like = 0;
+  let dislike = 0;
+  CANDIDATES.forEach((c) => {
+    const v = getItem(c.id).vote;
+    if (v === "like") like += 1;
+    if (v === "dislike") dislike += 1;
+  });
+  document.getElementById("selCount").textContent =
+    `선택 ${like + dislike}개 (👍 ${like} · 👎 ${dislike})`;
+}
+
+function cardHtml(c) {
+  const it = getItem(c.id);
+  const voteCls = it.vote === "like" ? "state-like" : it.vote === "dislike" ? "state-dislike" : "";
+  const idCls = c.track === "A" ? "tag-id-a" : "tag-id-b";
+  const primaryUrl = c.sources[0] ? c.sources[0].url : "#";
+  const thumbUrl = `https://i.ytimg.com/vi/${esc(c.thumbId)}/hqdefault.jpg`;
+
+  const gateTags = c.gates.map((g) => `<span class="tag tag-gate">${esc(g)}</span>`).join("");
+
+  const structInner = c.topItems.length
+    ? `<ol class="top-list">${c.topItems.map((ti) =>
+        `<li><strong>${esc(ti.rank)}</strong> · <a href="${esc(ti.url)}" target="_blank" rel="noopener noreferrer">${esc(ti.text)}</a></li>`
+      ).join("")}</ol>`
+    : `<div>${esc(c.hookText)}</div>`;
+
+  const bestHtml = c.topComments.map((tc) =>
+    `<div class="best-item"><span class="best-meta">${esc(tc.author)} · 좋아요 ${tc.likes.toLocaleString("ko-KR")}</span><br>"${esc(tc.text)}"</div>`
+  ).join("");
+
+  const sa = c.sameAngle;
+  const refsHtml = sa.refs.length
+    ? `<ul class="ref-list">${sa.refs.map((r) =>
+        `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.channel)} «${esc(r.title)}»</a> (${esc(r.views)} · ${esc(r.pub)})</li>`
+      ).join("")}</ul>`
+    : "";
+
+  const srcLinksHtml = c.sources.map((s) =>
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(s.label)}</a>`
+  ).join("");
+
+  return `
+    <article class="card ${voteCls}" data-id="${esc(c.id)}">
+      <div class="card-top">
+        <div class="tag-row">
+          <span class="tag ${idCls}">${esc(c.id)}</span>
+          <span class="tag tag-dur">${c.durationSec}초</span>
+          ${gateTags}
+        </div>
+        <span class="views-line">${esc(c.viewsMeta)}</span>
+      </div>
+
+      <div class="group-line">${esc(c.group)}</div>
+
+      <div class="preview-wrap">
+        <div class="preview-header">
+          <div class="preview-line1">${esc(c.line1)}</div>
+          <div class="preview-line2">${esc(c.line2)}</div>
+        </div>
+        <a class="thumb-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">
+          <img src="${thumbUrl}" alt="${esc(c.id)} 공식 썸네일" loading="lazy">
+          <span class="thumb-overlay">↗ 유튜브에서 바로 보기</span>
+        </a>
+      </div>
+
+      <div class="struct-box ${c.track === "B" ? "b" : ""}">
+        <div class="struct-title">${esc(c.hookTitle)}</div>
+        ${structInner}
+      </div>
+
+      <div class="best-box">
+        <div class="best-title">실측 베댓 (좋아요 수 · 원문)</div>
+        ${bestHtml}
+      </div>
+
+      <div class="same-box ${esc(sa.level)}">
+        <div class="same-head">같은 관점 확인: ${esc(sa.head)}</div>
+        <div style="color:#9ca3af;font-size:11px;">검색어: ${esc(sa.queries)}</div>
+        ${refsHtml}
+      </div>
+
+      <details class="src-details">
+        <summary>16:9 공식 원본 URL (${c.sources.length}편) · 크롭 계획</summary>
+        <div class="src-links">${srcLinksHtml}</div>
+        <div style="margin-top:6px;color:#9ca3af;"><strong>크롭 계획:</strong> ${esc(c.cropPlan)}</div>
+      </details>
+
+      <div class="card-actions">
+        <button type="button" class="btn-like ${it.vote === "like" ? "active" : ""}" data-act="like" data-id="${esc(c.id)}">👍 좋아</button>
+        <button type="button" class="btn-dislike ${it.vote === "dislike" ? "active" : ""}" data-act="dislike" data-id="${esc(c.id)}">👎 별로</button>
+        <button type="button" data-act="clear" data-id="${esc(c.id)}">해제</button>
+      </div>
+
+      <input type="text" class="memo-input" data-memo-id="${esc(c.id)}" value="${esc(it.memo)}" placeholder="${esc(c.id)} 개별 메모 (선택)">
+    </article>
+  `;
+}
+
+function render() {
+  document.getElementById("gridTrackA").innerHTML =
+    CANDIDATES.filter((c) => c.track === "A").map(cardHtml).join("");
+  document.getElementById("gridTrackB").innerHTML =
+    CANDIDATES.filter((c) => c.track === "B").map(cardHtml).join("");
+  document.getElementById("globalMemo").value = state.globalMemo || "";
+  updateCounts();
+}
+
+function setVote(id, vote) {
+  const it = getItem(id);
+  it.vote = it.vote === vote ? "" : vote;
+  saveState();
+  render();
+  setStatus("");
+}
+
+function clearVote(id) {
+  getItem(id).vote = "";
+  saveState();
+  render();
+  setStatus("");
+}
+
+function selectAllLike() {
+  CANDIDATES.forEach((c) => { getItem(c.id).vote = "like"; });
+  saveState();
+  render();
+  setStatus("전체 6개 후보를 👍 좋아로 표시했습니다.", "ok");
+}
+
+function clearAllVotes() {
+  CANDIDATES.forEach((c) => { getItem(c.id).vote = ""; });
+  saveState();
+  render();
+  setStatus("선택을 모두 해제했습니다.");
+}
+
+function buildPayload() {
+  const likes = [];
+  const dislikes = [];
+  const memos = [];
+  CANDIDATES.forEach((c) => {
+    const it = getItem(c.id);
+    const titleStr = `${c.line1} / ${c.line2}`;
+    if (it.vote === "like") likes.push(`- ${c.id} [트랙${c.track}·${c.durationSec}s] ${c.group} | ${titleStr}`);
+    if (it.vote === "dislike") dislikes.push(`- ${c.id} [트랙${c.track}·${c.durationSec}s] ${c.group} | ${titleStr}`);
+    if ((it.memo || "").trim()) memos.push(`- ${c.id}: ${it.memo.trim()}`);
+  });
+
+  const lines = [
+    "채널: 돌판집",
+    "유형: 돌판집 순혈 아이돌 2트랙 6선 선정",
+    `선택요약: 좋아 ${likes.length}개 · 별로 ${dislikes.length}개`,
+  ];
+  if (likes.length) {
+    lines.push("", "[좋아]");
+    lines.push(...likes);
+  }
+  if (dislikes.length) {
+    lines.push("", "[별로]");
+    lines.push(...dislikes);
+  }
+  if (memos.length) {
+    lines.push("", "[개별 메모]");
+    lines.push(...memos);
+  }
+  const gMemo = (state.globalMemo || "").trim();
+  if (gMemo) lines.push("", `[전체 메모] ${gMemo}`);
+  return lines.join("\n");
+}
+
+async function sendSelection() {
+  const payload = buildPayload();
+  const hasVote = CANDIDATES.some((c) => getItem(c.id).vote);
+  const hasMemo = (state.globalMemo || "").trim() || CANDIDATES.some((c) => (getItem(c.id).memo || "").trim());
+  if (!hasVote && !hasMemo) {
+    setStatus("최소 1개 후보를 선택하거나 메모를 입력해 주세요.", "err");
+    return;
+  }
+  const btn = document.getElementById("sendBtn");
+  btn.disabled = true;
+  setStatus("전송 중...");
+  try {
+    const resp = await fetch(SEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: payload })
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    setStatus("전송 완료! 선택 내역을 총괄 쪽으로 보냈습니다.", "ok");
+  } catch (err) {
+    setStatus(`전송 실패 (${err.message}). 로컬 수신 서버(127.0.0.1:8788)를 확인해 주세요.`, "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-act]");
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const act = btn.dataset.act;
+  if (act === "like") setVote(id, "like");
+  else if (act === "dislike") setVote(id, "dislike");
+  else if (act === "clear") clearVote(id);
+});
+
+document.addEventListener("input", (ev) => {
+  const target = ev.target;
+  if (target.dataset && target.dataset.memoId) {
+    getItem(target.dataset.memoId).memo = target.value;
+    saveState();
+  } else if (target.id === "globalMemo") {
+    state.globalMemo = target.value;
+    saveState();
+  }
+});
+
+document.getElementById("selectAllTopBtn").addEventListener("click", selectAllLike);
+document.getElementById("selectAllBtn").addEventListener("click", selectAllLike);
+document.getElementById("clearAllTopBtn").addEventListener("click", clearAllVotes);
+document.getElementById("clearAllBtn").addEventListener("click", clearAllVotes);
+document.getElementById("sendBtn").addEventListener("click", sendSelection);
+
+render();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798336139 -->
