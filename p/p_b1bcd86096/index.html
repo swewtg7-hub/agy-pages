@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소재마스터 M60~M69 + D84036200 통합 허브 (2026-12-27)</title>
+<style>
+  :root {
+    --bg:#0b0f17; --card:#131a27; --border:#263044; --text:#f1f5f9; --sub:#94a3b8;
+    --mint:#34d399; --gold:#f6c453; --coral:#fb923c; --blue:#60a5fa;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55; padding:24px 18px 60px;
+  }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header {
+    background:linear-gradient(135deg,#172033 0%,#0f1522 100%);
+    border:1px solid rgba(96,165,250,.35); border-radius:16px; padding:22px 24px; margin-bottom:20px;
+  }
+  header h1 { font-size:24px; margin-bottom:6px; }
+  header p { font-size:13.5px; color:var(--sub); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; }
+  @media (max-width:720px) { .stats { grid-template-columns:repeat(2,1fr); } }
+  .stat { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .num { font-size:20px; font-weight:900; color:var(--blue); }
+  .stat .lbl { font-size:12px; color:var(--sub); }
+  .notice {
+    background:rgba(246,196,83,.09); border:1px solid rgba(246,196,83,.35);
+    border-radius:12px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#fde68a;
+  }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .card {
+    background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .card.pending { border-color:rgba(251,146,60,.5); }
+  .card.cond { border-color:rgba(246,196,83,.45); }
+  .card-top { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+  .code { font-weight:900; font-size:12.5px; padding:3px 9px; border-radius:999px; background:rgba(96,165,250,.18); color:#93c5fd; }
+  .badge { font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; }
+  .badge.done { background:rgba(52,211,153,.15); color:var(--mint); }
+  .badge.cond { background:rgba(246,196,83,.16); color:var(--gold); }
+  .badge.pending { background:rgba(251,146,60,.18); color:#fdba74; }
+  .ch { margin-left:auto; font-size:11.5px; color:#fdba74; font-weight:700; }
+  .ch.done-ch { color:var(--sub); }
+  h2 { font-size:17px; }
+  .desc { font-size:13px; color:#cbd5e1; flex:1; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .btn {
+    text-decoration:none; font-size:12.5px; font-weight:800; padding:8px 12px; border-radius:8px;
+    background:#2563eb; color:#fff;
+  }
+  .btn.ghost { background:#1d2738; color:#cbd5e1; border:1px solid var(--border); }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>소재마스터 M60~M69 + D:돌판집:84036200 통합 허브</h1>
+    <p>작성일: 2026-12-27 · 분석/기획 9건 + M69 쇼츠 실제작 2편(올때메로나·일단드루와) 전수 완료 · 컨펌 전 대기폴더 미투입</p>
+    <div class="stats">
+      <div class="stat"><div class="num">11</div><div class="lbl">총 처리 건수</div></div>
+      <div class="stat"><div class="num">7</div><div class="lbl">분석 리포트</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">컨펌 대기 보드</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">M69 완성 쇼츠</div></div>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>컨펌 대기 4건:</strong> M63+M64(<code>잼있쓔</code>) · D:돌판집:84036200(<code>돌판집_와따마</code>) · M69 올때메로나(<code>올때메로나</code>) · M69 일단드루와(<code>일단드루와</code>).
+    현재 취침 무음 모드(<code>알람끄기.flag</code>) 감지 상태이므로 PC 크롬 자동 오픈을 건너뛰고 디스코드(<code>#자비서</code>)로 완성 영상 및 모바일 확인 링크를 전송했습니다.
+  </div>
+
+  <div class="grid">
+    
+    <div class="card cond">
+      <div class="card-top">
+        <span class="code">M60</span>
+        <span class="badge cond">🟡 조건부 GO</span>
+        <span class="ch done-ch">리포트</span>
+      </div>
+      <h2>역대 시국선언 카드형 롱폼 스타성</h2>
+      <p class="desc">8쿼리 104편·최근1년 5만+ 54편. 수익화·댓글 오염 리스크(4.5/5) 때문에 현직 쟁점 제외하고 1960~2016 역사 아카이브 전환(`괜찮아, 한국사야`) 권장.</p>
+      <div class="links">
+        <a class="btn" href="M60_역대시국선언_롱폼스타성_분석_20261227.html">상대경로 열기 (분석 완료)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/M60_역대시국선언_롱폼스타성_분석_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card done">
+      <div class="card-top">
+        <span class="code">M61</span>
+        <span class="badge done">✅ 분석 완료</span>
+        <span class="ch done-ch">리포트</span>
+      </div>
+      <h2>THEHITKPOP (인물 롱폼)</h2>
+      <p class="desc">롱폼 19편(누적 175만·최고 62.2만). 본질 = 까칠/무관심 제3자→BTS 진심에 무장해제 (기안84×진 62.2만 vs 정재형×뷔 5,168 = 120.3배).</p>
+      <div class="links">
+        <a class="btn" href="M61_THEHITKPOP_분석_20261227.html">상대경로 열기 (분석 완료)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/M61_THEHITKPOP_분석_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card done">
+      <div class="card-top">
+        <span class="code">M62</span>
+        <span class="badge done">✅ 분석 완료</span>
+        <span class="ch done-ch">리포트</span>
+      </div>
+      <h2>연어무비 (영화 채널)</h2>
+      <p class="desc">쇼츠 391편(1.68억·중앙 21만·10만+ 64.5%). 본질 = 대작 IP 락인(반지의제왕 49.7%). 필름시대와 별도 채널+5대 YPP 안전장치+테스트 3편 기획 수록.</p>
+      <div class="links">
+        <a class="btn" href="M62_연어무비_분석_20261227.html">상대경로 열기 (분석 완료)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/M62_연어무비_분석_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card pending">
+      <div class="card-top">
+        <span class="code">M63+M64</span>
+        <span class="badge pending">🟠 컨펌 대기</span>
+        <span class="ch">수신채널: 잼있쓔</span>
+      </div>
+      <h2>장동민 비둘기 신고×조류 연대책임 (잼있쓔)</h2>
+      <p class="desc">M64=KBS(J1 지상파 블랙리스트), M63=MBC every1+박나래 컷 적발! J1 안전 웹예능 전환안(A3) 포함 4안 각도고르기 보드.</p>
+      <div class="links">
+        <a class="btn" href="M63_M64_장동민_조류연대책임_각도고르기_20261227.html">상대경로 열기 (각도 선택)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/M63_M64_장동민_조류연대책임_각도고르기_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card done">
+      <div class="card-top">
+        <span class="code">M65</span>
+        <span class="badge done">✅ 분석 완료</span>
+        <span class="ch done-ch">리포트</span>
+      </div>
+      <h2>하루한걸음 (연말시상식 결)</h2>
+      <p class="desc">쇼츠 280편(1.55억·100만+ 29편). 본질 = 권위 무대×돌발 균열 (실수/야유 중앙 368만 = 일반 소감의 94배). 2026 연말시상식 기획 5선.</p>
+      <div class="links">
+        <a class="btn" href="M65_하루한걸음_분석_20261227.html">상대경로 열기 (분석 완료)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/M65_하루한걸음_분석_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card done">
+      <div class="card-top">
+        <span class="code">M66</span>
+        <span class="badge done">✅ 분석 완료</span>
+        <span class="ch done-ch">리포트</span>
+      </div>
+      <h2>갓셀럽 (쇼핑)</h2>
+      <p class="desc">쇼츠 52편(226만·1위 고소영×로제 209만=92.6%). 전원 productListRenderer 연동. 더블 셀럽 세대교차+택 확인 행동 증거+기획안 5선.</p>
+      <div class="links">
+        <a class="btn" href="M66_갓셀럽_분석_20261227.html">상대경로 열기 (분석 완료)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/M66_갓셀럽_분석_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card done">
+      <div class="card-top">
+        <span class="code">M67</span>
+        <span class="badge done">✅ 분석 완료</span>
+        <span class="ch done-ch">리포트</span>
+      </div>
+      <h2>레몬자몽 (남희석 폭발)</h2>
+      <p class="desc">핵심 49편(1,965만). 남희석 17편이 98.6%(중앙 46.3만 vs 비-남희석 433 = 1,069배). 최근1년 5만+ 4편 초대형 빈집. N01 ep2 J1 주의.</p>
+      <div class="links">
+        <a class="btn" href="M67_레몬자몽_분석_20261227.html">상대경로 열기 (분석 완료)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/M67_레몬자몽_분석_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card done">
+      <div class="card-top">
+        <span class="code">M68</span>
+        <span class="badge done">✅ 분석 완료</span>
+        <span class="ch done-ch">리포트</span>
+      </div>
+      <h2>오늘의 이슈, 엘리 (네이버 블로그)</h2>
+      <p class="desc">24/24편 전수 크롤링. 오늘 방문자 105,865명 · GPT 흔적(utm_source=chatgpt.com) 15/24편(62.5%) · 브랜드커넥트 6편 26개 상품 링크 + 샘플 초안.</p>
+      <div class="links">
+        <a class="btn" href="M68_네이버블로그_엘리_분석_20261227.html">상대경로 열기 (분석 완료)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/M68_네이버블로그_엘리_분석_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card pending">
+      <div class="card-top">
+        <span class="code">D:돌판집:84036200</span>
+        <span class="badge pending">🟠 컨펌 대기</span>
+        <span class="ch">수신채널: 돌판집_와따마</span>
+      </div>
+      <h2>0WXm04dogRA 와따마 껍데기 + 아이돌 9선</h2>
+      <p class="desc">기세구 1위 93.4만(꼴찌 대비 85.5배·순백 #FFFFFF·무TTS). idoltam.py 단일화 안내+껍데기 선택 토글+3대 축×3선 아이돌 9선 보드.</p>
+      <div class="links">
+        <a class="btn" href="D84036200_돌판집_와따마껍데기_소재고르기_20261227.html">상대경로 열기 (소재 선택)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/D84036200_돌판집_와따마껍데기_소재고르기_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card pending">
+      <div class="card-top">
+        <span class="code">M69 (올때메로나)</span>
+        <span class="badge pending">🟢 완성 · 컨펌 대기</span>
+        <span class="ch">수신채널: 올때메로나</span>
+      </div>
+      <h2>원조는 일본인데 한국식 소금빵 대박</h2>
+      <p class="desc">1080x1920 · 40.73s · diff 0.0014s · 12.24MB · Fenrir(Whisper+직접청취 9/9 통과) · 사전 크롭 0px · 대기폴더 미투입.</p>
+      <div class="links">
+        <a class="btn" href="완성확인_올때메로나_M69_한국식소금빵_20261227.html">상대경로 열기 (영상 확인)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/완성확인_올때메로나_M69_한국식소금빵_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+    <div class="card pending">
+      <div class="card-top">
+        <span class="code">M69 (일단드루와)</span>
+        <span class="badge pending">🟢 완성 · 컨펌 대기</span>
+        <span class="ch">수신채널: 일단드루와</span>
+      </div>
+      <h2>일본이 원조인데 한국식 소금빵 역수출</h2>
+      <p class="desc">1080x1920 · 27.81s · diff 0.0000s · 24.85MB · h264_nvenc · Kore TTS+현장원음+hweng.mp3(db -6.5) 1곳 · 대기폴더 미투입.</p>
+      <div class="links">
+        <a class="btn" href="완성확인_일단드루와_M69_한국식소금빵_20261227.html">상대경로 열기 (영상 확인)</a>
+        <a class="btn ghost" href="file:///C:/Users/pcom/agy-work/기획/완성확인_일단드루와_M69_한국식소금빵_20261227.html">file:/// 열기</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("M60-M69 Hub loaded:", 11);
+});
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798379341 -->
