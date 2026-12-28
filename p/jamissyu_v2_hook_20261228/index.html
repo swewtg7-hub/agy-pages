@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>잼있쓔 v2 훅선타격 3종 샘플 비교 (2026-12-28)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 14px 80px;
+    background: #0b1120; color: #f1f5f9;
+    font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .meta-head { font-size: 13px; color: #94a3b8; margin-bottom: 8px; white-space: pre-line; }
+  h1 { margin: 0 0 10px; font-size: 24px; letter-spacing: -0.02em; }
+  .fix-banner {
+    background: linear-gradient(90deg, #064e3b, #0f172a);
+    border: 1px solid #10b981; border-left: 5px solid #34d399;
+    padding: 12px 14px; border-radius: 10px; font-size: 14px;
+    color: #d1fae5; margin-bottom: 12px; font-weight: 700;
+  }
+  .notice {
+    background: #1e293b; border-left: 4px solid #f59e0b;
+    padding: 10px 14px; border-radius: 10px; font-size: 13px;
+    color: #fef3c7; margin-bottom: 16px;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: #111827; border: 1px solid #334155;
+    padding: 10px 12px; border-radius: 12px; margin-bottom: 16px;
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .toolbar button {
+    border: 1px solid #475569; background: #1e293b; color: #f8fafc;
+    padding: 8px 12px; border-radius: 9px; font-weight: 700; cursor: pointer;
+    font-size: 13px;
+  }
+  .toolbar button.send { background: #2563eb; border-color: #3b82f6; margin-left: auto; }
+  #st { font-size: 13px; color: #38bdf8; font-weight: 700; width: 100%; margin-top: 4px; min-height: 18px; }
+  .card { background: #111827; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+  .card.picked-like { border-color: #22c55e; box-shadow: 0 0 0 1px #22c55e inset; }
+  .card.picked-dislike { border-color: #ef4444; box-shadow: 0 0 0 1px #ef4444 inset; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .badge { font-weight: 800; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; }
+  .preset-sub { font-size: 12.5px; color: #94a3b8; font-weight: 600; }
+  .card h2 { margin: 4px 0 6px; font-size: 19px; }
+  .desc { margin: 0 0 10px; font-size: 13.5px; color: #cbd5e1; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 6px 12px; background: #0f172a; padding: 10px 12px;
+    border-radius: 10px; font-size: 12.5px; color: #e2e8f0; margin-bottom: 12px;
+  }
+  .meta-grid b { color: #94a3b8; margin-right: 4px; }
+  .meta-grid .span2 { grid-column: 1 / -1; }
+  .media-row { display: grid; grid-template-columns: 300px 1fr; gap: 14px; align-items: start; }
+  video { width: 100%; max-width: 320px; border-radius: 10px; background: #000; }
+  .thumbs { display: flex; flex-direction: column; gap: 8px; }
+  .thumb-label { font-size: 12px; color: #94a3b8; font-weight: 700; }
+  .thumb-full { width: 100%; max-width: 240px; border-radius: 8px; border: 1px solid #334155; }
+  .thumb-grid { width: 100%; border-radius: 8px; border: 1px solid #334155; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn-pick {
+    flex: 1; min-width: 150px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #475569; background: #1e293b; color: #e2e8f0;
+    font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  .btn-like.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .btn-dislike.active { background: #dc2626; border-color: #f87171; color: #fff; }
+  .memo {
+    width: 100%; min-height: 54px; margin-top: 10px; padding: 8px 10px;
+    border-radius: 9px; border: 1px solid #334155; background: #0f172a;
+    color: #f8fafc; font-size: 13px; resize: vertical;
+  }
+  @media (max-width: 720px) {
+    .media-row { grid-template-columns: 1fr; }
+    .thumb-full { max-width: 100%; }
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-head">채널: 잼있쓔
+유형: 잼있쓔 v2 새 화면틀 3종 샘플 비교 (v2 훅 선타격 · 정지화면 0%)</div>
+  <h1>잼있쓔 v2 새 화면틀 3종 샘플 (훅 선타격)</h1>
+  <div class="fix-banner">✨ 방금 수정된 편 (v2): 0.0초 원음 후킹 선타격 + 정지화면(freeze) 0% 전면 움직이는 컷 전환 반영</div>
+  <div class="notice">
+    · 이전 v1의 «앞 나레이션 + 정지화면 시작»을 전면 폐기하고, 3편 모두 <b>0.0초 폭발 원음(`kind: orig`)</b>으로 즉시 시작합니다.<br>
+    · 모든 해설 구간도 `mode: "clip"` 움직이는 영상 컷으로만 채웠습니다. (영상은 디스코드 `#자비서`에서 바로 재생 가능!)
+  </div>
+
+  <div class="toolbar">
+    <button type="button" id="btnAll">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" id="btnClear">☐ 전체 해제</button>
+    <button type="button" id="btnSend" class="send">🚀 선택 전송</button>
+    <div id="st">초기 선택: 0개</div>
+  </div>
+
+  
+    <section class="card" data-code="S1">
+      <div class="card-head">
+        <span class="badge" style="background:#facc15;color:#0b1120">S1 · narration_dark (v2 훅선타격)</span>
+        <span class="preset-sub">A안 주력 70% · 0.0s '으이이~' 훅 직격</span>
+      </div>
+      <h2>유재석도 1초 만에 말문 막힌 유해진 돌발 한마디ㅋㅋ</h2>
+      <p class="desc">0.0s 유해진 원음 훅 → 움직이는 2샷 해설(freeze 0%) + 베댓 팝업</p>
+      <div class="meta-grid">
+        <div><b>길이</b> 40.83s</div>
+        <div><b>용량</b> 30.78MB</div>
+        <div><b>해설 비중</b> 56.08%</div>
+        <div><b>A/V 차</b> 0.0007s</div>
+        <div><b>인코더</b> h264_nvenc</div>
+        <div><b>오디오</b> CC-BY 단일 트랙 덕킹 · -16 LUFS</div>
+        <div class="span2"><b>출처</b> 뜬뜬 DdeunDdeun (핑계고 EP.75 · 안전 웹예능)</div>
+      </div>
+      <div class="media-row">
+        <video controls preload="metadata" poster="./assets/img_01.jpg" src="file:///C:/Users/pcom/agy-work/제작/잼있쓔_v2샘플_20261228/v2_훅선타격/S1_유해진_narration_dark/out/[잼있쓔] 유재석도 1초 만에 말문 막힌 유해진 돌발 한마디ㅋㅋ.mp4"></video>
+        <div class="thumbs">
+          <div class="thumb-label">0.0초 첫 장면 (폭발 원음 직격 확인)</div>
+          <img class="thumb-full" src="./assets/img_01.jpg" alt="S1 0초 첫 장면">
+          <div class="thumb-label">전체 흐름 시트 (정지화면 0%)</div>
+          <img class="thumb-grid" src="./assets/img_02.jpg" alt="S1 흐름 시트">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick btn-like" data-code="S1" data-val="like">👍 좋아 (배포 대상)</button>
+        <button type="button" class="btn-pick btn-dislike" data-code="S1" data-val="dislike">👎 별로 (수정 요청)</button>
+      </div>
+      <textarea class="memo" data-code="S1" placeholder="S1 수정 메모 / 선호 포인트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="S2">
+      <div class="card-head">
+        <span class="badge" style="background:#38bdf8;color:#0b1120">S2 · top5_rank (v2 훅선타격)</span>
+        <span class="preset-sub">B안 폭발 30% · 0.0s 5위 원음 직격</span>
+      </div>
+      <h2>주우재가 1초 만에 긁혀버린 레전드 순간 TOP5</h2>
+      <p class="desc">0.0s 5위 '나 갈래' 직격 → 좌상단 1~5위 스코어보드 + 움직이는 브릿지(freeze 0%)</p>
+      <div class="meta-grid">
+        <div><b>길이</b> 53.13s</div>
+        <div><b>용량</b> 43.2MB</div>
+        <div><b>해설 비중</b> 22.08%</div>
+        <div><b>A/V 차</b> 0.0007s</div>
+        <div><b>인코더</b> h264_nvenc</div>
+        <div><b>오디오</b> CC-BY 단일 트랙 덕킹 · -16 LUFS</div>
+        <div class="span2"><b>출처</b> 빠더너스 BDNS (딱대 EP.2 · 안전 웹예능)</div>
+      </div>
+      <div class="media-row">
+        <video controls preload="metadata" poster="./assets/img_03.jpg" src="file:///C:/Users/pcom/agy-work/제작/잼있쓔_v2샘플_20261228/v2_훅선타격/S2_주우재_top5_rank/out/[잼있쓔] 주우재가 1초 만에 긁혀버린 레전드 순간 TOP5.mp4"></video>
+        <div class="thumbs">
+          <div class="thumb-label">0.0초 첫 장면 (폭발 원음 직격 확인)</div>
+          <img class="thumb-full" src="./assets/img_03.jpg" alt="S2 0초 첫 장면">
+          <div class="thumb-label">전체 흐름 시트 (정지화면 0%)</div>
+          <img class="thumb-grid" src="./assets/img_04.jpg" alt="S2 흐름 시트">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick btn-like" data-code="S2" data-val="like">👍 좋아 (배포 대상)</button>
+        <button type="button" class="btn-pick btn-dislike" data-code="S2" data-val="dislike">👎 별로 (수정 요청)</button>
+      </div>
+      <textarea class="memo" data-code="S2" placeholder="S2 수정 메모 / 선호 포인트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="S3">
+      <div class="card-head">
+        <span class="badge" style="background:#f87171;color:#0b1120">S3 · white_30s (v2 훅선타격)</span>
+        <span class="preset-sub">C안 보조 · 0.0s 호칭싸움 원음 직격</span>
+      </div>
+      <h2>호칭 하나로 20년 찐친 싸움 폭발한 술자리ㅋㅋ</h2>
+      <p class="desc">0.0s 시골시장 원음 직격 → 순백 프레임 + 움직이는 브릿지(freeze 0%)</p>
+      <div class="meta-grid">
+        <div><b>길이</b> 28.73s</div>
+        <div><b>용량</b> 28.41MB</div>
+        <div><b>해설 비중</b> 20.42%</div>
+        <div><b>A/V 차</b> 0.0007s</div>
+        <div><b>인코더</b> h264_nvenc</div>
+        <div><b>오디오</b> 무BGM (원음 중심 + 중간/마무리 Harin 브릿지)</div>
+        <div class="span2"><b>출처</b> 짠한형 신동엽 (EP.114 · 안전 웹예능)</div>
+      </div>
+      <div class="media-row">
+        <video controls preload="metadata" poster="./assets/img_05.jpg" src="file:///C:/Users/pcom/agy-work/제작/잼있쓔_v2샘플_20261228/v2_훅선타격/S3_이수근_white_30s/out/[잼있쓔] 호칭 하나로 20년 찐친 싸움 폭발한 술자리ㅋㅋ.mp4"></video>
+        <div class="thumbs">
+          <div class="thumb-label">0.0초 첫 장면 (폭발 원음 직격 확인)</div>
+          <img class="thumb-full" src="./assets/img_05.jpg" alt="S3 0초 첫 장면">
+          <div class="thumb-label">전체 흐름 시트 (정지화면 0%)</div>
+          <img class="thumb-grid" src="./assets/img_06.jpg" alt="S3 흐름 시트">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick btn-like" data-code="S3" data-val="like">👍 좋아 (배포 대상)</button>
+        <button type="button" class="btn-pick btn-dislike" data-code="S3" data-val="dislike">👎 별로 (수정 요청)</button>
+      </div>
+      <textarea class="memo" data-code="S3" placeholder="S3 수정 메모 / 선호 포인트 (자동 저장)"></textarea>
+    </section>
+    
+</div>
+
+<script>
+(function() {
+  const SAMPLES = [{"code": "S1", "preset": "narration_dark", "preset_label": "A안 주력 70% · 0.0s '으이이~' 훅 직격", "title": "유재석도 1초 만에 말문 막힌 유해진 돌발 한마디ㅋㅋ", "dur": "40.83s", "size": "30.78MB", "diff": "0.0007s", "narr_pct": "56.08%", "source": "뜬뜬 DdeunDdeun (핑계고 EP.75 · 안전 웹예능)", "bgm": "CC-BY 단일 트랙 덕킹 · -16 LUFS", "encoder": "h264_nvenc", "note": "0.0s 유해진 원음 훅 → 움직이는 2샷 해설(freeze 0%) + 베댓 팝업", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S1_유해진_narration_dark\\out\\[잼있쓔] 유재석도 1초 만에 말문 막힌 유해진 돌발 한마디ㅋㅋ.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S1_유해진_narration_dark\\out\\[잼있쓔] 유재석도 1초 만에 말문 막힌 유해진 돌발 한마디ㅋㅋ.txt", "preview_full": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S1_유해진_narration_dark\\preview\\preview_full_01.jpg", "preview_grid": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S1_유해진_narration_dark\\preview\\preview_한눈에.jpg"}, {"code": "S2", "preset": "top5_rank", "preset_label": "B안 폭발 30% · 0.0s 5위 원음 직격", "title": "주우재가 1초 만에 긁혀버린 레전드 순간 TOP5", "dur": "53.13s", "size": "43.2MB", "diff": "0.0007s", "narr_pct": "22.08%", "source": "빠더너스 BDNS (딱대 EP.2 · 안전 웹예능)", "bgm": "CC-BY 단일 트랙 덕킹 · -16 LUFS", "encoder": "h264_nvenc", "note": "0.0s 5위 '나 갈래' 직격 → 좌상단 1~5위 스코어보드 + 움직이는 브릿지(freeze 0%)", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S2_주우재_top5_rank\\out\\[잼있쓔] 주우재가 1초 만에 긁혀버린 레전드 순간 TOP5.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S2_주우재_top5_rank\\out\\[잼있쓔] 주우재가 1초 만에 긁혀버린 레전드 순간 TOP5.txt", "preview_full": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S2_주우재_top5_rank\\preview\\preview_full_01.jpg", "preview_grid": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S2_주우재_top5_rank\\preview\\preview_한눈에.jpg"}, {"code": "S3", "preset": "white_30s", "preset_label": "C안 보조 · 0.0s 호칭싸움 원음 직격", "title": "호칭 하나로 20년 찐친 싸움 폭발한 술자리ㅋㅋ", "dur": "28.73s", "size": "28.41MB", "diff": "0.0007s", "narr_pct": "20.42%", "source": "짠한형 신동엽 (EP.114 · 안전 웹예능)", "bgm": "무BGM (원음 중심 + 중간/마무리 Harin 브릿지)", "encoder": "h264_nvenc", "note": "0.0s 시골시장 원음 직격 → 순백 프레임 + 움직이는 브릿지(freeze 0%)", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S3_이수근_white_30s\\out\\[잼있쓔] 호칭 하나로 20년 찐친 싸움 폭발한 술자리ㅋㅋ.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S3_이수근_white_30s\\out\\[잼있쓔] 호칭 하나로 20년 찐친 싸움 폭발한 술자리ㅋㅋ.txt", "preview_full": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S3_이수근_white_30s\\preview\\preview_full_01.jpg", "preview_grid": "C:\\Users\\pcom\\agy-work\\제작\\잼있쓔_v2샘플_20261228\\v2_훅선타격\\S3_이수근_white_30s\\preview\\preview_한눈에.jpg"}];
+  const STORE_KEY = "jamissyu_v2_hook_samples_20261228_v2";
+  const SEND_URL = "http://127.0.0.1:8788/send";
+  const state = { picks: {}, memos: {} };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.picks && typeof parsed.picks === "object") state.picks = parsed.picks;
+          if (parsed.memos && typeof parsed.memos === "object") state.memos = parsed.memos;
+        }
+      }
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function renderUI() {
+    let likeCnt = 0, disCnt = 0;
+    SAMPLES.forEach(function(s) {
+      const card = document.querySelector('.card[data-code="' + s.code + '"]');
+      if (!card) return;
+      const val = state.picks[s.code] || "";
+      card.classList.toggle("picked-like", val === "like");
+      card.classList.toggle("picked-dislike", val === "dislike");
+      card.querySelector(".btn-like").classList.toggle("active", val === "like");
+      card.querySelector(".btn-dislike").classList.toggle("active", val === "dislike");
+      const memoEl = card.querySelector(".memo");
+      if (memoEl && document.activeElement !== memoEl) memoEl.value = state.memos[s.code] || "";
+      if (val === "like") likeCnt++;
+      if (val === "dislike") disCnt++;
+    });
+    const st = document.getElementById("st");
+    if (st && !st.dataset.locked) st.textContent = "선택됨 — 좋아 " + likeCnt + "건 · 별로 " + disCnt + "건";
+  }
+  loadState();
+  renderUI();
+
+  document.querySelectorAll(".btn-pick").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      const code = btn.dataset.code, val = btn.dataset.val;
+      if (state.picks[code] === val) delete state.picks[code];
+      else state.picks[code] = val;
+      const st = document.getElementById("st");
+      if (st) delete st.dataset.locked;
+      saveState(); renderUI();
+    });
+  });
+  document.querySelectorAll(".memo").forEach(function(el) {
+    el.addEventListener("input", function() {
+      state.memos[el.dataset.code] = el.value; saveState();
+    });
+  });
+  document.getElementById("btnAll").addEventListener("click", function() {
+    SAMPLES.forEach(function(s) { state.picks[s.code] = "like"; });
+    const st = document.getElementById("st");
+    if (st) delete st.dataset.locked;
+    saveState(); renderUI();
+  });
+  document.getElementById("btnClear").addEventListener("click", function() {
+    state.picks = {};
+    const st = document.getElementById("st");
+    if (st) delete st.dataset.locked;
+    saveState(); renderUI();
+  });
+  document.getElementById("btnSend").addEventListener("click", async function() {
+    const st = document.getElementById("st");
+    const lines = ["채널: 잼있쓔", "유형: 잼있쓔 v2 훅선타격 3종 샘플 확인"];
+    let any = false;
+    SAMPLES.forEach(function(s) {
+      const v = state.picks[s.code], m = (state.memos[s.code] || "").trim();
+      if (v === "like") {
+        any = true;
+        lines.push("- [" + s.code + "] 좋아 | " + s.title + " | " + s.mp4 + " | " + s.txt + (m ? " | 메모: " + m : ""));
+      } else if (v === "dislike") {
+        any = true;
+        lines.push("- [" + s.code + "] 별로 | " + s.title + (m ? " | 메모: " + m : ""));
+      } else if (m) {
+        any = true;
+        lines.push("- [" + s.code + "] 메모 | " + s.title + " | 메모: " + m);
+      }
+    });
+    if (!any) {
+      st.dataset.locked = "1";
+      st.textContent = "선택된 항목이나 메모가 없습니다.";
+      return;
+    }
+    st.dataset.locked = "1";
+    st.textContent = "전송 중...";
+    try {
+      const res = await fetch(SEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: lines.join("\n") }),
+      });
+      st.textContent = res.ok ? "✅ 전송 완료!" : ("⚠️ 전송 응답 오류 (" + res.status + ")");
+    } catch (err) {
+      st.textContent = "⚠️ 전송 실패: " + String(err);
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798432394 -->
