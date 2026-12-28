@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>잼있쓔 S3 베댓 기획 신규 소재 9선 (2026-12-28)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 14px 90px;
+    background: #0b1120; color: #f1f5f9;
+    font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .meta-head { font-size: 13px; color: #94a3b8; margin-bottom: 6px; white-space: pre-line; }
+  h1 { margin: 0 0 10px; font-size: 24px; letter-spacing: -0.02em; }
+  .banner {
+    background: linear-gradient(90deg, #064e3b, #0f172a);
+    border: 1px solid #10b981; border-left: 5px solid #34d399;
+    padding: 12px 14px; border-radius: 10px; font-size: 13.5px;
+    color: #d1fae5; margin-bottom: 14px;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: #111827; border: 1px solid #334155;
+    padding: 10px 12px; border-radius: 12px; margin-bottom: 16px;
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .toolbar button {
+    border: 1px solid #475569; background: #1e293b; color: #f8fafc;
+    padding: 8px 12px; border-radius: 9px; font-weight: 700; cursor: pointer;
+    font-size: 13px;
+  }
+  .toolbar button.send { background: #2563eb; border-color: #3b82f6; margin-left: auto; }
+  #st { font-size: 13px; color: #38bdf8; font-weight: 700; width: 100%; margin-top: 4px; min-height: 18px; }
+  .card { background: #111827; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .card.picked { border-color: #22c55e; box-shadow: 0 0 0 2px #22c55e inset; background: #0d1f18; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .badge { font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+  .score-tag { font-size: 12px; color: #fde047; font-weight: 700; background: #1e293b; padding: 3px 9px; border-radius: 999px; }
+  .ch-tag { font-size: 12px; color: #94a3b8; font-weight: 600; margin-left: auto; }
+  .card h2 { margin: 4px 0 10px; font-size: 20px; line-height: 1.3; }
+  .card h2 span { color: #fb7185; }
+  .comment-box {
+    background: #f8fafc; color: #0f172a; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 10px; border-left: 4px solid #ef4444;
+  }
+  .c-head { font-size: 12px; color: #475569; margin-bottom: 4px; }
+  .c-txt { font-size: 14.5px; font-weight: 800; }
+  .c-sub { font-size: 12px; color: #334155; margin-top: 4px; }
+  .meta-line { font-size: 12.5px; color: #cbd5e1; margin-bottom: 10px; background: #0f172a; padding: 7px 10px; border-radius: 8px; }
+  .eps-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .ep-item { background: #0f172a; border: 1px solid #1e293b; border-radius: 9px; padding: 8px 11px; }
+  .ep-lbl { font-size: 11.5px; color: #38bdf8; font-weight: 700; }
+  .ep-item a { color: #f8fafc; text-decoration: none; font-size: 13px; font-weight: 700; }
+  .ep-item a:hover { text-decoration: underline; }
+  .ep-ts { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+  .conti { background: #0f172a; border-radius: 9px; padding: 9px 12px; margin-bottom: 12px; }
+  .conti-head { font-size: 12px; color: #34d399; font-weight: 800; margin-bottom: 4px; }
+  .conti ol { margin: 0; padding-left: 18px; font-size: 13px; color: #e2e8f0; }
+  .conti li { margin-bottom: 2px; }
+  .actions { display: flex; gap: 10px; }
+  .btn-pick {
+    flex: 1; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid #475569; background: #1e293b; color: #f8fafc;
+    font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  .btn-pick.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .memo {
+    width: 100%; min-height: 46px; margin-top: 8px; padding: 8px 10px;
+    border-radius: 9px; border: 1px solid #334155; background: #0f172a;
+    color: #f8fafc; font-size: 13px; resize: vertical;
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-head">채널: 잼있쓔
+유형: S3 (white_30s) 베댓 기획 신규 소재 고르기 (TOP5 보류 · 차승원×유해진 공식 이식)</div>
+  <h1>잼있쓔 S3 베댓 기획 신규 소재 9선</h1>
+  <div class="banner">
+    · <b>100% 검증 안전 웹예능 4대장</b>(<code>뜬뜬 핑계고</code>·<code>짠한형</code>·<code>TEO 살롱드립2</code>·<code>빠더너스</code>) 실제 고좋아요 베댓(<b>2.5천~5.6만</b>) 기반 교차편집 후보입니다.<br>
+    · 모든 편은 <b>S3 (white_30s) 단일 화면틀 · 해설 13~18%(2문장) · 무BGM · 0.0초 원음 직격 · 원본 자막 0px</b> 기준으로 제작합니다. (지상파/JTBC/tvN/박나래·기제작 중복 0건)
+  </div>
+
+  <div class="toolbar">
+    <button type="button" id="btnAll">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" id="btnClear">☐ 전체 해제</button>
+    <button type="button" id="btnSend" class="send">🚀 선택한 소재 전송</button>
+    <div id="st">초기 선택: 0개</div>
+  </div>
+
+  
+    <section class="card" data-code="JM01">
+      <div class="card-head">
+        <span class="badge" style="background:#22c55e;color:#0b1120">JM01 · 🔥 동반출연 추천 교차편집</span>
+        <span class="score-tag">1순위 추천 · 베댓 1.3만+1.2만</span>
+        <span class="ch-tag">뜬뜬 DdeunDdeun (핑계고)</span>
+      </div>
+      <h2>말투까지 똑같이 닮아버린<br><span>김고은×이상이 다음 조합 추천</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 1.3만</b></div>
+        <div class="c-txt">“이 세명만 있어도 이렇게 재밌는데 김고은까지 같이 앉아있으면 얼마나 웃길까”</div>
+        <div class="c-sub">보조 베댓 (1.2만): "김고은이 왜 지난번 이상이 에피 얘기하면서 울면서 웃었는지 알겠읍" / (2.4천): "29:04 이상이 다끊었어~ 이 말투 김고은이 숙제했어~ 하는 억울한 말투랑 똑같네"</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 32~35초 · 해설 15% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 세배는 핑계고 EP.96 (745만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=2UES8U6z4YU" target="_blank" rel="noopener">[EN] 세배는 핑계고｜EP.96 #안은진 #김성철 #이상이 #유재석</a>
+          <div class="ep-ts">⏱ 29:04 이상이 억울한 말투 '다 끊었어~' · 49:41 '선생님 그것도 보셨어요?' · 50:31 대학 찐친 폭소</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep B · 동갑내기는 핑계고 EP.58 (841만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=B4bOGORy58E" target="_blank" rel="noopener">[EN/JP] 동갑내기는 핑계고｜EP.58 #김고은 #키 #이상이 #지석진 #유재석</a>
+          <div class="ep-ts">⏱ 44:15 세 명 표정 대폭소 · 52:50 '그날 바로 울었어요' · 02:41 유재석 '나 알지 못해쒀요~'</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 이상이 억울 톤 '다 끊었어~' (Ep A 29:04)</li><li>짧은 연결 (1문장): '이 억울한 말투, 어디서 많이 봤다 했더니?'</li><li>교차 원음: 김고은×이상이 표정·리액션 폭발 (Ep B 44:15 / 52:50) → 안은진·김성철 찐친 웃음 (Ep A 49:41)</li><li>엔딩 추천 (1문장): '이 조합 4명 다 모인 핑계고, 강력 추천합니다.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM01">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM01" placeholder="JM01 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="JM02">
+      <div class="card-head">
+        <span class="badge" style="background:#22c55e;color:#0b1120">JM02 · 🔥 동반출연 추천 교차편집</span>
+        <span class="score-tag">2순위 추천 · 베댓 9.3천</span>
+        <span class="ch-tag">뜬뜬 (핑계고) × 빠더너스</span>
+      </div>
+      <h2>드디어 모이게 하고 싶은<br><span>송혜교×송은이×조여정 조합</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 9.3천</b></div>
+        <div class="c-txt">“송혜교× 송은이×조여정 베니건스팀 꼭 한번 모여주세요~~!!!”</div>
+        <div class="c-sub">3인 모두 안전 웹예능(핑계고·빠더너스) 검증 원본 실존 — 완벽한 3분할 교차편집 가능</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 33~36초 · 해설 16% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 레트로는 핑계고 EP.124 (1,384만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=3e65t7eoWpo" target="_blank" rel="noopener">[EN] 레트로는 핑계고｜EP.124 #공유 #송혜교 #양세찬 #유재석</a>
+          <div class="ep-ts">⏱ 송혜교가 공유를 하찮게 보는 누나미 눈빛 · 유재석과 찐친 토크 구간(제작 시 자막·원음 실측)</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep B · 몸보신은 핑계고 EP.2 (817만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=O_ri_EHavSo" target="_blank" rel="noopener">[EN] 몸보신은 핑계고 ㅣ EP.2 #송은이 #유재석</a>
+          <div class="ep-ts">⏱ 10:21 유재석 찐텐 폭소 · 20:44 송은이 즉흥 애드립 받아치기</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep C · 딱대 EP45 조여정 (242만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=c-On_f4OgbA" target="_blank" rel="noopener">기생충 더 글로리 vs 한입충 고칼로리! | 딱대 EP45 조여정 정성일</a>
+          <div class="ep-ts">⏱ 11:28~11:34 갑분 총 상황극 폭소 · 13:00 '독 있는 거 못 먹어'</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 조여정 갑분 상황극 폭소 (Ep C 11:28)</li><li>짧은 연결 (1문장): '여기에 송은이, 송혜교까지 한자리에 모이면?'</li><li>교차 원음: 송은이 애드립 (Ep B 20:44) → 송혜교 시크 눈빛·입담 (Ep A)</li><li>엔딩 추천 (1문장): '베니건스팀 3인 동반 출연, 강력 추천합니다.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM02">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM02" placeholder="JM02 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="JM03">
+      <div class="card-head">
+        <span class="badge" style="background:#22c55e;color:#0b1120">JM03 · 🔥 동반출연 추천 교차편집</span>
+        <span class="score-tag">3순위 추천 · 베댓 3천</span>
+        <span class="ch-tag">짠한형 신동엽</span>
+      </div>
+      <h2>신동엽도 감당 안 될<br><span>이병헌×송승헌 조합 추천</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 3천</b></div>
+        <div class="c-txt">“진짜 역대급으로 재밌어요 ㅋㅋㅋㅋㅋ 나중에 신동엽+이병헌+송승헌 조합으로 한 번 해줘요 🤣🤣🤣🤣”</div>
+        <div class="c-sub">짠한형 내부 2회차 직매칭 — 이병헌 672만 뷰 × 송승헌 388만 뷰 찐친 시너지</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 30~34초 · 해설 15% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 이병헌 EP.85 (672만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=V-kus_CV32I" target="_blank" rel="noopener">[ENG SUB] 이병헌 {짠한형} EP. 85 재탕인가 했지만, ㄷㄷㅗㅇ얘기 까지 간다! ⛔️찐친 주의⛔️</a>
+          <div class="ep-ts">⏱ 신동엽×이병헌 찐친 폭로·개그 욕심 폭발 구간(제작 시 자막·원음 실측)</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep B · 송승헌·김영철 EP.42 (388만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=FH2tT1OHl18" target="_blank" rel="noopener">[ENG SUB] 송승헌, 김영철 {짠한형} EP. 42 추억 방출하는 짠친 모먼트</a>
+          <div class="ep-ts">⏱ 31:27~31:31 신동엽 '영철아 제발 취했으면 가' 폭소</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 신동엽×송승헌 편 레전드 한 방 '취했으면 가' (Ep B 31:27)</li><li>짧은 연결 (1문장): '여기에 찐친 이병헌까지 술자리에 합류하면?'</li><li>교차 원음: 이병헌 짠한형 폭로·웃음 폭발 핵심 1방 (Ep A)</li><li>엔딩 추천 (1문장): '신동엽·이병헌·송승헌 3인 술자리, 강력 추천합니다.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM03">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM03" placeholder="JM03 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="JM04">
+      <div class="card-head">
+        <span class="badge" style="background:#22c55e;color:#0b1120">JM04 · 🔥 동반출연 추천 교차편집</span>
+        <span class="score-tag">4순위 추천 · 베댓 6.8천</span>
+        <span class="ch-tag">뜬뜬 DdeunDdeun (핑계고)</span>
+      </div>
+      <h2>다들 기다리는 핑계고<br><span>뒤집개 4인방 동반 추천</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 6.8천</b></div>
+        <div class="c-txt">“유느 욱동 조인성 유연석 차태현 뒤집개모임 요청 많은거 아는게 개웃김ㅋㅋㅋㅋㅋ ㅠ 해주세요 제작진분들”</div>
+        <div class="c-sub">4명 전원 핑계고 초대박 에피 보유 (이동욱 825만 · 조인성 1,385만 · 차태현×유연석 590만)</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 32~36초 · 해설 16% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 여름 방학 특강 EP.115 (826만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=sDOu7Ed0QW0" target="_blank" rel="noopener">[EN] 여름 방학 특강은 핑계고｜EP.115 #이동욱 #김혜준 #허경환 #유재석</a>
+          <div class="ep-ts">⏱ 50:34 장가 언제 가냐는 질문 센스 답변 · 42:53 허경환 아이컨텍</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep B · 커피 두세 잔은 핑계고 EP.19 (1,385만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=chcNLCpBhqI" target="_blank" rel="noopener">[EN] 커피 두세 잔은 핑계고 ㅣ EP.19 #차태현 #조인성 #한효주 #유재석</a>
+          <div class="ep-ts">⏱ 32:08 조인성 '그럼 난 월요일 10시 반부터 뭘 하지?'</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep C · 추석 뒤집개 EP.90 (591만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=XQ_sDlAR01Q" target="_blank" rel="noopener">[EN] 추석 뒤집개는 핑계고｜EP.90 #차태현 #유연석 #남창희 #유재석</a>
+          <div class="ep-ts">⏱ 04:32~04:36 과도 방향 잡도리 폭소</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 차태현·유연석 과도 방향 잡도리 티키타카 (Ep C 04:32)</li><li>짧은 연결 (1문장): '여기에 이동욱, 조인성까지 한 상에 앉으면?'</li><li>교차 원음: 조인성 한 방 (Ep B 32:08) → 이동욱 센스 답변 (Ep A 50:34)</li><li>엔딩 추천 (1문장): '핑계고 뒤집개 4인방 동반 출연, 강력 추천합니다.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM04">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM04" placeholder="JM04 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="JM05">
+      <div class="card-head">
+        <span class="badge" style="background:#38bdf8;color:#0b1120">JM05 · ⚡ 정반대·상황 교차 대조</span>
+        <span class="score-tag">5순위 · 베댓 2.5만 + 2.4만</span>
+        <span class="ch-tag">뜬뜬 DdeunDdeun (핑계고)</span>
+      </div>
+      <h2>말 한마디도 못 한 이유<br><span>이광수 봉인 역대급 2연타</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 2.4만</b></div>
+        <div class="c-txt">“아 이광수 황정민한테 혼나고 기죽은게 개웃김 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ”</div>
+        <div class="c-sub">제4회 시상식 베댓 (2.5만): "광수 초반에 씨끄러웠는데 유재석이 버블로 봉인시켜놓은게 ㄹㅇ ㅈㄴ웃기네"</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 30~33초 · 해설 14% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 제3회 핑계고 시상식 (2,256만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=mWibz_ZFo3E" target="_blank" rel="noopener">[EN] 제3회 핑계고 시상식｜EP.95</a>
+          <div class="ep-ts">⏱ 이광수가 황정민한테 혼나고 기죽는 구간 (제작 시 자막·원음 실측)</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep B · 제4회 핑계고 시상식 (2,705만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=SgA9TnYXv_k" target="_blank" rel="noopener">[EN] 제4회 핑계고 시상식ㅣEP.125</a>
+          <div class="ep-ts">⏱ 이광수가 유재석에게 '버블 봉인' 당하는 구간 (제작 시 자막·원음 실측)</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 제3회 황정민 한마디에 1초 만에 기죽는 이광수 (Ep A)</li><li>짧은 연결 (1문장): '그런데 다음 해 시상식에선 더 큰 봉인이 터집니다.'</li><li>교차 원음: 제4회 유재석 버블 봉인 당해 말 못 하는 이광수 (Ep B)</li><li>엔딩 한 줄 (1문장): '매년 시상식마다 봉인당하는 이광수가 레전드네요.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM05">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM05" placeholder="JM05 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="JM06">
+      <div class="card-head">
+        <span class="badge" style="background:#38bdf8;color:#0b1120">JM06 · ⚡ 3인 수다량 교차 대조</span>
+        <span class="score-tag">6순위 · 베댓 4.7만 + 4.6만</span>
+        <span class="ch-tag">뜬뜬 DdeunDdeun (핑계고)</span>
+      </div>
+      <h2>재생바 어디를 눌러도<br><span>이 세 명은 무조건 추천</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 4.7만</b></div>
+        <div class="c-txt">“주지훈 - 생각보다 말 안 많음 / 김남길 - 생각만큼 말 많음 / 윤경호 - 생각보다 더 말 많음”</div>
+        <div class="c-sub">보조 베댓 (5.6만): "동영상 재생바 어딜 갖다놔도 윤경호가 말하고있음" / (4.6만): "이 분들 모시고 풍향고3 갑시다"</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 30~34초 · 해설 15% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 100분 토크는 핑계고 EP.100 (2,407만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=7j_Oc693vA4" target="_blank" rel="noopener">[EN] 100분 토크는 핑계고｜EP.100 #김남길 #윤경호 #주지훈 #유재석</a>
+          <div class="ep-ts">⏱ 주지훈·김남길·윤경호 말량 3단 대비 구간 (제작 시 자막·원음 실측)</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep B · 조식 뷔페는 핑계고 EP.107 (1,055만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=v85acfdXqYU" target="_blank" rel="noopener">[EN] 조식 뷔페는 핑계고｜EP.107 #윤경호 #이상이 #박지훈 #유재석</a>
+          <div class="ep-ts">⏱ 46:16 윤경호·이상이 혈당 스파이크 폭소</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 윤경호 멈추지 않는 폭풍 수다 + 유재석 반응 (Ep A)</li><li>짧은 연결 (1문장): '반면 같은 자리 주지훈과 김남길은 어땠을까요?'</li><li>교차 원음: 김남길 수다 → 주지훈 묵직한 한마디 → 윤경호 혈당 스파이크 (Ep B 46:16)</li><li>엔딩 추천 (1문장): '이 세 명으로 풍향고3 가주면 무조건 봅니다.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM06">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM06" placeholder="JM06 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="JM07">
+      <div class="card-head">
+        <span class="badge" style="background:#22c55e;color:#0b1120">JM07 · 🔥 2차전 출연 추천</span>
+        <span class="score-tag">7순위 · 베댓 3.9천 + 2.6천</span>
+        <span class="ch-tag">짠한형 × 핑계고</span>
+      </div>
+      <h2>남편들만 불러도 이 정도인데<br><span>아내들 2차전 제발 해주세요</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 3.9천</b></div>
+        <div class="c-txt">“팽현숙 박미선 편도 부탁드립니다 😂😂😂”</div>
+        <div class="c-sub">보조 베댓 (2.6천): "여기서는 박미선.팽현숙 나와야한다!! 2차전ㅎㅎ" — 최양락·이봉원 563만 뷰 직후 폭주</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 30~33초 · 해설 16% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 최양락·이봉원 짠한형 EP.30 (563만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=ZWqUmEZWsYA" target="_blank" rel="noopener">[ENG SUB] 최양락 이봉원 {짠한형} EP.30 제작진이 편집하다가 취했다는 그 회차</a>
+          <div class="ep-ts">⏱ 최양락×이봉원 20여 년 만의 입담 폭주 구간 (제작 시 자막·원음 실측)</div>
+        </div><div class="ep-item">
+          <div class="ep-lbl">Ep B · 누나들은 핑계고 EP.112 (514만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=Z2XbIj9wgPY" target="_blank" rel="noopener">[EN] 누나들은 핑계고｜EP.112 #이경실 #조혜련 #김지선 #지석진 #유재석</a>
+          <div class="ep-ts">⏱ 13:15~13:17 이경실 웃음 발사 · 35:30 레전드 폭소 구간 (참고: 박미선·팽현숙 안전 원음 추가 확보 가능)</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 최양락·이봉원 편집자 취하게 한 찐친 한 방 (Ep A)</li><li>짧은 연결 (1문장): '남편들 입담도 이 정도인데 아내들 2차전이 열리면?'</li><li>교차 원음: 짠한형 최양락×이봉원 티키타카 2방 + 언니들 폭소 리액션 (Ep B 13:15)</li><li>엔딩 추천 (1문장): '박미선·팽현숙 2차전, 짠한형에 강력 추천합니다.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM07">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM07" placeholder="JM07 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="JM08">
+      <div class="card-head">
+        <span class="badge" style="background:#f59e0b;color:#0b1120">JM08 · 💥 찐친 직격 + 단독 추천</span>
+        <span class="score-tag">8순위 · 베댓 2.8천</span>
+        <span class="ch-tag">짠한형 신동엽</span>
+      </div>
+      <h2>분위기 다 살려놓은<br><span>탁재훈 단독 편 추천</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 2.8천</b></div>
+        <div class="c-txt">“이상민이 분위기 흐린거 탁재훈이 다 살려줌..진짜 탁재훈 단독으로 다시 촬영해줘요 ㅠㅠㅠㅠㅠㅠㅠㅠ진짜 부탁 😢”</div>
+        <div class="c-sub">타임스탬프 댓글 2개 직매칭: 08:46 '너 그냥 막잔하고 가라' · 16:37 '한 놈이 분위기 조진다니까'</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 28~31초 · 해설 13% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 탁재훈·이상민·김준호 EP.134 (479만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=aNe9JTBf8Tw" target="_blank" rel="noopener">[ENG SUB] 탁재훈 이상민 김준호 [짠한형 EP.134] 이거 방송 나갈 수 있냐?</a>
+          <div class="ep-ts">⏱ 08:46 '너 그냥 막잔하고 가라' · 16:37 '한 놈이 분위기 조진다니까'</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 시작하자마자 '너 그냥 막잔하고 가라' (08:46)</li><li>짧은 연결 (1문장): '분위기 흐려질 때마다 한 방으로 다 살리는데요.'</li><li>원음 추가: '한 놈이 분위기 조진다니까' 폭소 (16:37)</li><li>엔딩 추천 (1문장): '탁재훈 단독 짠한형, 강력 추천합니다.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM08">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM08" placeholder="JM08 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+    <section class="card" data-code="JM09">
+      <div class="card-head">
+        <span class="badge" style="background:#38bdf8;color:#0b1120">JM09 · ⚡ 정반대 케미 직격</span>
+        <span class="score-tag">9순위 · 베댓 2.5천</span>
+        <span class="ch-tag">빠더너스 BDNS</span>
+      </div>
+      <h2>눈 절대 안 피하는 도경수 vs<br><span>절대 못 보는 문상훈</span></h2>
+      <div class="comment-box">
+        <div class="c-head">💬 실제 베댓 원문 (하단 베댓 카드 + 기획 컨셉 그대로 사용) · <b>좋아요 2.5천</b></div>
+        <div class="c-txt">“도경수는 영원히 문상훈 눈을 쳐다보면서 말하고 문상훈은 영원히 도경수 얼굴을 안봐ㅋㅋㅋ”</div>
+        <div class="c-sub">타임스탬프 댓글: 04:09 · 04:50 '형 닮아서 샀더욤' · 07:58 신난 리액션</div>
+      </div>
+      <div class="meta-line">📐 <b>포맷:</b> S3 (white_30s) · <b>예상:</b> 28~31초 · 해설 14% (2문장) · 무BGM · 0.0초 원음 직격</div>
+      <div class="eps-wrap"><div class="ep-item">
+          <div class="ep-lbl">Ep A · 안정형 돌멩이 도경수 vs 불안형 말랑이 문상훈 (155만 뷰)</div>
+          <a href="https://www.youtube.com/watch?v=yHjMKjvqhT0" target="_blank" rel="noopener">안정형 돌멩이 도경수 vs 불안형 말랑이 문상훈의 대화</a>
+          <div class="ep-ts">⏱ 04:09 · 04:50 '형 닮아서 샀더욤' · 07:58 눈맞춤 극과 극 대화</div>
+        </div></div>
+      <div class="conti">
+        <div class="conti-head">🎬 30초 S3 구성 콘티</div>
+        <ol><li>0.0s 원음 직격: 도경수 직진 아이컨텍 vs 문상훈 시선 회피 (04:50)</li><li>짧은 연결 (1문장): '한쪽은 계속 쳐다보는데 한쪽은 끝까지 눈을 못 맞추죠.'</li><li>원음 추가: 극과 극 리액션 폭발 (07:58)</li><li>엔딩 한 줄 (1문장): '이 둘의 극과 극 케미, 다시 봐도 웃기네요.'</li></ol>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-pick" data-code="JM09">✅ 이걸로 제작하기</button>
+      </div>
+      <textarea class="memo" data-code="JM09" placeholder="JM09 제작 메모 / 선호 조합 코멘트 (자동 저장)"></textarea>
+    </section>
+    
+</div>
+
+<script>
+(function() {
+  const CANDS = [{"code": "JM01", "kind": "🔥 동반출연 추천 교차편집", "kind_color": "#22c55e", "channel_src": "뜬뜬 DdeunDdeun (핑계고)", "hook_title_1": "말투까지 똑같이 닮아버린", "hook_title_2": "*김고은×이상이* 다음 조합 추천", "score_tag": "1순위 추천 · 베댓 1.3만+1.2만", "comment_text": "이 세명만 있어도 이렇게 재밌는데 김고은까지 같이 앉아있으면 얼마나 웃길까", "comment_likes": "좋아요 1.3만", "comment_sub": "보조 베댓 (1.2만): \"김고은이 왜 지난번 이상이 에피 얘기하면서 울면서 웃었는지 알겠읍\" / (2.4천): \"29:04 이상이 다끊었어~ 이 말투 김고은이 숙제했어~ 하는 억울한 말투랑 똑같네\"", "est_dur": "32~35초 · 해설 15% (2문장)", "eps": [{"label": "Ep A · 세배는 핑계고 EP.96 (745만 뷰)", "title": "[EN] 세배는 핑계고｜EP.96 #안은진 #김성철 #이상이 #유재석", "url": "https://www.youtube.com/watch?v=2UES8U6z4YU", "ts": "29:04 이상이 억울한 말투 '다 끊었어~' · 49:41 '선생님 그것도 보셨어요?' · 50:31 대학 찐친 폭소"}, {"label": "Ep B · 동갑내기는 핑계고 EP.58 (841만 뷰)", "title": "[EN/JP] 동갑내기는 핑계고｜EP.58 #김고은 #키 #이상이 #지석진 #유재석", "url": "https://www.youtube.com/watch?v=B4bOGORy58E", "ts": "44:15 세 명 표정 대폭소 · 52:50 '그날 바로 울었어요' · 02:41 유재석 '나 알지 못해쒀요~'"}], "conti": ["0.0s 원음 직격: 이상이 억울 톤 '다 끊었어~' (Ep A 29:04)", "짧은 연결 (1문장): '이 억울한 말투, 어디서 많이 봤다 했더니?'", "교차 원음: 김고은×이상이 표정·리액션 폭발 (Ep B 44:15 / 52:50) → 안은진·김성철 찐친 웃음 (Ep A 49:41)", "엔딩 추천 (1문장): '이 조합 4명 다 모인 핑계고, 강력 추천합니다.'"]}, {"code": "JM02", "kind": "🔥 동반출연 추천 교차편집", "kind_color": "#22c55e", "channel_src": "뜬뜬 (핑계고) × 빠더너스", "hook_title_1": "드디어 모이게 하고 싶은", "hook_title_2": "*송혜교×송은이×조여정* 조합", "score_tag": "2순위 추천 · 베댓 9.3천", "comment_text": "송혜교× 송은이×조여정 베니건스팀 꼭 한번 모여주세요~~!!!", "comment_likes": "좋아요 9.3천", "comment_sub": "3인 모두 안전 웹예능(핑계고·빠더너스) 검증 원본 실존 — 완벽한 3분할 교차편집 가능", "est_dur": "33~36초 · 해설 16% (2문장)", "eps": [{"label": "Ep A · 레트로는 핑계고 EP.124 (1,384만 뷰)", "title": "[EN] 레트로는 핑계고｜EP.124 #공유 #송혜교 #양세찬 #유재석", "url": "https://www.youtube.com/watch?v=3e65t7eoWpo", "ts": "송혜교가 공유를 하찮게 보는 누나미 눈빛 · 유재석과 찐친 토크 구간(제작 시 자막·원음 실측)"}, {"label": "Ep B · 몸보신은 핑계고 EP.2 (817만 뷰)", "title": "[EN] 몸보신은 핑계고 ㅣ EP.2 #송은이 #유재석", "url": "https://www.youtube.com/watch?v=O_ri_EHavSo", "ts": "10:21 유재석 찐텐 폭소 · 20:44 송은이 즉흥 애드립 받아치기"}, {"label": "Ep C · 딱대 EP45 조여정 (242만 뷰)", "title": "기생충 더 글로리 vs 한입충 고칼로리! | 딱대 EP45 조여정 정성일", "url": "https://www.youtube.com/watch?v=c-On_f4OgbA", "ts": "11:28~11:34 갑분 총 상황극 폭소 · 13:00 '독 있는 거 못 먹어'"}], "conti": ["0.0s 원음 직격: 조여정 갑분 상황극 폭소 (Ep C 11:28)", "짧은 연결 (1문장): '여기에 송은이, 송혜교까지 한자리에 모이면?'", "교차 원음: 송은이 애드립 (Ep B 20:44) → 송혜교 시크 눈빛·입담 (Ep A)", "엔딩 추천 (1문장): '베니건스팀 3인 동반 출연, 강력 추천합니다.'"]}, {"code": "JM03", "kind": "🔥 동반출연 추천 교차편집", "kind_color": "#22c55e", "channel_src": "짠한형 신동엽", "hook_title_1": "신동엽도 감당 안 될", "hook_title_2": "*이병헌×송승헌* 조합 추천", "score_tag": "3순위 추천 · 베댓 3천", "comment_text": "진짜 역대급으로 재밌어요 ㅋㅋㅋㅋㅋ 나중에 신동엽+이병헌+송승헌 조합으로 한 번 해줘요 🤣🤣🤣🤣", "comment_likes": "좋아요 3천", "comment_sub": "짠한형 내부 2회차 직매칭 — 이병헌 672만 뷰 × 송승헌 388만 뷰 찐친 시너지", "est_dur": "30~34초 · 해설 15% (2문장)", "eps": [{"label": "Ep A · 이병헌 EP.85 (672만 뷰)", "title": "[ENG SUB] 이병헌 {짠한형} EP. 85 재탕인가 했지만, ㄷㄷㅗㅇ얘기 까지 간다! ⛔️찐친 주의⛔️", "url": "https://www.youtube.com/watch?v=V-kus_CV32I", "ts": "신동엽×이병헌 찐친 폭로·개그 욕심 폭발 구간(제작 시 자막·원음 실측)"}, {"label": "Ep B · 송승헌·김영철 EP.42 (388만 뷰)", "title": "[ENG SUB] 송승헌, 김영철 {짠한형} EP. 42 추억 방출하는 짠친 모먼트", "url": "https://www.youtube.com/watch?v=FH2tT1OHl18", "ts": "31:27~31:31 신동엽 '영철아 제발 취했으면 가' 폭소"}], "conti": ["0.0s 원음 직격: 신동엽×송승헌 편 레전드 한 방 '취했으면 가' (Ep B 31:27)", "짧은 연결 (1문장): '여기에 찐친 이병헌까지 술자리에 합류하면?'", "교차 원음: 이병헌 짠한형 폭로·웃음 폭발 핵심 1방 (Ep A)", "엔딩 추천 (1문장): '신동엽·이병헌·송승헌 3인 술자리, 강력 추천합니다.'"]}, {"code": "JM04", "kind": "🔥 동반출연 추천 교차편집", "kind_color": "#22c55e", "channel_src": "뜬뜬 DdeunDdeun (핑계고)", "hook_title_1": "다들 기다리는 핑계고", "hook_title_2": "*뒤집개 4인방* 동반 추천", "score_tag": "4순위 추천 · 베댓 6.8천", "comment_text": "유느 욱동 조인성 유연석 차태현 뒤집개모임 요청 많은거 아는게 개웃김ㅋㅋㅋㅋㅋ ㅠ 해주세요 제작진분들", "comment_likes": "좋아요 6.8천", "comment_sub": "4명 전원 핑계고 초대박 에피 보유 (이동욱 825만 · 조인성 1,385만 · 차태현×유연석 590만)", "est_dur": "32~36초 · 해설 16% (2문장)", "eps": [{"label": "Ep A · 여름 방학 특강 EP.115 (826만 뷰)", "title": "[EN] 여름 방학 특강은 핑계고｜EP.115 #이동욱 #김혜준 #허경환 #유재석", "url": "https://www.youtube.com/watch?v=sDOu7Ed0QW0", "ts": "50:34 장가 언제 가냐는 질문 센스 답변 · 42:53 허경환 아이컨텍"}, {"label": "Ep B · 커피 두세 잔은 핑계고 EP.19 (1,385만 뷰)", "title": "[EN] 커피 두세 잔은 핑계고 ㅣ EP.19 #차태현 #조인성 #한효주 #유재석", "url": "https://www.youtube.com/watch?v=chcNLCpBhqI", "ts": "32:08 조인성 '그럼 난 월요일 10시 반부터 뭘 하지?'"}, {"label": "Ep C · 추석 뒤집개 EP.90 (591만 뷰)", "title": "[EN] 추석 뒤집개는 핑계고｜EP.90 #차태현 #유연석 #남창희 #유재석", "url": "https://www.youtube.com/watch?v=XQ_sDlAR01Q", "ts": "04:32~04:36 과도 방향 잡도리 폭소"}], "conti": ["0.0s 원음 직격: 차태현·유연석 과도 방향 잡도리 티키타카 (Ep C 04:32)", "짧은 연결 (1문장): '여기에 이동욱, 조인성까지 한 상에 앉으면?'", "교차 원음: 조인성 한 방 (Ep B 32:08) → 이동욱 센스 답변 (Ep A 50:34)", "엔딩 추천 (1문장): '핑계고 뒤집개 4인방 동반 출연, 강력 추천합니다.'"]}, {"code": "JM05", "kind": "⚡ 정반대·상황 교차 대조", "kind_color": "#38bdf8", "channel_src": "뜬뜬 DdeunDdeun (핑계고)", "hook_title_1": "말 한마디도 못 한 이유", "hook_title_2": "*이광수 봉인* 역대급 2연타", "score_tag": "5순위 · 베댓 2.5만 + 2.4만", "comment_text": "아 이광수 황정민한테 혼나고 기죽은게 개웃김 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", "comment_likes": "좋아요 2.4만", "comment_sub": "제4회 시상식 베댓 (2.5만): \"광수 초반에 씨끄러웠는데 유재석이 버블로 봉인시켜놓은게 ㄹㅇ ㅈㄴ웃기네\"", "est_dur": "30~33초 · 해설 14% (2문장)", "eps": [{"label": "Ep A · 제3회 핑계고 시상식 (2,256만 뷰)", "title": "[EN] 제3회 핑계고 시상식｜EP.95", "url": "https://www.youtube.com/watch?v=mWibz_ZFo3E", "ts": "이광수가 황정민한테 혼나고 기죽는 구간 (제작 시 자막·원음 실측)"}, {"label": "Ep B · 제4회 핑계고 시상식 (2,705만 뷰)", "title": "[EN] 제4회 핑계고 시상식ㅣEP.125", "url": "https://www.youtube.com/watch?v=SgA9TnYXv_k", "ts": "이광수가 유재석에게 '버블 봉인' 당하는 구간 (제작 시 자막·원음 실측)"}], "conti": ["0.0s 원음 직격: 제3회 황정민 한마디에 1초 만에 기죽는 이광수 (Ep A)", "짧은 연결 (1문장): '그런데 다음 해 시상식에선 더 큰 봉인이 터집니다.'", "교차 원음: 제4회 유재석 버블 봉인 당해 말 못 하는 이광수 (Ep B)", "엔딩 한 줄 (1문장): '매년 시상식마다 봉인당하는 이광수가 레전드네요.'"]}, {"code": "JM06", "kind": "⚡ 3인 수다량 교차 대조", "kind_color": "#38bdf8", "channel_src": "뜬뜬 DdeunDdeun (핑계고)", "hook_title_1": "재생바 어디를 눌러도", "hook_title_2": "*이 세 명*은 무조건 추천", "score_tag": "6순위 · 베댓 4.7만 + 4.6만", "comment_text": "주지훈 - 생각보다 말 안 많음 / 김남길 - 생각만큼 말 많음 / 윤경호 - 생각보다 더 말 많음", "comment_likes": "좋아요 4.7만", "comment_sub": "보조 베댓 (5.6만): \"동영상 재생바 어딜 갖다놔도 윤경호가 말하고있음\" / (4.6만): \"이 분들 모시고 풍향고3 갑시다\"", "est_dur": "30~34초 · 해설 15% (2문장)", "eps": [{"label": "Ep A · 100분 토크는 핑계고 EP.100 (2,407만 뷰)", "title": "[EN] 100분 토크는 핑계고｜EP.100 #김남길 #윤경호 #주지훈 #유재석", "url": "https://www.youtube.com/watch?v=7j_Oc693vA4", "ts": "주지훈·김남길·윤경호 말량 3단 대비 구간 (제작 시 자막·원음 실측)"}, {"label": "Ep B · 조식 뷔페는 핑계고 EP.107 (1,055만 뷰)", "title": "[EN] 조식 뷔페는 핑계고｜EP.107 #윤경호 #이상이 #박지훈 #유재석", "url": "https://www.youtube.com/watch?v=v85acfdXqYU", "ts": "46:16 윤경호·이상이 혈당 스파이크 폭소"}], "conti": ["0.0s 원음 직격: 윤경호 멈추지 않는 폭풍 수다 + 유재석 반응 (Ep A)", "짧은 연결 (1문장): '반면 같은 자리 주지훈과 김남길은 어땠을까요?'", "교차 원음: 김남길 수다 → 주지훈 묵직한 한마디 → 윤경호 혈당 스파이크 (Ep B 46:16)", "엔딩 추천 (1문장): '이 세 명으로 풍향고3 가주면 무조건 봅니다.'"]}, {"code": "JM07", "kind": "🔥 2차전 출연 추천", "kind_color": "#22c55e", "channel_src": "짠한형 × 핑계고", "hook_title_1": "남편들만 불러도 이 정도인데", "hook_title_2": "*아내들 2차전* 제발 해주세요", "score_tag": "7순위 · 베댓 3.9천 + 2.6천", "comment_text": "팽현숙 박미선 편도 부탁드립니다 😂😂😂", "comment_likes": "좋아요 3.9천", "comment_sub": "보조 베댓 (2.6천): \"여기서는 박미선.팽현숙 나와야한다!! 2차전ㅎㅎ\" — 최양락·이봉원 563만 뷰 직후 폭주", "est_dur": "30~33초 · 해설 16% (2문장)", "eps": [{"label": "Ep A · 최양락·이봉원 짠한형 EP.30 (563만 뷰)", "title": "[ENG SUB] 최양락 이봉원 {짠한형} EP.30 제작진이 편집하다가 취했다는 그 회차", "url": "https://www.youtube.com/watch?v=ZWqUmEZWsYA", "ts": "최양락×이봉원 20여 년 만의 입담 폭주 구간 (제작 시 자막·원음 실측)"}, {"label": "Ep B · 누나들은 핑계고 EP.112 (514만 뷰)", "title": "[EN] 누나들은 핑계고｜EP.112 #이경실 #조혜련 #김지선 #지석진 #유재석", "url": "https://www.youtube.com/watch?v=Z2XbIj9wgPY", "ts": "13:15~13:17 이경실 웃음 발사 · 35:30 레전드 폭소 구간 (참고: 박미선·팽현숙 안전 원음 추가 확보 가능)"}], "conti": ["0.0s 원음 직격: 최양락·이봉원 편집자 취하게 한 찐친 한 방 (Ep A)", "짧은 연결 (1문장): '남편들 입담도 이 정도인데 아내들 2차전이 열리면?'", "교차 원음: 짠한형 최양락×이봉원 티키타카 2방 + 언니들 폭소 리액션 (Ep B 13:15)", "엔딩 추천 (1문장): '박미선·팽현숙 2차전, 짠한형에 강력 추천합니다.'"]}, {"code": "JM08", "kind": "💥 찐친 직격 + 단독 추천", "kind_color": "#f59e0b", "channel_src": "짠한형 신동엽", "hook_title_1": "분위기 다 살려놓은", "hook_title_2": "*탁재훈* 단독 편 추천", "score_tag": "8순위 · 베댓 2.8천", "comment_text": "이상민이 분위기 흐린거 탁재훈이 다 살려줌..진짜 탁재훈 단독으로 다시 촬영해줘요 ㅠㅠㅠㅠㅠㅠㅠㅠ진짜 부탁 😢", "comment_likes": "좋아요 2.8천", "comment_sub": "타임스탬프 댓글 2개 직매칭: 08:46 '너 그냥 막잔하고 가라' · 16:37 '한 놈이 분위기 조진다니까'", "est_dur": "28~31초 · 해설 13% (2문장)", "eps": [{"label": "Ep A · 탁재훈·이상민·김준호 EP.134 (479만 뷰)", "title": "[ENG SUB] 탁재훈 이상민 김준호 [짠한형 EP.134] 이거 방송 나갈 수 있냐?", "url": "https://www.youtube.com/watch?v=aNe9JTBf8Tw", "ts": "08:46 '너 그냥 막잔하고 가라' · 16:37 '한 놈이 분위기 조진다니까'"}], "conti": ["0.0s 원음 직격: 시작하자마자 '너 그냥 막잔하고 가라' (08:46)", "짧은 연결 (1문장): '분위기 흐려질 때마다 한 방으로 다 살리는데요.'", "원음 추가: '한 놈이 분위기 조진다니까' 폭소 (16:37)", "엔딩 추천 (1문장): '탁재훈 단독 짠한형, 강력 추천합니다.'"]}, {"code": "JM09", "kind": "⚡ 정반대 케미 직격", "kind_color": "#38bdf8", "channel_src": "빠더너스 BDNS", "hook_title_1": "눈 절대 안 피하는 도경수 vs", "hook_title_2": "절대 못 보는 *문상훈*", "score_tag": "9순위 · 베댓 2.5천", "comment_text": "도경수는 영원히 문상훈 눈을 쳐다보면서 말하고 문상훈은 영원히 도경수 얼굴을 안봐ㅋㅋㅋ", "comment_likes": "좋아요 2.5천", "comment_sub": "타임스탬프 댓글: 04:09 · 04:50 '형 닮아서 샀더욤' · 07:58 신난 리액션", "est_dur": "28~31초 · 해설 14% (2문장)", "eps": [{"label": "Ep A · 안정형 돌멩이 도경수 vs 불안형 말랑이 문상훈 (155만 뷰)", "title": "안정형 돌멩이 도경수 vs 불안형 말랑이 문상훈의 대화", "url": "https://www.youtube.com/watch?v=yHjMKjvqhT0", "ts": "04:09 · 04:50 '형 닮아서 샀더욤' · 07:58 눈맞춤 극과 극 대화"}], "conti": ["0.0s 원음 직격: 도경수 직진 아이컨텍 vs 문상훈 시선 회피 (04:50)", "짧은 연결 (1문장): '한쪽은 계속 쳐다보는데 한쪽은 끝까지 눈을 못 맞추죠.'", "원음 추가: 극과 극 리액션 폭발 (07:58)", "엔딩 한 줄 (1문장): '이 둘의 극과 극 케미, 다시 봐도 웃기네요.'"]}];
+  const STORE_KEY = "jamissyu_s3_ideas_20261228";
+  const SEND_URL = "http://127.0.0.1:8788/send";
+  const state = { picks: {}, memos: {} };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") {
+          if (p.picks && typeof p.picks === "object") state.picks = p.picks;
+          if (p.memos && typeof p.memos === "object") state.memos = p.memos;
+        }
+      }
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function renderUI() {
+    let cnt = 0;
+    CANDS.forEach(function(c) {
+      const card = document.querySelector('.card[data-code="' + c.code + '"]');
+      if (!card) return;
+      const on = !!state.picks[c.code];
+      card.classList.toggle("picked", on);
+      const btn = card.querySelector(".btn-pick");
+      if (btn) {
+        btn.classList.toggle("active", on);
+        btn.textContent = on ? "✅ 선택됨 (제작 대상)" : "✅ 이걸로 제작하기";
+      }
+      const memoEl = card.querySelector(".memo");
+      if (memoEl && document.activeElement !== memoEl) memoEl.value = state.memos[c.code] || "";
+      if (on) cnt++;
+    });
+    const st = document.getElementById("st");
+    if (st && !st.dataset.locked) st.textContent = "선택됨: " + cnt + "건";
+  }
+  loadState();
+  renderUI();
+
+  document.querySelectorAll(".btn-pick").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      const code = btn.dataset.code;
+      if (state.picks[code]) delete state.picks[code];
+      else state.picks[code] = true;
+      const st = document.getElementById("st");
+      if (st) delete st.dataset.locked;
+      saveState(); renderUI();
+    });
+  });
+  document.querySelectorAll(".memo").forEach(function(el) {
+    el.addEventListener("input", function() {
+      state.memos[el.dataset.code] = el.value; saveState();
+    });
+  });
+  document.getElementById("btnAll").addEventListener("click", function() {
+    CANDS.forEach(function(c) { state.picks[c.code] = true; });
+    const st = document.getElementById("st");
+    if (st) delete st.dataset.locked;
+    saveState(); renderUI();
+  });
+  document.getElementById("btnClear").addEventListener("click", function() {
+    state.picks = {};
+    const st = document.getElementById("st");
+    if (st) delete st.dataset.locked;
+    saveState(); renderUI();
+  });
+  document.getElementById("btnSend").addEventListener("click", async function() {
+    const st = document.getElementById("st");
+    const lines = ["채널: 잼있쓔", "유형: S3 베댓 기획 신규 소재 선택"];
+    let any = false;
+    CANDS.forEach(function(c) {
+      const on = !!state.picks[c.code];
+      const m = (state.memos[c.code] || "").trim();
+      if (on) {
+        any = true;
+        lines.push("- [" + c.code + "] 제작 | " + c.hook_title_1 + " " + c.hook_title_2.replace(/\*/g, "") + (m ? " | 메모: " + m : ""));
+      } else if (m) {
+        any = true;
+        lines.push("- [" + c.code + "] 메모 | " + c.hook_title_1 + " " + c.hook_title_2.replace(/\*/g, "") + " | 메모: " + m);
+      }
+    });
+    if (!any) {
+      st.dataset.locked = "1";
+      st.textContent = "선택된 소재나 메모가 없습니다.";
+      return;
+    }
+    st.dataset.locked = "1";
+    st.textContent = "전송 중...";
+    try {
+      const res = await fetch(SEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: lines.join("\n") }),
+      });
+      st.textContent = res.ok ? "✅ 전송 완료!" : ("⚠️ 전송 응답 오류 (" + res.status + ")");
+    } catch (err) {
+      st.textContent = "⚠️ 전송 실패: " + String(err);
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798438608 -->
