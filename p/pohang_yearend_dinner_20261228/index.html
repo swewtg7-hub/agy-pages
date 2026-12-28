@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>포항 양덕 · 영일대 연말모임 저녁 맛집 16선</title>
+<style>
+  :root {
+    --bg: #0f131a;
+    --panel: #171c26;
+    --card: #1c222e;
+    --card-on: #232030;
+    --border: #2c3545;
+    --border-on: #f472b6;
+    --txt: #f3f6fb;
+    --muted: #9aa6b8;
+    --acc: #38bdf8;
+    --pink: #f472b6;
+    --green: #34d399;
+    --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--txt);
+    line-height: 1.5;
+    padding-bottom: 108px;
+  }
+  header {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 10px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .tip {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #fde68a;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+  .chips {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: #dbe3f0;
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: #082f49;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 6px 16px 16px;
+  }
+  .sec-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #bae6fd;
+    margin: 18px 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sec-title span { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 11px;
+  }
+  .card.liked {
+    background: var(--card-on);
+    border-color: var(--border-on);
+  }
+  .c-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .c-name {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+  }
+  .c-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #273042;
+    color: #cbd5e1;
+  }
+  .tag.yd { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+  .tag.yi { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .tag.pt { background: rgba(244, 114, 182, 0.14); color: #f9a8d4; }
+  .like-btn {
+    border: 1px solid var(--border);
+    background: #12161f;
+    color: #e2e8f0;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .like-btn.on {
+    background: rgba(244, 114, 182, 0.2);
+    border-color: var(--pink);
+    color: #fbcfe8;
+  }
+  .c-menu {
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-top: 9px;
+  }
+  .c-menu b { color: #93c5fd; }
+  .c-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .c-loc {
+    font-size: 12px;
+    color: #a7b4c8;
+    margin-top: 6px;
+  }
+  .btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .map-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 9px 8px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .m-naver {
+    background: rgba(3, 199, 90, 0.16);
+    border: 1px solid rgba(3, 199, 90, 0.45);
+    color: #86efac;
+  }
+  .m-kakao {
+    background: rgba(254, 229, 0, 0.14);
+    border: 1px solid rgba(254, 229, 0, 0.45);
+    color: #fef08a;
+  }
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 19, 26, 0.96);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    padding: 10px 16px 14px;
+    z-index: 30;
+  }
+  .dock-in {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dock-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .cnt-pill {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fbcfe8;
+    background: rgba(244, 114, 182, 0.14);
+    border: 1px solid rgba(244, 114, 182, 0.35);
+    border-radius: 999px;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+  .copy-btn {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    background: #ec4899;
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .copy-btn:disabled {
+    background: #334155;
+    color: #94a3b8;
+    cursor: not-allowed;
+  }
+  .clr-btn {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #st {
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 16px;
+    color: var(--green);
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 36px 12px;
+    font-size: 14px;
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<header>
+  <h1>포항 양덕 · 영일대 연말모임 저녁 맛집 16선</h1>
+  <div class="sub">친구들과 가기 좋은 고기 · 회/조개 · 술집/이자카야 · 양식/샤브 정리 (마음에 드는 곳 찜 → 카톡 공유용 복사)</div>
+  <div class="tip">💡 연말 저녁은 웨이팅·룸 마감이 빠릅니다. 방문 전 <b>네이버 지도</b> 버튼으로 당일 영업시간과 예약 가능 여부를 꼭 확인하세요.</div>
+  <div class="chips" id="chips">
+    <button type="button" class="chip active" data-filter="all">전체 (16)</button>
+    <button type="button" class="chip" data-filter="yd">📍 양덕·장성 (8)</button>
+    <button type="button" class="chip" data-filter="yi">🌊 영일대 (8)</button>
+    <button type="button" class="chip" data-filter="meat">🥩 고기</button>
+    <button type="button" class="chip" data-filter="sea">🐟 회·조개</button>
+    <button type="button" class="chip" data-filter="pub">🍶 술집·이자카야</button>
+    <button type="button" class="chip" data-filter="etc">🍝 양식·샤브</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="dock">
+  <div class="dock-in">
+    <div class="dock-row">
+      <span class="cnt-pill" id="cnt">찜 0곳</span>
+      <button type="button" class="copy-btn" id="btnCopy" disabled>📋 찜한 곳 카톡 공유용 복사</button>
+      <button type="button" class="clr-btn" id="btnClear">초기화</button>
+    </div>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "pohang_yearend_dinner_20261228_v1";
+
+const SPOTS = [
+  // 양덕 · 장성 (8)
+  {
+    id: "yd1", area: "yd", areaLabel: "양덕동", cat: "pub", catLabel: "술집·이자카야",
+    name: "잔잔바리",
+    point: "감성 요리주점",
+    menu: "참다랑어 참치회 · 한우차돌스지전골 · 시오콘부대파육회",
+    desc: "아늑한 분위기에서 안주 퀄리티 좋게 한잔하기 좋은 양덕 인기 요리주점. 조용히 수다 떨며 1·2차 하기 무난.",
+    loc: "포항시 북구 양덕동",
+    query: "포항 양덕 잔잔바리"
+  },
+  {
+    id: "yd2", area: "yd", areaLabel: "양덕동", cat: "meat", catLabel: "고기",
+    name: "맛찬들왕소금구이 포항양덕점",
+    point: "직원 그릴링",
+    menu: "숙성 생삼겹살 · 숙성 목살",
+    desc: "두툼한 숙성육을 직원이 직접 구워줘 친구들과 대화에 집중하기 편한 실패 없는 고깃집.",
+    loc: "포항시 북구 양덕동",
+    query: "맛찬들왕소금구이 포항양덕점"
+  },
+  {
+    id: "yd3", area: "yd", areaLabel: "양덕동", cat: "meat", catLabel: "고기",
+    name: "만석갈비 포항양덕점",
+    point: "가성비·셀프바",
+    menu: "초벌 돼지갈비 · 한돈 삼겹살 · 막창",
+    desc: "셀프바와 라면 진열대가 잘 갖춰져 푸짐하게 먹기 좋은 신상 고깃집. 여럿이 모이기 적합.",
+    loc: "포항시 북구 장량로 144 (국민은행 사거리 인근)",
+    query: "만석갈비 포항양덕점"
+  },
+  {
+    id: "yd4", area: "yd", areaLabel: "장성동(양덕인근)", cat: "meat", catLabel: "고기",
+    name: "금돈돼지",
+    point: "대형 룸·단체석",
+    menu: "15일 저온 숙성 생삼겹살",
+    desc: "양덕 바로 옆 법원 앞. 대형 룸과 단체석이 잘 갖춰져 인원이 많거나 프라이빗 모임할 때 강추.",
+    loc: "포항시 북구 장성동 법원 앞",
+    query: "포항 장성동 금돈돼지"
+  },
+  {
+    id: "yd5", area: "yd", areaLabel: "양덕동", cat: "meat", catLabel: "고기",
+    name: "육격 포항양덕점",
+    point: "1++ No.9 한우·양갈비",
+    menu: "특상 한우(살치·채끝·안심) · 한우육회/사시미 · 양갈비",
+    desc: "정육점 겸 매장으로 고기 신선도가 좋다는 평. 연말이라 한우·양갈비로 힘주고 싶을 때 체크.",
+    loc: "포항시 북구 천마로 93 1층",
+    query: "포항 양덕 육격"
+  },
+  {
+    id: "yd6", area: "yd", areaLabel: "양덕동", cat: "etc", catLabel: "양식·샤브",
+    name: "샤브올데이 포항양덕점",
+    point: "호텔식 샤브뷔페",
+    menu: "소고기 샤브 · 한식/양식/중식 샐러드바 무제한",
+    desc: "매장이 넓고 메뉴가 다양해 입맛 다른 친구들이 섞여도 호불호 없이 즐기기 좋은 모임 장소.",
+    loc: "포항시 북구 양덕동",
+    query: "샤브올데이 포항양덕점"
+  },
+  {
+    id: "yd7", area: "yd", areaLabel: "장성·양덕인근", cat: "sea", catLabel: "회·조개",
+    name: "인어아저씨",
+    point: "모듬회 코스",
+    menu: "모듬회 코스 · 제철 활어회 · 해산물모듬 · 물회",
+    desc: "양덕 생활권에서 멀리 영일대까지 안 나가고 신선한 회·해산물 코스로 모임하기 좋은 곳.",
+    loc: "포항시 북구 장성동 (양덕 인근)",
+    query: "포항 장성동 인어아저씨"
+  },
+  {
+    id: "yd8", area: "yd", areaLabel: "장성동(양덕인근)", cat: "meat", catLabel: "고기",
+    name: "소대감참한우숯불구이",
+    point: "현지 한우 숯불",
+    menu: "한우 숯불구이",
+    desc: "양덕에서 차로 약 5분 거리. 현지인들이 한우 모임으로 즐겨 찾는 숯불구이 전문점.",
+    loc: "포항시 북구 장성동",
+    query: "포항 소대감참한우숯불구이"
+  },
+
+  // 영일대해수욕장 (8)
+  {
+    id: "yi1", area: "yi", areaLabel: "영일대", cat: "sea", catLabel: "회·조개",
+    name: "영일대횟집",
+    point: "오션뷰·룸 완비",
+    menu: "대방어회 · 자연산 모듬회 · 대게 스페셜 코스 · 물회",
+    desc: "전 좌석 바다 뷰에 6~12인 프라이빗 룸·대형 단체석까지 완비. 연말 송년회 정석 코스.",
+    loc: "포항시 북구 영일대 해안로 (맞은편 공영주차장)",
+    query: "포항 영일대횟집"
+  },
+  {
+    id: "yi2", area: "yi", areaLabel: "영일대", cat: "meat", catLabel: "고기",
+    name: "포갈집",
+    point: "영일대 소갈비 원탑",
+    menu: "포갈살(양념) · 포갈꽃살(생) · 포갈라면 · 포갈비빔밥",
+    desc: "영일대에서 회 대신 고기 땡길 때 1순위. 늦게까지 영업해 술자리·연말 모임으로 인기.",
+    loc: "포항시 북구 영일대해수욕장 인근",
+    query: "포항 영일대 포갈집"
+  },
+  {
+    id: "yi3", area: "yi", areaLabel: "영일대", cat: "sea", catLabel: "회·조개",
+    name: "조개1번지",
+    point: "밤바다 오션뷰",
+    menu: "조개 모둠구이 · 랍스터 치즈구이 · 독도새우 · 해산물 세트",
+    desc: "영일교 야경과 바다를 보며 활기차게 조개구이에 소주 한잔하기 좋은 해변 중심 핫플.",
+    loc: "포항시 북구 영일대 해변 중심가",
+    query: "포항 영일대 조개1번지"
+  },
+  {
+    id: "yi4", area: "yi", areaLabel: "영일대", cat: "sea", catLabel: "회·조개",
+    name: "조새호 영일대점",
+    point: "감성 조개구이",
+    menu: "치즈 조개구이 · 해산물 세트",
+    desc: "바다 바로 앞 오션뷰에서 푸짐한 조개·치즈 구이로 연말 분위기 내기 좋은 인기 매장.",
+    loc: "포항시 북구 영일대해수욕장",
+    query: "조새호 영일대점"
+  },
+  {
+    id: "yi5", area: "yi", areaLabel: "영일대", cat: "sea", catLabel: "회·조개",
+    name: "마당집",
+    point: "조개구이+대방어",
+    menu: "조개구이 · 겨울 대방어",
+    desc: "조개구이파와 대방어파가 둘 다 만족할 수 있는 조합. 겨울 시즌 애주가 모임에 딱.",
+    loc: "포항시 북구 영일대해수욕장",
+    query: "포항 영일대 마당집"
+  },
+  {
+    id: "yi6", area: "yi", areaLabel: "영일대", cat: "meat", catLabel: "고기",
+    name: "삼호식당",
+    point: "숯불 닭 특수부위",
+    menu: "닭다리살 · 목살 · 오독살 · 염통 (초벌 숯불구이)",
+    desc: "삼겹살·소고기가 식상할 때 담백하게 즐기기 좋은 숯불 닭 특수부위 구이 맛집.",
+    loc: "포항시 북구 영일대 인근",
+    query: "포항 영일대 삼호식당"
+  },
+  {
+    id: "yi7", area: "yi", areaLabel: "영일대·두호항", cat: "etc", catLabel: "양식·샤브",
+    name: "알카노 (Alkano)",
+    point: "캐주얼 다이닝",
+    menu: "생면 라자냐 · 뇨끼 · 오징어먹물 리소토 · 바질 페스토 파스타",
+    desc: "분위기 있는 양식 모임을 원할 때 추천. 연말 느낌 내며 깔끔하게 식사하기 좋음.",
+    loc: "포항시 북구 두호항 · 영일대 인근",
+    query: "포항 알카노"
+  },
+  {
+    id: "yi8", area: "yi", areaLabel: "영일대", cat: "pub", catLabel: "술집·이자카야",
+    name: "밀레니엄",
+    point: "현지인 노포 감성",
+    menu: "아구수육 등 뜨끈한 소주 안주",
+    desc: "시끌벅적한 핫플보다 따뜻한 국물·수육에 진득하게 한잔하고 싶을 때 찾는 현지인 스타일 술집.",
+    loc: "포항시 북구 영일대 인근",
+    query: "포항 영일대 밀레니엄 아구수육"
+  }
+];
+
+let curFilter = "all";
+let liked = {};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") liked = saved;
+} catch (e) {}
+
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(liked)); } catch (e) {}
+}
+
+function esc(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function naverUrl(q) {
+  return "https://map.naver.com/p/search/" + encodeURIComponent(q);
+}
+function kakaoUrl(q) {
+  return "https://map.kakao.com/?q=" + encodeURIComponent(q);
+}
+
+function matchFilter(s) {
+  if (curFilter === "all") return true;
+  if (curFilter === "yd" || curFilter === "yi") return s.area === curFilter;
+  return s.cat === curFilter;
+}
+
+function renderCard(s) {
+  const on = Boolean(liked[s.id]);
+  const aCls = s.area === "yd" ? "yd" : "yi";
+  return (
+    '<div class="card' + (on ? " liked" : "") + '">' +
+      '<div class="c-top">' +
+        '<div>' +
+          '<p class="c-name">' + esc(s.name) + '</p>' +
+          '<div class="c-meta">' +
+            '<span class="tag ' + aCls + '">' + esc(s.areaLabel) + '</span>' +
+            '<span class="tag">' + esc(s.catLabel) + '</span>' +
+            '<span class="tag pt">' + esc(s.point) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="like-btn' + (on ? " on" : "") + '" data-like="' + esc(s.id) + '">' +
+          (on ? "❤️ 찜됨" : "🤍 찜") +
+        '</button>' +
+      '</div>' +
+      '<div class="c-menu"><b>대표메뉴</b> · ' + esc(s.menu) + '</div>' +
+      '<div class="c-desc">' + esc(s.desc) + '</div>' +
+      '<div class="c-loc">📍 ' + esc(s.loc) + '</div>' +
+      '<div class="btns">' +
+        '<a class="map-btn m-naver" href="' + esc(naverUrl(s.query)) + '" target="_blank" rel="noopener">🗺️ 네이버 지도</a>' +
+        '<a class="map-btn m-kakao" href="' + esc(kakaoUrl(s.query)) + '" target="_blank" rel="noopener">📍 카카오맵</a>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function syncBar() {
+  const n = SPOTS.filter((s) => Boolean(liked[s.id])).length;
+  document.getElementById("cnt").textContent = "찜 " + n + "곳";
+  document.getElementById("btnCopy").disabled = n === 0;
+}
+
+function render() {
+  const list = SPOTS.filter(matchFilter);
+  const app = document.getElementById("app");
+  if (!list.length) {
+    app.innerHTML = '<div class="empty">조건에 맞는 식당이 없습니다.</div>';
+    syncBar();
+    return;
+  }
+  const ydList = list.filter((s) => s.area === "yd");
+  const yiList = list.filter((s) => s.area === "yi");
+  let html = "";
+  if (ydList.length) {
+    html += '<div class="sec-title">📍 양덕 · 장성 (법원·택지 상권) <span>' + ydList.length + '곳</span></div>';
+    html += ydList.map(renderCard).join("");
+  }
+  if (yiList.length) {
+    html += '<div class="sec-title">🌊 영일대해수욕장 (오션뷰·해변 상권) <span>' + yiList.length + '곳</span></div>';
+    html += yiList.map(renderCard).join("");
+  }
+  app.innerHTML = html;
+
+  app.querySelectorAll("[data-like]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-like");
+      if (liked[id]) delete liked[id];
+      else liked[id] = true;
+      save();
+      render();
+    });
+  });
+
+  syncBar();
+}
+
+document.querySelectorAll("#chips .chip").forEach((c) => {
+  c.addEventListener("click", () => {
+    document.querySelectorAll("#chips .chip").forEach((x) => x.classList.remove("active"));
+    c.classList.add("active");
+    curFilter = c.getAttribute("data-filter");
+    render();
+  });
+});
+
+document.getElementById("btnClear").addEventListener("click", () => {
+  liked = {};
+  save();
+  document.getElementById("st").textContent = "찜 목록을 비웠습니다.";
+  render();
+});
+
+document.getElementById("btnCopy").addEventListener("click", async () => {
+  const picked = SPOTS.filter((s) => Boolean(liked[s.id]));
+  const st = document.getElementById("st");
+  const lines = ["[포항 연말모임 저녁 후보]"];
+  picked.forEach((s, idx) => {
+    lines.push((idx + 1) + ". " + s.name + " (" + s.areaLabel + " · " + s.catLabel + ")");
+    lines.push("   대표: " + s.menu);
+    lines.push("   지도: " + naverUrl(s.query));
+  });
+  const txt = lines.join("\n");
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    st.style.color = "#34d399";
+    st.textContent = "✅ " + picked.length + "곳 복사 완료! 카톡 단톡방에 붙여넣으세요.";
+  } catch (e) {
+    st.style.color = "#fb7185";
+    st.textContent = "복사 실패 — 다시 시도해 주세요.";
+  }
+});
+
+render();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798449522 -->
