@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>잼있쓔 예능 짜집기+나레이션 벤치마크 1~2단계 거름망 (2026-12-28)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b0f17; --panel: #131926; --panel2: #1a2234; --border: #273248;
+  --text: #eef2f8; --muted: #94a3b8;
+  --green: #34d399; --cyan: #38bdf8; --amber: #fbbf24; --red: #f87171; --violet: #a78bfa;
+}
+body {
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+  padding: 20px 16px 124px;
+}
+.wrap { max-width: 1360px; margin: 0 auto; }
+header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+  border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 16px;
+}
+header h1 { font-size: 23px; font-weight: 900; letter-spacing: -0.02em; }
+header h1 span { color: var(--cyan); }
+.sub { font-size: 13px; color: var(--muted); margin-top: 5px; }
+.notice {
+  background: rgba(251,191,36,.09); border: 1px solid rgba(251,191,36,.35);
+  border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: #fde68a; margin-bottom: 16px;
+}
+.pill-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.pill {
+  font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.4); color: var(--cyan);
+}
+.pill.green { background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.4); color: var(--green); }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px;
+}
+@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+.kpi {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px;
+}
+.kpi .lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.kpi .val { font-size: 25px; font-weight: 900; margin-top: 3px; }
+.kpi .note { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+.kpi.info { border-top: 3px solid var(--cyan); }
+.kpi.pass { border-top: 3px solid var(--green); }
+.kpi.near { border-top: 3px solid var(--amber); }
+.kpi.hold { border-top: 3px solid var(--red); }
+.kpi.fail { border-top: 3px solid #64748b; }
+
+section {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px; margin-bottom: 18px;
+}
+h2 { font-size: 18px; font-weight: 900; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+h2 .tag {
+  font-size: 11px; padding: 2px 8px; border-radius: 6px; font-weight: 900;
+  background: var(--cyan); color: #082032;
+}
+.top-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+button.act, button.tab, button.sort-btn {
+  background: #1a2234; color: #cbd5e1; border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+button.act:hover { border-color: var(--cyan); color: #fff; }
+button.tab.active, button.sort-btn.active { background: var(--cyan); color: #082032; border-color: var(--cyan); }
+
+.card-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px;
+}
+@media (max-width: 920px) { .card-grid { grid-template-columns: 1fr; } }
+.card {
+  background: var(--panel2); border: 2px solid var(--border); border-radius: 13px; padding: 14px;
+  cursor: pointer; transition: border-color .15s, background .15s; display: flex; flex-direction: column; gap: 9px;
+}
+.card:hover { border-color: var(--cyan); }
+.card.selected { border-color: var(--green); background: rgba(52,211,153,.07); }
+.c-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.grp-chip { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: rgba(167,139,250,.15); color: var(--violet); border: 1px solid rgba(167,139,250,.35); }
+.grp-chip.main { background: rgba(52,211,153,.15); color: var(--green); border-color: rgba(52,211,153,.4); }
+.c-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: rgba(251,191,36,.15); color: var(--amber); border: 1px solid rgba(251,191,36,.35); }
+.c-badge.ALL_PASS { background: rgba(52,211,153,.15); color: var(--green); border-color: rgba(52,211,153,.35); }
+.c-badge.HOLD_YPP { background: rgba(248,113,113,.15); color: var(--red); border-color: rgba(248,113,113,.35); }
+.c-pick { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #0d121d; border: 1px solid var(--border); color: var(--muted); margin-left: auto; }
+.card.selected .c-pick { background: var(--green); color: #052e1e; border-color: var(--green); }
+.c-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.c-title-row a { font-size: 19px; font-weight: 900; color: var(--text); text-decoration: none; }
+.c-title-row a:hover { color: var(--cyan); text-decoration: underline; }
+.thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.th-box { position: relative; background: #0b0f17; border-radius: 8px; overflow: hidden; border: 1px solid #28344b; }
+.th-box img { width: 100%; aspect-ratio: 9/14; object-fit: cover; display: block; }
+.th-cap {
+  position: absolute; left: 0; right: 0; top: 0; padding: 4px 7px;
+  background: rgba(0,0,0,.76); font-size: 10.5px; font-weight: 800; color: #7dd3fc;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.th-cap.t2 { color: #86efac; }
+.c-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.c-nums div { background: #0d121d; border: 1px solid #222d44; border-radius: 8px; padding: 6px 8px; }
+.c-nums small { display: block; font-size: 10px; color: var(--muted); }
+.c-nums b { font-size: 13.5px; }
+.c-detail { font-size: 12px; color: #cbd5e1; line-height: 1.5; background: #0f1522; border-radius: 9px; padding: 9px 11px; border: 1px solid #222c42; }
+.c-detail div { margin-bottom: 3px; }
+.c-detail b { color: #7dd3fc; }
+.c-detail .warn-t { color: #fcd34d; }
+.c-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
+.c-links a {
+  color: #93c5fd; text-decoration: none; background: #0e1420; border: 1px solid #2b3852;
+  padding: 3px 8px; border-radius: 6px;
+}
+.c-links a:hover { border-color: var(--cyan); color: #fff; }
+.c-memo {
+  width: 100%; background: #0c111b; border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 7px 10px; font-size: 12px; font-family: inherit;
+}
+.spark { display: flex; align-items: flex-end; gap: 2px; height: 24px; width: 100px; flex-shrink: 0; }
+.spark i { display: block; flex: 1; min-width: 2px; border-radius: 2px 2px 0 0; background: #475569; }
+.spark i.hi { background: var(--green); }
+.spark i.mid { background: var(--amber); }
+.spark i.lo { background: var(--red); }
+
+.tpl-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tpl-table th, .tpl-table td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+.tpl-table th { background: #1a2335; color: #7dd3fc; font-weight: 800; }
+.tpl-table tr.avoid td { background: rgba(248,113,113,.06); color: #fca5a5; }
+
+.trap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.trap-card { background: #171e2d; border: 1px solid #39445e; border-left: 4px solid var(--amber); border-radius: 10px; padding: 11px 12px; font-size: 12px; }
+.trap-card.danger { border-left-color: var(--red); }
+.trap-card a { color: var(--text); text-decoration: none; font-weight: 800; }
+
+.tbl-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.data th { background: #1b2436; color: var(--muted); padding: 8px 7px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.data td { padding: 8px 7px; border-bottom: 1px solid #1e273a; vertical-align: middle; }
+table.data td.num, table.data th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.data td a { color: var(--text); text-decoration: none; font-weight: 800; }
+.st-chip { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.st-ALL_PASS { background: rgba(52,211,153,.15); color: var(--green); border: 1px solid rgba(52,211,153,.35); }
+.st-NEAR_PASS { background: rgba(251,191,36,.15); color: var(--amber); border: 1px solid rgba(251,191,36,.35); }
+.st-HOLD_YPP { background: rgba(248,113,113,.15); color: var(--red); border-color: rgba(248,113,113,.35); border: 1px solid rgba(248,113,113,.35); }
+.st-HOLD_DORMANT { background: rgba(148,163,184,.18); color: #cbd5e1; border: 1px solid #475569; }
+.st-FAIL_NUM { background: rgba(100,116,139,.12); color: var(--muted); border: 1px solid rgba(100,116,139,.25); }
+.muted { color: var(--muted); font-size: 11px; }
+.v-g { color: var(--green); font-weight: 900; }
+.v-a { color: var(--amber); font-weight: 800; }
+.v-r { color: var(--red); font-weight: 800; }
+input.search { background: #0d121d; border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; color: var(--text); font-size: 12px; min-width: 210px; }
+
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 99;
+  background: rgba(11,15,23,.97); border-top: 2px solid var(--cyan); padding: 10px 16px;
+}
+.bottom-in { max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#selCount { font-size: 13px; font-weight: 800; color: var(--cyan); white-space: nowrap; }
+#globalMemo { flex: 1; min-width: 220px; background: #0d121d; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+#sendBtn { background: var(--cyan); color: #082032; border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 900; cursor: pointer; }
+#st { width: 100%; font-size: 12px; font-weight: 800; min-height: 16px; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>채널: 잼있쓔 — <span>예능 짜집기 + 나레이션</span> 벤치마크 1~2단계 거름망</h1>
+      <p class="sub">실측일: 2026-12-28 10:39:41 · 최근 20편 중앙값 조회수 · 10만+/5만+ 타율 · V/S 배율 · 로또배수 · 9:16 썸네일 45장 육안 판독 반영</p>
+    </div>
+    <div class="pill-row">
+      <span class="pill green">통과 기준: 중앙 10만+ &amp; 100k타율 60%+ &amp; 45일 활성</span>
+      <span class="pill">준통과: 중앙 4만+ &amp; 50k타율 50%+</span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>투명성 고지:</strong> 공개 웹 데이터(<code>ytInitialData</code>) 76개 채널 전수 스캔 + 상위 15곳 9:16 썸네일 45장 육안 판독 완료.
+    단, 연속 <code>watch?v=</code> 요청 직후 YouTube HTTP 429가 발생하여 <strong>음성 직접 청취·자막 추출은 우회하지 않고 중단</strong>했습니다.
+    따라서 각 카드의 "나레이션 여부"는 썸네일·설명·길이에 근거한 추정으로 표시했으며, 최종 선택하신 채널만 3~4단계에서 정밀 확인합니다.
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi info"><div class="lbl">총 스캔 모수 (공식 제외)</div><div class="val">76</div><div class="note">시도 87 · 공식/방송사 33곳 제외</div></div>
+    <div class="kpi pass"><div class="lbl">최종 통과 (ALL_PASS)</div><div class="val" style="color:var(--green)">3</div><div class="note">순수예능 1(웃다지침) + 화면틀/나레이션 2</div></div>
+    <div class="kpi near"><div class="lbl">준통과 (NEAR_PASS)</div><div class="val" style="color:var(--amber)">7</div><div class="note">TOP5 랭킹 · V/S 28.8x 등 실전 참고</div></div>
+    <div class="kpi hold"><div class="lbl">주의 / 휴면 / 제외 (HOLD)</div><div class="val" style="color:var(--red)">8</div><div class="note">와따마 클론·DIY 착시·휴면 분리</div></div>
+    <div class="kpi fail"><div class="lbl">수치 미달 (FAIL_NUM)</div><div class="val" style="color:#94a3b8">58</div><div class="note">중앙값 4만 미만 / 타율 미달</div></div>
+  </div>
+
+  <section>
+    <h2>1. 추천 벤치마크 후보 카드 (11곳 — 클릭해 선택) <span class="tag">초기 선택 0개</span></h2>
+    <div class="top-ctrl">
+      <button type="button" class="act" id="selAllBtn">☑️ 한꺼번에 모두 고르기</button>
+      <button type="button" class="act" id="clrAllBtn">☐ 전체 해제</button>
+      <span class="muted">※ 상단 4곳(웃다지침·흥나는하루·다웃자·입담맛집)이 순수 예능 직격군, 그 아래 2곳(패션탐정냥·덕칼럼)이 나레이션/화면틀 최상위 참고군입니다.</span>
+    </div>
+    <div class="card-grid" id="cardGrid"></div>
+  </section>
+
+  <section>
+    <h2>2. 새 화면틀 방향 4종 vs 기존 와따마형 요약 비교</h2>
+    <div class="tbl-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>화면틀 유형</th>
+            <th>대표 벤치마크</th>
+            <th>배경 · 핵심 구성</th>
+            <th>길이 / 제작 난이도</th>
+            <th>맥락 이해도</th>
+            <th>J1 저작권 · 추천도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>① 순백 + 짧은 웹예능 + 브릿지 나레이션</b></td>
+            <td>웃다지침 · 다웃자</td>
+            <td>순백 배경 + 상단 2줄 굵은 제목 + 중앙 16:9 + 베댓 + 출처 (앞뒤 Harin 브릿지 1~2줄)</td>
+            <td>30~50초 / <b>쉬움</b></td>
+            <td>상 (1사건 완결)</td>
+            <td><b>최상 (웹예능 출처) · 즉시 이식 1순위</b></td>
+          </tr>
+          <tr>
+            <td><b>② 검정 + 좌측 TOP5 고정 랭킹 + 나레이션</b></td>
+            <td>흥나는하루</td>
+            <td>검정 배경 + 상단 색강조 2줄 + 좌측 1~5위 고정 스코어보드 + 중앙 16:9 + 하단 베댓</td>
+            <td>50~58초 / 보통</td>
+            <td><b>최상</b> (주제 1초 파악)</td>
+            <td>웹예능 5클립 치환 시 <b>폭발력 1위</b> (TOP1 616만)</td>
+          </tr>
+          <tr>
+            <td><b>③ 검정 + 질문배지/2줄 + 나레이션 해설</b></td>
+            <td>덕칼럼 · 패션탐정냥 · 인물탐구</td>
+            <td>검정 배경 + 상단 질문/강조 2줄 + 중앙 16:9/인물컷 + 1줄 흰 자막 + TTS 중심</td>
+            <td>25~50초 / <b>쉬움</b></td>
+            <td><b>최상</b> (기승전결 완성)</td>
+            <td><b>최상</b> (편집 공수 적고 안정성 95~100%)</td>
+          </tr>
+          <tr>
+            <td><b>④ 검정 + 테마 옴니버스 짜집기</b></td>
+            <td>입담맛집</td>
+            <td>검정 배경 + 상단 노랑박스 2줄 + 동일 주제(사투리/팩폭 등) 2~3클립 교차 + 연결 멘트</td>
+            <td>40~50초 / 보통</td>
+            <td>상 (주제 직관)</td>
+            <td>양호 (웹예능 선별 시 · 시리즈화 유리)</td>
+          </tr>
+          <tr class="avoid">
+            <td><b>✗ 기존 와따마형 (교체 대상)</b></td>
+            <td>예능요약소 (반면교사)</td>
+            <td>순백 + 상단 1단어 + 127~180초 무TTS 원음 나열 + 베댓</td>
+            <td>120~180초 / <b>어려움</b></td>
+            <td><b>하</b> (앞뒤 맥락 끊김)</td>
+            <td>회원 판단대로 폐기·피벗 권장</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 함정 · 휴면 · 제외 채널 (HOLD) — 따라 하면 안 되는 이유</h2>
+    <div class="trap-grid" id="trapGrid"></div>
+  </section>
+
+  <section>
+    <h2>4. 전체 스캔 채널 데이터 (76곳)</h2>
+    <div class="top-ctrl">
+      <div id="tabs" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="tab active" data-tab="ALL">전체</button>
+        <button type="button" class="tab" data-tab="ALL_PASS">ALL_PASS</button>
+        <button type="button" class="tab" data-tab="NEAR_PASS">NEAR_PASS</button>
+        <button type="button" class="tab" data-tab="HOLD">HOLD</button>
+        <button type="button" class="tab" data-tab="FAIL_NUM">미달</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="sort-btn active" data-sort="med">중앙값순</button>
+        <button type="button" class="sort-btn" data-sort="pct">100k타율순</button>
+        <button type="button" class="sort-btn" data-sort="vs">V/S배율순</button>
+        <button type="button" class="sort-btn" data-sort="date">최신일순</button>
+      </div>
+      <input type="text" class="search" id="searchInput" placeholder="채널명·출처·사유 검색">
+    </div>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th class="num">#</th><th>판정</th><th>채널명 / 발굴원</th><th class="num">구독자</th>
+            <th class="num">중앙20</th><th class="num">평균 / 로또</th><th class="num">100k타율</th>
+            <th class="num">V/S</th><th>최근 20편</th><th>최신일</th><th>비고</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-in">
+    <span id="selCount">선택됨: 0 / 11</span>
+    <button type="button" class="act" id="selAllBtn2">☑️ 모두 고르기</button>
+    <button type="button" class="act" id="clrAllBtn2">☐ 해제</button>
+    <input type="text" id="globalMemo" placeholder="전체 메모 (예: ①+② 하이브리드로 새 화면틀 클로드 이관해줘)">
+    <button type="button" id="sendBtn">🚀 선택 채널 3~4단계 정밀해부 요청</button>
+    <div id="st"></div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "jamissyu_narration_bench_20261228_v1";
+const D = {"generated_at": "2026-12-28 10:39:41", "total_attempted": 87, "total_ok": 76, "excluded_official": 33, "counts": {"all_pass": 3, "near_pass": 7, "hold": 8, "fail": 58}, "cards": [{"cid": "UC-aSc_VnULa6-egDYuMy__g", "name": "웃다지침", "url": "https://www.youtube.com/@%EC%9B%83%EB%8B%A4%EC%A7%80%EC%B9%A8", "source": "vault(댓글형)", "stage": "ALL_PASS", "group": "순수 예능 직격", "badge": "ALL_PASS · 순수예능 1위", "format_tag": "순백 웹예능 + 베댓 + (브릿지 이식형)", "narration_note": "시각/메타: 원음+베댓 위주 (음성 미청취 · 브릿지 TTS 1~2줄 이식 최적)", "layout": "순백 배경 · 상단 2줄 굵은 검정 · 중앙 영상창 · 하단 1줄 베댓 · 큼직한 '출처-채널명'", "difficulty": "쉬움 (1컷~연결 47초 · 와따마 160초 대비 1/3 공수)", "context_score": "상 (단일 웹예능 에피소드 + 베댓 요약으로 즉시 이해)", "j1_safety": "안전 (배꼽빌라·덕삼각 등 웹예능/개그 채널 출처)", "falsification": "TOP1(68만)·TOP2(57만) = 김승진 '지구온난화/결혼 조건' 보편 공감 수다 vs BOT(2.6만) = '무당한테 찍힌' 좁은 상황극.", "takeaway": "잼있쓔가 '와따마'에서 바로 갈아탈 수 있는 가장 현실적인 순수 예능 뼈대. 여기에 Harin 브릿지 1~2줄만 앞뒤로 붙이면 맥락 100%.", "subs": 30099, "med": 130000, "mean": 223750, "lotto": 1.72, "hit100_pct": 60.0, "hit100_cnt": 12, "hit50_pct": 85.0, "n": 20, "vs": 4.32, "avg_dur": 47.4, "latest_date": "2026-12-27", "days_ago": 1, "views": [27000, 120000, 110000, 26000, 330000, 140000, 320000, 80000, 400000, 51000, 66000, 680000, 570000, 370000, 260000, 190000, 80000, 540000, 39000, 76000], "top1": {"id": "209OGdOCRl8", "title": "지구온난화를 걱정하는 김승진", "views": 680000}, "top2": {"id": "ErWP7cXwmg4", "title": "김승진이 생각하는 결혼의 조건", "views": 570000}, "bot1": {"id": "Cp4wGmdDpf4", "title": "점 보러 갔다가 무당한테 찍힌 김승진", "views": 26000}}, {"cid": "UCbPLAtnKjhHbcY8KhJ4CF3A", "name": "흥나는하루", "url": "https://www.youtube.com/@%ED%9D%A5%EB%82%98%EB%8A%94%ED%95%98%EB%A3%A8", "source": "search_vid(예능 레전드 모음 쇼츠)", "stage": "NEAR_PASS", "group": "순수 예능 직격", "badge": "NEAR_PASS · TOP5 랭킹 폭발", "format_tag": "검정 + 좌측 1~5위 고정 랭킹", "narration_note": "시각/메타: 랭킹 자막+설명문형 (음성 미청취 · TOP5 소개 나레이션 결합 최적)", "layout": "검정 배경 · 상단 초록/노랑+흰 2줄 · 좌측 1~5위 고정 스코어보드 · 중앙 16:9 · 하단 베댓", "difficulty": "보통 (클립 5개 수집 필요, 단 각 클립 10초 내외라 컷편집 쉬움)", "context_score": "최상 ('몸개그 TOP5'처럼 주제가 1초 만에 파악되고 완주율 강제 상승)", "j1_safety": "주의 (원본에 방송사 개그/예능 섞임 → 웹예능 5클립으로 치환 필수)", "falsification": "TOP1(616만·김두영/조영빈)·TOP2(590만·김민경 괴력) = 말 없이도 1초 웃음 물리 개그 vs BOT(1.6만·홍현희) = 상황 설명 필요한 먹방/토크.", "takeaway": "공략집 v2의 '강제 잔존 TOP5 스코어보드' 실전 살아있는 표본! 로또배수 9.92x지만 대박 시 600만 뷰급.", "subs": 11900, "med": 88500, "mean": 878150, "lotto": 9.92, "hit100_pct": 45.0, "hit100_cnt": 9, "hit50_pct": 65.0, "n": 20, "vs": 7.44, "avg_dur": 55.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [76000, 18000, 34000, 920000, 43000, 160000, 20000, 87000, 16000, 1980000, 410000, 25000, 680000, 6160000, 710000, 50000, 140000, 44000, 90000, 5900000], "top1": {"id": "29672eXLOSY", "title": "중력도 포기한 개그맨 조영빈의 레전드 몸개그 TOP5ㅋㅋㅋ", "views": 6160000}, "top2": {"id": "0mN25KIYu68", "title": "분명 살살 했는데 운동뚱 김민경 괴력 TOP5", "views": 5900000}, "bot1": {"id": "n7HOGRg7fRk", "title": "가만히 있어도 사고 치는 홍현희 레전드 TOP5", "views": 16000}}, {"cid": "UCGfkQjFs4IkM5t7UZjjN_wg", "name": "다웃자", "url": "https://www.youtube.com/@%EB%8B%A4%EC%9B%83%EC%9E%90-d2l", "source": "search_vid(핑계고 쇼츠)", "stage": "NEAR_PASS", "group": "순수 예능 직격", "badge": "NEAR_PASS · 신생 V/S 28.8x", "format_tag": "순백 프로필헤더 + 30초 웹예능", "narration_note": "시각/메타: 짧은 웹예능+베댓형 (음성 미청취 · 1줄 훅 나레이션 추가 용이)", "layout": "순백 배경 · 좌상단 작은 로고/채널명 · 상단 2줄 색강조 · 중앙 16:9 · 하단 베댓 + 출처표기", "difficulty": "쉬움 (평균 30.8초! 와따마보다 5배 빠른 제작)", "context_score": "상 (딱 1개 킬링 포인트만 압축해 맥락 이탈 없음)", "j1_safety": "양호 (뜬뜬/핑계고 등 웹예능 다수 · 지상파 클립만 거르면 안전)", "falsification": "TOP1(152만·핑계고 시상식)·TOP2(95만·심은경 neon) = 핫한 웹예능 즉시 속도전 vs BOT(5.5천·가인) = 한참 지난 구작 셀프디스.", "takeaway": "구독자 2,330명으로 중앙 6.7만(V/S 28.76x)! 신생 채널도 웹예능 30초 압축+베댓 구조면 초기 폭발 가능함을 증명.", "subs": 2330, "med": 67000, "mean": 221555, "lotto": 3.31, "hit100_pct": 30.0, "hit100_cnt": 6, "hit50_pct": 65.0, "n": 20, "vs": 28.76, "avg_dur": 30.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [5500, 9600, 64000, 48000, 20000, 200000, 43000, 12000, 75000, 70000, 50000, 14000, 59000, 590000, 190000, 70000, 1520000, 71000, 950000, 370000], "top1": {"id": "1BL_bt_po8g", "title": "핑계고 시상식 감초역할 톡톡히 한 조혜련 이경실 김지선 #예능 #shorts", "views": 1520000}, "top2": {"id": "ZM86lqq_F80", "title": "심은경 neon 직관에 충격먹은 최현욱 ㅋㅋ #예능 #shorts #핑계고", "views": 950000}, "bot1": {"id": "76BEmibKOTs", "title": "아티스트병 걸렸다고 셀프디스 하는 브아걸 가인 #예능 #shorts", "views": 5500}}, {"cid": "UCU62k3oxT67_yyevwacwVuA", "name": "입담맛집", "url": "https://www.youtube.com/@YammyTalk", "source": "vault(예능)", "stage": "NEAR_PASS", "group": "순수 예능 직격", "badge": "NEAR_PASS · 테마 옴니버스", "format_tag": "검정 + 테마 짜집기 + 노랑박스 훅", "narration_note": "시각/메타: '사투리·연애' 등 주제별 교차 편집 (음성 미청취 · 연결 나레이션 이식 최적)", "layout": "검정 배경 · 상단 2줄(핵심어 노랑 형광박스/글씨) · 중앙 16:9 · 1줄 자막 · 하단 작은 로고", "difficulty": "보통 (주제별 2~3클립 교차 편집, 평균 44.8초)", "context_score": "상 ('전라도식 연애', '경상도 서울말' 등 제목 자체가 100% 맥락)", "j1_safety": "주의 (토크쇼/웹예능 혼재 → 웹예능만 선별 시 안전)", "falsification": "TOP1(106만·전라도식 연애)·TOP2(54만·경상도 서울말) = 누구나 겪은 지역·연애 공감 vs BOT(1.4천·거시기 퀴즈) = 퀴즈형 설명 늘어진 구성.", "takeaway": "잼있쓔가 '1인물 연타' 대신 '1주제(입담/사투리/팩폭) 짜집기 + 나레이션'으로 돌릴 때 1순위 화면틀.", "subs": 76200, "med": 52500, "mean": 164020, "lotto": 3.12, "hit100_pct": 40.0, "hit100_cnt": 8, "hit50_pct": 55.0, "n": 20, "vs": 0.69, "avg_dur": 44.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [1400, 16000, 11000, 11000, 140000, 24000, 1060000, 55000, 50000, 21000, 110000, 83000, 150000, 18000, 150000, 540000, 310000, 510000, 10000, 10000], "top1": {"id": "ai9m0e51seE", "title": "전라도식 연애의 시작과 끝", "views": 1060000}, "top2": {"id": "VcG3BaFUB7E", "title": "서울 사람한테 인정받았다는 경상도 서울말 수준", "views": 540000}, "bot1": {"id": "hhf8lU51gkQ", "title": "거시기 하나면 전라도는 다 통합니다", "views": 1400}}, {"cid": "UCJkLyO2HB3zfDUd_W2UOCZg", "name": "패션탐정냥", "url": "https://www.youtube.com/@tamjeongcat", "source": "vault(연예인.이슈)", "stage": "ALL_PASS", "group": "나레이션·화면틀 참고", "badge": "ALL_PASS · 안정성 1위 (로또 1.06)", "format_tag": "검정 + 출처상단 + 해설형", "narration_note": "시각/메타: 빠른 해설/비교형 추정 (음성 미청취 · BGM 출처 명시)", "layout": "검정 배경 · 좌상단 작은 출처 · 상단 2줄(아랫줄 핑크/노랑 강조) · 중앙 확대 영상 · 1줄 흰자막", "difficulty": "쉬움 (평균 23.2초 · 대본 짧고 리듬 빠름)", "context_score": "최상 (0초부터 제목·질문과 화면이 정확히 맞물림)", "j1_safety": "비교용 (아이돌/드라마 중심 → 잼있쓔엔 화면틀·리듬만 이식)", "falsification": "TOP1(500만·음소거 씬)·TOP2(205만·해외 반응) = 대중 전체 궁금증 vs BOT(14만·안유진 각성) = 팬덤 한정 칭찬. (단 최저도 14만!)", "takeaway": "최근 20편 100% 10만+ 달성 · 로또 1.06x 괴물. 아이돌 주제를 빼고 '화면틀·2줄 배색·23초 호흡'만 예능에 이식 가치 최상.", "subs": 154000, "med": 1180000, "mean": 1249000, "lotto": 1.06, "hit100_pct": 100.0, "hit100_cnt": 20, "hit50_pct": 100.0, "n": 20, "vs": 7.66, "avg_dur": 23.2, "latest_date": "2026-12-26", "days_ago": 2, "views": [240000, 140000, 420000, 1180000, 1720000, 1860000, 520000, 380000, 5000000, 1550000, 480000, 1820000, 330000, 1830000, 2050000, 700000, 370000, 1180000, 1380000, 1830000], "top1": {"id": "MQwDhob0Wog", "title": "K-드라마 ‘음소거 씬의 실체’", "views": 5000000}, "top2": {"id": "EMtfJT1w_xM", "title": "‘한국인은 잘 모른다는’ 캣츠아이의 해외 인기 수준", "views": 2050000}, "bot1": {"id": "wktL1HbnMNk", "title": "안유진이 각성한 ‘결정적인 순간’", "views": 140000}}, {"cid": "UC0l_Io9P2rTbM82PoC9Bi4w", "name": "덕칼럼", "url": "https://www.youtube.com/@%EB%8D%95%EC%B9%BC%EB%9F%BC", "source": "anchor(공략집v2_비교)", "stage": "ALL_PASS", "group": "나레이션·화면틀 참고", "badge": "ALL_PASS · 해설 나레이션 정석", "format_tag": "검정 + 질문배지 + 나레이션", "narration_note": "공략집 v2 확인 + 시각 실측: 해설 나레이션 중심 (35초, 타율 95%)", "layout": "검정 배경 · 상단 작은 질문(초록/노랑) + 큰 1줄 흰 제목 · 세로/중앙 영상 · 하단 깔끔한 흰 자막", "difficulty": "쉬움 (대본+TTS+관련 컷 6~8개 연결, 평균 35초)", "context_score": "최상 ('왜 ~할까?' 질문배지로 비관심자도 끝까지 시청)", "j1_safety": "비교용 (아이돌 전용 → 예능 인물/비하인드 해설틀로 이식)", "falsification": "TOP1(643만·카리나)·TOP2(433만·장원영) = '왜 다르지/왜 안티 됐지?' 역설 vs BOT(7.6만·SM 선배 예절) = 뻔한 상식.", "takeaway": "'예능 짜집기 + 나레이션'의 가장 깔끔한 화면틀 정석! 상단 질문 알약 + 1줄 제목 + 깔끔한 자막은 어떤 예능에도 먹힘.", "subs": 30099, "med": 530000, "mean": 1167300, "lotto": 2.2, "hit100_pct": 95.0, "hit100_cnt": 19, "hit50_pct": 100.0, "n": 20, "vs": 17.61, "avg_dur": 35, "latest_date": "2026-12-27", "days_ago": 1, "views": [130000, 76000, 260000, 2490000, 130000, 1880000, 130000, 590000, 410000, 190000, 260000, 290000, 1710000, 4330000, 6430000, 490000, 570000, 760000, 600000, 1620000], "top1": {"id": "gXuolDIhuYM", "title": "다른 아이돌들은 에스파 카리나처럼 되기 힘든 '이유'", "views": 6430000}, "top2": {"id": "r8B-VhJl54k", "title": "아이브 장원영 말 한 마디에 '안티'가 된 팬", "views": 4330000}, "bot1": {"id": "ZIB5Q1N0MpI", "title": "SM 아이돌들이 '선배'에게 깍듯할 수밖에 없는 이유", "views": 76000}}, {"cid": "UCytBh4Sbk_4NAB2ECia7KuA", "name": "인물탐구", "url": "https://www.youtube.com/@%EC%9D%B8%EB%AC%BC%ED%83%90%EA%B5%AC-z7z", "source": "vault(인물)", "stage": "NEAR_PASS", "group": "나레이션·화면틀 참고", "badge": "NEAR_PASS · 인물 나레이션 49초", "format_tag": "검정 + 자료짜집기 + 나레이션", "narration_note": "시각/메타: 인물 서사 나레이션형 (설명문이 대본 1문장 구조 · 음성 미청취)", "layout": "검정 배경 · 상단 2줄(흰색+포인트색) · 중앙 16:9 실사/뉴스/인터뷰 · 1줄 흰 자막", "difficulty": "쉬움 (대본 1편 + 관련 사진/영상 컷 8~10개, 평균 49.2초)", "context_score": "최상 (기승전결이 명확해 처음 보는 사람도 100% 이해)", "j1_safety": "양호 (인터뷰·공식자료 위주, 방송사 로고 크롭 필수)", "falsification": "TOP1(130만·전국수석 의대포기)·TOP2(92만·메타 1조 거절) = 상식 배반 선택 vs BOT(1.9천·AI 이혼질문) = 건조한 이슈 요약.", "takeaway": "예능 인물의 '반전 과거/비하인드/명장면 해설'로 잼있쓔를 확장할 때 가장 안정적인 나레이션 화면틀.", "subs": 19400, "med": 52000, "mean": 186175, "lotto": 3.58, "hit100_pct": 35.0, "hit100_cnt": 7, "hit50_pct": 55.0, "n": 20, "vs": 2.68, "avg_dur": 49.2, "latest_date": "2026-12-27", "days_ago": 1, "views": [63000, 120000, 170000, 4100, 170000, 410000, 300000, 54000, 1300000, 6200, 920000, 1900, 82000, 3500, 7600, 3800, 37000, 50000, 11000, 9400], "top1": {"id": "4Xasi1gdYuA", "title": "전국수석을 하고 의대 대신 공대를 택했던 정성택", "views": 1300000}, "top2": {"id": "mLCR8DwSYI8", "title": "메타의 1조원 인수 제안을 거절한 퓨리오사 백준호 대표", "views": 920000}, "bot1": {"id": "8uI0WR-RGM4", "title": "최태원 회장 이혼 질문을 다르게 답변한 모두의 AI", "views": 1900}}, {"cid": "UC9JPUKfsLHb0E85-8h5cW_w", "name": "예능친구", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%EC%B9%9C%EA%B5%AC1", "source": "vault(예능리뷰)", "stage": "NEAR_PASS", "group": "예능 참고", "badge": "NEAR_PASS · 중장년 토크 107초", "format_tag": "검정 + 상단 2줄 + 흰박스 자막", "narration_note": "시각/메타: 원음 토크 위주 추정 (음성 미청취 · 길이 107초)", "layout": "검정 배경 · 상단 2줄(노랑/흰) · 중앙 16:9 · 둥근 흰색 박스 검정 자막 · 우하단 출처", "difficulty": "보통 (평균 106.8초, 단일 토크 호흡 유지)", "context_score": "상 (부부·가족·의사 갈등 사연이 완결됨)", "j1_safety": "주의 (함익병·여에스더 등 방송/종편 출연분 섞임 여부 확인 필수)", "falsification": "TOP1(47만·성형 고민 딸)·TOP2(39만·아나운서 저녁 딱 걸림) = 가족/질투 직설 vs BOT(2만·차에서 쫓겨난) = 약한 후킹.", "takeaway": "중장년 타겟(로또 1.56x) 안정적이나 길이가 107초라 와따마 대비 피로감은 절반 수준. 검정 배경 가독성이 매우 좋음.", "subs": 30800, "med": 86000, "mean": 134450, "lotto": 1.56, "hit100_pct": 45.0, "hit100_cnt": 9, "hit50_pct": 75.0, "n": 20, "vs": 2.79, "avg_dur": 106.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [20000, 22000, 130000, 38000, 390000, 380000, 31000, 90000, 31000, 52000, 170000, 55000, 82000, 110000, 71000, 120000, 470000, 150000, 220000, 57000], "top1": {"id": "KySyERuolMA", "title": "성형 고민하는 딸에게 의사 아빠가 한 말", "views": 470000}, "top2": {"id": "9YHFm4Na0kM", "title": "아나운서와 저녁 먹고 딱 걸린 함익병", "views": 390000}, "bot1": {"id": "IzHlebR1cj4", "title": "부부 모임 가다가 차에서 쫓겨난 남편", "views": 20000}}, {"cid": "UCuYJCxXGdLz3vwNJ1FGFBsw", "name": "느린하루", "url": "https://www.youtube.com/@stayhours", "source": "search_vid(연예인 비하인드 쇼츠)", "stage": "NEAR_PASS", "group": "예능 참고", "badge": "NEAR_PASS · 신생 V/S 22.4x", "format_tag": "순백 프로필헤더 + 부부/배우 썰", "narration_note": "시각/메타: 연예인 러브스토리 토크 요약 (음성 미청취)", "layout": "순백 배경 · 좌상단 프로필/핸들 · 상단 2줄 파랑/검정 · 중앙 16:9 · 하단 베댓 2개", "difficulty": "쉬움 (평균 46.8초)", "context_score": "상 (설명에 3줄 요약 스토리 구조 그대로 보임)", "j1_safety": "주의 (최화정·지상파 토크쇼 출처 혼재 → 웹예능 원본만 사용)", "falsification": "TOP1(78만·유지태 뉴욕)·TOP2(48만·박성웅 고백) = 영화 같은 반전 일화 vs BOT(4.9천·최수종) = 이미 다 아는 뻔한 썰.", "takeaway": "구독 1,940명 신생 채널인데 V/S 22.42x! '순백 + 2줄 + 베댓' 틀에서 배우/연예인 설렘·반전 썰이 강력함.", "subs": 1940, "med": 43500, "mean": 130165, "lotto": 2.99, "hit100_pct": 35.0, "hit100_cnt": 7, "hit50_pct": 50.0, "n": 20, "vs": 22.42, "avg_dur": 46.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [7400, 22000, 10000, 25000, 34000, 140000, 27000, 61000, 34000, 180000, 53000, 150000, 4900, 480000, 350000, 140000, 14000, 22000, 780000, 69000], "top1": {"id": "G79tUnvNqsM", "title": "김효진 소개팅 도와주다가 뉴욕까지 날아간 유지태ㅋㅋ", "views": 780000}, "top2": {"id": "m4tOi5nuWe0", "title": "\"너 내 거 할래?\" 박성웅 고백에 대한 답은?", "views": 480000}, "bot1": {"id": "kQ6s6Glv-Oc", "title": "최수종이 하희라한테 반한 이유 ㅋㅋ", "views": 4900}}, {"cid": "UCOAPkLuI_skElKyUdrKmRxw", "name": "스타등용문", "url": "https://www.youtube.com/@%EC%8A%A4%ED%83%80%EB%93%B1%EC%9A%A9%EB%AC%B8-1", "source": "vault(인물)", "stage": "HOLD_YPP", "group": "주의·비교 참고", "badge": "HOLD · 연예이슈/아이돌 혼재", "format_tag": "검정 + 상단 노랑/흰 2줄 + 댓글", "narration_note": "시각/메타: 연예인 이슈·비하인드 요약 (음성 미청취 · 설명에 공정 이용 명시)", "layout": "검정 배경 · 상단 2줄 노랑/흰 · 중앙 정사각~4:3 영상 · 하단 말풍선/댓글 캡처", "difficulty": "쉬움 (평균 31.8초)", "context_score": "상 (인물 관계·비밀연애 등 궁금증 직격)", "j1_safety": "주의 (루머/열애설·방송사·아이돌 섞임 — 명예훼손/J1 주의)", "falsification": "TOP1(190만·하정우 비밀연애)·TOP2(179만·두 조합) = 의외 조합·호기심 vs BOT(2.2천·케이팝 챌린지) = 단순 무대.", "takeaway": "V/S 10.42x로 성과는 강하나, 사생활/열애설 이슈는 전역 규칙상 금지. 깔끔한 검정+2줄+댓글 구도만 참고.", "subs": 24000, "med": 250000, "mean": 559660, "lotto": 2.24, "hit100_pct": 55.0, "hit100_cnt": 11, "hit50_pct": 75.0, "n": 20, "vs": 10.42, "avg_dur": 31.8, "latest_date": "2026-12-25", "days_ago": 3, "views": [590000, 24000, 10000, 220000, 720000, 290000, 1520000, 280000, 56000, 1790000, 95000, 22000, 620000, 1510000, 1900000, 2200, 66000, 81000, 1380000, 17000], "top1": {"id": "1NDT40yjr_A", "title": "10년 비밀연애 하정우 부부", "views": 1900000}, "top2": {"id": "cnNnKPD-_1E", "title": "이 두 조합 장난 없음;;", "views": 1790000}, "bot1": {"id": "TTuLZERRlv8", "title": "케이팝 챌린지하는 아이찡", "views": 2200}}, {"cid": "UCWmyCnZ9VlbB7mPHaFuf3Hg", "name": "단골예능", "url": "https://www.youtube.com/@%EB%8B%A8%EA%B3%A8%EC%98%88%EB%8A%A5", "source": "search_vid(살롱드립 쇼츠)", "stage": "NEAR_PASS", "group": "주의·비교 참고", "badge": "NEAR_PASS · 27초 짧은 예능", "format_tag": "검정 + 상단 노랑/빨강 2줄", "narration_note": "시각/메타: 원음 하이라이트+상황자막형 (음성 미청취)", "layout": "검정 배경 · 상단 2줄 노랑/빨강 · 중앙 확대(1:1~4:5) · 옆 말풍선 자막", "difficulty": "쉬움 (평균 27.2초)", "context_score": "중 (단발 원음이라 앞뒤 맥락 설명 없으면 밋밋)", "j1_safety": "주의 (TOP1이 홍진경! 개인채널 9곳 블랙리스트 포함)", "falsification": "TOP1(129만·홍진경 기적의 논리) vs BOT(2천·신기루 아침루틴) = 폭발 멘트 vs 밋밋한 도입.", "takeaway": "화면틀은 깔끔하나 홍진경 등 J1 블랙리스트 주의 및 '원음 1컷 의존'이라 맥락 부족 위험이 있음.", "subs": 12200, "med": 57500, "mean": 132950, "lotto": 2.31, "hit100_pct": 25.0, "hit100_cnt": 5, "hit50_pct": 60.0, "n": 20, "vs": 4.71, "avg_dur": 27.2, "latest_date": "2026-12-27", "days_ago": 1, "views": [2000, 25000, 10000, 52000, 67000, 55000, 150000, 72000, 39000, 79000, 14000, 330000, 120000, 8000, 47000, 60000, 98000, 1290000, 120000, 21000], "top1": {"id": "gjGB75f29ug", "title": "홍진경의 기적의 논리 #예능 #홍진경 #송가인 #shorts", "views": 1290000}, "top2": {"id": "XwgQcl-IMDA", "title": "박보검 두 번 만난 정승환, 세 번째는 왜 안 돼? #예능 #박보검 #정승환 #shorts", "views": 330000}, "bot1": {"id": "odM-6yYIP7c", "title": "아침부터 깜빡이도 안켜고 들어가는 신기루 #예능 #신기루 #홍현희 #shorts", "views": 2000}}], "rows": [{"cid": "UCJkLyO2HB3zfDUd_W2UOCZg", "name": "패션탐정냥", "url": "https://www.youtube.com/@tamjeongcat", "source": "vault(연예인.이슈)", "stage": "ALL_PASS", "badge": "ALL_PASS · 안정성 1위 (로또 1.06)", "subs": 154000, "med": 1180000, "mean": 1249000, "lotto": 1.06, "hit100_pct": 100.0, "hit100_cnt": 20, "hit50_pct": 100.0, "n": 20, "vs": 7.66, "avg_dur": 23.2, "latest_date": "2026-12-26", "days_ago": 2, "views": [240000, 140000, 420000, 1180000, 1720000, 1860000, 520000, 380000, 5000000, 1550000, 480000, 1820000, 330000, 1830000, 2050000, 700000, 370000, 1180000, 1380000, 1830000], "reason": "비교용 (아이돌/드라마 중심 → 잼있쓔엔 화면틀·리듬만 이식)", "takeaway": "최근 20편 100% 10만+ 달성 · 로또 1.06x 괴물. 아이돌 주제를 빼고 '화면틀·2줄 배색·23초 호흡'만 예능에 이식 가치 최상."}, {"cid": "UC0l_Io9P2rTbM82PoC9Bi4w", "name": "덕칼럼", "url": "https://www.youtube.com/@%EB%8D%95%EC%B9%BC%EB%9F%BC", "source": "anchor(공략집v2_비교)", "stage": "ALL_PASS", "badge": "ALL_PASS · 해설 나레이션 정석", "subs": 30099, "med": 530000, "mean": 1167300, "lotto": 2.2, "hit100_pct": 95.0, "hit100_cnt": 19, "hit50_pct": 100.0, "n": 20, "vs": 17.61, "avg_dur": 35, "latest_date": "2026-12-27", "days_ago": 1, "views": [130000, 76000, 260000, 2490000, 130000, 1880000, 130000, 590000, 410000, 190000, 260000, 290000, 1710000, 4330000, 6430000, 490000, 570000, 760000, 600000, 1620000], "reason": "비교용 (아이돌 전용 → 예능 인물/비하인드 해설틀로 이식)", "takeaway": "'예능 짜집기 + 나레이션'의 가장 깔끔한 화면틀 정석! 상단 질문 알약 + 1줄 제목 + 깔끔한 자막은 어떤 예능에도 먹힘."}, {"cid": "UCV3lN32Z96I3tE4CaSf_BqA", "name": "아쮸", "url": "https://www.youtube.com/@%EC%95%84%EC%AE%B8", "source": "vault(연예인.이슈)", "stage": "HOLD_YPP", "badge": "제외/주의", "subs": 53900, "med": 445000, "mean": 873400, "lotto": 1.96, "hit100_pct": 75.0, "hit100_cnt": 15, "hit50_pct": 85.0, "n": 20, "vs": 8.26, "avg_dur": 14.5, "latest_date": "2026-12-27", "days_ago": 1, "views": [15000, 13000, 91000, 290000, 480000, 540000, 1850000, 560000, 270000, 1050000, 17000, 270000, 2700000, 410000, 2290000, 360000, 850000, 3610000, 52000, 1750000], "reason": "평균 14.5초 초단타 순수 아이돌 팬튜브 — 돌판집 Track A 영역이며 잼있쓔(예능+나레이션)와 불일치.", "takeaway": "돌판집 참고용 분리."}, {"cid": "UCY1UjUS4zg2Eh6AmHt48wJw", "name": "낭만보따리", "url": "https://www.youtube.com/@nangmanbundl", "source": "vault(연예인.이슈)", "stage": "HOLD_YPP", "badge": "제외/주의", "subs": 82500, "med": 360000, "mean": 1266880, "lotto": 3.52, "hit100_pct": 53.3, "hit100_cnt": 8, "hit50_pct": 60.0, "n": 15, "vs": 4.36, "avg_dur": 103.4, "latest_date": "2026-12-26", "days_ago": 2, "views": [30000, 7000, 500000, 3700, 8400, 58000, 360000, 4000, 2100, 490000, 2360000, 8170000, 3990000, 1160000, 1860000], "reason": "TOP1(817만)·TOP2(399만)가 생활꿀팁 DIY 영상이고 최근 AI 드라마 전환 후 BOT 2.1천 급락 — 예능 아님.", "takeaway": "수치 착시 함정(예능 제외)."}, {"cid": "UCOAPkLuI_skElKyUdrKmRxw", "name": "스타등용문", "url": "https://www.youtube.com/@%EC%8A%A4%ED%83%80%EB%93%B1%EC%9A%A9%EB%AC%B8-1", "source": "vault(인물)", "stage": "HOLD_YPP", "badge": "HOLD · 연예이슈/아이돌 혼재", "subs": 24000, "med": 250000, "mean": 559660, "lotto": 2.24, "hit100_pct": 55.0, "hit100_cnt": 11, "hit50_pct": 75.0, "n": 20, "vs": 10.42, "avg_dur": 31.8, "latest_date": "2026-12-25", "days_ago": 3, "views": [590000, 24000, 10000, 220000, 720000, 290000, 1520000, 280000, 56000, 1790000, 95000, 22000, 620000, 1510000, 1900000, 2200, 66000, 81000, 1380000, 17000], "reason": "주의 (루머/열애설·방송사·아이돌 섞임 — 명예훼손/J1 주의)", "takeaway": "V/S 10.42x로 성과는 강하나, 사생활/열애설 이슈는 전역 규칙상 금지. 깔끔한 검정+2줄+댓글 구도만 참고."}, {"cid": "UC-aSc_VnULa6-egDYuMy__g", "name": "웃다지침", "url": "https://www.youtube.com/@%EC%9B%83%EB%8B%A4%EC%A7%80%EC%B9%A8", "source": "vault(댓글형)", "stage": "ALL_PASS", "badge": "ALL_PASS · 순수예능 1위", "subs": 30099, "med": 130000, "mean": 223750, "lotto": 1.72, "hit100_pct": 60.0, "hit100_cnt": 12, "hit50_pct": 85.0, "n": 20, "vs": 4.32, "avg_dur": 47.4, "latest_date": "2026-12-27", "days_ago": 1, "views": [27000, 120000, 110000, 26000, 330000, 140000, 320000, 80000, 400000, 51000, 66000, 680000, 570000, 370000, 260000, 190000, 80000, 540000, 39000, 76000], "reason": "안전 (배꼽빌라·덕삼각 등 웹예능/개그 채널 출처)", "takeaway": "잼있쓔가 '와따마'에서 바로 갈아탈 수 있는 가장 현실적인 순수 예능 뼈대. 여기에 Harin 브릿지 1~2줄만 앞뒤로 붙이면 맥락 100%."}, {"cid": "UClNFc4zc-Ydu1MBBQU4eSfQ", "name": "강기자TV", "url": "https://www.youtube.com/@ganggija", "source": "vault(예능리뷰)", "stage": "HOLD_YPP", "badge": "제외/주의", "subs": 101000, "med": 94000, "mean": 155600, "lotto": 1.66, "hit100_pct": 50.0, "hit100_cnt": 10, "hit50_pct": 70.0, "n": 20, "vs": 0.93, "avg_dur": 18.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [41000, 61000, 43000, 62000, 720000, 170000, 36000, 78000, 130000, 34000, 110000, 300000, 190000, 30000, 190000, 230000, 73000, 170000, 34000, 410000], "reason": "나는솔로(SBS Plus/ENA) 전용 스포/근황 리뷰 — 단일 프로그램 종속 + 방송사 저작권 리스크.", "takeaway": "범용 예능 부적합."}, {"cid": "UCbPLAtnKjhHbcY8KhJ4CF3A", "name": "흥나는하루", "url": "https://www.youtube.com/@%ED%9D%A5%EB%82%98%EB%8A%94%ED%95%98%EB%A3%A8", "source": "search_vid(예능 레전드 모음 쇼츠)", "stage": "NEAR_PASS", "badge": "NEAR_PASS · TOP5 랭킹 폭발", "subs": 11900, "med": 88500, "mean": 878150, "lotto": 9.92, "hit100_pct": 45.0, "hit100_cnt": 9, "hit50_pct": 65.0, "n": 20, "vs": 7.44, "avg_dur": 55.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [76000, 18000, 34000, 920000, 43000, 160000, 20000, 87000, 16000, 1980000, 410000, 25000, 680000, 6160000, 710000, 50000, 140000, 44000, 90000, 5900000], "reason": "주의 (원본에 방송사 개그/예능 섞임 → 웹예능 5클립으로 치환 필수)", "takeaway": "공략집 v2의 '강제 잔존 TOP5 스코어보드' 실전 살아있는 표본! 로또배수 9.92x지만 대박 시 600만 뷰급."}, {"cid": "UC5SUNyVlWpvuU5qbIat3cQA", "name": "코믹한영어", "url": "https://www.youtube.com/@%EC%BD%94%EB%AF%B9%ED%95%9C%EC%98%81%EC%96%B4", "source": "vault(인물)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 234000, "med": 87500, "mean": 178300, "lotto": 2.04, "hit100_pct": 50.0, "hit100_cnt": 10, "hit50_pct": 75.0, "n": 20, "vs": 0.37, "avg_dur": 89, "latest_date": "2026-12-26", "days_ago": 2, "views": [47000, 14000, 35000, 58000, 150000, 160000, 440000, 190000, 63000, 28000, 100000, 570000, 220000, 42000, 160000, 320000, 75000, 61000, 53000, 780000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCBV4WK0pLF494ivAguJgkJA", "name": "코브라 갤러리", "url": "https://www.youtube.com/@cobragallery", "source": "vault(인물)", "stage": "HOLD_DORMANT", "badge": "휴면(45일+)", "subs": 18500, "med": 86000, "mean": 459650, "lotto": 5.34, "hit100_pct": 50.0, "hit100_cnt": 10, "hit50_pct": 80.0, "n": 20, "vs": 4.65, "avg_dur": 36.2, "latest_date": "2023-08-04", "days_ago": 1242, "views": [72000, 56000, 35000, 1590000, 220000, 220000, 2890000, 580000, 150000, 190000, 57000, 45000, 72000, 550000, 52000, 100000, 40000, 55000, 19000, 2200000], "reason": "최신 업로드 2023-08-04 (3년+ 휴면).", "takeaway": "과거 유산 채널."}, {"cid": "UC9JPUKfsLHb0E85-8h5cW_w", "name": "예능친구", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%EC%B9%9C%EA%B5%AC1", "source": "vault(예능리뷰)", "stage": "NEAR_PASS", "badge": "NEAR_PASS · 중장년 토크 107초", "subs": 30800, "med": 86000, "mean": 134450, "lotto": 1.56, "hit100_pct": 45.0, "hit100_cnt": 9, "hit50_pct": 75.0, "n": 20, "vs": 2.79, "avg_dur": 106.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [20000, 22000, 130000, 38000, 390000, 380000, 31000, 90000, 31000, 52000, 170000, 55000, 82000, 110000, 71000, 120000, 470000, 150000, 220000, 57000], "reason": "주의 (함익병·여에스더 등 방송/종편 출연분 섞임 여부 확인 필수)", "takeaway": "중장년 타겟(로또 1.56x) 안정적이나 길이가 107초라 와따마 대비 피로감은 절반 수준. 검정 배경 가독성이 매우 좋음."}, {"cid": "UCtKMfwktyaBRGzxi_CskXcw", "name": "휴식시간", "url": "https://www.youtube.com/@Recess-p9h", "source": "vault(예능)", "stage": "HOLD_DORMANT", "badge": "휴면(45일+)", "subs": 26100, "med": 68500, "mean": 781800, "lotto": 11.41, "hit100_pct": 40.0, "hit100_cnt": 8, "hit50_pct": 55.0, "n": 20, "vs": 2.62, "avg_dur": 16.5, "latest_date": "2026-09-30", "days_ago": 89, "views": [2470000, 37000, 32000, 46000, 38000, 110000, 87000, 4470000, 88000, 220000, 41000, 39000, 2030000, 2080000, 34000, 660000, 36000, 50000, 3030000, 38000], "reason": "최신 업로드 2026-09-30 (89일 휴면, 45일 기준 탈락).", "takeaway": "로또 11.41x + 휴면."}, {"cid": "UCGfkQjFs4IkM5t7UZjjN_wg", "name": "다웃자", "url": "https://www.youtube.com/@%EB%8B%A4%EC%9B%83%EC%9E%90-d2l", "source": "search_vid(핑계고 쇼츠)", "stage": "NEAR_PASS", "badge": "NEAR_PASS · 신생 V/S 28.8x", "subs": 2330, "med": 67000, "mean": 221555, "lotto": 3.31, "hit100_pct": 30.0, "hit100_cnt": 6, "hit50_pct": 65.0, "n": 20, "vs": 28.76, "avg_dur": 30.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [5500, 9600, 64000, 48000, 20000, 200000, 43000, 12000, 75000, 70000, 50000, 14000, 59000, 590000, 190000, 70000, 1520000, 71000, 950000, 370000], "reason": "양호 (뜬뜬/핑계고 등 웹예능 다수 · 지상파 클립만 거르면 안전)", "takeaway": "구독자 2,330명으로 중앙 6.7만(V/S 28.76x)! 신생 채널도 웹예능 30초 압축+베댓 구조면 초기 폭발 가능함을 증명."}, {"cid": "UCvBeWHhimmGcdNoK2rXe3Zg", "name": "예능요약소", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%EC%9A%94%EC%95%BD%EC%86%8C", "source": "search(예능 요약 쇼츠)", "stage": "HOLD_YPP", "badge": "제외/주의", "subs": 24300, "med": 58000, "mean": 122230, "lotto": 2.11, "hit100_pct": 40.0, "hit100_cnt": 8, "hit50_pct": 60.0, "n": 20, "vs": 2.39, "avg_dur": 127.4, "latest_date": "2026-12-27", "days_ago": 1, "views": [9900, 35000, 32000, 51000, 36000, 300000, 12000, 59000, 57000, 23000, 9700, 94000, 100000, 130000, 16000, 250000, 360000, 120000, 430000, 320000], "reason": "육안 실측 결과 '와따마 1:1 클론' (순백+1단어+127초+베댓) — 회원이 '만들기 어렵고 맥락 안 됨'이라 피벗하려는 바로 그 틀!", "takeaway": "참고 제외(반면교사)."}, {"cid": "UCWmyCnZ9VlbB7mPHaFuf3Hg", "name": "단골예능", "url": "https://www.youtube.com/@%EB%8B%A8%EA%B3%A8%EC%98%88%EB%8A%A5", "source": "search_vid(살롱드립 쇼츠)", "stage": "NEAR_PASS", "badge": "NEAR_PASS · 27초 짧은 예능", "subs": 12200, "med": 57500, "mean": 132950, "lotto": 2.31, "hit100_pct": 25.0, "hit100_cnt": 5, "hit50_pct": 60.0, "n": 20, "vs": 4.71, "avg_dur": 27.2, "latest_date": "2026-12-27", "days_ago": 1, "views": [2000, 25000, 10000, 52000, 67000, 55000, 150000, 72000, 39000, 79000, 14000, 330000, 120000, 8000, 47000, 60000, 98000, 1290000, 120000, 21000], "reason": "주의 (TOP1이 홍진경! 개인채널 9곳 블랙리스트 포함)", "takeaway": "화면틀은 깔끔하나 홍진경 등 J1 블랙리스트 주의 및 '원음 1컷 의존'이라 맥락 부족 위험이 있음."}, {"cid": "UCU62k3oxT67_yyevwacwVuA", "name": "입담맛집", "url": "https://www.youtube.com/@YammyTalk", "source": "vault(예능)", "stage": "NEAR_PASS", "badge": "NEAR_PASS · 테마 옴니버스", "subs": 76200, "med": 52500, "mean": 164020, "lotto": 3.12, "hit100_pct": 40.0, "hit100_cnt": 8, "hit50_pct": 55.0, "n": 20, "vs": 0.69, "avg_dur": 44.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [1400, 16000, 11000, 11000, 140000, 24000, 1060000, 55000, 50000, 21000, 110000, 83000, 150000, 18000, 150000, 540000, 310000, 510000, 10000, 10000], "reason": "주의 (토크쇼/웹예능 혼재 → 웹예능만 선별 시 안전)", "takeaway": "잼있쓔가 '1인물 연타' 대신 '1주제(입담/사투리/팩폭) 짜집기 + 나레이션'으로 돌릴 때 1순위 화면틀."}, {"cid": "UCytBh4Sbk_4NAB2ECia7KuA", "name": "인물탐구", "url": "https://www.youtube.com/@%EC%9D%B8%EB%AC%BC%ED%83%90%EA%B5%AC-z7z", "source": "vault(인물)", "stage": "NEAR_PASS", "badge": "NEAR_PASS · 인물 나레이션 49초", "subs": 19400, "med": 52000, "mean": 186175, "lotto": 3.58, "hit100_pct": 35.0, "hit100_cnt": 7, "hit50_pct": 55.0, "n": 20, "vs": 2.68, "avg_dur": 49.2, "latest_date": "2026-12-27", "days_ago": 1, "views": [63000, 120000, 170000, 4100, 170000, 410000, 300000, 54000, 1300000, 6200, 920000, 1900, 82000, 3500, 7600, 3800, 37000, 50000, 11000, 9400], "reason": "양호 (인터뷰·공식자료 위주, 방송사 로고 크롭 필수)", "takeaway": "예능 인물의 '반전 과거/비하인드/명장면 해설'로 잼있쓔를 확장할 때 가장 안정적인 나레이션 화면틀."}, {"cid": "UC9Aietp48O9dyOg_M4U2ppg", "name": "펭픽", "url": "https://www.youtube.com/@%ED%8E%AD%ED%94%BD", "source": "vault(예능)", "stage": "HOLD_DORMANT", "badge": "휴면(45일+)", "subs": 12800, "med": 51000, "mean": 1077450, "lotto": 21.13, "hit100_pct": 35.0, "hit100_cnt": 7, "hit50_pct": 50.0, "n": 20, "vs": 3.98, "avg_dur": 24, "latest_date": "2026-06-28", "days_ago": 183, "views": [25000, 24000, 6820000, 65000, 25000, 120000, 29000, 11420000, 120000, 140000, 97000, 25000, 22000, 320000, 26000, 53000, 30000, 49000, 2100000, 39000], "reason": "최신 업로드 2026-06-28 (183일 휴면, 로또 21.13x).", "takeaway": "극단 로또 + 휴면."}, {"cid": "UCWYFmqYrYyLdyuExjDuBn3Q", "name": "쇼츠클립", "url": "https://www.youtube.com/@%EC%88%8F%EC%B8%A0%ED%81%B4%EB%A6%BD", "source": "vault(연예인.이슈)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 113000, "med": 45500, "mean": 388380, "lotto": 8.54, "hit100_pct": 30.0, "hit100_cnt": 6, "hit50_pct": 45.0, "n": 20, "vs": 0.4, "avg_dur": 28.8, "latest_date": "2026-12-02", "days_ago": 26, "views": [11000, 20000, 42000, 77000, 110000, 4600, 45000, 1450000, 39000, 52000, 2570000, 30000, 31000, 16000, 470000, 81000, 46000, 1000000, 1640000, 33000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCuYJCxXGdLz3vwNJ1FGFBsw", "name": "느린하루", "url": "https://www.youtube.com/@stayhours", "source": "search_vid(연예인 비하인드 쇼츠)", "stage": "NEAR_PASS", "badge": "NEAR_PASS · 신생 V/S 22.4x", "subs": 1940, "med": 43500, "mean": 130165, "lotto": 2.99, "hit100_pct": 35.0, "hit100_cnt": 7, "hit50_pct": 50.0, "n": 20, "vs": 22.42, "avg_dur": 46.8, "latest_date": "2026-12-27", "days_ago": 1, "views": [7400, 22000, 10000, 25000, 34000, 140000, 27000, 61000, 34000, 180000, 53000, 150000, 4900, 480000, 350000, 140000, 14000, 22000, 780000, 69000], "reason": "주의 (최화정·지상파 토크쇼 출처 혼재 → 웹예능 원본만 사용)", "takeaway": "구독 1,940명 신생 채널인데 V/S 22.42x! '순백 + 2줄 + 베댓' 틀에서 배우/연예인 설렘·반전 썰이 강력함."}, {"cid": "UCH9TEq76pujGPUquE_thwLQ", "name": "빨간이슈 RedIssue", "url": "https://www.youtube.com/@red-issue", "source": "vault(연예인.이슈)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 139000, "med": 42500, "mean": 91780, "lotto": 2.16, "hit100_pct": 15.0, "hit100_cnt": 3, "hit50_pct": 40.0, "n": 20, "vs": 0.31, "avg_dur": 13, "latest_date": "2026-12-26", "days_ago": 2, "views": [66000, 18000, 5600, 73000, 24000, 63000, 37000, 800000, 230000, 24000, 41000, 150000, 12000, 61000, 20000, 44000, 89000, 45000, 21000, 12000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCfdwKJmg0sdzx7nSh0S9_-Q", "name": "이슈쉼터", "url": "https://www.youtube.com/@%EC%9D%B4%EC%8A%88%EC%89%BC%ED%84%B0", "source": "vault(댓글형)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 8920, "med": 38500, "mean": 82050, "lotto": 2.13, "hit100_pct": 15.0, "hit100_cnt": 3, "hit50_pct": 30.0, "n": 20, "vs": 4.32, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [35000, 32000, 660000, 37000, 41000, 34000, 150000, 33000, 40000, 66000, 30000, 63000, 92000, 43000, 36000, 31000, 37000, 110000, 41000, 30000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCrq49Q-Uqz-DHpU0lMxORUQ", "name": "와글와글:classic", "url": "https://www.youtube.com/@%EC%99%80%EA%B8%80%EC%99%80%EA%B8%80_classic", "source": "search_vid(짠한형 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 74300, "med": 37000, "mean": 334625, "lotto": 9.04, "hit100_pct": 30.0, "hit100_cnt": 6, "hit50_pct": 45.0, "n": 20, "vs": 0.5, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [6000, 90000, 130000, 11000, 24000, 880000, 4190000, 75000, 410000, 14000, 13000, 12000, 7500, 42000, 32000, 520000, 31000, 120000, 29000, 56000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UC11RQ0CvVGEJYUgJzz8QFSA", "name": "쑈크크", "url": "https://www.youtube.com/@%EC%91%88%ED%81%AC%ED%81%AC", "source": "search_vid(연예인 비하인드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 586, "med": 35000, "mean": 90340, "lotto": 2.58, "hit100_pct": 25.0, "hit100_cnt": 5, "hit50_pct": 40.0, "n": 20, "vs": 59.73, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [14000, 30000, 100000, 74000, 30000, 50000, 69000, 13000, 15000, 590000, 18000, 12000, 10000, 11000, 42000, 220000, 8800, 240000, 220000, 40000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCfrO3ZMC-rOThB-NSxfGjTQ", "name": "털어드림", "url": "https://www.youtube.com/@%ED%84%B8%EC%96%B4%EB%93%9C%EB%A6%BC", "source": "anchor(공략집v2)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 172000, "med": 34500, "mean": 70935, "lotto": 2.06, "hit100_pct": 10.0, "hit100_cnt": 2, "hit50_pct": 30.0, "n": 20, "vs": 0.2, "avg_dur": 25.6, "latest_date": "2026-12-27", "days_ago": 1, "views": [23000, 59000, 28000, 38000, 16000, 27000, 6800, 20000, 28000, 81000, 48000, 31000, 49000, 54000, 500000, 8900, 38000, 240000, 96000, 27000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UC8pqfCpRwtOeVG3lfvlkb9w", "name": "1분예능모음zip", "url": "https://www.youtube.com/@1minute_TV_Show_zip", "source": "vault(예능리뷰)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 738000, "med": 34500, "mean": 64540, "lotto": 1.87, "hit100_pct": 5.0, "hit100_cnt": 1, "hit50_pct": 40.0, "n": 20, "vs": 0.05, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [32000, 16000, 10000, 92000, 95000, 90000, 37000, 61000, 490000, 59000, 10000, 68000, 7900, 9900, 12000, 29000, 30000, 13000, 89000, 40000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCISJYxhA_5XG1BEKSw3X-dA", "name": "더+이슈", "url": "https://www.youtube.com/@plusissue01", "source": "search_vid(연예인 인성 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 136000, "med": 30500, "mean": 86405, "lotto": 2.83, "hit100_pct": 20.0, "hit100_cnt": 4, "hit50_pct": 40.0, "n": 20, "vs": 0.22, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [6000, 8400, 130000, 23000, 55000, 63000, 9600, 21000, 88000, 48000, 8100, 23000, 240000, 85000, 25000, 36000, 24000, 140000, 670000, 25000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCrqma1HTx_TKjerJ9aFYKPw", "name": "건강제일", "url": "https://www.youtube.com/@health_jeil", "source": "vault(연예인.이슈)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 148000, "med": 27500, "mean": 65000, "lotto": 2.36, "hit100_pct": 20.0, "hit100_cnt": 4, "hit50_pct": 20.0, "n": 20, "vs": 0.19, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [39000, 42000, 25000, 15000, 33000, 27000, 28000, 14000, 24000, 15000, 290000, 36000, 26000, 130000, 25000, 35000, 25000, 130000, 330000, 11000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCvH49z7KO4EQIDv68lm7dzA", "name": "하하웃자", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%ED%8C%AC%ED%8A%9C%EB%B8%8C", "source": "vault(댓글형)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 1690, "med": 27500, "mean": 79970, "lotto": 2.91, "hit100_pct": 15.0, "hit100_cnt": 3, "hit50_pct": 25.0, "n": 20, "vs": 16.27, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [450000, 240000, 71000, 410000, 26000, 39000, 4400, 24000, 28000, 53000, 39000, 15000, 20000, 32000, 26000, 15000, 22000, 27000, 24000, 34000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UC9JaThlsDum4tXQlphkUQ5A", "name": "딴짓 | 드라마·예능 쇼츠", "url": "https://www.youtube.com/@ddanzit-zip", "source": "vault(예능리뷰)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 74200, "med": 25500, "mean": 35060, "lotto": 1.37, "hit100_pct": 5.0, "hit100_cnt": 1, "hit50_pct": 10.0, "n": 20, "vs": 0.34, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [30000, 5200, 8500, 39000, 17000, 5200, 4700, 47000, 32000, 41000, 230000, 6600, 19000, 95000, 6500, 8500, 27000, 24000, 27000, 28000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCVtiX-iS9YX7ROcpcvC-Qdg", "name": "피식공장", "url": "https://www.youtube.com/@%ED%94%BC%EC%8B%9D%EA%B3%B5%EC%9E%A5", "source": "search_vid(노빠꾸탁재훈 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 9050, "med": 24500, "mean": 38490, "lotto": 1.57, "hit100_pct": 10.0, "hit100_cnt": 2, "hit50_pct": 40.0, "n": 20, "vs": 2.71, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [91000, 24000, 78000, 5000, 25000, 43000, 15000, 5200, 74000, 3500, 52000, 5900, 3900, 3600, 65000, 100000, 14000, 100000, 2700, 59000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCK4WH1kpkWl5eOEziXUmMFQ", "name": "예능쇼츠킹", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%EC%87%BC%EC%B8%A0%ED%82%B9", "source": "search(웹예능 레전드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 37400, "med": 22000, "mean": 360775, "lotto": 16.4, "hit100_pct": 20.0, "hit100_cnt": 4, "hit50_pct": 30.0, "n": 20, "vs": 0.59, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [9900, 14000, 680000, 13000, 19000, 15000, 23000, 23000, 77000, 4530000, 15000, 92000, 6600, 940000, 660000, 21000, 29000, 14000, 9000, 25000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCse51PuSmiPHiL-N_WH0lCA", "name": "예능짧게", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%EC%A7%A7%EA%B2%8C", "source": "search_vid(예능 요약 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 2250, "med": 21500, "mean": 37830, "lotto": 1.76, "hit100_pct": 10.0, "hit100_cnt": 2, "hit50_pct": 15.0, "n": 20, "vs": 9.56, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [18000, 6400, 16000, 17000, 7000, 19000, 8200, 19000, 26000, 20000, 100000, 30000, 170000, 22000, 40000, 96000, 46000, 33000, 42000, 21000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCJjmL-uUYzpoL0R65NfH4nw", "name": "수리", "url": "https://www.youtube.com/@%EC%88%98%EB%A6%AC-l7n", "source": "search_vid(예능 반전 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 218, "med": 21000, "mean": 28800, "lotto": 1.37, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 15.0, "n": 20, "vs": 96.33, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [797, 19000, 18000, 19000, 12000, 33000, 26000, 31000, 16000, 32000, 14000, 32000, 23000, 63000, 16000, 15000, 99000, 8200, 38000, 61000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCCmslyhfcTSW_nKOiTdAaNQ", "name": "김펩씨", "url": "https://www.youtube.com/@%EA%B9%80%ED%8E%A9%EC%94%A8", "source": "vault(댓글형)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 9610, "med": 18500, "mean": 28840, "lotto": 1.56, "hit100_pct": 5.0, "hit100_cnt": 1, "hit50_pct": 10.0, "n": 20, "vs": 1.93, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [15000, 7200, 30000, 15000, 4100, 15000, 3500, 17000, 43000, 17000, 42000, 18000, 28000, 19000, 120000, 48000, 61000, 33000, 25000, 16000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCiKdQjIRS6fnW2aufVwqb5g", "name": "셀럽타임즈", "url": "https://www.youtube.com/@CelebTimeSs", "source": "search_vid(예능 레전드 모음 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 90, "med": 17000, "mean": 48576, "lotto": 2.86, "hit100_pct": 11.1, "hit100_cnt": 1, "hit50_pct": 22.2, "n": 9, "vs": 188.89, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [16000, 16000, 186, 270000, 17000, 52000, 19000, 31000, 16000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UChY-D0wnJRXF3-7yYspWyzg", "name": "이.모.지", "url": "https://www.youtube.com/@Emoji718", "source": "vault(연예인.이슈)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 14100, "med": 17000, "mean": 51205, "lotto": 3.01, "hit100_pct": 5.0, "hit100_cnt": 1, "hit50_pct": 25.0, "n": 20, "vs": 1.21, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [13000, 72000, 5300, 29000, 15000, 19000, 29000, 12000, 66000, 33000, 7300, 15000, 9900, 10000, 480000, 9700, 54000, 8900, 92000, 44000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCKpiVy9_fF3YlY17p0FGwTA", "name": "베스트1분", "url": "https://www.youtube.com/@1mb5k", "source": "vault(예능)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 69600, "med": 14500, "mean": 21930, "lotto": 1.51, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 10.0, "n": 20, "vs": 0.21, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [46000, 16000, 22000, 77000, 16000, 13000, 9600, 83000, 16000, 11000, 2900, 19000, 10000, 13000, 9300, 32000, 8600, 11000, 20000, 3200], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCL3_hYdUiGzkWXyF8eW7LrQ", "name": "쇼츠예능소", "url": "https://www.youtube.com/@%EC%87%BC%EC%B8%A0%EC%98%88%EB%8A%A5%EC%86%8C%EA%B5%AC%EB%8F%85%EC%A2%8B%EC%95%84%EC%9A%94", "source": "search_vid(예능 요약 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 6820, "med": 14000, "mean": 36595, "lotto": 2.61, "hit100_pct": 10.0, "hit100_cnt": 2, "hit50_pct": 15.0, "n": 20, "vs": 2.05, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1100, 19000, 3200, 7800, 4400, 26000, 9400, 14000, 14000, 14000, 2100, 12000, 86000, 3300, 35000, 210000, 220000, 21000, 20000, 9600], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCJdi4ypE9FFRRR3vp3gN86w", "name": "짤ZIP", "url": "https://www.youtube.com/@zzalzip1", "source": "search_vid(예능 레전드 모음 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 41200, "med": 13000, "mean": 106330, "lotto": 8.18, "hit100_pct": 5.0, "hit100_cnt": 1, "hit50_pct": 10.0, "n": 20, "vs": 0.32, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [99000, 14000, 34000, 32000, 13000, 1780000, 3800, 2200, 13000, 3400, 7300, 2000, 8300, 16000, 10000, 30000, 21000, 28000, 2400, 7200], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCRRT4H6ldN75kNWreYYcg1w", "name": "망고이슈", "url": "https://www.youtube.com/@koinzz2528", "source": "vault(연예인.이슈)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 20500, "med": 12500, "mean": 16880, "lotto": 1.35, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.61, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [6800, 9900, 5800, 13000, 12000, 13000, 19000, 11000, 26000, 8500, 4000, 27000, 10000, 3300, 33000, 28000, 42000, 26000, 30000, 9300], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UC1cWTErb7vw_UmmuB0dYgsQ", "name": "TV-People", "url": "https://www.youtube.com/@TVPeople", "source": "search(주우재 레전드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 4280000, "med": 12000, "mean": 14050, "lotto": 1.17, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.0, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [11000, 12000, 12000, 12000, 6600, 20000, 6100, 10000, 16000, 16000, 15000, 2700, 25000, 10000, 15000, 8200, 23000, 22000, 30000, 8400], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCw11-a3Gscmz3dgIzpAaVTw", "name": "예능부장", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5_%EB%B6%80%EC%9E%A5", "source": "vault(예능)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 91000, "med": 10500, "mean": 64608, "lotto": 6.15, "hit100_pct": 15.0, "hit100_cnt": 3, "hit50_pct": 25.0, "n": 20, "vs": 0.12, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [461, 2000, 1300, 1800, 3100, 11000, 28000, 4100, 8100, 5600, 6700, 64000, 55000, 150000, 32000, 530000, 340000, 10000, 21000, 18000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCp1J_mZ3ylTmCdK-_RrvxIg", "name": "MOVIESTARWA", "url": "https://www.youtube.com/@moviestarwa1", "source": "search_vid(짠한형 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 87300, "med": 10500, "mean": 28505, "lotto": 2.71, "hit100_pct": 10.0, "hit100_cnt": 2, "hit50_pct": 15.0, "n": 20, "vs": 0.12, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [2500, 2100, 2500, 19000, 6200, 5500, 26000, 7300, 10000, 2800, 4300, 12000, 93000, 5900, 20000, 160000, 24000, 11000, 110000, 46000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCrruz5fdjWOTfk0SpAipCug", "name": "웃참단지", "url": "https://www.youtube.com/@%EC%9B%83%EC%B0%B8%EB%8B%A8%EC%A7%80", "source": "search_vid(살롱드립 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 981, "med": 10500, "mean": 18683, "lotto": 1.78, "hit100_pct": 5.0, "hit100_cnt": 1, "hit50_pct": 10.0, "n": 20, "vs": 10.7, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [166, 5500, 6500, 3900, 17000, 13000, 13000, 4400, 6200, 10000, 21000, 31000, 11000, 6600, 8400, 8000, 14000, 100000, 65000, 29000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCMYKdWqmtw5auX4YqPfSbYg", "name": "예능 한입", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%ED%95%9C%EC%9E%85%EC%B1%84%EB%84%90", "source": "search_vid(예능 나레이션 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 69, "med": 9900, "mean": 86429, "lotto": 8.73, "hit100_pct": 11.1, "hit100_cnt": 1, "hit50_pct": 11.1, "n": 9, "vs": 143.48, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [5100, 45000, 12000, 27000, 683, 477, 7700, 670000, 9900], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCBd5Hb8bnZyWdZ8TP5q65iA", "name": "밥솥씨", "url": "https://www.youtube.com/@%EB%B0%A5%EC%86%A5%EC%94%A8", "source": "search_vid(예능 레전드 모음 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 1330, "med": 9350, "mean": 12364, "lotto": 1.32, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 14, "vs": 7.03, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [3500, 3100, 25000, 5600, 18000, 13000, 13000, 5400, 8200, 24000, 9400, 29000, 6600, 9300], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCJQyP2m8ciXfpmoARK4X0Tg", "name": "피식랭킹", "url": "https://www.youtube.com/@%ED%94%BC%EC%8B%9D%EB%9E%AD%ED%82%B9", "source": "search_vid(예능 반전 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 49, "med": 9250, "mean": 14492, "lotto": 1.57, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 12, "vs": 188.78, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [2300, 2200, 2400, 32000, 12000, 4400, 28000, 35000, 25000, 6500, 21000, 3100], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCEtzf8DkYEYziFBS1Qugo8w", "name": "푸히호", "url": "https://www.youtube.com/@%ED%91%B8%ED%9E%88%ED%98%B8", "source": "vault(댓글형)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 27100, "med": 8250, "mean": 55880, "lotto": 6.77, "hit100_pct": 10.0, "hit100_cnt": 2, "hit50_pct": 15.0, "n": 20, "vs": 0.3, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [2100, 4800, 1600, 22000, 63000, 27000, 10000, 5500, 690000, 17000, 12000, 210000, 7000, 5600, 4700, 7400, 3500, 9100, 13000, 2300], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCtLMA4v_buc8UissNiEOuZg", "name": "숏선생", "url": "https://www.youtube.com/@shortteacher-0718", "source": "search_vid(예능 요약 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 5100, "med": 6900, "mean": 35617, "lotto": 5.16, "hit100_pct": 15.0, "hit100_cnt": 3, "hit50_pct": 15.0, "n": 20, "vs": 1.35, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [848, 10000, 2700, 5300, 170000, 3300, 39000, 47000, 7300, 160000, 6500, 3800, 2900, 11000, 2100, 12000, 210000, 13000, 3900, 1700], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCbawUby6YI82Btm7zUI2lVg", "name": "호박고구마", "url": "https://www.youtube.com/@%ED%98%B8%EB%B0%95%EA%B3%A0%EA%B5%AC%EB%A7%88-p9t", "source": "vault(댓글형)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 28700, "med": 6900, "mean": 15526, "lotto": 2.25, "hit100_pct": 5.0, "hit100_cnt": 1, "hit50_pct": 5.0, "n": 20, "vs": 0.24, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [552, 969, 8200, 7400, 5300, 8900, 36000, 5200, 5200, 6500, 22000, 1700, 4600, 26000, 19000, 2600, 7300, 30000, 110000, 3100], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCHurRU-0XPlaTXDQIb8_FHw", "name": "이게뭔가했더니", "url": "https://www.youtube.com/@igggggg22", "source": "search_vid(살롱드립 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 10900, "med": 6800, "mean": 11325, "lotto": 1.67, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 5.0, "n": 20, "vs": 0.62, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1100, 2700, 6600, 2800, 17000, 5300, 3600, 7000, 5600, 10000, 7800, 3900, 8000, 3600, 8900, 41000, 5600, 60000, 15000, 11000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCQa7a-zz4-gLa1o3QRh58Dw", "name": "뇌빼고쇼츠", "url": "https://www.youtube.com/@%EB%87%8C%EB%B9%BC%EA%B3%A0%EC%87%BC%EC%B8%A0", "source": "search_vid(살롱드립 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 581, "med": 6100, "mean": 13709, "lotto": 2.25, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 5.0, "n": 20, "vs": 10.5, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [14000, 16000, 123, 14000, 68000, 42000, 5700, 1700, 29000, 7700, 6500, 27000, 1900, 1400, 31000, 34, 3600, 3100, 27, 1400], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCsDdaP1nKJ8_hGZlRUhgR8g", "name": "딱따링링", "url": "https://www.youtube.com/@%EB%94%B1%EB%94%B0%EB%A7%81%EB%A7%81", "source": "search_vid(예능 반전 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 29, "med": 4600, "mean": 12588, "lotto": 2.74, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 5.9, "n": 17, "vs": 158.62, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [4600, 21000, 6700, 38000, 35000, 2000, 3600, 9300, 21000, 1300, 7000, 4400, 1300, 51000, 4200, 1500, 2100], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCAlMmJVAbTDcuHJEq5cpL5w", "name": "입꾹닥 ", "url": "https://www.youtube.com/@%EC%9E%85%EA%BE%B9%EB%8B%A5", "source": "search_vid(웹예능 레전드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 26400, "med": 3700, "mean": 7330, "lotto": 1.98, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.14, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1100, 4700, 2800, 1100, 10000, 5600, 4000, 31000, 3600, 3800, 16000, 3500, 2400, 27000, 2700, 1300, 4900, 2900, 3200, 15000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCB_LMKXbFgZjI01s_BYIXgg", "name": "쇼츠창고", "url": "https://www.youtube.com/@shorts_ckdrh", "source": "search_vid(노빠꾸탁재훈 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 1060, "med": 3100, "mean": 8815, "lotto": 2.84, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 5.0, "n": 20, "vs": 2.92, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [5900, 25000, 3300, 2800, 1700, 6100, 2500, 6400, 2100, 1600, 1000, 2900, 6800, 19000, 8000, 1500, 63000, 590, 16000, 101], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCqWXRZf9USQarNAQdfyjJ7A", "name": "1분멍뭉미", "url": "https://www.youtube.com/@1%EB%B6%84%EB%A9%8D%EB%AD%89%EB%AF%B8", "source": "vault(예능)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 33500, "med": 2850, "mean": 5250, "lotto": 1.84, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.09, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [2800, 1000, 1700, 1200, 3300, 2100, 1900, 6200, 12000, 2900, 23000, 3000, 1500, 2000, 20000, 2000, 5800, 3100, 7900, 1600], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UChA7nIwwz6h-ldaPw7h5fRw", "name": "핑거랩스", "url": "https://www.youtube.com/@shortjongbox", "source": "search_vid(짠한형 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 8430, "med": 2450, "mean": 4545, "lotto": 1.86, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.29, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [3, 1100, 16000, 2900, 1300, 2100, 1200, 1200, 1200, 2000, 4200, 1400, 7000, 9800, 20000, 5500, 1400, 4300, 2800, 5500], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCk4rWU5me7iJuojIucetgBw", "name": "웃거라", "url": "https://www.youtube.com/@%EC%9B%83%EA%B1%B0%EB%9D%BCTV", "source": "search_vid(살롱드립 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 14, "med": 2000, "mean": 5207, "lotto": 2.6, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 14, "vs": 142.86, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1800, 1600, 3500, 1400, 22000, 1300, 3300, 19000, 2200, 3000, 1500, 1300, 1600, 9400], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCA_dDnBYGT08xeFH8ZYlLTg", "name": "웃다가 감동 | \tLaugh & Feel", "url": "https://www.youtube.com/@%EC%9B%83%EB%8B%A4%EA%B0%80%EA%B0%90%EB%8F%99", "source": "search_vid(예능 반전 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 16, "med": 1900, "mean": 4667, "lotto": 2.46, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 8, "vs": 118.75, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1300, 1900, 1900, 1400, 2100, 7900, 836, 20000], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UC5Q_TXwcmt4bOYxLt4Pcb4w", "name": "예능 하이패스", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%ED%95%98%EC%9D%B4%ED%8C%A8%EC%8A%A4", "source": "search_vid(예능 나레이션 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 3860, "med": 1800, "mean": 3990, "lotto": 2.22, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.47, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1400, 2500, 2100, 1600, 2100, 1300, 1700, 1700, 1400, 8400, 1500, 3900, 1800, 30000, 1800, 6500, 1700, 1200, 4000, 3200], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCUN2YxYzVC3yK7aPJ_8Ftlw", "name": "행동분석매니아", "url": "https://www.youtube.com/@erickson_psychoanalyst4", "source": "vault(예능리뷰)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 1710, "med": 1650, "mean": 3320, "lotto": 2.01, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.96, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [2500, 3000, 10000, 883, 767, 1400, 1300, 1000, 5200, 4300, 23000, 1800, 1800, 2200, 2000, 1300, 1500, 1300, 41, 1100], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCdF0pbjbj2ZH0n5QdFM8how", "name": "Trance City Bogura", "url": "https://www.youtube.com/@TranceCityBogura", "source": "search_vid(웹예능 레전드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 1280, "med": 1650, "mean": 2688, "lotto": 1.63, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 10, "vs": 1.29, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1100, 265, 4500, 3500, 4500, 7700, 1800, 1200, 815, 1500], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCDyz330WSf8fJ3c42dpCkAQ", "name": "대감동란", "url": "https://www.youtube.com/@%EB%8C%80%EA%B0%90%EB%8F%99%EB%9E%80", "source": "search_vid(노빠꾸탁재훈 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 4510, "med": 1500, "mean": 2300, "lotto": 1.53, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.33, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1000, 1100, 1500, 1100, 1100, 1200, 1500, 1500, 1100, 1800, 1500, 4100, 1200, 6000, 1700, 9500, 1200, 2100, 4000, 1800], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UC_EJmEyjP8pV5nJsA-0j9kA", "name": "예능한입 쇼츠", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%ED%95%9C%EC%9E%85%EC%87%BC%EC%B8%A0KR", "source": "search_vid(예능 나레이션 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 7, "med": 1400, "mean": 2474, "lotto": 1.77, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 200.0, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [6600, 2500, 5700, 4000, 5000, 10000, 3200, 25, 75, 32, 51, 1400, 1300, 1600, 1600, 1300, 1300, 1200, 1400, 1200], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCC8deFi6l4L7_OU7k7ka5ug", "name": "썰역전", "url": "https://www.youtube.com/@ssul_reversal", "source": "search_vid(예능 나레이션 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 227, "med": 1350, "mean": 2620, "lotto": 1.94, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 5.95, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [7, 1200, 1000, 1200, 1400, 1700, 1700, 1600, 2200, 27000, 1300, 1300, 1300, 1400, 1200, 1400, 1400, 1500, 1300, 1300], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCN5PvV8tCLgZFwKTeod1VAw", "name": "우리동네사장", "url": "https://www.youtube.com/@neighborhood-boss", "source": "search(예능 나레이션 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 187000, "med": 1250, "mean": 1410, "lotto": 1.13, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.01, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1600, 382, 1000, 1400, 309, 512, 1100, 814, 213, 968, 1700, 1400, 2100, 5800, 1800, 1200, 1300, 1200, 1500, 1900], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCTP9DpFxueSS01ek6Y5a20Q", "name": "Second Glance Films", "url": "https://www.youtube.com/@secondglancekr", "source": "search_vid(노빠꾸탁재훈 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 30, "med": 1250, "mean": 1845, "lotto": 1.48, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 18, "vs": 41.67, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1900, 5100, 61, 247, 5500, 1300, 9200, 1200, 1600, 31, 346, 193, 208, 2200, 2000, 1300, 431, 387], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCf1WveAu2ni_Hx_mmeDvCQg", "name": "재미있슈", "url": "https://www.youtube.com/@jaemiissyu", "source": "search_vid(예능 요약 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 401, "med": 1250, "mean": 2398, "lotto": 1.92, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 3.12, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1100, 2200, 13000, 1200, 1300, 1200, 1100, 1200, 1200, 1500, 1500, 3000, 9500, 1200, 1100, 55, 1300, 2200, 1000, 2100], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCn3HCuaEqwtAbe29qFdmrug", "name": "본방사수아재", "url": "https://www.youtube.com/@%EB%B3%B8%EB%B0%A9%EC%82%AC%EC%88%98%EC%95%84%EC%9E%AC", "source": "search_vid(연예인 비하인드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 9, "med": 1200, "mean": 2410, "lotto": 2.01, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 10, "vs": 133.33, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [593, 1200, 1200, 1200, 13000, 1200, 2900, 1900, 86, 819], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCTekj2iCU0VFgBtzP1_bBUw", "name": "Marcellus_KOR", "url": "https://www.youtube.com/@%EC%95%84%EB%A0%88%EC%8A%A444", "source": "search_vid(연예인 비하인드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 351, "med": 1000, "mean": 4186, "lotto": 4.19, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 2.85, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [710, 44, 10000, 1200, 18000, 17000, 168, 1000, 582, 1000, 37, 120, 1300, 576, 5900, 919, 961, 7800, 9200, 7200], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCep8VMNbZm8HvFOhME6JvxQ", "name": "비디오천국", "url": "https://www.youtube.com/@%EB%B9%84%EB%94%94%EC%98%A4%EC%B2%9C%EA%B5%AD-i2r", "source": "search_vid(핑계고 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 300, "med": 299, "mean": 813, "lotto": 2.72, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 1.0, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [365, 1500, 1700, 307, 457, 650, 4800, 197, 55, 542, 14, 4600, 22, 56, 292, 562, 19, 17, 83, 14], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCOVOYNhORzyjAacH4008zWQ", "name": "noopy-daddy", "url": "https://www.youtube.com/@noopy-daddy", "source": "search_vid(핑계고 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 2290, "med": 290, "mean": 2330, "lotto": 8.03, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.13, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [712, 529, 327, 10000, 775, 444, 252, 1500, 253, 101, 871, 61, 50, 107, 29000, 66, 215, 1100, 43, 197], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCcoxLS2Iged-LmTUZv8qYyg", "name": "별걸다숏", "url": "https://www.youtube.com/@bgdshot", "source": "search_vid(웹예능 레전드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 87, "med": 56, "mean": 490, "lotto": 8.75, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.64, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [8, 4, 1500, 18, 163, 1000, 8, 11, 92, 4, 21, 1000, 14, 1100, 10, 118, 3200, 21, 107, 1400], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UCKS_ualxHnesI08urh0lh2Q", "name": "행복찐빵공장", "url": "https://www.youtube.com/@SANHAEHAPLUS-mo5ef", "source": "search_vid(핑계고 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 1790, "med": 35, "mean": 346, "lotto": 9.89, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 20, "vs": 0.02, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [25, 102, 31, 30, 26, 29, 16, 50, 28, 100, 16, 15, 39, 1300, 1500, 1500, 1500, 28, 540, 39], "reason": "중앙값/타율 미달", "takeaway": "-"}, {"cid": "UC33tQ0xKoQa25jjRqra_59w", "name": "예능티키타카", "url": "https://www.youtube.com/@%EC%98%88%EB%8A%A5%ED%8B%B0%ED%82%A4%ED%83%80%EC%B9%B4", "source": "search_vid(웹예능 레전드 쇼츠)", "stage": "FAIL_NUM", "badge": "기준미달", "subs": 0, "med": 3, "mean": 47, "lotto": 15.67, "hit100_pct": 0.0, "hit100_cnt": 0, "hit50_pct": 0.0, "n": 3, "vs": null, "avg_dur": null, "latest_date": "", "days_ago": null, "views": [1, 3, 136], "reason": "중앙값/타율 미달", "takeaway": "-"}]};
+
+(function () {
+  const cards = D.cards;
+  let selected = new Set();
+  let memos = {};
+  let globalMemo = "";
+  let curTab = "ALL";
+  let curSort = "med";
+  let curQ = "";
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      selected = new Set(Array.isArray(saved.selected) ? saved.selected : []);
+      memos = saved.memos || {};
+      globalMemo = saved.globalMemo || "";
+    }
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        selected: Array.from(selected),
+        memos: memos,
+        globalMemo: globalMemo
+      }));
+    } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function fmt(n) {
+    n = Number(n || 0);
+    if (n >= 10000) return (n / 10000).toFixed(n >= 100000 ? 0 : 1) + "만";
+    if (n >= 1000) return (n / 1000).toFixed(1) + "천";
+    return String(n);
+  }
+
+  function sparkHtml(vs) {
+    if (!vs || !vs.length) return "";
+    const mx = Math.max(...vs, 1);
+    return "<div class='spark'>" + vs.map(v => {
+      const h = Math.max(8, Math.round((v / mx) * 100));
+      const cls = v >= 100000 ? "hi" : (v >= 50000 ? "mid" : "lo");
+      return "<i class='" + cls + "' style='height:" + h + "%' title='" + fmt(v) + "'></i>";
+    }).join("") + "</div>";
+  }
+
+  function renderCards() {
+    const el = document.getElementById("cardGrid");
+    el.innerHTML = cards.map(c => {
+      const isSel = selected.has(c.cid);
+      const t1u = "https://i.ytimg.com/vi/" + encodeURIComponent(c.top1.id) + "/oar2.jpg";
+      const t2u = "https://i.ytimg.com/vi/" + encodeURIComponent(c.top2.id) + "/oar2.jpg";
+      const t1f = "https://i.ytimg.com/vi/" + encodeURIComponent(c.top1.id) + "/hqdefault.jpg";
+      const t2f = "https://i.ytimg.com/vi/" + encodeURIComponent(c.top2.id) + "/hqdefault.jpg";
+      return (
+        "<div class='card" + (isSel ? " selected" : "") + "' data-cid='" + esc(c.cid) + "'>" +
+          "<div class='c-top'>" +
+            "<span class='grp-chip" + (c.group === "순수 예능 직격" ? " main" : "") + "'>" + esc(c.group) + "</span>" +
+            "<span class='c-badge " + esc(c.stage) + "'>" + esc(c.badge) + "</span>" +
+            "<span class='c-pick'>" + (isSel ? "✅ 선택됨" : "클릭 선택") + "</span>" +
+          "</div>" +
+          "<div class='c-title-row'>" +
+            "<a href='" + esc(c.url) + "' target='_blank' rel='noopener' onclick='event.stopPropagation()'>" + esc(c.name) + " ↗</a>" +
+            sparkHtml(c.views) +
+          "</div>" +
+          "<div class='thumbs'>" +
+            "<div class='th-box'><img src='" + t1u + "' data-fb='" + t1f + "' alt='TOP1' loading='lazy'><div class='th-cap'>TOP1 " + fmt(c.top1.views) + " · " + esc(c.top1.title) + "</div></div>" +
+            "<div class='th-box'><img src='" + t2u + "' data-fb='" + t2f + "' alt='TOP2' loading='lazy'><div class='th-cap t2'>TOP2 " + fmt(c.top2.views) + " · " + esc(c.top2.title) + "</div></div>" +
+          "</div>" +
+          "<div class='c-nums'>" +
+            "<div><small>중앙20 (구독 " + fmt(c.subs) + ")</small><b class='" + (c.med >= 100000 ? "v-g" : "v-a") + "'>" + fmt(c.med) + "</b></div>" +
+            "<div><small>타율 (10만/5만)</small><b>" + c.hit100_pct + "% / " + c.hit50_pct + "%</b></div>" +
+            "<div><small>V/S · 로또</small><b>" + (c.vs ?? "-") + "x · <span class='" + (c.lotto >= 5 ? "v-r" : "") + "'>" + c.lotto + "x</span></b></div>" +
+            "<div><small>평균길이 · 최신</small><b>" + (c.avg_dur ?? "-") + "초 · " + esc(String(c.latest_date || "-").slice(5)) + "</b></div>" +
+          "</div>" +
+          "<div class='c-detail'>" +
+            "<div><b>화면틀:</b> " + esc(c.layout) + "</div>" +
+            "<div><b>유형/나레이션:</b> " + esc(c.format_tag) + " <span class='muted'>(" + esc(c.narration_note) + ")</span></div>" +
+            "<div><b>난이도/맥락:</b> " + esc(c.difficulty) + " | " + esc(c.context_score) + "</div>" +
+            "<div><b>J1 저작권:</b> <span class='" + (c.j1_safety.startsWith("주의") ? "warn-t" : "") + "'>" + esc(c.j1_safety) + "</span></div>" +
+            "<div><b>내부 반증:</b> " + esc(c.falsification) + "</div>" +
+            "<div><b>적용 포인트:</b> " + esc(c.takeaway) + "</div>" +
+          "</div>" +
+          "<div class='c-links' onclick='event.stopPropagation()'>" +
+            "<a href='https://www.youtube.com/shorts/" + encodeURIComponent(c.top1.id) + "' target='_blank' rel='noopener'>TOP1 보기 ↗</a>" +
+            "<a href='https://www.youtube.com/shorts/" + encodeURIComponent(c.top2.id) + "' target='_blank' rel='noopener'>TOP2 보기 ↗</a>" +
+            "<a href='https://www.youtube.com/shorts/" + encodeURIComponent(c.bot1.id) + "' target='_blank' rel='noopener'>BOT(" + fmt(c.bot1.views) + ") 보기 ↗</a>" +
+          "</div>" +
+          "<input type='text' class='c-memo' data-mcid='" + esc(c.cid) + "' placeholder='" + esc(c.name) + " 메모 (예: 이 화면틀에 브릿지 TTS만 추가)' value='" + esc(memos[c.cid] || "") + "'>" +
+        "</div>"
+      );
+    }).join("");
+
+    el.querySelectorAll("img[data-fb]").forEach(img => {
+      img.addEventListener("error", () => {
+        const fb = img.getAttribute("data-fb");
+        if (fb) { img.removeAttribute("data-fb"); img.src = fb; }
+      });
+    });
+    el.querySelectorAll(".c-memo").forEach(inp => {
+      inp.addEventListener("click", e => e.stopPropagation());
+      inp.addEventListener("input", () => {
+        memos[inp.getAttribute("data-mcid")] = inp.value;
+        save();
+      });
+    });
+    el.querySelectorAll(".card").forEach(div => {
+      div.addEventListener("click", () => {
+        const cid = div.getAttribute("data-cid");
+        if (selected.has(cid)) selected.delete(cid);
+        else selected.add(cid);
+        save();
+        renderCards();
+      });
+    });
+    document.getElementById("selCount").textContent = "선택됨: " + selected.size + " / " + cards.length;
+  }
+
+  window._setMemo = function (cid, val) {
+    memos[cid] = val;
+    save();
+  };
+
+  const traps = D.rows.filter(r => r.stage === "HOLD_YPP" || r.stage === "HOLD_DORMANT");
+  document.getElementById("trapGrid").innerHTML = traps.map(r => (
+    "<div class='trap-card " + (r.stage === "HOLD_YPP" ? "danger" : "") + "'>" +
+      "<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;'>" +
+        "<a href='" + esc(r.url) + "' target='_blank' rel='noopener'>" + esc(r.name) + " ↗</a>" +
+        "<span class='st-chip st-" + esc(r.stage) + "'>" + esc(r.badge) + "</span>" +
+      "</div>" +
+      "<div class='muted' style='margin-bottom:4px;'>중앙 " + fmt(r.med) + " · 100k " + r.hit100_pct + "% · 구독 " + fmt(r.subs) + " · 평균 " + (r.avg_dur ?? "-") + "초 · 최신 " + esc(r.latest_date || "-") + "</div>" +
+      "<div><b>사유:</b> " + esc(r.reason) + "</div>" +
+      "<div class='muted' style='margin-top:2px;'>결론: " + esc(r.takeaway) + "</div>" +
+    "</div>"
+  )).join("");
+
+  function renderTable() {
+    let list = D.rows.slice();
+    if (curTab === "ALL_PASS") list = list.filter(r => r.stage === "ALL_PASS");
+    else if (curTab === "NEAR_PASS") list = list.filter(r => r.stage === "NEAR_PASS");
+    else if (curTab === "HOLD") list = list.filter(r => r.stage === "HOLD_YPP" || r.stage === "HOLD_DORMANT");
+    else if (curTab === "FAIL_NUM") list = list.filter(r => r.stage === "FAIL_NUM");
+
+    if (curQ.trim()) {
+      const q = curQ.trim().toLowerCase();
+      list = list.filter(r => (r.name + " " + r.source + " " + r.reason + " " + r.takeaway).toLowerCase().includes(q));
+    }
+
+    list.sort((a, b) => {
+      if (curSort === "med") return (b.med || 0) - (a.med || 0);
+      if (curSort === "pct") return (b.hit100_pct || 0) - (a.hit100_pct || 0) || (b.med || 0) - (a.med || 0);
+      if (curSort === "vs") return (b.vs || 0) - (a.vs || 0);
+      if (curSort === "date") return (b.latest_date || "0").localeCompare(a.latest_date || "0") || (b.med || 0) - (a.med || 0);
+      return 0;
+    });
+
+    document.getElementById("tbody").innerHTML = list.map((r, i) => (
+      "<tr>" +
+        "<td class='num'>" + (i + 1) + "</td>" +
+        "<td><span class='st-chip st-" + esc(r.stage) + "'>" + esc(r.stage) + "</span></td>" +
+        "<td><a href='" + esc(r.url) + "' target='_blank' rel='noopener'>" + esc(r.name) + "</a><div class='muted'>" + esc(r.source) + "</div></td>" +
+        "<td class='num'>" + fmt(r.subs) + "</td>" +
+        "<td class='num'><span class='" + (r.med >= 100000 ? "v-g" : (r.med >= 50000 ? "v-a" : "")) + "'>" + fmt(r.med) + "</span></td>" +
+        "<td class='num'>" + fmt(r.mean) + "<div class='muted'>로또 <span class='" + (r.lotto >= 5 ? "v-r" : "") + "'>" + r.lotto + "x</span></div></td>" +
+        "<td class='num'>" + r.hit100_pct + "%<div class='muted'>" + r.hit100_cnt + "/" + r.n + "편</div></td>" +
+        "<td class='num'>" + (r.vs ?? "-") + "x</td>" +
+        "<td>" + sparkHtml(r.views) + "</td>" +
+        "<td class='muted'>" + esc(r.latest_date || "-") + (r.avg_dur ? "<br>" + r.avg_dur + "초" : "") + "</td>" +
+        "<td style='min-width:220px;max-width:340px;'>" + esc(r.takeaway !== "-" ? r.takeaway : r.reason) + "</td>" +
+      "</tr>"
+    )).join("");
+  }
+
+  function selAll() { cards.forEach(c => selected.add(c.cid)); save(); renderCards(); }
+  function clrAll() { selected.clear(); save(); renderCards(); }
+  document.getElementById("selAllBtn").addEventListener("click", selAll);
+  document.getElementById("selAllBtn2").addEventListener("click", selAll);
+  document.getElementById("clrAllBtn").addEventListener("click", clrAll);
+  document.getElementById("clrAllBtn2").addEventListener("click", clrAll);
+
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+    curTab = b.getAttribute("data-tab");
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === b));
+    renderTable();
+  }));
+  document.querySelectorAll(".sort-btn").forEach(b => b.addEventListener("click", () => {
+    curSort = b.getAttribute("data-sort");
+    document.querySelectorAll(".sort-btn").forEach(x => x.classList.toggle("active", x === b));
+    renderTable();
+  }));
+  document.getElementById("searchInput").addEventListener("input", e => { curQ = e.target.value; renderTable(); });
+
+  const gm = document.getElementById("globalMemo");
+  gm.value = globalMemo;
+  gm.addEventListener("input", () => { globalMemo = gm.value; save(); });
+
+  function setSt(msg, ok) {
+    const el = document.getElementById("st");
+    el.textContent = msg;
+    el.style.color = ok ? "#34d399" : "#f87171";
+  }
+
+  document.getElementById("sendBtn").addEventListener("click", async () => {
+    if (!selected.size && !globalMemo.trim()) {
+      setSt("최소 1개 채널을 선택하거나 메모를 입력해 주세요.", false);
+      return;
+    }
+    const lines = [
+      "채널: 잼있쓔",
+      "잼있쓔 (예능 짜집기+나레이션 1~2단계 거름망 후보 선택 → 3~4단계 정밀해부 및 화면틀 설계 요청)"
+    ];
+    cards.forEach(c => {
+      if (!selected.has(c.cid)) return;
+      const cm = (memos[c.cid] || "").trim();
+      lines.push("- " + c.name + " (" + c.url + ") | " + c.format_tag + " | 중앙20 " + fmt(c.med) + " · 100k타율 " + c.hit100_pct + "% · V/S " + (c.vs ?? "-") + "x" + (cm ? " | 메모: " + cm : ""));
+    });
+    if (globalMemo.trim()) lines.push("전체 메모: " + globalMemo.trim());
+    setSt("전송 중...", true);
+    try {
+      const res = await fetch("http://127.0.0.1:8788/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: lines.join("\n") })
+      });
+      if (!res.ok) { setSt("전송 실패 (HTTP " + res.status + ")", false); return; }
+      setSt("전송 완료! (" + selected.size + "곳 → agy 창 전달됨)", true);
+    } catch (e) {
+      setSt("전송 서버 연결 실패 (127.0.0.1:8788 확인 필요)", false);
+    }
+  });
+
+  renderCards();
+  renderTable();
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798422155 -->
