@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>올때메로나 모바일 선택 7편 완성 확인 (M01·M02·M03·M05·M04·M09·M08)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 14px 90px;
+    background: #0b1120; color: #f1f5f9;
+    font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .meta-head { font-size: 13px; color: #94a3b8; margin-bottom: 8px; white-space: pre-line; }
+  h1 { margin: 0 0 10px; font-size: 24px; letter-spacing: -0.02em; }
+  .fix-banner {
+    background: linear-gradient(90deg, #064e3b, #0f172a);
+    border: 1px solid #10b981; border-left: 5px solid #34d399;
+    padding: 12px 14px; border-radius: 10px; font-size: 13.5px;
+    color: #d1fae5; margin-bottom: 14px;
+  }
+  .fix-banner ul { margin: 6px 0 0 18px; padding: 0; }
+  .fix-banner li { margin: 2px 0; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: #111827; border: 1px solid #334155;
+    padding: 10px 12px; border-radius: 12px; margin-bottom: 16px;
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .toolbar button {
+    border: 1px solid #475569; background: #1e293b; color: #f8fafc;
+    padding: 8px 12px; border-radius: 9px; font-weight: 700; cursor: pointer;
+    font-size: 13px;
+  }
+  .toolbar button.send { background: #2563eb; border-color: #3b82f6; margin-left: auto; }
+  #st { font-size: 13px; color: #38bdf8; font-weight: 700; width: 100%; margin-top: 4px; min-height: 18px; }
+  .card { background: #111827; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+  .card.picked-like { border-color: #22c55e; box-shadow: 0 0 0 2px #22c55e inset; background: #0d1f18; }
+  .card.picked-dislike { border-color: #ef4444; box-shadow: 0 0 0 2px #ef4444 inset; background: #231215; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .badge { display: inline-block; background: #facc15; color: #0b1120; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+  .kpi-chip { font-size: 12px; color: #93c5fd; font-weight: 700; background: #0f172a; padding: 3px 9px; border-radius: 999px; border: 1px solid #334155; }
+  .card h2 { margin: 4px 0 8px; font-size: 20px; }
+  .note-line { font-size: 12.5px; color: #fde68a; background: rgba(245,158,11,0.1); border-left: 3px solid #f59e0b; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 6px 12px; background: #0f172a; padding: 10px 12px;
+    border-radius: 10px; font-size: 12.5px; color: #e2e8f0; margin-bottom: 12px;
+  }
+  .meta-grid b { color: #94a3b8; margin-right: 4px; }
+  .meta-grid .span2 { grid-column: 1 / -1; }
+  .media-row { display: grid; grid-template-columns: 310px 1fr; gap: 14px; align-items: start; }
+  video { width: 100%; max-width: 310px; border-radius: 10px; background: #000; }
+  .thumbs { display: flex; flex-direction: column; gap: 8px; }
+  .thumb-label { font-size: 12px; color: #94a3b8; font-weight: 700; }
+  .thumb-full { width: 100%; max-width: 240px; border-radius: 8px; border: 1px solid #334155; }
+  .thumb-grid { width: 100%; border-radius: 8px; border: 1px solid #334155; }
+  .desc-box { margin-top: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 8px 12px; }
+  .desc-box summary { cursor: pointer; font-weight: 700; font-size: 13px; color: #cbd5e1; }
+  .desc-box pre { margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; color: #e2e8f0; font-family: inherit; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn-pick {
+    flex: 1; min-width: 150px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #475569; background: #1e293b; color: #e2e8f0;
+    font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  .btn-like.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .btn-dislike.active { background: #dc2626; border-color: #f87171; color: #fff; }
+  .memo {
+    width: 100%; min-height: 52px; margin-top: 10px; padding: 8px 10px;
+    border-radius: 9px; border: 1px solid #334155; background: #0f172a;
+    color: #f8fafc; font-size: 13px; resize: vertical;
+  }
+  @media (max-width: 720px) {
+    .media-row { grid-template-columns: 1fr; }
+    .thumb-full { max-width: 100%; }
+  }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-head">채널: 올때메로나
+유형: 올때메로나 모바일 선택 7편 완성 확인 (M01·M02·M03·M05·M04·M09·M08)</div>
+  <h1>올때메로나 모바일 선택 7편 완성 확인</h1>
+  <div class="fix-banner">
+    <b>짧주 실사 규격 · Fenrir(짧주말투) · 100% 실사·캡처 · 금지어 0건 · UTF-8 no BOM CRLF</b> (초기 선택 0개 · 대기 폴더 미투입 · 취침모드 크롬 미오픈)
+    <ul>
+      <li>배치1(M01·M02·M03·M05) + 배치2(M04·M09·M08) 총 7편 전량 완성 · 직접 청취 + 앞단 3점 크롭 확인 완료</li>
+      <li>모바일 링크에서 바로 선택·전송 가능 (원본 .mp4는 각 작업 폴더 out\ 보관 중)</li>
+    </ul>
+  </div>
+  <div class="toolbar">
+    <button type="button" id="btnAll">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" id="btnClear">☐ 전체 해제</button>
+    <button type="button" id="btnSend" class="send">🚀 선택 전송</button>
+    <div id="st">초기 선택: 0개</div>
+  </div>
+  
+  <section class="card" data-code="M01">
+    <div class="card-head">
+      <span class="badge">M01 · 올때메로나 · 짧주 실사</span>
+      <span class="kpi-chip">44.27s · 18.69MB · A/V 0.0131s · 금지어 0건</span>
+    </div>
+    <h2>좌석 3개에 75만 원, 항공사 숨은 계산법</h2>
+    <div class="note-line"><b>선택 각도</b> — [꼬리물기 · 항공사수익성] 빈 좌석 3개 75만 원, 저가항공이 반려견에 목매는 계산법</div>
+    <div class="meta-grid">
+      <div><b>길이</b> 44.27s</div>
+      <div><b>용량</b> 18.69MB</div>
+      <div><b>싱크차</b> 0.0131s</div>
+      <div><b>음성</b> Fenrir (짧주말투)</div>
+      <div class="span2"><b>원석 링크</b> <a href="https://www.youtube.com/shorts/6jPIbHvqV4k" target="_blank" rel="noopener" style="color:#60a5fa;word-break:break-all">https://www.youtube.com/shorts/6jPIbHvqV4k</a></div>
+    </div>
+    <div class="media-row">
+      <video controls preload="metadata" poster="./assets/img_01.jpg" src="file:///C:/Users/pcom/Desktop/볼케이노작업/짧주_실사/짧주실사작업/20261229_M01_반려견전용기75만/out/[올때메로나] 좌석 3개에 75만 원, 항공사 숨은 계산법.mp4"></video>
+      <div class="thumbs">
+        <div class="thumb-label">커버 미리보기 (1.0초)</div>
+        <img class="thumb-full" src="./assets/img_01.jpg" alt="M01 썸네일">
+        <div class="thumb-label" style="margin-top:8px">앞단 3점 크롭 확인 시트</div><img class="thumb-grid" src="./assets/img_02.jpg" alt="M01 3점 크롭">
+      </div>
+    </div>
+    <details class="desc-box">
+      <summary>설명란 (.txt) 미리보기</summary>
+      <pre>[제목]
+좌석 3개에 75만 원, 항공사 숨은 계산법
+
+[제목 후보 5개]
+1. 좌석 3개에 75만 원, 항공사 숨은 계산법
+2. 비수기 빈 좌석 채우려 만든 반려견 전용기의 정체
+3. 일반석 4배인데 완판된 강아지 전용 비행기
+4. 보호자 둘에 강아지 하나, 75만 원짜리 한 줄 판매
+5. 항공사들이 반려견 전용 노선에 눈독 들이는 이유
+
+[설명]
+김포에서 제주 왕복 75만 원짜리 반려견 전용기가 연달아 완판됐습니다. 보호자 2명과 반려견 1마리가 한 줄 3석을 통째로 묶어 좌석당 25만 원에 팔리는 구조, 수의사 동행과 이륙 15분 뒤 덮개 개방까지 항공사 수익 계산법과 알레르기 우려·반려인 호응 양쪽 반응을 정리했습니다.
+
+출처: SBS 8뉴스
+
+[해시태그]
+#반려견전용기 #제주항공 #포동 #반려동물여행 #항공사이야기 #제주여행 #생활경제</pre>
+    </details>
+    <div class="actions">
+      <button type="button" class="btn-pick btn-like" data-code="M01" data-val="like">👍 좋아</button>
+      <button type="button" class="btn-pick btn-dislike" data-code="M01" data-val="dislike">👎 별로</button>
+    </div>
+    <textarea class="memo" data-code="M01" placeholder="M01 메모 (고칠 점 등)"></textarea>
+  </section>
+  <section class="card" data-code="M02">
+    <div class="card-head">
+      <span class="badge">M02 · 올때메로나 · 짧주 실사</span>
+      <span class="kpi-chip">40.03s · 15.14MB · A/V 0.0180s · 금지어 0건</span>
+    </div>
+    <h2>억울해서 간 분심위, 소송 안 가면 손해?</h2>
+    <div class="note-line"><b>선택 각도</b> — [댓글·숨은이면 · 분심위함정] 억울해서 간 과실 분쟁심의위, 소송 안 가면 내 돈만 날린다?</div>
+    <div class="meta-grid">
+      <div><b>길이</b> 40.03s</div>
+      <div><b>용량</b> 15.14MB</div>
+      <div><b>싱크차</b> 0.0180s</div>
+      <div><b>음성</b> Fenrir (짧주말투)</div>
+      <div class="span2"><b>원석 링크</b> <a href="https://www.youtube.com/shorts/6tlFOgbZvuY" target="_blank" rel="noopener" style="color:#60a5fa;word-break:break-all">https://www.youtube.com/shorts/6tlFOgbZvuY</a></div>
+    </div>
+    <div class="media-row">
+      <video controls preload="metadata" poster="./assets/img_03.jpg" src="file:///C:/Users/pcom/Desktop/볼케이노작업/짧주_실사/짧주실사작업/20261229_M02_분심위과실함정/out/[올때메로나] 억울해서 간 분심위, 소송 안 가면 손해.mp4"></video>
+      <div class="thumbs">
+        <div class="thumb-label">커버 미리보기 (1.0초)</div>
+        <img class="thumb-full" src="./assets/img_03.jpg" alt="M02 썸네일">
+        <div class="thumb-label" style="margin-top:8px">앞단 3점 크롭 확인 시트</div><img class="thumb-grid" src="./assets/img_04.jpg" alt="M02 3점 크롭">
+      </div>
+    </div>
+    <details class="desc-box">
+      <summary>설명란 (.txt) 미리보기</summary>
+      <pre>[제목]
+억울해서 간 분심위, 소송 안 가면 손해?
+
+[제목 후보 5개]
+1. 억울해서 간 분심위, 소송 안 가면 손해?
+2. 교통사고 과실 분쟁심의위, 1심까지 가면 결과는 같을까
+3. 연 13만 건 몰리는 분심위, 90%가 여기서 끝나는 이유
+4. 억울해서 분심위 갔는데 결국 보험사만 웃는 구조
+5. 자동차 사고 과실 비율 다툴 때 꼭 알아야 할 분심위 현실
+
+[설명]
+교통사고 과실 비율이 억울해 찾게 되는 자동차사고 과실비율 분쟁심의위원회(분심위). 한 해 13만 건 이상 접수되고 약 90%가 합의 종결되며, 소송으로 가도 1심에서 85~90%는 분심위 결과가 그대로 유지됩니다. 분심위를 거칠 때 현실적으로 따져봐야 할 비용과 구조적 한계를 짚어봤습니다.
+
+출처: 서울경제TV
+
+[해시태그]
+#분심위 #과실비율 #교통사고 #자동차보험 #보험상식 #운전꿀팁 #생활법률</pre>
+    </details>
+    <div class="actions">
+      <button type="button" class="btn-pick btn-like" data-code="M02" data-val="like">👍 좋아</button>
+      <button type="button" class="btn-pick btn-dislike" data-code="M02" data-val="dislike">👎 별로</button>
+    </div>
+    <textarea class="memo" data-code="M02" placeholder="M02 메모 (고칠 점 등)"></textarea>
+  </section>
+  <section class="card" data-code="M03">
+    <div class="card-head">
+      <span class="badge">M03 · 올때메로나 · 짧주 실사</span>
+      <span class="kpi-chip">44.00s · 16.78MB · A/V 0.0000s · 금지어 0건</span>
+    </div>
+    <h2>2배 배상 물어주고 5배로 다시 파는 숙소</h2>
+    <div class="note-line"><b>선택 각도</b> — [댓글·숨은이면 · 배상금역전] 예약 취소 위약금 2배 물어주고 방값 5배 올려 돈 버는 숙소</div>
+    <div class="meta-grid">
+      <div><b>길이</b> 44.00s</div>
+      <div><b>용량</b> 16.78MB</div>
+      <div><b>싱크차</b> 0.0000s</div>
+      <div><b>음성</b> Fenrir (짧주말투)</div>
+      <div class="span2"><b>원석 링크</b> <a href="https://www.youtube.com/shorts/BPMe9x8ADCY" target="_blank" rel="noopener" style="color:#60a5fa;word-break:break-all">https://www.youtube.com/shorts/BPMe9x8ADCY</a></div>
+    </div>
+    <div class="media-row">
+      <video controls preload="metadata" poster="./assets/img_05.jpg" src="file:///C:/Users/pcom/Desktop/볼케이노작업/짧주_실사/짧주실사작업/20261229_M03_숙박취소2배배상역전/out/[올때메로나] 2배 배상 물어주고 5배로 다시 파는 숙소.mp4"></video>
+      <div class="thumbs">
+        <div class="thumb-label">커버 미리보기 (1.0초)</div>
+        <img class="thumb-full" src="./assets/img_05.jpg" alt="M03 썸네일">
+        <div class="thumb-label" style="margin-top:8px">앞단 3점 크롭 확인 시트</div><img class="thumb-grid" src="./assets/img_06.jpg" alt="M03 3점 크롭">
+      </div>
+    </div>
+    <details class="desc-box">
+      <summary>설명란 (.txt) 미리보기</summary>
+      <pre>[제목]
+2배 배상 물어주고 5배로 다시 파는 숙소
+
+[제목 후보 5개]
+1. 2배 배상 물어주고 5배로 다시 파는 숙소
+2. 공정위 숙박 2배 배상 기준에도 바가지가 안 멈추는 이유
+3. 10만 원 방 취소하고 70만 원에 다시 올리는 계산법
+4. 공연 성수기 예약 강제 취소, 2배 배상만으로 충분할까
+5. 소비자분쟁해결기준 개정안이 권고 수준에 그치는 한계
+
+[설명]
+대규모 공연이나 지역축제를 앞두고 기존 숙박 예약을 일방적으로 취소해 요금을 몇 배로 올려 파는 문제가 이어지자 공정거래위원회가 총 숙박요금의 200%(2배)를 배상하도록 하는 분쟁해결기준 개정안을 내놨습니다. 하지만 배상금을 물어주고도 수십만 원이 남는 가격 역전 구조와 권고 기준이라는 한계, 영업정지 등 추가 제재가 필요한 이유를 정리했습니다.
+
+출처: YTN, 연합뉴스TV
+
+[해시태그]
+#숙박바가지 #공정거래위원회 #소비자분쟁해결기준 #예약취소 #2배배상 #생활경제 #소비자정보</pre>
+    </details>
+    <div class="actions">
+      <button type="button" class="btn-pick btn-like" data-code="M03" data-val="like">👍 좋아</button>
+      <button type="button" class="btn-pick btn-dislike" data-code="M03" data-val="dislike">👎 별로</button>
+    </div>
+    <textarea class="memo" data-code="M03" placeholder="M03 메모 (고칠 점 등)"></textarea>
+  </section>
+  <section class="card" data-code="M05">
+    <div class="card-head">
+      <span class="badge">M05 · 올때메로나 · 짧주 실사</span>
+      <span class="kpi-chip">46.90s · 19.58MB · A/V 0.0000s · 금지어 0건</span>
+    </div>
+    <h2>옆 동네는 통과인데 우리 동네만 과태료?</h2>
+    <div class="note-line"><b>선택 각도</b> — [댓글·숨은이면 · 지자체함정] 옆 동네는 일반쓰레기인데 우리 동네만 과태료 10만 원?</div>
+    <div class="meta-grid">
+      <div><b>길이</b> 46.90s</div>
+      <div><b>용량</b> 19.58MB</div>
+      <div><b>싱크차</b> 0.0000s</div>
+      <div><b>음성</b> Fenrir (짧주말투)</div>
+      <div class="span2"><b>원석 링크</b> <a href="https://www.youtube.com/shorts/Jron4hphKW0" target="_blank" rel="noopener" style="color:#60a5fa;word-break:break-all">https://www.youtube.com/shorts/Jron4hphKW0</a></div>
+    </div>
+    <div class="media-row">
+      <video controls preload="metadata" poster="./assets/img_07.jpg" src="file:///C:/Users/pcom/Desktop/볼케이노작업/짧주_실사/짧주실사작업/20261229_M05_분리배출지자체과태료/out/[올때메로나] 옆 동네는 통과인데 우리 동네만 과태료.mp4"></video>
+      <div class="thumbs">
+        <div class="thumb-label">커버 미리보기 (1.0초)</div>
+        <img class="thumb-full" src="./assets/img_07.jpg" alt="M05 썸네일">
+        <div class="thumb-label" style="margin-top:8px">앞단 3점 크롭 확인 시트</div><img class="thumb-grid" src="./assets/img_08.jpg" alt="M05 3점 크롭">
+      </div>
+    </div>
+    <details class="desc-box">
+      <summary>설명란 (.txt) 미리보기</summary>
+      <pre>[제목]
+옆 동네는 통과인데 우리 동네만 과태료?
+
+[제목 후보 5개]
+1. 옆 동네는 통과인데 우리 동네만 과태료?
+2. 고무장갑 버리는 법이 강남구랑 강동구랑 다른 이유
+3. 1차 10만 원에서 3차 30만 원, 분리배출 과태료 주의
+4. 똑같이 종량제에 버렸는데 동네마다 단속 기준이 다른 현실
+5. 파봉 단속까지 하는 지자체 분리수거 기준 꼭 확인하는 법
+
+[설명]
+고무장갑이나 슬리퍼처럼 헷갈리는 생활폐기물은 전국 통일 기준이 아니라 시군구 조례마다 배출 방식이 다릅니다. 서울 강남구와 강동구, 강원 춘천시의 실제 안내 차이부터 1차 10만 원, 2차 20만 원, 3차 이상 30만 원으로 뛰는 과태료와 파봉 단속 사례까지 한 번에 정리했습니다.
+
+출처: SBS 뉴스
+
+[해시태그]
+#분리배출 #분리수거 #과태료 #고무장갑버리는법 #지자체조례 #생활정보 #생활상식</pre>
+    </details>
+    <div class="actions">
+      <button type="button" class="btn-pick btn-like" data-code="M05" data-val="like">👍 좋아</button>
+      <button type="button" class="btn-pick btn-dislike" data-code="M05" data-val="dislike">👎 별로</button>
+    </div>
+    <textarea class="memo" data-code="M05" placeholder="M05 메모 (고칠 점 등)"></textarea>
+  </section>
+  <section class="card" data-code="M04">
+    <div class="card-head">
+      <span class="badge">M04 · 올때메로나 · 짧주 실사</span>
+      <span class="kpi-chip">41.33s · 13.54MB · A/V 0.0227s · 금지어 0건</span>
+    </div>
+    <h2>수입차 옆 피하다가 대물 10억 올린 이유</h2>
+    <div class="note-line"><b>선택 각도</b> — [댓글·숨은이면 · 대물한도] 수입차 옆자리 피하다가 내 자동차보험 대물 10억으로 올린 이유</div>
+    <div class="meta-grid">
+      <div><b>길이</b> 41.33s</div>
+      <div><b>용량</b> 13.54MB</div>
+      <div><b>싱크차</b> 0.0227s</div>
+      <div><b>음성</b> Fenrir (짧주말투)</div>
+      <div class="span2"><b>원석 링크</b> <a href="https://www.youtube.com/shorts/pDm-DR6WLxI" target="_blank" rel="noopener" style="color:#60a5fa;word-break:break-all">https://www.youtube.com/shorts/pDm-DR6WLxI</a></div>
+    </div>
+    <div class="media-row">
+      <video controls preload="metadata" poster="./assets/img_09.jpg" src="file:///C:/Users/pcom/Desktop/볼케이노작업/짧주_실사/짧주실사작업/20261229_M04_수입차대물한도10억/out/[올때메로나] 수입차 옆 피하다가 대물 10억 올린 이유.mp4"></video>
+      <div class="thumbs">
+        <div class="thumb-label">커버 미리보기 (1.0초)</div>
+        <img class="thumb-full" src="./assets/img_09.jpg" alt="M04 썸네일">
+        <div class="thumb-label" style="margin-top:8px">앞단 3점 크롭 확인 시트</div><img class="thumb-grid" src="./assets/img_10.jpg" alt="M04 3점 크롭">
+      </div>
+    </div>
+    <details class="desc-box">
+      <summary>설명란 (.txt) 미리보기</summary>
+      <pre>[제목]
+수입차 옆 피하다가 대물 10억 올린 이유
+
+[제목 후보 5개]
+1. 수입차 옆 피하다가 대물 10억 올린 이유
+2. 수입차 수리비 2.5배 현실, 대물 2억이면 부족할까
+3. 커피 몇 잔 값으로 대물 2억을 10억으로 올리는 계산법
+4. 범퍼 살짝 긁었는데 수백만 원, 자동차보험 한도 체크법
+5. 운전자 절반 이상이 대물 10억 선택하는 진짜 이유
+
+[설명]
+도로 위 고가 수입차 비중이 늘어나면서 접촉사고 시 수리비 부담도 크게 뛰었습니다. 보험개발원 기준 수입차 평균 수리비는 국산차의 2.5배 이상, 부품비는 3.7~3.8배에 달하며 첨단 센서 교체와 대차료까지 더해집니다. 대물배상 2억 원에서 10억 원으로 한도를 올려도 연간 추가 보험료가 1~3만 원 안팎에 불과한 가성비 구조를 정리했습니다.
+
+출처: MBC뉴스, TV조선
+
+[해시태그]
+#자동차보험 #대물배상 #대물10억 #수입차수리비 #운전상식 #보험꿀팁 #생활경제</pre>
+    </details>
+    <div class="actions">
+      <button type="button" class="btn-pick btn-like" data-code="M04" data-val="like">👍 좋아</button>
+      <button type="button" class="btn-pick btn-dislike" data-code="M04" data-val="dislike">👎 별로</button>
+    </div>
+    <textarea class="memo" data-code="M04" placeholder="M04 메모 (고칠 점 등)"></textarea>
+  </section>
+  <section class="card" data-code="M09">
+    <div class="card-head">
+      <span class="badge">M09 · 올때메로나 · 짧주 실사</span>
+      <span class="kpi-chip">43.93s · 14.57MB · A/V 0.0061s · 금지어 0건</span>
+    </div>
+    <h2>보일러 지원금 믿고 추가금 호구 잡힌 이유</h2>
+    <div class="note-line"><b>선택 각도</b> — [꼬리물기 · 지원금함정] 보일러 바꿀 때 정부 지원금 챙기려다 오히려 호구 잡히는 견적서</div>
+    <div class="meta-grid">
+      <div><b>길이</b> 43.93s</div>
+      <div><b>용량</b> 14.57MB</div>
+      <div><b>싱크차</b> 0.0061s</div>
+      <div><b>음성</b> Fenrir (짧주말투)</div>
+      <div class="span2"><b>원석 링크</b> <a href="https://n.news.naver.com/article/014/0005625436" target="_blank" rel="noopener" style="color:#60a5fa;word-break:break-all">https://n.news.naver.com/article/014/0005625436</a></div>
+    </div>
+    <div class="media-row">
+      <video controls preload="metadata" poster="./assets/img_11.jpg" src="file:///C:/Users/pcom/Desktop/볼케이노작업/짧주_실사/짧주실사작업/20261229_M09_보일러지원금추가금/out/[올때메로나] 보일러 지원금 믿고 추가금 호구 잡힌 이유.mp4"></video>
+      <div class="thumbs">
+        <div class="thumb-label">커버 미리보기 (1.0초)</div>
+        <img class="thumb-full" src="./assets/img_11.jpg" alt="M09 썸네일">
+        <div class="thumb-label" style="margin-top:8px">앞단 3점 크롭 확인 시트</div><img class="thumb-grid" src="./assets/img_12.jpg" alt="M09 3점 크롭">
+      </div>
+    </div>
+    <details class="desc-box">
+      <summary>설명란 (.txt) 미리보기</summary>
+      <pre>[제목]
+보일러 지원금 믿고 추가금 호구 잡힌 이유
+
+[제목 후보 5개]
+1. 보일러 지원금 믿고 추가금 호구 잡힌 이유
+2. 친환경 보일러 기본 설치 70만 원이 180만 원 되는 구조
+3. 보일러 교체 전 연통과 배관 견적서 꼭 확인해야 하는 이유
+4. 일반 가구 10만 원 종료 후 취약계층 60만 원 지원금 총정리
+5. 콘덴싱 보일러 바꿀 때 현장 추가금 폭탄 피하는 법
+
+[설명]
+친환경 콘덴싱 보일러 교체 시 일반 가구 10만 원 보조금은 종료됐고 현재는 기초수급·차상위 등 취약계층 대상 60만 원 지원(지자체 예산 소진 시 마감)이 운영됩니다. 기본 설치 포함가 광고만 믿고 불렀다가 상향 구배 스테인리스 전용 연통, 엘보, 벽 천공, 응축수 배관·열선, 배관 연장 비용이 붙어 총 견적이 120~180만 원까지 뛰는 구조와 사전 체크 포인트를 정리했습니다.
+
+출처: 울산MBC, SBS 뉴스
+
+[해시태그]
+#친환경보일러 #콘덴싱보일러 #보일러교체 #보일러지원금 #추가비용 #난방비 #생활정보</pre>
+    </details>
+    <div class="actions">
+      <button type="button" class="btn-pick btn-like" data-code="M09" data-val="like">👍 좋아</button>
+      <button type="button" class="btn-pick btn-dislike" data-code="M09" data-val="dislike">👎 별로</button>
+    </div>
+    <textarea class="memo" data-code="M09" placeholder="M09 메모 (고칠 점 등)"></textarea>
+  </section>
+  <section class="card" data-code="M08">
+    <div class="card-head">
+      <span class="badge">M08 · 올때메로나 · 짧주 실사</span>
+      <span class="kpi-chip">43.97s · 14.88MB · A/V 0.0077s · 금지어 0건</span>
+    </div>
+    <h2>마통 한도는 줄었는데 공무원 빚투 뛴 이유</h2>
+    <div class="note-line"><b>선택 각도</b> — [자유기획 · 5대각도 비틀기] 공무원도 9천피는 못참죠… 마통 한도 축소 속 빚투 역설</div>
+    <div class="meta-grid">
+      <div><b>길이</b> 43.97s</div>
+      <div><b>용량</b> 14.88MB</div>
+      <div><b>싱크차</b> 0.0077s</div>
+      <div><b>음성</b> Fenrir (짧주말투)</div>
+      <div class="span2"><b>원석 링크</b> <a href="https://n.news.naver.com/article/009/0005783836" target="_blank" rel="noopener" style="color:#60a5fa;word-break:break-all">https://n.news.naver.com/article/009/0005783836</a></div>
+    </div>
+    <div class="media-row">
+      <video controls preload="metadata" poster="./assets/img_13.jpg" src="file:///C:/Users/pcom/Desktop/볼케이노작업/짧주_실사/짧주실사작업/20261229_M08_공무원마통빚투역설/out/[올때메로나] 마통 한도는 줄었는데 공무원 빚투 뛴 이유.mp4"></video>
+      <div class="thumbs">
+        <div class="thumb-label">커버 미리보기 (1.0초)</div>
+        <img class="thumb-full" src="./assets/img_13.jpg" alt="M08 썸네일">
+        <div class="thumb-label" style="margin-top:8px">앞단 3점 크롭 확인 시트</div><img class="thumb-grid" src="./assets/img_14.jpg" alt="M08 3점 크롭">
+      </div>
+    </div>
+    <details class="desc-box">
+      <summary>설명란 (.txt) 미리보기</summary>
+      <pre>[제목]
+마통 한도는 줄었는데 공무원 빚투 뛴 이유
+
+[제목 후보 5개]
+1. 마통 한도는 줄었는데 공무원 빚투 뛴 이유
+2. 4년 줄던 공무원 마이너스통장, 반년 만에 1547억 급증
+3. 신규 한도는 줄고 기존 마통 소진율만 치솟은 역설
+4. 증시 급등과 주담대 규제 사이, 2조 6843억 마통의 속내
+5. 공무원 한도대출 소진율 43.4%에서 46.3%로 뛴 배경
+
+[설명]
+금융감독원과 전현희 의원실 자료에 따르면 5대 시중은행 공무원 대상 한도대출(마이너스통장) 사용액이 4년 연속 감소하다 반년 만에 1,547억 원(6.1%) 늘어 2조 6,843억 원을 기록했습니다. 전체 약정 한도는 소폭 줄었는데 기존 마통 소진율만 43.4%에서 46.3%로 뛴 배경인 증시 투자 수요와 주택담보대출 규제 영향을 정리했습니다.
+
+출처: 매일경제, SBS 뉴스, 연합뉴스TV
+
+[해시태그]
+#마이너스통장 #공무원마통 #빚투 #신용대출 #가계대출 #금융이슈 #경제상식</pre>
+    </details>
+    <div class="actions">
+      <button type="button" class="btn-pick btn-like" data-code="M08" data-val="like">👍 좋아</button>
+      <button type="button" class="btn-pick btn-dislike" data-code="M08" data-val="dislike">👎 별로</button>
+    </div>
+    <textarea class="memo" data-code="M08" placeholder="M08 메모 (고칠 점 등)"></textarea>
+  </section>
+</div>
+<script>
+(function() {
+  const SAMPLES = [{"code": "M01", "title": "좌석 3개에 75만 원, 항공사 숨은 계산법", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M01_반려견전용기75만\\out\\[올때메로나] 좌석 3개에 75만 원, 항공사 숨은 계산법.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M01_반려견전용기75만\\out\\[올때메로나] 좌석 3개에 75만 원, 항공사 숨은 계산법.txt"}, {"code": "M02", "title": "억울해서 간 분심위, 소송 안 가면 손해?", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M02_분심위과실함정\\out\\[올때메로나] 억울해서 간 분심위, 소송 안 가면 손해.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M02_분심위과실함정\\out\\[올때메로나] 억울해서 간 분심위, 소송 안 가면 손해.txt"}, {"code": "M03", "title": "2배 배상 물어주고 5배로 다시 파는 숙소", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M03_숙박취소2배배상역전\\out\\[올때메로나] 2배 배상 물어주고 5배로 다시 파는 숙소.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M03_숙박취소2배배상역전\\out\\[올때메로나] 2배 배상 물어주고 5배로 다시 파는 숙소.txt"}, {"code": "M05", "title": "옆 동네는 통과인데 우리 동네만 과태료?", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M05_분리배출지자체과태료\\out\\[올때메로나] 옆 동네는 통과인데 우리 동네만 과태료.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M05_분리배출지자체과태료\\out\\[올때메로나] 옆 동네는 통과인데 우리 동네만 과태료.txt"}, {"code": "M04", "title": "수입차 옆 피하다가 대물 10억 올린 이유", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M04_수입차대물한도10억\\out\\[올때메로나] 수입차 옆 피하다가 대물 10억 올린 이유.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M04_수입차대물한도10억\\out\\[올때메로나] 수입차 옆 피하다가 대물 10억 올린 이유.txt"}, {"code": "M09", "title": "보일러 지원금 믿고 추가금 호구 잡힌 이유", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M09_보일러지원금추가금\\out\\[올때메로나] 보일러 지원금 믿고 추가금 호구 잡힌 이유.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M09_보일러지원금추가금\\out\\[올때메로나] 보일러 지원금 믿고 추가금 호구 잡힌 이유.txt"}, {"code": "M08", "title": "마통 한도는 줄었는데 공무원 빚투 뛴 이유", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M08_공무원마통빚투역설\\out\\[올때메로나] 마통 한도는 줄었는데 공무원 빚투 뛴 이유.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\짧주_실사\\짧주실사작업\\20261229_M08_공무원마통빚투역설\\out\\[올때메로나] 마통 한도는 줄었는데 공무원 빚투 뛴 이유.txt"}];
+  const STORE_KEY = "olttaemerona_7vids_20261229_v1";
+  const SEND_URL = "http://127.0.0.1:8788/send";
+  const state = { picks: {}, memos: {} };
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") {
+          if (p.picks) state.picks = p.picks;
+          if (p.memos) state.memos = p.memos;
+        }
+      }
+    } catch (e) {}
+  }
+  function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function renderUI() {
+    let l = 0, d = 0;
+    SAMPLES.forEach(function(s) {
+      const card = document.querySelector('.card[data-code="' + s.code + '"]');
+      if (!card) return;
+      const v = state.picks[s.code] || "";
+      card.classList.toggle("picked-like", v === "like");
+      card.classList.toggle("picked-dislike", v === "dislike");
+      card.querySelector(".btn-like").classList.toggle("active", v === "like");
+      card.querySelector(".btn-dislike").classList.toggle("active", v === "dislike");
+      const m = card.querySelector(".memo");
+      if (m && document.activeElement !== m) m.value = state.memos[s.code] || "";
+      if (v === "like") l++;
+      if (v === "dislike") d++;
+    });
+    const st = document.getElementById("st");
+    if (st && !st.dataset.locked) st.textContent = "선택됨 — 좋아 " + l + "건 · 별로 " + d + "건";
+  }
+  loadState(); renderUI();
+  document.querySelectorAll(".btn-pick").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      const c = btn.dataset.code, v = btn.dataset.val;
+      if (state.picks[c] === v) delete state.picks[c]; else state.picks[c] = v;
+      delete document.getElementById("st").dataset.locked;
+      saveState(); renderUI();
+    });
+  });
+  document.querySelectorAll(".memo").forEach(function(el) {
+    el.addEventListener("input", function() { state.memos[el.dataset.code] = el.value; saveState(); });
+  });
+  document.getElementById("btnAll").addEventListener("click", function() {
+    SAMPLES.forEach(function(s) { state.picks[s.code] = "like"; });
+    delete document.getElementById("st").dataset.locked;
+    saveState(); renderUI();
+  });
+  document.getElementById("btnClear").addEventListener("click", function() {
+    state.picks = {};
+    delete document.getElementById("st").dataset.locked;
+    saveState(); renderUI();
+  });
+  document.getElementById("btnSend").addEventListener("click", async function() {
+    const st = document.getElementById("st");
+    const lines = ["채널: 올때메로나", "유형: 올때메로나 모바일 선택 7편 완성 확인 (M01·M02·M03·M05·M04·M09·M08)"];
+    let any = false;
+    SAMPLES.forEach(function(s) {
+      const v = state.picks[s.code], m = (state.memos[s.code] || "").trim();
+      if (v === "like") { any = true; lines.push("- [" + s.code + "] 좋아 | " + s.title + " | " + s.mp4 + " | " + s.txt + (m ? " | 메모: " + m : "")); }
+      else if (v === "dislike") { any = true; lines.push("- [" + s.code + "] 별로 | " + s.title + (m ? " | 메모: " + m : "")); }
+      else if (m) { any = true; lines.push("- [" + s.code + "] 메모 | " + s.title + " | 메모: " + m); }
+    });
+    if (!any) { st.dataset.locked = "1"; st.textContent = "선택된 항목이나 메모가 없습니다."; return; }
+    st.dataset.locked = "1"; st.textContent = "전송 중...";
+    try {
+      const r = await fetch(SEND_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: lines.join("\n") }) });
+      st.textContent = r.ok ? "✅ 전송 완료!" : ("⚠️ 전송 응답 오류 (" + r.status + ")");
+    } catch (err) { st.textContent = "⚠️ 전송 실패: " + String(err); }
+  });
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798476326 -->
