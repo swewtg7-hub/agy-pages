@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M76-A 썸네일 사진 교체 시안 4종 비교 (A~D)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 14px 12px 96px;
+    background: #0b1120; color: #f1f5f9;
+    font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .meta-head { font-size: 12.5px; color: #94a3b8; margin-bottom: 4px; }
+  h1 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.02em; }
+  .sub {
+    background: #111827; border: 1px solid #334155; border-left: 4px solid #38bdf8;
+    border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #cbd5e1;
+    margin-bottom: 12px;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: #111827; border: 1px solid #334155; border-radius: 12px;
+    padding: 10px; margin-bottom: 14px; position: sticky; top: 6px; z-index: 20;
+  }
+  .toolbar button {
+    border: 1px solid #475569; background: #1e293b; color: #f8fafc;
+    padding: 8px 11px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .toolbar button.send { background: #2563eb; border-color: #3b82f6; margin-left: auto; }
+  #st { font-size: 12.5px; color: #38bdf8; font-weight: 700; width: 100%; margin-top: 2px; min-height: 18px; }
+  .orig-box {
+    background: #111827; border: 1px dashed #64748b; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 16px;
+  }
+  .orig-title { font-size: 12.5px; font-weight: 800; color: #94a3b8; margin-bottom: 6px; }
+  .orig-box img { width: 100%; max-width: 440px; border-radius: 8px; display: block; opacity: 0.9; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cand {
+    background: #111827; border: 2px solid #334155; border-radius: 14px;
+    padding: 10px; cursor: pointer; text-align: left; color: #f8fafc;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .cand.selected { border-color: #facc15; box-shadow: 0 0 0 2px #facc15 inset; background: #232010; }
+  .cand img { width: 100%; border-radius: 8px; display: block; background: #000; }
+  .cand-head { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .cand-id {
+    background: #38bdf8; color: #0b1120; font-weight: 900; font-size: 13px;
+    padding: 2px 9px; border-radius: 999px;
+  }
+  .cand.selected .cand-id { background: #facc15; }
+  .cand-name { font-weight: 800; font-size: 14.5px; }
+  .cand-desc { font-size: 12.5px; color: #cbd5e1; margin-top: 4px; }
+  .cand-src { font-size: 11.5px; color: #94a3b8; margin-top: 4px; }
+  .memo-wrap {
+    margin-top: 16px; background: #111827; border: 1px solid #334155;
+    border-radius: 12px; padding: 12px;
+  }
+  .memo-wrap label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+  textarea {
+    width: 100%; min-height: 62px; padding: 9px 10px; border-radius: 9px;
+    border: 1px solid #334155; background: #0f172a; color: #f8fafc;
+    font-size: 13px; resize: vertical; font-family: inherit;
+  }
+  .bottom-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+  }
+  .bottom-bar button {
+    border: 1px solid #475569; background: #1e293b; color: #f8fafc;
+    padding: 10px 14px; border-radius: 10px; font-weight: 800; font-size: 13.5px; cursor: pointer;
+  }
+  .bottom-bar button.send { background: #2563eb; border-color: #3b82f6; flex: 1; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-head">채널: 일단드루와 · M76-A 롱폼 썸네일 사진 교체 비교</div>
+  <h1>M76-A 썸네일 사진 교체 시안 4종 (A~D)</h1>
+  <div class="sub">
+    “한국 싫다” 66%였던 일본이 7년 만에 뒤집힌 진짜 이유… 같은 날 미국은 17%p 추락하고 중국은 5%가 됐다<br>
+    원하는 시안을 <b>터치(클릭)</b>해 고른 뒤 <b>선택 전송</b>을 누르세요 (초기 선택 0개 · 기존 최종 .jpg/.mp4 무수정).
+  </div>
+
+  <div class="toolbar">
+    <button type="button" id="btnAll">☑️ 한꺼번에 모두 고르기</button>
+    <button type="button" id="btnClear">☐ 전체 해제</button>
+    <button type="button" id="btnSend" class="send">🚀 선택 전송</button>
+    <div id="st">초기 선택: 0개</div>
+  </div>
+
+  <div class="orig-box">
+    <div class="orig-title">참고 · 기존 썸네일 (변경 전)</div>
+    <img src="./assets/img_01.jpg" alt="기존 썸네일">
+  </div>
+
+  <div class="grid">
+    <button type="button" class="cand" data-id="A" data-concept="표정 대비 · 사람×사람 (진지·냉담 일본 청년 vs 환하게 웃는 일본 20대 여성)">
+      <img src="./assets/img_02.jpg" alt="시안 A">
+      <div class="cand-head"><span class="cand-id">A</span><span class="cand-name">표정 대비 · 사람×사람</span></div>
+      <div class="cand-desc">왼쪽 진지·냉담 일본 청년(쿨톤) ↔ 오른쪽 환하게 웃는 일본 20대 여성(웜톤)</div>
+      <div class="cand-src">배지: 2019 싫다 66% → 2026 좋다 39%!</div>
+    </button>
+
+    <button type="button" class="cand" data-id="B" data-concept="과거 냉담 vs 열광 인파 현장 (2019 차가운 시부야 vs 밝은 신오쿠보 젊은 층)">
+      <img src="./assets/img_03.jpg" alt="시안 B">
+      <div class="cand-head"><span class="cand-id">B</span><span class="cand-name">과거 냉담 vs 열광 인파 현장</span></div>
+      <div class="cand-desc">왼쪽 차가운 시부야 마스크 행인(저채도) ↔ 오른쪽 밝은 신오쿠보 젊은 층 현장</div>
+      <div class="cand-src">배지: 2019 냉담 66% → 2026 신오쿠보 열광!</div>
+    </button>
+
+    <button type="button" class="cand" data-id="C" data-concept="단독 감탄 인물 + 3국 비교 차트 (한국 39% +25%p · 미국 54% -17%p · 중국 5%)">
+      <img src="./assets/img_04.jpg" alt="시안 C">
+      <div class="cand-head"><span class="cand-id">C</span><span class="cand-name">단독 인물 + 3국 비교 차트</span></div>
+      <div class="cand-desc">환하게 웃는 일본 청년 단독 + 한국 39%(+25%p) · 미국 54%(-17%p) · 중국 5%</div>
+      <div class="cand-src">배지: 20대 절반 호감! · 상승/추락 시각 대비</div>
+    </button>
+
+    <button type="button" class="cand" data-id="D" data-concept="일본 20대 2인 밝은 리액션 대비 (고민·냉담 표정 vs 웃는 일본 20대 친구 2인)">
+      <img src="./assets/img_05.jpg" alt="시안 D">
+      <div class="cand-head"><span class="cand-id">D</span><span class="cand-name">일본 20대 2인 밝은 리액션</span></div>
+      <div class="cand-desc">왼쪽 고민·시큰둥 표정(쿨톤) ↔ 오른쪽 환하게 웃는 일본 20대 친구 2인(웜톤)</div>
+      <div class="cand-src">배지: 2019 싫다 66% / 20대 50% 호감!</div>
+    </button>
+  </div>
+
+  <div class="memo-wrap">
+    <label for="memo">추가 수정 메모 (선택)</label>
+    <textarea id="memo" placeholder="예: B 사진에 문구만 살짝 키워줘 / A 그대로 확정 대기 투입"></textarea>
+    <div class="bottom-bar">
+      <button type="button" id="btnAll2">☑️ 모두 고르기</button>
+      <button type="button" id="btnClear2">☐ 해제</button>
+      <button type="button" id="btnSend2" class="send">🚀 선택 전송</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORE_KEY = "m76a_thumb4_20261229";
+  var SEND_URL = "http://127.0.0.1:8788/send";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".cand"));
+  var memoEl = document.getElementById("memo");
+  var stEl = document.getElementById("st");
+
+  var state = { picks: [], memo: "" };
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && Array.isArray(saved.picks)) {
+      state.picks = saved.picks;
+      state.memo = typeof saved.memo === "string" ? saved.memo : "";
+    }
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function render() {
+    cards.forEach(function(btn) {
+      var id = btn.getAttribute("data-id");
+      if (state.picks.indexOf(id) >= 0) btn.classList.add("selected");
+      else btn.classList.remove("selected");
+    });
+    if (memoEl.value !== state.memo) memoEl.value = state.memo;
+    stEl.textContent = "선택됨: " + state.picks.length + "개" + (state.picks.length ? " (" + state.picks.join(", ") + ")" : "");
+  }
+
+  cards.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var id = btn.getAttribute("data-id");
+      var idx = state.picks.indexOf(id);
+      if (idx >= 0) state.picks.splice(idx, 1);
+      else state.picks.push(id);
+      saveState();
+      render();
+    });
+  });
+
+  memoEl.addEventListener("input", function() {
+    state.memo = memoEl.value;
+    saveState();
+  });
+
+  function selectAll() {
+    state.picks = cards.map(function(btn) { return btn.getAttribute("data-id"); });
+    saveState();
+    render();
+  }
+
+  function clearAll() {
+    state.picks = [];
+    saveState();
+    render();
+  }
+
+  function sendSelection() {
+    if (!state.picks.length && !state.memo.trim()) {
+      stEl.textContent = "먼저 시안을 선택하거나 메모를 적어주세요.";
+      return;
+    }
+    var lines = [
+      "채널: 일단드루와",
+      "유형: M76-A 썸네일 사진 교체 선택"
+    ];
+    var memoTxt = state.memo.trim().replace(/\r?\n/g, " ");
+    if (state.picks.length) {
+      state.picks.forEach(function(id) {
+        var btn = document.querySelector('.cand[data-id="' + id + '"]');
+        var concept = btn ? btn.getAttribute("data-concept") : id;
+        var row = "- [M76-A 썸네일 " + id + "] " + concept;
+        if (memoTxt) row += " | 메모: " + memoTxt;
+        lines.push(row);
+      });
+    } else {
+      lines.push("- [M76-A 썸네일] 메모: " + memoTxt);
+    }
+    var payload = lines.join("\n");
+    stEl.textContent = "전송 중...";
+    fetch(SEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: payload })
+    }).then(function(res) {
+      if (res.ok) stEl.textContent = "✅ 전송 완료: " + (state.picks.length ? state.picks.join(", ") : "메모");
+      else stEl.textContent = "⚠️ 전송 응답 오류 (HTTP " + res.status + ")";
+    }).catch(function(err) {
+      stEl.textContent = "⚠️ 전송 실패: " + (err && err.message ? err.message : "네트워크 확인");
+    });
+  }
+
+  document.getElementById("btnAll").addEventListener("click", selectAll);
+  document.getElementById("btnAll2").addEventListener("click", selectAll);
+  document.getElementById("btnClear").addEventListener("click", clearAll);
+  document.getElementById("btnClear2").addEventListener("click", clearAll);
+  document.getElementById("btnSend").addEventListener("click", sendSelection);
+  document.getElementById("btnSend2").addEventListener("click", sendSelection);
+
+  render();
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798529374 -->
