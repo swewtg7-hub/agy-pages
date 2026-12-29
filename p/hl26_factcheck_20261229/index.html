@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>한장체크_롱폼 HL26-1~4 클로드 2차 팩트체크 결과</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #131c31;
+    --card2: #18233d;
+    --line: #263455;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --red: #f87171;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --red-bd: rgba(248, 113, 113, 0.45);
+    --yel: #fbbf24;
+    --yel-bg: rgba(245, 158, 11, 0.12);
+    --yel-bd: rgba(251, 191, 36, 0.42);
+    --grn: #4ade80;
+    --grn-bg: rgba(34, 197, 94, 0.12);
+    --grn-bd: rgba(74, 222, 128, 0.42);
+    --blue: #38bdf8;
+    --blue-bg: rgba(56, 189, 248, 0.15);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0 0 116px 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  a { color: var(--blue); word-break: break-all; text-decoration: underline; }
+  code {
+    background: rgba(148, 163, 184, 0.16);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
+    word-break: break-word;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 14px 12px 24px; }
+  .hero {
+    background: linear-gradient(145deg, #16223b 0%, #0f172a 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-bg);
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; }
+  .hero p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .kpi {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .kpi .num { font-size: 22px; font-weight: 800; line-height: 1.2; }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .red-txt { color: var(--red); }
+  .yel-txt { color: var(--yel); }
+  .grn-txt { color: var(--grn); }
+
+  .summary-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .summary-card h2 { margin: 0 0 8px; font-size: 15px; color: #e2e8f0; }
+  table.sum-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.sum-tbl th, table.sum-tbl td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.sum-tbl th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  table.sum-tbl th.num, table.sum-tbl td.num { text-align: center; font-weight: 800; width: 46px; }
+  table.sum-tbl tr:last-child td { border-bottom: none; }
+  table.sum-tbl tbody tr { cursor: pointer; }
+  table.sum-tbl tbody tr:active { background: rgba(56,189,248,0.08); }
+  .sub { font-size: 12px; color: var(--muted); }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .verdict-pill.err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); }
+  .verdict-pill.warn { background: var(--yel-bg); color: var(--yel); border: 1px solid var(--yel-bd); }
+  .sum-note {
+    margin-top: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+
+  .bulk-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .bulk-btn {
+    flex: 1 1 160px;
+    min-height: 44px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 8px 10px;
+  }
+  .bulk-btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+  .bulk-btn:active { transform: scale(0.99); }
+
+  .sticky-filters {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 8px 0;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(38, 52, 85, 0.8);
+  }
+  .tab-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .tab-row::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--blue); border-color: var(--blue); color: #0b1120; font-weight: 800; }
+  .grade-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .grade-btn {
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .grade-btn.active { background: #e2e8f0; border-color: #e2e8f0; color: #0f172a; }
+
+  .ep-section {
+    margin-bottom: 18px;
+    scroll-margin-top: 108px;
+  }
+  .ep-header {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+  }
+  .ep-code { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
+  .ep-counts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  .cnt-red { color: var(--red); }
+  .cnt-yel { color: var(--yel); }
+  .ep-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+  .act-btn {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #0f172a;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 8px 6px;
+  }
+  .act-btn.selected-all {
+    background: var(--grn-bg);
+    border-color: var(--grn-bd);
+    color: #bbf7d0;
+  }
+  .act-btn.selected-red {
+    background: var(--red-bg);
+    border-color: var(--red-bd);
+    color: #fecaca;
+  }
+  .ep-memo {
+    width: 100%;
+    margin-top: 8px;
+    min-height: 42px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: #0b1120;
+    color: var(--ink);
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .ep-memo::placeholder { color: #64748b; }
+
+  .cards-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .finding-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--yel);
+    border-radius: 13px;
+    padding: 13px;
+  }
+  .finding-card.finding-red { border-left-color: var(--red); background: #191727; }
+  .finding-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .lvl-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .lvl-pill.red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); }
+  .lvl-pill.yellow { background: var(--yel-bg); color: var(--yel); border: 1px solid var(--yel-bd); }
+  .id-tag { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .finding-title { margin: 0 0 9px; font-size: 15.5px; line-height: 1.4; color: #f8fafc; }
+
+  .blk {
+    border-radius: 10px;
+    padding: 9px 10px;
+    margin-top: 7px;
+    font-size: 13.5px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .blk-lbl { font-size: 12px; font-weight: 800; margin-bottom: 4px; opacity: 0.92; }
+  .blk-loc { background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.22); color: #e2e8f0; }
+  .blk-reason { background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.22); color: #e2e8f0; }
+  .blk-before { background: var(--red-bg); border: 1px solid var(--red-bd); color: #fee2e2; }
+  .blk-after { background: var(--grn-bg); border: 1px solid var(--grn-bd); color: #dcfce7; }
+  .blk-extra { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.28); color: #fef3c7; }
+  .item-p { margin: 3px 0; }
+  .item-line { margin: 3px 0; padding-left: 12px; position: relative; }
+  .item-line::before { content: "•"; position: absolute; left: 2px; color: var(--muted); }
+  .item-line.li-sub { margin-left: 12px; font-size: 13px; color: #cbd5e1; }
+
+  .green-box {
+    margin-top: 10px;
+    background: rgba(34, 197, 94, 0.06);
+    border: 1px solid var(--grn-bd);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .green-box summary {
+    padding: 11px 13px;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #86efac;
+    cursor: pointer;
+    list-style: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .green-box summary::-webkit-details-marker { display: none; }
+  .green-body {
+    padding: 0 13px 12px;
+    font-size: 13px;
+    color: #d1fae5;
+    border-top: 1px solid rgba(74, 222, 128, 0.22);
+    word-break: break-word;
+  }
+
+  .send-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .send-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .send-status {
+    flex: 1;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .send-btn {
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #052e16;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    z-index: 60;
+    max-width: 92vw;
+    padding: 10px 16px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: #1e293b;
+    border: 1px solid var(--blue);
+    color: #f8fafc;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    display: none;
+    text-align: center;
+  }
+  .toast.ok { border-color: var(--grn); color: #bbf7d0; }
+  .toast.err { border-color: var(--red); color: #fecaca; }
+  .hidden { display: none !important; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="hero-badge">한장체크_롱폼 · 클로드 2차 팩트체크</span>
+    <h1>HL26-1~4 원고 4편 팩트체크 결과</h1>
+    <p>기준일 2026-12-29 · 원본 8개 파일 무수정 상태 · 법령·고시·정부 1차 출처 대조</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="num red-txt">3</div><div class="lbl">🔴 오류 (수정 필수)</div></div>
+      <div class="kpi"><div class="num yel-txt">28</div><div class="lbl">🟡 보완 권장</div></div>
+      <div class="kpi"><div class="num grn-txt">4편</div><div class="lbl">검증 완료</div></div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>4편 종합 판정표 (행을 누르면 이동)</h2>
+    <table class="sum-tbl">
+      <thead>
+        <tr>
+          <th>편</th>
+          <th class="num">🔴</th>
+          <th class="num">🟡</th>
+          <th>판정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr onclick="jumpToEp('HL26-1')"><td><strong>HL26-1</strong><div class="sub">농막 vs 쉼터</div></td><td class="num red-txt">0</td><td class="num yel-txt">7</td><td><span class="verdict-pill warn">조건부 통과</span></td></tr><tr onclick="jumpToEp('HL26-2')"><td><strong>HL26-2</strong><div class="sub">75세 면허</div></td><td class="num red-txt">0</td><td class="num yel-txt">9</td><td><span class="verdict-pill warn">조건부 통과</span></td></tr><tr onclick="jumpToEp('HL26-3')"><td><strong>HL26-3</strong><div class="sub">산나물·가로수</div></td><td class="num red-txt">1</td><td class="num yel-txt">7</td><td><span class="verdict-pill err">수정 필수</span></td></tr><tr onclick="jumpToEp('HL26-4')"><td><strong>HL26-4</strong><div class="sub">기초연금</div></td><td class="num red-txt">2</td><td class="num yel-txt">5</td><td><span class="verdict-pill err">수정 필수</span></td></tr>
+      </tbody>
+    </table>
+    <div class="sum-note"><div class="item-line li-top">지시서의 확인 요청 «샛길 과태료 10/20/50만 원인가 60/100/200만 원인가»에 대한 답:</div>
+<div class="item-line li-sub">현행 「자연공원법 시행령」 별표3 차목 기준 <strong>1차 20만 원 · 2차 30만 원 · 3차 이상 50만 원</strong>입니다. 두 안 모두 틀렸습니다.</div>
+<div class="item-line li-sub">60/100/200만 원은 지정장소 밖 흡연(아목)과 제29조 행위제한 위반(카목2)의 금액입니다.</div>
+<div class="item-line li-top">원본 8개 파일은 고치지 않았습니다. 이 보고서의 <code>수정 후 제안</code> 문장은 그대로 붙여 넣을 수 있게 썼습니다.</div></div>
+  </div>
+
+  <div class="bulk-bar">
+    <button type="button" class="bulk-btn primary" onclick="pickAll('all')">☑️ 4편 모두 🔴+🟡 전체 반영 고르기</button>
+    <button type="button" class="bulk-btn" onclick="clearAll()">☐ 전체 해제</button>
+  </div>
+
+  <div class="sticky-filters">
+    <div class="tab-row"><button type="button" class="tab-btn active" data-ep-tab="ALL" onclick="setEpFilter('ALL')">전체 (4)</button><button type="button" class="tab-btn" data-ep-tab="HL26-1" onclick="setEpFilter('HL26-1')">HL26-1 농막 vs 쉼터</button><button type="button" class="tab-btn" data-ep-tab="HL26-2" onclick="setEpFilter('HL26-2')">HL26-2 75세 면허</button><button type="button" class="tab-btn" data-ep-tab="HL26-3" onclick="setEpFilter('HL26-3')">HL26-3 산나물·가로수</button><button type="button" class="tab-btn" data-ep-tab="HL26-4" onclick="setEpFilter('HL26-4')">HL26-4 기초연금</button></div>
+    <div class="grade-row">
+      <button type="button" class="grade-btn active" data-grade="fix" onclick="setGradeFilter('fix')">🔴+🟡 수정대상 (31)</button>
+      <button type="button" class="grade-btn" data-grade="red" onclick="setGradeFilter('red')">🔴 오류만 (3)</button>
+      <button type="button" class="grade-btn" data-grade="all" onclick="setGradeFilter('all')">전체 (🟢 포함)</button>
+    </div>
+  </div>
+
+  <main id="ep-list">
+    
+        <section class="ep-section" id="sec-HL26-1" data-ep-sec="HL26-1">
+          <div class="ep-header">
+            <div class="ep-header-top">
+              <div>
+                <div class="ep-code">HL26-1 · 농막 vs 농촌체류형 쉼터</div>
+                <div class="ep-counts">
+                  <span class="cnt-red">🔴 오류 0</span>
+                  <span class="cnt-yel">🟡 보완 7</span>
+                  <span class="verdict-pill warn">조건부 통과</span>
+                </div>
+              </div>
+            </div>
+            <div class="ep-actions">
+              <button type="button" class="act-btn act-all" data-code="HL26-1" data-val="all" onclick="pickEp('HL26-1','all')">✅ 🔴+🟡 전체 반영 (7건)</button>
+              <button type="button" class="act-btn act-red" data-code="HL26-1" data-val="red" onclick="pickEp('HL26-1','red')">🔴 오류만 반영 (0건)</button>
+            </div>
+            <textarea class="ep-memo" data-memo="HL26-1" placeholder="HL26-1 추가 메모 (예: 빼고 싶은 수정 항목, 유지할 표현 등)" oninput="saveMemo('HL26-1', this.value)"></textarea>
+          </div>
+          <div class="cards-wrap">
+            <article class="finding-card finding-yellow" data-ep="HL26-1" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡1-1</span></div><h4 class="finding-title">데크 기준을 «연면적에서 빼 주고, 넘으면 본체에 합산»으로 설명</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 2번 «농촌체류형 쉼터 부속시설 공식 허용 선» 1. 데크(테라스)</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「농지법 시행규칙」 제3조의4제3호다목(2026.9.22 개정)은 «주차공간 및 데크를 마련하는 경우 장관이 고시하는 면적 이하로 설치할 것»이라는 <strong>설치 요건</strong>입니다.</div>
+<div class="item-line li-sub">넘으면 «본체에 합산»되는 게 아니라 <strong>쉼터 요건을 못 갖춘 것</strong>이 됩니다.</div>
+<div class="item-line li-sub">고시 산식은 «데크가 접한 가장 긴 외벽에 접한 길이 × 1.5m»입니다(농식품부 고시 제2025-86호, 2025.8.21 · <a href="https://shimp" target="_blank" rel="noopener noreferrer">https://shimp</a>lay.com/board/regulations/61 에 실린 고시 전문). 숫자 «8m→12㎡»는 맞습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>쉼터 본체 외벽 중 <strong>가장 긴 벽 길이에 1.5m를 곱한 면적</strong>까지만 연면적(33㎡) 산정에서 빼 줍니다. … 이 선을 1평이라도 넘기면 본체 면적에 합산돼 기준 초과 위반이 됩니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>데크는 <strong>데크가 붙은 가장 긴 외벽 길이에 1.5m를 곱한 면적</strong>까지만 설치할 수 있습니다. 예를 들어 가장 긴 외벽이 <strong>8m</strong>라면 <strong>8m × 1.5m = 최대 12㎡(약 3.6평)</strong>까지입니다. 이 면적을 넘기면 쉼터 설치 요건을 못 갖춘 것이 돼 원상회복 대상이 될 수 있습니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-1" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡1-2</span></div><h4 class="finding-title">데크·주차장 허용 기준이 쉼터에만 있는 것처럼 읽힘 (농막도 같은 기준으로 허용)</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><div class="item-line li-sub">원고 2번 «새로 도입된 농촌체류형 쉼터라면 아래 부속시설 기준 안에서만…»</div>
+<div class="item-line li-sub">비교표 2번</div>
+<div class="item-line li-sub">보너스 3번 «데크·불법 시설을 덜어내 합법 6평 농막으로»</div></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><p class="item-p">「농지법 시행규칙」 제3조의2제1호다목은 <strong>농막</strong>에도 «주차공간 및 데크를 고시 면적 이하로 설치»하도록 허용합니다. 같은 고시 제2025-86호의 제목이 «농막, 농촌체류형쉼터 주차공간 및 데크 설치면적»입니다. 정책브리핑(2025.1.23, <a href="https://www.korea.kr/news/po" target="_blank" rel="noopener noreferrer">https://www.korea.kr/news/po</a>licyNewsView.do?newsId=148938994)에도 «농막 연면적(20㎡ 이내)과는 별개로 데크·정화조와 주차장도 1면에 한해 설치»라고 나옵니다.</p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>2. <strong>농막 앞 기준 초과 데크·자갈 주차장·무단 정화조</strong>: ❌ (불법 전용 · 쉼터는 <strong>데크 최장벽×1.5m(예 8m→12㎡)</strong> · <strong>주차장 1면 13.5㎡</strong> 이내만 ⭕)</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>2. <strong>농막 앞 기준 초과 데크·자갈 주차장·무단 정화조</strong>: ❌ (기준 초과분은 불법 · 농막·쉼터 모두 <strong>데크 최장벽×1.5m(예 8m→12㎡)</strong> · <strong>주차장 1면 13.5㎡</strong> 이내만 ⭕)</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 보너스 3번 수정 후 제안</div><p class="item-p"><code>…유예 만료 전에 기준을 넘는 데크·불법 시설을 덜어내 <strong>합법 6평 농막(데크·주차 1면은 고시 기준 이내)</strong>으로 돌아가는 게…</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-1" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡1-3</span></div><h4 class="finding-title">쉼터 핵심 요건 «필지 면적 2배» 누락</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 4번, 보너스 1·2번(체크리스트)</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「농지법 시행규칙」 제3조의4제3호바목: 쉼터를 놓는 한 필지의 농지 면적은 «쉼터 연면적(농막 포함 합산)에 데크·주차공간(정화조 포함) 면적을 더한 것의 <strong>두 배 이상</strong>»이어야 합니다.</div>
+<div class="item-line li-sub">도로·재해지역만 보고 전환을 결정하면 작은 필지에서 막힙니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p">(없음 — 원고 4번 «재해위험지역과 보호 구역 제외» 다음에 덧붙임)</p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안(추가 문장)</div><p class="item-p"><code>- <strong>땅 크기도 따집니다</strong>: 쉼터를 놓는 필지 면적은 쉼터(같은 필지 농막 포함)와 데크·주차장·정화조 면적을 모두 더한 것의 <strong>두 배 이상</strong>이어야 합니다. 예를 들어 쉼터 33㎡에 데크 12㎡·주차 13.5㎡를 붙이면 필지가 최소 117㎡는 돼야 합니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-1" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡1-4</span></div><h4 class="finding-title">설치 제한 지역 목록이 법령과 다름 («산사태 위험지역» 등)</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 4번 «재해위험지역과 보호 구역 제외» 첫 줄</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><p class="item-p">「농지법 시행규칙」 제3조의4제3호가목의 제외 지역은 세 곳뿐입니다.</p>
+<div class="item-line li-sub">① 「국토계획법」 방재지구</div>
+<div class="item-line li-sub">② 「급경사지법」 붕괴위험지역</div>
+<div class="item-line li-sub">③ 「자연재해대책법」 자연재해위험개선지구</div>
+<div class="item-line li-sub">정책브리핑(2025.1.23)도 같습니다. «산사태 위험지역»·«상습 침수·하천 인접»은 법령 표현이 아닙니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>급경사지, 산사태 위험지역, 상습 침수·하천 인접 방재지구 등 <strong>재해위험지역</strong>으로 지정된 곳에는 쉼터를 설치할 수 없습니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>방재지구, 급경사지 붕괴위험지역, 자연재해위험개선지구</strong>로 지정된 곳에는 쉼터를 설치할 수 없습니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-1" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡1-5</span></div><h4 class="finding-title">출처·기준 시점이 2025.1.24판에 멈춰 있음 (2026년 개정 미반영)</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 맨 끝 «출처» 줄, 4번 소방 장비 문단</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「농지법 시행규칙」(농림축산식품부령 제791호, 2026.9.22 공포·시행)으로 쉼터 규정이 제3조의2제1호의2에서 <strong>제3조의4제3호</strong>로 옮겨졌습니다. 소방 요건도 «「소방시설법」 제10조에 따른 <strong>주택용소방시설</strong>이 설치되었을 것»(아목)으로 바뀌었습니다. 주택용소방시설 = 소화기 + 단독경보형 감지기라서 내용은 같습니다.</div>
+<div class="item-line li-sub">「농지법」 제2조제1호다목(2026.2.27 개정)과 시행령 제2조④(2026.8.25 신설)로 쉼터 부지는 농지(편의시설 부지)로 규정됐습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>- <strong>출처</strong>: 농림축산식품부 · 국가법령정보센터(농지법 시행령·시행규칙 2025.1.24 시행) · 건축법 · 지자체 농지/건축 안내 기준</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>- <strong>출처</strong>: 농림축산식품부 · 국가법령정보센터(농지법 시행규칙 제3조의2·제3조의4, 2025.1.24 시행·2026.9.22 개정 반영) · 농식품부 고시 제2025-86호(데크·주차 면적) · 농지법 제63조 · 건축법 · 지자체 농지/건축 안내 기준</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-1" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡1-6</span></div><h4 class="finding-title">«2028.1.24 지나면 곧바로 철거명령·이행강제금 폭탄» — 순서가 압축됨</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><div class="item-line li-sub">제목: «…잤다가 철거 명령·이행강제금 폭탄 맞습니다»</div>
+<div class="item-line li-sub">진행 가이드 도입부</div>
+<div class="item-line li-sub">오프닝 «기준을 벗어난 기존 농막은 원상회복·철거 명령과 반복 이행강제금 폭탄을 맞게 됐거든요»</div></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">농식품부 공식 안내(<a href="https://www.mafra." target="_blank" rel="noopener noreferrer">https://www.mafra.</a>go.kr/home/5594/subview.do): «면적초과·숙소사용 등 불법 농막은 <strong>3년간 전환 유도 후, 미전환 시 농지법 등 관련 법률에 따라 처분</strong>».</div>
+<div class="item-line li-sub">이행강제금은 원상회복·시정 명령을 받고 <strong>그 기한까지 이행하지 않을 때</strong> 부과됩니다(「농지법」 제63조①2·3호).</div>
+<div class="item-line li-sub">위성·드론 점검은 공식 근거를 찾지 못했습니다.</div>
+<div class="item-line li-sub">제목 흐름은 유지하고 단계만 정확히 하는 것을 권합니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>정부가 인공위성과 드론까지 띄워 농지를 점검하면서, 기준을 벗어난 기존 농막은 <strong>원상회복·철거 명령과 반복 이행강제금 폭탄</strong>을 맞게 됐거든요.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>농지 점검이 깐깐해지면서, 기준을 벗어난 기존 농막은 전환 유도 기간이 끝나면 <strong>원상회복·철거 명령</strong>을 받고, 그래도 안 고치면 <strong>해마다 이행강제금</strong>이 붙을 수 있거든요.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-1" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡1-7</span></div><h4 class="finding-title">이행강제금 산정 기준 표현이 모호함</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 5번 «진짜 무서운 이중 폭탄» 첫 줄</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><p class="item-p">「농지법」 제63조①·⑤에 따르면 금액은 «감정가격 또는 개별공시지가 중 <strong>더 높은 가액의 100분의 25</strong>»이고, 명령이 이행될 때까지 <strong>매년 1회</strong> 부과합니다. «시세 기준»은 정확한 말이 아닙니다.</p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>시정명령 기한 안에 원상복구를 하지 않으면 <strong>토지가액과 시세 기준</strong>으로 산정된 <strong>이행강제금</strong>이 부과됩니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>원상회복·시정명령을 받고도 기한까지 고치지 않으면 해당 농지 <strong>감정가격과 개별공시지가 중 높은 금액의 25%</strong>가 <strong>이행강제금</strong>으로, 고칠 때까지 <strong>매년</strong> 부과됩니다.</code></p></div></article>
+          </div>
+          <details class="green-box" data-green="HL26-1">
+            <summary>🟢 공식 출처 검증 통과 항목 보기 (HL26-1)</summary>
+            <div class="green-body">
+              <div class="item-line li-top">농막 <strong>연면적 20㎡ 이하</strong>, 주거 목적 사용 금지 — 「농지법 시행규칙」 제3조의2제1호가·나목</div>
+<div class="item-line li-top">쉼터 <strong>연면적 33㎡ 이하</strong>, 같은 필지 농막과 합산 33㎡ 이하 — 같은 규칙 제3조의4제3호나목</div>
+<div class="item-line li-top">쉼터 제도 <strong>2025년 1월 24일 시행</strong> — 정책브리핑 2025.1.23 «24일부터 본격 시행»</div>
+<div class="item-line li-top">기존 농막 쉼터 전환 <strong>시행일부터 3년 이내(=2028.1.24)</strong>, 불법 농막도 입지·기준에 맞으면 전환 가능 — 농식품부 «농촌체류형 쉼터란?» 공식 페이지. 기존 농막 축조신고·농지대장 등재도 3년 이내 — 시행규칙 부칙 &lt;제703호, 2025.1.24&gt; 제2조</div>
+<div class="item-line li-top">주차공간 <strong>13.5㎡(1면)</strong>, 데크 <strong>가장 긴 외벽 × 1.5m</strong> — 고시 제2025-86호</div>
+<div class="item-line li-top"><strong>가설건축물 축조신고 + 농지대장 등재</strong> 필수 — 시행규칙 제3조의4제3호라·사목</div>
+<div class="item-line li-top"><strong>소방차 진입 가능 도로</strong>(면도·이도·농도·사실상 통로 포함)에 접한 농지 — 같은 호 마목</div>
+<div class="item-line li-top"><strong>소화기·단독경보형 감지기</strong> 의무 — 정책브리핑. 현행은 «주택용소방시설»(아목)</div>
+<div class="item-line li-top">존치기간: 최초 3년, 연장은 시·군·구 <strong>건축조례</strong>로 정하되 <strong>3회 이상</strong>으로 정할 수 있음(«12년 상한» 완화) — 같은 호 라목, 정책브리핑</div>
+<div class="item-line li-top">원상회복 명령(「농지법」 제42조), 시정명령(제42조의2), 이행강제금 <strong>매년 1회 반복</strong>(제63조⑤)</div>
+<div class="item-line li-top">건축법 위반이면 건축법상 이행강제금이 별도로 붙을 수 있음(「건축법」 제80조)</div>
+<div class="item-line li-top">설명란: 쉼터 숫자(33㎡·최장 외벽×1.5m·13.5㎡·소방도로·감지기)는 맞음. 4번 줄 «반복 부과 위험»도 맞음.</div>
+<div class="item-line li-top">확인하지 못한 것(판정 보류): «전입신고 시 단속 대상» 문장의 직접 근거 조문은 찾지 못했습니다. 농막·쉼터가 «주거 목적 사용 불가 / 임시숙소»라는 것까지만 확인됐습니다.</div>
+<p class="item-p">---</p>
+            </div>
+          </details>
+        </section>
+        
+        <section class="ep-section" id="sec-HL26-2" data-ep-sec="HL26-2">
+          <div class="ep-header">
+            <div class="ep-header-top">
+              <div>
+                <div class="ep-code">HL26-2 · 75세 운전면허 갱신·반납</div>
+                <div class="ep-counts">
+                  <span class="cnt-red">🔴 오류 0</span>
+                  <span class="cnt-yel">🟡 보완 9</span>
+                  <span class="verdict-pill warn">조건부 통과</span>
+                </div>
+              </div>
+            </div>
+            <div class="ep-actions">
+              <button type="button" class="act-btn act-all" data-code="HL26-2" data-val="all" onclick="pickEp('HL26-2','all')">✅ 🔴+🟡 전체 반영 (9건)</button>
+              <button type="button" class="act-btn act-red" data-code="HL26-2" data-val="red" onclick="pickEp('HL26-2','red')">🔴 오류만 반영 (0건)</button>
+            </div>
+            <textarea class="ep-memo" data-memo="HL26-2" placeholder="HL26-2 추가 메모 (예: 빼고 싶은 수정 항목, 유지할 표현 등)" oninput="saveMemo('HL26-2', this.value)"></textarea>
+          </div>
+          <div class="cards-wrap">
+            <article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-1</span></div><h4 class="finding-title">제목 «갱신 하루 넘겼다가 면허 취소» — 하루 넘기면 과태료, 취소는 1년 경과 후</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 제목(1행), 설명란 [유튜브 제목]</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「도로교통법」 제93조①9호와 도로교통공단 공식 안내(<a href="https://www.safedrivin" target="_blank" rel="noopener noreferrer">https://www.safedrivin</a>g.or.kr/diGuide/selectDiGuide01.do)를 보면, 1종·70세 이상 2종은 «적성검사 만료일 다음날부터 <strong>1년 경과 시</strong> 면허취소»입니다.</div>
+<div class="item-line li-sub">하루 넘기면 과태료(1종 3만 원·2종 2만 원)입니다.</div>
+<div class="item-line li-sub">원고 본문 4번은 이 순서를 바르게 적었는데, 제목만 순서를 건너뜁니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>75세 운전면허 갱신 하루 넘겼다가 면허 취소·무면허 전과자 됩니다 — 65세+ 고령운전자 갱신·반납 5종 O/X 한장체크</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>75세 운전면허 갱신 놓치고 1년 지나면 면허 취소·무면허 전과자 됩니다 — 65세+ 고령운전자 갱신·반납 5종 O/X 한장체크</code></p>
+<div class="item-line li-top">설명란 제목도 같은 방식으로 바꿉니다: <code>…갱신 놓치고 1년 지나면 면허 취소·무면허 전과자 — …</code></div></div></article><article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-2</span></div><h4 class="finding-title">«1년 넘기면 직권 취소»를 모든 운전자 얘기처럼 말함 (70세 미만 2종은 취소 없음)</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">오프닝 셋째 문장, 원고 3번 «반대로 검사를 아예 피해서 기간을 넘겨 버리면 … 자동으로 면허가 취소»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「도로교통법」 제87조②: 정기 적성검사 대상은 «1종 + 갱신기간에 <strong>70세 이상</strong>인 2종»뿐입니다.</div>
+<div class="item-line li-sub">공단 안내상 일반 2종 갱신 미필은 과태료 2만 원만 내고 취소되지 않습니다.</div>
+<div class="item-line li-sub">65~69세 2종 시청자가 잘못 알아들을 수 있습니다. «자동 취소»도 «1년 경과 시»라는 조건이 빠졌습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>바뀐 날짜를 몰라 만료일을 넘기고 1년을 흘려보내면 <strong>운전면허가 그대로 직권 취소</strong>돼 버립니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>바뀐 날짜를 몰라 만료일을 넘기고 1년을 흘려보내면, <strong>1종이나 70세 이상 2종 면허는 그대로 취소</strong>돼 버립니다.</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 3번 수정 전</div><p class="item-p"><code>그때는 건강 상태와 상관없이 <strong>자동으로 면허가 취소</strong>됩니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 3번 수정 후 제안</div><p class="item-p"><code>만료일 다음 날부터 1년이 지나면 그때는 건강 상태와 상관없이 <strong>면허가 취소</strong>됩니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-3</span></div><h4 class="finding-title">경과조치를 «두 기간 합산»으로 설명 — 법은 «둘 중 하나»</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 1번 «다행인 경과조치(특례)» 첫 줄</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「도로교통법」 부칙 &lt;제21016호, 2025.8.14&gt; 제2조: 시행 전 면허를 받은 사람이 처음 갱신할 때 «다음 각 호의 갱신기간 <strong>중 하나에 따른다</strong> — 1. 개정 규정(생일 전후 6개월) 2. 종전 규정(1.1.~12.31.)».</div>
+<div class="item-line li-sub">공단 표현은 «기존 갱신기간 또한 가능»입니다. 합산이 아닙니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>개정 후 첫 갱신 대상자에게는 <strong>기존 연 단위 기간(1월 1일~12월 31일)과 새 생일 기준 기간을 합산</strong>해 여유 있게 주는 특례가 적용됩니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>개정 후 첫 갱신 대상자는 <strong>기존 연 단위 기간(1월 1일~12월 31일)과 새 생일 기준 기간 중 하나를 골라</strong> 갱신할 수 있는 특례가 적용됩니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-4</span></div><h4 class="finding-title">신체검사비 범위 틀림</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 2번 «신체검사 꿀팁»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><p class="item-p">도로교통공단 수수료 안내상 신체검사비는 <strong>1종 대형·특수 8,000원, 그 밖 7,000원</strong>입니다. 6,000원 구간은 없습니다.</p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code><strong>신체검사비 약 6,000~8,000원</strong>을 아낄 수 있습니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>신체검사비 7,000~8,000원</strong>을 아낄 수 있습니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-5</span></div><h4 class="finding-title">CIST 결과지 «1년 이내 / 유효기간 1년» — 공식 근거 확인 안 됨</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 2번 사전 절차 1, 보너스 2번 «(유효기간 1년)»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">도로교통공단 공식 페이지는 «75세 이상 치매검사 결과지가 치매·경도인지장애(인지저하)일 경우 치매진단서(소견서) 필요»까지만 안내합니다.</div>
+<div class="item-line li-sub">결과지 «1년 유효»는 공식 페이지에서 확인되지 않았고 블로그 출처뿐입니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code><strong>1년 이내 발급 결과지</strong>를 꼭 챙기셔야 합니다.</code> / <code>결과지를 받아 두세요(유효기간 1년).</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>결과지를 꼭 챙기시고, 인정되는 발급 기간은 방문 전 <strong>1577-1120</strong>에 확인하세요.</code> / <code>결과지를 받아 두세요(인정 기간은 공단에 미리 확인).</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-6</span></div><h4 class="finding-title">«평생 지워지지 않는 형사 전과» — 과장</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 4번 «도로교통법 제152조(벌칙)» 문장</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><p class="item-p">「형의 실효 등에 관한 법률」 제7조에 따르면 벌금형은 집행을 마친 날부터 <strong>2년</strong>이 지나면 형이 실효됩니다. 형사처벌 기록이 남는 것은 맞지만 «평생 지워지지 않는»은 사실과 다릅니다.</p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>평생 지워지지 않는 <strong>형사 전과 기록</strong>이 남습니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>벌금형이라도 <strong>형사처벌 전과</strong>로 기록됩니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-7</span></div><h4 class="finding-title">«자동차보험 보상까지 거절 → 생돈으로 다 물어줘야» — 과장</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 4번 «12대 중과실» 문장, 비교표 4번 «+ 보험 불가»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">무면허 사고도 <strong>피해자 대인·대물 배상은 자동차보험으로 처리</strong>됩니다.</div>
+<div class="item-line li-sub">보험사가 운전자에게 <strong>사고부담금</strong>을 청구(구상)하고, 자기차량·자기신체 손해는 보상에서 빠질 수 있는 구조입니다(자동차손해배상보장법·표준약관).</div>
+<div class="item-line li-sub">«보상 거절로 전부 생돈»은 과장입니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code><strong>자동차보험 보상까지 거절</strong>당해 상대방 치료비·수리비를 내 주머니에서 생돈으로 다 물어줘야 할 수 있습니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>보험사가 피해자에게 먼저 보상한 뒤 <strong>수천만 원대 사고부담금을 운전자에게 청구</strong>하고, 내 차 수리비·내 치료비는 보상받지 못할 수 있습니다.</code></p>
+<div class="item-line li-top">비교표 4번: <code>+ 보험 불가</code> → <code>+ 보험 사고부담금</code></div></div></article><article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-8</span></div><h4 class="finding-title">자진반납 지원금 «최대 50만 원대» — 근거 확인 안 됨</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 5번 «반대로 거주지 읍·면·동…» 문장</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><p class="item-p">지원금은 지자체 조례·예산마다 다릅니다(보통 10만~30만 원 선). «실운전 증빙 추가 시 최대 50만 원대»는 공식 자료에서 찾지 못했습니다.</p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code><strong>선불형 교통카드나 지역상품권(보통 10만~30만 원, 일부 실운전 증빙 추가 시 최대 50만 원대)</strong>을 챙겨 받을 수 있습니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>선불형 교통카드나 지역상품권(지자체마다 다르며 보통 10만~30만 원 선)</strong>을 챙겨 받을 수 있습니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-2" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡2-9</span></div><h4 class="finding-title">«PAS 전용 전기자전거는 면허 없이 인도 주행 가능» — 틀림</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 5번 «반납 전에는 반드시…» 문장</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「도로교통법」 제13조의2④1호: 노인이 <strong>자전거</strong>로 보도를 다니는 것은 허용됩니다.</div>
+<div class="item-line li-sub">그러나 단서가 있습니다: «「자전거법」상 <strong>전기자전거의 원동기를 끄지 아니하고 운전하는 경우는 제외</strong>». PAS 전기자전거는 면허는 필요 없지만, 모터를 켜고 인도를 달릴 수는 없습니다.</div>
+<div class="item-line li-sub">의료용 전동스쿠터(보행보조용 의자차)는 보행자로 취급돼 인도 통행이 맞습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>그리고 면허 없이도 인도에서 탈 수 있는 <strong>식약처 인증 의료용 전동스쿠터·PAS 전용 전기자전거</strong> 같은 대체 이동수단부터 먼저 점검해 두세요.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>그리고 면허 없이도 인도에서 탈 수 있는 <strong>식약처 인증 의료용 전동스쿠터</strong>, 면허 없이 자전거도로에서 탈 수 있는 <strong>PAS 전용 전기자전거</strong> 같은 대체 이동수단부터 먼저 점검해 두세요.</code></p></div></article>
+          </div>
+          <details class="green-box" data-green="HL26-2">
+            <summary>🟢 공식 출처 검증 통과 항목 보기 (HL26-2)</summary>
+            <div class="green-body">
+              <div class="item-line li-top"><strong>2026.1.1 시행</strong> 갱신기간 «생일 전후 각각 6개월 이내»</div>
+<div class="item-line li-sub">「도로교통법」 제87조①, 법률 제21016호(2025.8.14 공포), 부칙 제1조</div>
+<div class="item-line li-sub">생일 3월 10일 예시(전년 9월 10일~당해 9월 10일)도 맞음</div>
+<div class="item-line li-top">갱신 주기: <strong>65세 미만 10년 / 65~75세 미만 5년 / 75세 이상 3년</strong> — 제87조①</div>
+<div class="item-line li-top">75세 이상 2종도 적성검사 대상(갱신기간 70세 이상 2종 포함) — 제87조②</div>
+<div class="item-line li-top">75세 이상 <strong>교통안전교육 미이수 시 갱신 불가</strong>(제87조③), 갱신기간 안에 공단 교육 의무(제73조⑤)</div>
+<div class="item-line li-top">과태료: <strong>1종 3만 원 / 2종 2만 원 / 70세 이상 2종 적성검사 대상 3만 원</strong> — 공단 공식, 근거 제160조</div>
+<div class="item-line li-top">1년 경과 시 취소(1종·70세 이상 2종) — 제93조①9호, 공단 공식</div>
+<div class="item-line li-top">무면허 <strong>1년 이하 징역 또는 300만 원 이하 벌금</strong> — 제152조</div>
+<div class="item-line li-top">무면허 사고 = 교특법 12대 중과실 — 「교통사고처리 특례법」 제3조②7호</div>
+<div class="item-line li-top">수수료(공단 공식):</div>
+<div class="item-line li-sub">적성검사(1종·70세 이상 2종): 일반 16,000원 / 모바일IC 21,000원</div>
+<div class="item-line li-sub">2종 갱신: 일반 10,000원 / 모바일IC 15,000원</div>
+<div class="item-line li-sub">원고의 «1만~1.6만 / 1.5만~2.1만» 범위가 맞음</div>
+<div class="item-line li-top">국가건강검진 대체 <strong>2년 이내</strong>(공단 «신청일로부터 2년 이내»), 사진 3.5×4.5cm 2매</div>
+<div class="item-line li-top">인지저하·치매 결과 시 <strong>치매진단서(소견서) 제출</strong> — 공단 공식</div>
+<div class="item-line li-top">«통지 못 받았다는 변명은 통하지 않는다» — 대법원이 «적성검사 기간 통지는 사전 안내에 불과하고, 면허증만 보면 쉽게 확인 가능»하다며 무죄 원심을 파기한 판결 보도와 취지가 같음(법률신문, <a href="https://www." target="_blank" rel="noopener noreferrer">https://www.</a>lawtimes.co.kr/news/articleView.html?idxno=83997)</div>
+<div class="item-line li-top">공단 고객지원센터 <strong>1577-1120</strong>, 치매안심센터 60세 이상 무료 선별검사</div>
+<div class="item-line li-top">반납 후 원동기·전동킥보드도 면허가 필요하다는 점(무면허)</div>
+<p class="item-p">---</p>
+            </div>
+          </details>
+        </section>
+        
+        <section class="ep-section" id="sec-HL26-3" data-ep-sec="HL26-3">
+          <div class="ep-header">
+            <div class="ep-header-top">
+              <div>
+                <div class="ep-code">HL26-3 · 산나물·도토리·가로수</div>
+                <div class="ep-counts">
+                  <span class="cnt-red">🔴 오류 1</span>
+                  <span class="cnt-yel">🟡 보완 7</span>
+                  <span class="verdict-pill err">수정 필수</span>
+                </div>
+              </div>
+            </div>
+            <div class="ep-actions">
+              <button type="button" class="act-btn act-all" data-code="HL26-3" data-val="all" onclick="pickEp('HL26-3','all')">✅ 🔴+🟡 전체 반영 (8건)</button>
+              <button type="button" class="act-btn act-red" data-code="HL26-3" data-val="red" onclick="pickEp('HL26-3','red')">🔴 오류만 반영 (1건)</button>
+            </div>
+            <textarea class="ep-memo" data-memo="HL26-3" placeholder="HL26-3 추가 메모 (예: 빼고 싶은 수정 항목, 유지할 표현 등)" oninput="saveMemo('HL26-3', this.value)"></textarea>
+          </div>
+          <div class="cards-wrap">
+            <article class="finding-card finding-red" data-ep="HL26-3" data-level="red"><div class="finding-head"><span class="lvl-pill red">🔴 오류 · 수정 필수</span><span class="id-tag">🔴3-1</span></div><h4 class="finding-title">자연공원 안 야생식물·임산물 채취를 «1차 60만/2차 100만/3차 200만 원 과태료»로 설명 — 채취는 과태료가 아니라 형사처벌</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><div class="item-line li-sub">원고 2번 제목 «(△ · 최대 200만 원 과태료 + 별도 형사처벌)»</div>
+<div class="item-line li-sub">원고 2번 «얼마나 물어야 할까?» 첫·둘째 줄</div>
+<div class="item-line li-sub">비교표 2번</div>
+<div class="item-line li-sub">설명란 [핵심 체크포인트] 2번 줄</div>
+<div class="item-line li-sub">진행 가이드의 «자연공원법 제86조»</div></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">1. <strong>채취 자체</strong></div>
+<div class="item-line li-sub">「자연공원법」 제23조①7호: 공원구역에서 «나무를 베거나 야생식물을 채취하는 행위»는 공원관리청 <strong>허가 대상</strong>입니다.</div>
+<div class="item-line li-sub">무허가 채취는 제82조2호에 따라 <strong>3년 이하의 징역 또는 3천만 원 이하의 벌금</strong>입니다. 과태료 조항(제86조)에는 채취가 없습니다.</div>
+<div class="item-line li-sub">2. <strong>60/100/200만 원의 정체</strong></div>
+<div class="item-line li-sub">「자연공원법 시행령」 [별표3] 과태료 부과기준(&lt;개정 2022.12.30&gt;, 원본 PDF <a href="https://www." target="_blank" rel="noopener noreferrer">https://www.</a>law.go.kr/LSW/flDownload.do?flSeq=168128625)에서 60/100/200만 원은 다음 두 줄에만 나옵니다.</div>
+<div class="item-line li-sub"><strong>아목</strong>: 지정장소 밖 흡연</div>
+<div class="item-line li-sub"><strong>카목2)</strong>: 제29조에 따라 제한·금지된 행위 — 시행령 제26조: 톱·도끼 소지, 반려동물 동반 등</div>
+<div class="item-line li-sub">채취 금액이 아닙니다.</div>
+<div class="item-line li-sub">3. <strong>샛길(출입금지구역) 과태료</strong></div>
+<div class="item-line li-sub">법 제28조①로 제한·금지된 지역 출입은 제86조②2호(50만 원 이하)에 해당합니다.</div>
+<div class="item-line li-sub">별표3 <strong>차목: 1차 20만 원 / 2차 30만 원 / 3차 이상 50만 원.</strong></div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(2번 제목)</div><p class="item-p"><code>## 2. 국립·도립공원 산책로 옆 열매·식물 뜯으면 과태료만 내고 끝일까? (△ · 최대 200만 원 과태료 + 별도 형사처벌)</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>## 2. 국립·도립공원 산책로 옆 열매·식물 뜯으면 과태료만 내고 끝일까? (X · 3년 이하 징역/3,000만 원 이하 벌금 + 샛길 과태료)</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(본문)</div><p class="item-p"><code>자연공원 안에서 허가 없이 임산물·야생식물을 채취하다 적발되면 위반 횟수에 따라 <strong>1차 60만 원, 2차 100만 원, 3차 이상 200만 원의 과태료</strong>가 부과됩니다.</code> / <code>특히 보호 가치가 큰 야생식물·버섯·임산물을 무단 채취하는 행위는 단순 과태료로 안 끝나고 <strong>3년 이하의 징역 또는 3,000만 원 이하의 벌금</strong>이라는 형사처벌 대상이 될 수 있습니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>자연공원 안에서 공원관리청 허가 없이 야생식물·열매·버섯 같은 임산물을 채취하면 과태료가 아니라 <strong>자연공원법 제82조</strong>에 따라 <strong>3년 이하의 징역 또는 3,000만 원 이하의 벌금</strong>이라는 형사처벌 대상입니다. 도토리 한 줌, 나물 한 봉지도 예외가 아닙니다.</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(샛길 문단)</div><p class="item-p"><code>이럴 때는 채취 위반에 더해 <strong>자연공원법 제86조(과태료)</strong> 출입금지 위반 과태료까지 별도로 합산됩니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>이럴 때는 채취 처벌에 더해 <strong>출입금지구역 출입 과태료(자연공원법 제86조 · 1차 20만 원, 2차 30만 원, 3차 이상 50만 원)</strong>까지 따로 붙습니다.</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(비교표 2번)</div><p class="item-p"><code>2. <strong>국립·도립·군립공원 식물·열매 무단 채취</strong>: △/❌ (<strong>자연공원법</strong> · <strong>1차 60만/2차 100만/3차 200만 원 과태료</strong> 또는 3년/3,000만 원 · <strong>제86조 샛길 과태료</strong> 합산)</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>2. <strong>국립·도립·군립공원 식물·열매 무단 채취</strong>: ❌ (<strong>자연공원법 제82조</strong> · <strong>3년 이하 징역 / 3,000만 원 이하 벌금</strong> · 샛길 출입 시 <strong>제86조 과태료 20만/30만/50만 원</strong> 추가)</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(설명란)</div><p class="item-p"><code>- 국립·도립·군립공원: 자연공원법 과태료(60·100·200만 원) 및 샛길 과태료 합산</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>- 국립·도립·군립공원: 자연공원법 무허가 채취 3년 이하 징역/3,000만 원 이하 벌금 + 샛길 출입 과태료(20·30·50만 원)</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 진행 가이드 수정 전</div><p class="item-p"><code>자연공원법 제86조</code> → 수정 후: <code>자연공원법 제82조·제86조</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 출처 줄 수정 전</div><p class="item-p"><code>자연공원법 제86조</code> → 수정 후: <code>자연공원법 제23조·제82조·제86조·시행령 별표3</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-3" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡3-1</span></div><h4 class="finding-title">제목·도입 «한 봉지 주웠다가 징역 5년·벌금 5천만 원 맞습니다» — 법정 최고형을 확정처럼 말하고, 가로수 은행까지 산림절도로 묶음</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><div class="item-line li-sub">원고 제목(1행), 설명란 [유튜브 제목]</div>
+<div class="item-line li-sub">진행 가이드 도입부 «가로수 밑 떨어진 은행 몇 알을 봉지에 담았다가 … 징역 5년·벌금 5천만 원짜리 산림절도 전과»</div>
+<div class="item-line li-sub">오프닝 «평생 전과»</div></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「산림자원법」 제73조①은 «5년 <strong>이하</strong> 징역 또는 5천만 원 <strong>이하</strong> 벌금»으로, 상한입니다.</div>
+<div class="item-line li-sub">가로수 열매는 산림자원법이 아니라 형법(절도·점유이탈물횡령)이 적용되는 영역입니다(원고 3·4번도 그렇게 씀).</div>
+<div class="item-line li-sub">벌금형은 2년 뒤 실효되므로(형실효법 제7조) «평생 전과»는 과장입니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(제목)</div><p class="item-p"><code>뒷산에서 나물·도토리 한 봉지 주웠다가 징역 5년·벌금 5천만 원 맞습니다 — …</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>뒷산에서 나물·도토리 한 봉지 주웠다가 최대 징역 5년·벌금 5천만 원 — 산나물·가로수 채취 합법·불법 5종 O/X 한장체크</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(가이드)</div><p class="item-p"><code>길가 가로수 밑 떨어진 은행 몇 알을 봉지에 담았다가 과태료가 아니라 징역 5년·벌금 5천만 원짜리 산림절도 전과가 남을 수 있다</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>산에서 도토리 한 줌 주웠다가 최대 징역 5년·벌금 5천만 원짜리 산림절도로, 길가 가로수 은행을 털었다가 절도죄로 입건될 수 있다</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(오프닝)</div><p class="item-p"><code><strong>형사 입건과 평생 전과</strong>를 뒤집어쓰는 일이</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>형사 입건과 전과 기록</strong>이 남는 일이</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-3" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡3-2</span></div><h4 class="finding-title">«산림보호구역·보호수 1년 이상 10년 이하»를 산림자원법 제74조 항목에 넣음 — 근거 법률 다름</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 1번 «더 무겁게 가중처벌되는 위험 구역 (제74조 · 산림보호구역)»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">«보호수를 절취하거나 산림보호구역에서 그 산물을 절취한 자는 1년 이상 10년 이하의 징역»은 <strong>「산림보호법」 제54조①</strong>입니다.</div>
+<div class="item-line li-sub">산림자원법 안에서는 <strong>제73조③1호</strong>(채종림·시험림에서 산물 절취)가 1년 이상 10년 이하입니다.</div>
+<div class="item-line li-sub">제74조①(채종림 등에서 무단 채취 5년/5천만)은 맞습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>- <strong>더 무겁게 가중처벌되는 위험 구역 (제74조 · 산림보호구역)</strong></code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>- <strong>더 무겁게 가중처벌되는 위험 구역 (산림자원법 제73조③·제74조 · 산림보호법 제54조)</strong></code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code><strong>산림보호구역이나 보호수</strong>에서 산물을 훔치면 <strong>1년 이상 10년 이하의 징역</strong>으로 처벌이 배로 뛰어오릅니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>채종림·시험림이나 산림보호구역·보호수</strong>에서 산물을 훔치면 <strong>1년 이상 10년 이하의 징역</strong>(산림자원법 제73조③, 산림보호법 제54조)으로 벌금형 없이 징역만 남습니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-3" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡3-3</span></div><h4 class="finding-title">차량·야간·상습 채취를 «특수절도까지 겹쳐»로 설명 — 산림자원법 자체 가중 조항이 있음</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 1번 마지막 줄</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「산림자원법」 제73조③은 «장물 운반에 <strong>차량</strong> 사용(3호)·<strong>야간</strong> 절취(5호)·<strong>상습</strong>(6호)·원뿌리 채취(2호)»를 <strong>1년 이상 10년 이하 징역</strong>으로 가중합니다.</div>
+<div class="item-line li-sub">형법상 특수절도(제331조)는 야간 주거침입·흉기 휴대·2명 이상 합동이 요건이라 «겹친다»고 단정할 수 없습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>차를 끌고 밤에 들어가 자루째 실어 나르는 상습·조직 채취는 <strong>특수절도</strong>까지 겹쳐 구속 수사·실형 선고를 피하기 어렵습니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>차를 끌고 밤에 들어가 자루째 실어 나르거나 상습으로 채취하면 산림자원법 제73조③에 따라 <strong>1년 이상 10년 이하의 징역</strong>으로 가중돼 실형을 피하기 어렵습니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-3" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡3-4</span></div><h4 class="finding-title">바닥에 떨어진 은행·밤 «결론부터 안 됩니다 = 절도죄» 단정 + 근거 없는 사례</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 4번 «결론부터 말씀드리면 <strong>안 됩니다.</strong>», «아예 야생 도토리를 자루째 줍다 적발돼 야생동물 먹이 훼손과 산림절도로 무거운 벌금을 낸 경우도 적지 않으니»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">떨어진 열매의 소유권이 나무 주인(지자체·토지 소유자)에게 있다는 점은 맞습니다.</div>
+<div class="item-line li-sub">다만 실제로 절도가 성립하는지는 점유·관리 상태에 따라 갈리고, 도시공원 안이면 「도시공원 및 녹지 등에 관한 법률」에 따른 과태료 영역입니다.</div>
+<div class="item-line li-sub">«야생동물 먹이 훼손»은 처벌 조항이 아닙니다. «무거운 벌금 사례가 적지 않다»는 공식 근거를 찾지 못했습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>결론부터 말씀드리면 <strong>안 됩니다.</strong></code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>결론부터 말씀드리면 <strong>허락 없이 가져가면 처벌받을 수 있습니다.</strong></code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>아예 야생 도토리를 자루째 줍다 적발돼 야생동물 먹이 훼손과 산림절도로 무거운 벌금을 낸 경우도 적지 않으니, </code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>산에서 도토리를 자루째 주우면 앞서 본 산림절도(산림자원법 제73조) 대상이 되니, </code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-3" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡3-5</span></div><h4 class="finding-title">가로수 가지 훼손 = 경범죄만 언급 — 재물손괴 가능성 누락</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 3번 «나뭇가지를 꺾거나 흔들면 붙는 숨은 벌금!» 첫 줄, 비교표 3번</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「경범죄 처벌법」 제3조①15호(자연훼손: 공원·명승지·유원지·녹지구역 등에서 풀·꽃·나무를 함부로 꺾은 사람, 10만 원 이하 벌금·구류·과료)는 맞습니다.</div>
+<div class="item-line li-sub">다만 지자체 재산인 가로수를 부러뜨리거나 껍질을 벗기면 <strong>형법 제366조 재물손괴(3년 이하 징역 또는 700만 원 이하 벌금)</strong>가 될 수 있습니다. «10만 원 이하»로 끝난다고 보이면 축소입니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code><strong>경범죄 처벌법(자연훼손 등)</strong>에 따라 <strong>10만 원 이하의 벌금·구류·과료</strong>가 추가되고,</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>경범죄 처벌법(자연훼손)</strong>에 따라 <strong>10만 원 이하의 벌금·구류·과료</strong>, 훼손이 크면 <strong>형법상 재물손괴죄(3년 이하 징역 또는 700만 원 이하 벌금)</strong>까지 추가될 수 있고,</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-3" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡3-6</span></div><h4 class="finding-title">신고 번호 042-481-4119 — 산불 신고(산림청 상황실) 번호</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">보너스 1번</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">042-481-4119는 산림청 누리집에서 <strong>산불·산사태 신고용 산림청 상황실 번호</strong>입니다(<a href="https://fores" target="_blank" rel="noopener noreferrer">https://fores</a>t.go.kr/kfsweb/kfs/areaIdx/Index.do?mn=AR04).</div>
+<div class="item-line li-sub">산림청 공고에서는 «중앙산불방지대책본부(산림청) 042-481-4119»로 안내됩니다.</div>
+<div class="item-line li-sub">불법 채취 신고처로 안내된 공식 자료는 찾지 못했습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>불법 채취 목격 시 <strong>산림청 중앙산림재난상황실(042-481-4119)</strong> 또는 <strong>국립공원공단</strong>, 관할 지자체 산림과에 신고할 수 있으며,</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>불법 채취 목격 시 <strong>관할 지방산림청·국유림관리소</strong>, <strong>시·군·구 산림과</strong>, 국립공원이면 <strong>국립공원공단 해당 공원사무소</strong>에 신고하고, 현장에서 급하면 <strong>112</strong>에 신고할 수 있으며,</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-3" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡3-7</span></div><h4 class="finding-title">진행 가이드·출처 줄의 근거 조문이 실제 처벌 조문과 어긋남</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">진행 가이드 «말투와 분위기» 줄 «(산림자원법 제73조·제74조, 자연공원법 제86조, 형법 제329조·제360조)», 원고 맨 끝 «출처» 줄</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><p class="item-p">🔴3-1(자연공원 채취 = 제82조)과 🟡3-2(산림보호법 제54조)를 반영해야 진행자가 조문을 틀리게 읽지 않습니다.</p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>법 조항(산림자원법 제73조·제74조, 자연공원법 제86조, 형법 제329조·제360조)</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>법 조항(산림자원법 제73조·제74조, 산림보호법 제54조, 자연공원법 제82조·제86조, 형법 제329조·제360조)</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 출처 줄 수정 후 제안</div><p class="item-p"><code>- <strong>출처</strong>: 산림자원의 조성 및 관리에 관한 법률 제73조·제74조·제75조 · 산림보호법 제54조 · 자연공원법 제23조·제82조·제86조·시행령 별표3 · 형법 제329조·제360조·제366조 · 경범죄 처벌법 제3조 · 산림청·법제처 찾기쉬운 생활법령</code></p></div></article>
+          </div>
+          <details class="green-box" data-green="HL26-3">
+            <summary>🟢 공식 출처 검증 통과 항목 보기 (HL26-3)</summary>
+            <div class="green-body">
+              <div class="item-line li-top">「산림자원법」 제73조①: 산림에서 산물(조림 묘목 포함) 절취 <strong>5년 이하 징역 또는 5천만 원 이하 벌금</strong>. 제73조② <strong>미수범 처벌</strong>. (현행 시행 2026.12.17, 법률 제21801호)</div>
+<div class="item-line li-top">제74조①: 채종림 등에서 임산물 굴취·채취 <strong>5년 이하 징역 또는 5천만 원 이하 벌금</strong></div>
+<div class="item-line li-top">제75조: 관련 임산물 <strong>몰수</strong>, 몰수 못 하면 추징. 단 제73조 범죄 임산물은 피해자에게 돌려주거나 처분 가액을 줌.</div>
+<div class="item-line li-top">「자연공원법」 제86조: 샛길(출입금지구역) 과태료 근거 조문 번호 맞음</div>
+<div class="item-line li-top">「형법」 제329조: 절도 <strong>6년 이하 징역 또는 1천만 원 이하 벌금</strong></div>
+<div class="item-line li-top">「형법」 제360조: 점유이탈물횡령 <strong>1년 이하 징역이나 300만 원 이하 벌금(또는 과료)</strong></div>
+<div class="item-line li-top">「경범죄 처벌법」 제3조①: <strong>10만 원 이하 벌금·구류·과료</strong>, 15호 자연훼손</div>
+<div class="item-line li-top">담장 밖으로 넘어온 남의 감나무 열매도 나무 주인 소유 — 민법상 과실 귀속</div>
+<div class="item-line li-top">독초 오인 짝: 원추리↔여로, 산마늘↔은방울꽃, 곰취↔동의나물 — 식약처·산림청 봄철 독초 안내와 같음</div>
+<div class="item-line li-top">지자체 은행 수거·나눔 행사, 국유림 임산물 양여·채취 허가 경로 — 존재함(지자체별 시행 여부 상이)</div>
+<p class="item-p">---</p>
+            </div>
+          </details>
+        </section>
+        
+        <section class="ep-section" id="sec-HL26-4" data-ep-sec="HL26-4">
+          <div class="ep-header">
+            <div class="ep-header-top">
+              <div>
+                <div class="ep-code">HL26-4 · 2027 기초연금 차량·자녀집</div>
+                <div class="ep-counts">
+                  <span class="cnt-red">🔴 오류 2</span>
+                  <span class="cnt-yel">🟡 보완 5</span>
+                  <span class="verdict-pill err">수정 필수</span>
+                </div>
+              </div>
+            </div>
+            <div class="ep-actions">
+              <button type="button" class="act-btn act-all" data-code="HL26-4" data-val="all" onclick="pickEp('HL26-4','all')">✅ 🔴+🟡 전체 반영 (7건)</button>
+              <button type="button" class="act-btn act-red" data-code="HL26-4" data-val="red" onclick="pickEp('HL26-4','red')">🔴 오류만 반영 (2건)</button>
+            </div>
+            <textarea class="ep-memo" data-memo="HL26-4" placeholder="HL26-4 추가 메모 (예: 빼고 싶은 수정 항목, 유지할 표현 등)" oninput="saveMemo('HL26-4', this.value)"></textarea>
+          </div>
+          <div class="cards-wrap">
+            <article class="finding-card finding-red" data-ep="HL26-4" data-level="red"><div class="finding-head"><span class="lvl-pill red">🔴 오류 · 수정 필수</span><span class="id-tag">🔴4-1</span></div><h4 class="finding-title">환수 근거 «기초연금법 제22조(부당이득의 환수)» — 제22조는 «이의신청», 환수는 제19조</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><div class="item-line li-sub">진행 가이드 «기초연금법 제22조 수치는 원고 그대로»</div>
+<div class="item-line li-sub">원고 5번 제목 «(X · 기초연금법 제22조 전액 환수)»</div>
+<div class="item-line li-sub">원고 5번 본문 «「기초연금법」 제22조(부당이득의 환수)에 따라…», «전액 환수(보장비용 징수)»</div>
+<div class="item-line li-sub">비교표 5번, 출처 줄</div>
+<div class="item-line li-sub">설명란 [핵심 체크포인트] 4번</div></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「기초연금법」 <strong>제19조(기초연금액의 환수)</strong>가 환수 조문입니다. 제22조는 이의신청입니다.</div>
+<div class="item-line li-sub">제19조①:</div>
+<div class="item-line li-sub">1호 «거짓이나 그 밖의 부정한 방법으로 받은 경우»만 <strong>이자를 붙여</strong> 환수합니다.</div>
+<div class="item-line li-sub">2호(지급정지 기간 지급)·3호(그 밖의 사유로 잘못 지급, 행정착오 포함)는 <strong>받은 금액만</strong> 환수하고 이자가 없습니다.</div>
+<div class="item-line li-sub">«보장비용 징수»는 「국민기초생활 보장법」 용어입니다.</div>
+<div class="item-line li-sub">관련 조문:</div>
+<div class="item-line li-sub">신고 의무: 제18조, 30일 이내</div>
+<div class="item-line li-sub">미신고 과태료: 제31조②, 10만 원 이하</div>
+<div class="item-line li-sub">부정수급 벌칙: 제29조③, 1년 이하 징역 또는 1천만 원 이하 벌금</div>
+<div class="item-line li-sub">환수 시효: 제23조, 5년</div>
+<div class="item-line li-sub">국가법령정보센터 「기초연금법」 <a href="https://www." target="_blank" rel="noopener noreferrer">https://www.</a>law.go.kr/법령/기초연금법</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(진행 가이드)</div><p class="item-p"><code>차량 4,000만 원·자녀집 6억 원·0.78%·기초연금법 제22조 수치는 원고 그대로 정확하게 말해 주세요.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>차량 4,000만 원·자녀집 6억 원·0.78%·기초연금법 제19조 수치는 원고 그대로 정확하게 말해 주세요.</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(5번 제목)</div><p class="item-p"><code>## 5. 자격 변동이나 소득이 늘었는데 신고 안 하면 그냥 넘어간다? (X · 기초연금법 제22조 전액 환수)</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>## 5. 자격 변동이나 소득이 늘었는데 신고 안 하면 그냥 넘어간다? (X · 기초연금법 제19조 환수)</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(5번 본문)</div><p class="item-p"><code><strong>「기초연금법」 제22조(부당이득의 환수)</strong>에 따라, 거짓 신고나 고의 누락 등 부정한 방법으로 기초연금을 받았을 경우 <strong>잘못 받은 연금 전액에 법정이자까지 가산해 환수</strong>합니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>「기초연금법」 제19조(기초연금액의 환수)</strong>에 따라, 거짓 신고나 고의 누락 등 부정한 방법으로 기초연금을 받았을 경우 <strong>잘못 받은 연금 전액에 이자까지 붙여 환수</strong>합니다. 부정수급은 따로 <strong>1년 이하 징역 또는 1,000만 원 이하 벌금</strong>(제29조) 대상입니다.</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>심지어 내 잘못이 아닌 <strong>행정기관의 착오</strong>로 과다 지급된 경우나 <strong>사망·해외체류 미신고 수령</strong>도 관련 법령에 따라 <strong>전액 환수(보장비용 징수)</strong> 대상이며, 신고 의무를 지키지 않으면 과태료까지 물 수 있습니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>행정기관의 착오</strong>로 더 받았거나 <strong>사망·해외체류 등으로 지급이 멈췄어야 할 기간</strong>에 받은 돈도 이자 없이 <strong>받은 만큼 환수</strong>됩니다. 변동 사항을 30일 안에 신고하지 않으면 <strong>10만 원 이하 과태료</strong>(제31조)도 물 수 있습니다.</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(비교표 5번)</div><p class="item-p"><code>❌ (<strong>기초연금법 제22조</strong> → <strong>부당이득 전액 + 법정이자 환수</strong> · 행정착오 과다지급도 환수)</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>❌ (<strong>기초연금법 제19조</strong> → 부정수급은 <strong>전액 + 이자 환수</strong>·형사처벌 · 행정착오·지급정지 기간분은 이자 없이 환수)</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(출처)</div><p class="item-p"><code>기초연금법 제22조·시행령 제4조</code> → 수정 후: <code>기초연금법 제18조·제19조·제29조·제31조·시행령 제3조·제4조</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(설명란)</div><p class="item-p"><code>- 기초연금법 제22조: 미신고·부정수급 적발 시 지급액과 법정이자 전액 환수</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>- 기초연금법 제19조: 부정수급은 지급액+이자 환수, 미신고 과태료(10만 원 이하)</code></p></div></article><article class="finding-card finding-red" data-ep="HL26-4" data-level="red"><div class="finding-head"><span class="lvl-pill red">🔴 오류 · 수정 필수</span><span class="id-tag">🔴4-2</span></div><h4 class="finding-title">«자연적 소비금액 = 기준 중위소득의 일정 비율, 보통 50%» — 산식이 다름</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 4번 «여기서 &#x27;자연적 소비금액&#x27;이란…» 문장</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">보건복지부고시 제2026-156호(2026.7.28, 시행 7.30) 제7조3호: 자연적 소비금액 = «처분·증여일로부터 경과된 <strong>개월 수 × 단독 2,679,518원 / 부부 3,247,369원</strong>». 중위소득 비율이 아닙니다.</div>
+<div class="item-line li-sub">같은 조에서 빼 주는 항목:</div>
+<div class="item-line li-sub">다른 재산 구입·부채 상환(타재산 증가분)</div>
+<div class="item-line li-sub">본인·배우자의 의료비·장례비·혼례비·교육비·장기요양 비용·이혼 위자료·양육비·경매/공매 처분금·처분 관련 세금 등</div>
+<div class="item-line li-sub">행정규칙 원문: <a href="https://www." target="_blank" rel="noopener noreferrer">https://www.</a>law.go.kr/LSW/admRulLsInfoP.do?admRulId=56797</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>여기서 <strong>&#x27;자연적 소비금액&#x27;</strong>이란 영수증이 없어도 매년 일상생활비로 자연스럽게 쓴 것으로 인정해 빼 주는 금액(가구별 기준 중위소득의 일정 비율, 보통 50% 수준 등)입니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>여기서 <strong>&#x27;자연적 소비금액&#x27;</strong>이란 영수증이 없어도 생활비로 쓴 것으로 인정해 빼 주는 금액으로, 2026년 기준 <strong>증여·처분한 뒤 지난 개월 수 × 단독 약 268만 원(부부 약 325만 원)</strong>만큼 해마다 줄어듭니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-4" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡4-1</span></div><h4 class="finding-title">차량 예외 «③ 장애인 사용 차량» 표현과 예외 범위</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 2번 «반대로 걱정 안 해도 되는 3가지 예외!», 비교표 2번 «10년+/생업용/장애인차 예외»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">고시 제11조②의 고급차 예외는 다음과 같습니다.</div>
+<div class="item-line li-sub">차령 <strong>10년 이상</strong></div>
+<div class="item-line li-sub"><strong>화물·특수(덤프·믹서 등)</strong></div>
+<div class="item-line li-sub"><strong>생업용</strong></div>
+<div class="item-line li-sub">압류 등으로 운행할 수 없는 차, 멸실 인정 차, 불법명의 차</div>
+<div class="item-line li-sub">장애인 차량은 시행령 제3조①1호 자목 단서에 따라 «「장애인복지법」상 <strong>등록 장애인이 소유</strong>한 자동차 중 고시 기준 해당분»이 재산에서 빠지는 구조입니다. 2대 이상이면 1대만 지정합니다(고시 제5조).</div>
+<div class="item-line li-sub">«장애인 사용 차량»은 범위를 넓혀 말한 것입니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>① <strong>차령 10년 이상 노후 차량</strong> ② <strong>생업용 차량(직접 영업·운송용)</strong> ③ <strong>장애인 사용 차량</strong>은 월 100% 소득 산정에서 제외되거나 일반 재산으로 완화 적용됩니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>① <strong>차령 10년 이상 노후 차량</strong> ② <strong>생업용 차량(직접 영업·운송용)·화물차·특수차</strong> ③ <strong>등록 장애인이 소유한 차량(기준 충족 1대)</strong>은 월 100% 소득 산정에서 제외되거나 일반 재산으로 완화 적용됩니다.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-4" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡4-2</span></div><h4 class="finding-title">전기차 «보조금 빼기 전 출고가 기준» — 법령 기준은 «차량가액»(감가 반영)</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 2번 «2. 전기차 출고가 함정», 비교표 2번 «전기차 출고가 기준», 보너스 2번 «출고가 점검표»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「기초연금법 시행규칙」 제3조①9호: 차량가액은 «차종·제조연도별 <strong>제조가격 및 거래가격 등을 참작</strong>하여 장관이 정하는 가액».</div>
+<div class="item-line li-sub">실무에서는 보험개발원 차량기준가액 등으로 해마다 감가된 값을 씁니다. 신차라도 «출고가 그대로»로 고정되는 것이 아닙니다.</div>
+<div class="item-line li-sub">보조금이 깎아 주지 않는다는 취지는 유지할 만합니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>기초연금은 <strong>보조금을 빼기 전 출고가(차량가액)</strong> 기준으로 판단해 4,000만 원을 넘기면 탈락입니다.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>기초연금은 보조금으로 깎인 실구매가가 아니라 <strong>차종·연식별로 정해진 차량가액</strong>으로 판단합니다. 그래서 보조금을 받았어도 차량가액이 4,000만 원 이상이면 탈락할 수 있으니, 주민센터에서 내 차 가액부터 확인하세요.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-4" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡4-3</span></div><h4 class="finding-title">차등 지급 개편을 «정부 예산안 기준 추진»으로만 적음 — 12.29 기준 국회 진행 상황 반영 필요</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">원고 1번 «아울러 정부 예산안 기준으로…» 문장, 출처 줄 «2027년 예산안 개편 추진 내용», 설명란 «2027년 개편 추진 방향»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">개편안(하위 30% 38만 원 / 30~45% 35.9만 원 / 하위 45% 부부감액 10%)은 다음 단계를 밟았습니다.</div>
+<div class="item-line li-sub">국회 보건복지위 법안소위(11.25)</div>
+<div class="item-line li-sub">보건복지위 전체회의(12.7)</div>
+<div class="item-line li-sub">법제사법위(12.21) 통과</div>
+<div class="item-line li-sub"><strong>2026.12.29 기준 본회의 의결·공포는 확인되지 않았습니다.</strong> 정부 목표 시행 시기는 2027년 4월(차등)·7월(직역연금 수급자 포함)입니다(언론 보도 기준).</div>
+<div class="item-line li-sub">숫자 계산(하위 30% 부부 = 38만 × 2 × 0.9 = 68만 4,000원)은 맞습니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>아울러 정부 예산안 기준으로 저소득 어르신을 더 두텁게 지원하는 차등 지급 개편(…)이 추진되고 있으니 2027년 최종 확정 고시 수치를 꼭 챙겨 보세요.</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>아울러 저소득 어르신을 더 두텁게 지원하는 차등 지급 개편(…)이 <strong>국회 법사위까지 통과해 본회의 의결을 앞두고 있고(2026년 12월 말 기준)</strong>, 정부는 2027년 상반기 시행을 목표로 하고 있으니 최종 법 통과와 고시 수치를 꼭 챙겨 보세요.</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-4" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡4-4</span></div><h4 class="finding-title">«2027년 새해 선정기준액이 새로 적용되는 이 시점» — 2027년 수치는 아직 고시 전</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><p class="item-p">오프닝 마지막 문장, 제목·비교표 머리 «2027년 65세+ 기초연금»</p></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">「기초연금법 시행령」 제4조④: 다음 해 선정기준액은 «전년도 12월 31일까지 결정·고시».</div>
+<div class="item-line li-sub">2026.12.29 기준 2027년 고시는 나오지 않았습니다. 원고 본문은 2026년 확정 수치를 씁니다.</div>
+<div class="item-line li-sub">제목의 «2027» 각도는 유지하되, 오프닝이 «2027 수치를 알려 준다»로 들리지 않게 하는 것을 권합니다.</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전</div><p class="item-p"><code>2027년 새해 선정기준액이 새로 적용되는 이 시점에, 우리 집 차와 집, 증여 기록은 정말 안전한지</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>2027년 새 선정기준액 고시를 앞둔 이 시점에, 우리 집 차와 집, 증여 기록은 정말 안전한지</code></p></div></article><article class="finding-card finding-yellow" data-ep="HL26-4" data-level="yellow"><div class="finding-head"><span class="lvl-pill yellow">🟡 보완 권장</span><span class="id-tag">🟡4-5</span></div><h4 class="finding-title">제목·도입 «차 한 대 바꾸고 … 기초연금 0원·전액 환수» / «이자까지 붙여 전액» — 탈락과 환수를 한 덩어리로 말함</h4><div class="blk blk-loc"><div class="blk-lbl">📍 원고 위치</div><div class="item-line li-sub">원고 제목(1행), 설명란 [유튜브 제목]</div>
+<div class="item-line li-sub">진행 가이드 도입부 «이미 받은 돈까지 이자 쳐서 전액 환수»</div>
+<div class="item-line li-sub">오프닝 «그동안 받은 연금을 이자까지 붙여 전액 토해내라» · «4,000만 원 넘는 차»</div></div><div class="blk blk-reason"><div class="blk-lbl">⚖️ 문제 이유</div><div class="item-line li-sub">차·자녀집 때문에 생기는 것은 <strong>탈락(0원)</strong>입니다.</div>
+<div class="item-line li-sub">환수는 신고하지 않았거나 부정하게 받은 경우에만 해당하고, <strong>이자는 부정수급(제19조①1호)에만</strong> 붙습니다.</div>
+<div class="item-line li-sub">기준은 «4,000만 원 <strong>이상</strong>»입니다(고시 제11조①).</div></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(제목)</div><p class="item-p"><code>차 한 대 바꾸고 자녀 집에 살았다가 기초연금 0원·전액 환수됩니다 — 2027년 65세+ 기초연금 5종 O/X 한장체크</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code>차 한 대 바꾸고 자녀 집에 살았다가 기초연금 0원·신고 안 하면 환수까지 — 2027년 65세+ 기초연금 5종 O/X 한장체크</code></p></div><div class="blk blk-before"><div class="blk-lbl">❌ 수정 전(오프닝)</div><p class="item-p"><code><strong>그동안 받은 연금을 이자까지 붙여 전액 토해내라</strong>는 환수 고지서를 받습니다.</code> / <code>**4,000만 원 넘는 차를</code></p></div><div class="blk blk-after"><div class="blk-lbl">✅ 수정 후 제안</div><p class="item-p"><code><strong>신고를 안 해서 그동안 받은 연금을 토해내라</strong>는 환수 고지서를 받습니다.</code> / <code>**4,000만 원 이상 차를</code></p></div></article>
+          </div>
+          <details class="green-box" data-green="HL26-4">
+            <summary>🟢 공식 출처 검증 통과 항목 보기 (HL26-4)</summary>
+            <div class="green-body">
+              <div class="item-line li-top"><strong>2026년 선정기준액 단독 2,470,000원 / 부부 3,952,000원</strong>, <strong>기준연금액 349,700원</strong></div>
+<div class="item-line li-sub">보건복지부고시 제2026-156호 제2조·제3조</div>
+<div class="item-line li-sub">복지부 보도자료: <a href="https://www.mohw." target="_blank" rel="noopener noreferrer">https://www.mohw.</a>go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1488478&amp;mid=a10503000000 , 인상 2.1%(list_no=1488572)</div>
+<div class="item-line li-sub">부부 559,520원 = 349,700 × 2 × 0.8 → 맞음</div>
+<div class="item-line li-sub">228만 원 = 2025년 기준 → 맞음</div>
+<div class="item-line li-top">선정기준액 «매년 12월 31일까지 고시» — 시행령 제4조④</div>
+<div class="item-line li-top"><strong>고급자동차 = 차량가액 4,000만 원 이상</strong>(고시 제11조①), 배기량 기준은 2024년 폐지</div>
+<div class="item-line li-sub">고급차는 차량가액 <strong>100%</strong> 소득환산(시행규칙 제4조①4호나목), 일반재산은 <strong>연 4%</strong>(제4조②)</div>
+<div class="item-line li-sub">공동명의도 차량 전체 가액 반영(언론 보도 다수 일치)</div>
+<div class="item-line li-top"><strong>무료임차소득</strong></div>
+<div class="item-line li-sub">직계비속 명의 주택, <strong>시가표준액 6억 원 이상</strong>(고시 제4조)</div>
+<div class="item-line li-sub">산식 «시가표준액 × 1만분의 78 ÷ 12»(시행규칙 제2조②) → 6억 = 월 39만 원, 10억 = 월 65만 원 → 맞음</div>
+<div class="item-line li-sub">지분율 반영·증여주택 중복 제외는 2차 자료로 확인</div>
+<div class="item-line li-top"><strong>기타(증여)재산: 2011년 7월 1일 이후 처분·증여분</strong> — 시행령 제3조①3호. 산식 구조(가액 − 타재산 증가 − 소비 입증 − 자연적 소비)는 맞음</div>
+<div class="item-line li-top">부부 각 <strong>20% 감액</strong>, 국민연금공단 <strong>1355</strong>, 복지로</div>
+<div class="item-line li-top">생일 속한 달 <strong>1개월 전</strong> 사전 신청</div>
+<div class="item-line li-top">탈락 손실 연 400만 원 이상(349,700 × 12 = 4,196,400원)</div>
+<p class="item-p">---</p>
+            </div>
+          </details>
+        </section>
+        
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="send-bar">
+  <div class="send-inner">
+    <div class="send-status" id="send-status">선택한 편이 없습니다 (0/4)</div>
+    <button type="button" class="send-btn" id="send-btn" onclick="sendChoice()">선택 전송</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const CHANNEL = "한장체크_롱폼";
+  const STORE_KEY = "hanjang_hl26_factcheck_20261229";
+  const EPS = [{"code": "HL26-1", "short": "농막 vs 쉼터", "red": 0, "yellow": 7}, {"code": "HL26-2", "short": "75세 면허", "red": 0, "yellow": 9}, {"code": "HL26-3", "short": "산나물·가로수", "red": 1, "yellow": 7}, {"code": "HL26-4", "short": "기초연금", "red": 2, "yellow": 5}];
+
+  let state = { choices: {}, memos: {}, epFilter: "ALL", gradeFilter: "fix" };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state.choices = parsed.choices || {};
+        state.memos = parsed.memos || {};
+      }
+    }
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ choices: state.choices, memos: state.memos })); } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg, kind) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "toast" + (kind ? " " + kind : "");
+    el.style.display = "block";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = "none"; }, 3600);
+  }
+
+  function renderChoices() {
+    document.querySelectorAll(".act-btn").forEach(btn => {
+      const code = btn.getAttribute("data-code");
+      const val = btn.getAttribute("data-val");
+      btn.classList.remove("selected-all", "selected-red");
+      if (state.choices[code] === val) {
+        btn.classList.add(val === "all" ? "selected-all" : "selected-red");
+      }
+    });
+    document.querySelectorAll(".ep-memo").forEach(ta => {
+      const code = ta.getAttribute("data-memo");
+      if (document.activeElement !== ta) {
+        ta.value = state.memos[code] || "";
+      }
+    });
+    const cnt = EPS.filter(e => !!state.choices[e.code]).length;
+    const st = document.getElementById("send-status");
+    const sb = document.getElementById("send-btn");
+    if (cnt === 0) {
+      st.textContent = "선택한 편이 없습니다 (0/4)";
+      sb.disabled = false;
+    } else {
+      const allCnt = EPS.filter(e => state.choices[e.code] === "all").length;
+      const redCnt = EPS.filter(e => state.choices[e.code] === "red").length;
+      st.textContent = `선택 ${cnt}/4 · 전체반영 ${allCnt} · 오류만 ${redCnt}`;
+      sb.disabled = false;
+    }
+  }
+
+  function applyFilters() {
+    document.querySelectorAll("[data-ep-tab]").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-ep-tab") === state.epFilter);
+    });
+    document.querySelectorAll("[data-grade]").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-grade") === state.gradeFilter);
+    });
+
+    document.querySelectorAll("[data-ep-sec]").forEach(sec => {
+      const code = sec.getAttribute("data-ep-sec");
+      const epShow = (state.epFilter === "ALL" || state.epFilter === code);
+      sec.classList.toggle("hidden", !epShow);
+      if (!epShow) return;
+
+      sec.querySelectorAll(".finding-card").forEach(card => {
+        const lvl = card.getAttribute("data-level");
+        const showCard = (state.gradeFilter === "red") ? (lvl === "red") : true;
+        card.classList.toggle("hidden", !showCard);
+      });
+
+      const gbox = sec.querySelector("[data-green]");
+      if (gbox) {
+        const showGreen = (state.gradeFilter === "all");
+        gbox.classList.toggle("hidden", state.gradeFilter === "red");
+        if (showGreen) gbox.open = true;
+      }
+    });
+  }
+
+  window.setEpFilter = function(code) {
+    state.epFilter = code;
+    applyFilters();
+  };
+
+  window.setGradeFilter = function(g) {
+    state.gradeFilter = g;
+    applyFilters();
+  };
+
+  window.jumpToEp = function(code) {
+    state.epFilter = "ALL";
+    applyFilters();
+    const el = document.getElementById("sec-" + code);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  window.pickEp = function(code, val) {
+    if (state.choices[code] === val) {
+      delete state.choices[code];
+    } else {
+      state.choices[code] = val;
+    }
+    saveState();
+    renderChoices();
+  };
+
+  window.pickAll = function(val) {
+    EPS.forEach(e => { state.choices[e.code] = val; });
+    saveState();
+    renderChoices();
+    showToast("4편 모두 🔴+🟡 전체 반영으로 선택했습니다.", "ok");
+  };
+
+  window.clearAll = function() {
+    state.choices = {};
+    saveState();
+    renderChoices();
+    showToast("선택을 모두 해제했습니다.", "");
+  };
+
+  window.saveMemo = function(code, val) {
+    state.memos[code] = val;
+    saveState();
+  };
+
+  window.sendChoice = async function() {
+    const picked = EPS.filter(e => !!state.choices[e.code] || (state.memos[e.code] || "").trim().length > 0);
+    if (picked.length === 0) {
+      showToast("반영 방식을 먼저 1편 이상 선택해 주세요.", "err");
+      return;
+    }
+    const lines = [
+      "[웹페이지 선택 도착 · 채널: " + CHANNEL + "]",
+      "채널: " + CHANNEL,
+      "유형: HL26-1~4 클로드 2차 팩트체크 반영 결정",
+    ];
+    picked.forEach(e => {
+      const ch = state.choices[e.code];
+      const lbl = ch === "all" ? "🔴+🟡 전체 반영" : (ch === "red" ? "🔴 오류만 반영" : "메모만");
+      const memo = (state.memos[e.code] || "").trim();
+      lines.push(`- [${e.code}] ${lbl} | ${e.short}` + (memo ? ` | 메모: ${memo}` : ""));
+    });
+    const payload = { channel: CHANNEL, text: lines.join("\n") };
+    const btn = document.getElementById("send-btn");
+    btn.disabled = true;
+    btn.textContent = "전송 중…";
+    try {
+      const res = await fetch("http://127.0.0.1:8788/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      showToast("전송 완료! 대화창으로 전달됐습니다.", "ok");
+    } catch (err) {
+      showToast("전송 실패: " + (err && err.message ? err.message : err), "err");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "선택 전송";
+    }
+  };
+
+  renderChoices();
+  applyFilters();
+})();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798547730 -->
