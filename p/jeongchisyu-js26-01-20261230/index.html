@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정치-슈 12/30 시사만평 완성 확인 (JS26-01 한준호 가짜뉴스 단속)</title>
+<style>
+  :root { --paper:#f6f1e7; --card:#fffdf8; --ink:#1a1a1d; --muted:#5d584f; --blue:#164a92; --red:#c21c22; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 20px 120px; background:var(--paper); color:var(--ink); font-family:'Pretendard','Malgun Gothic',sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .head { border-top:5px solid var(--ink); border-bottom:3px double var(--ink); padding:16px 8px; text-align:center; margin-bottom:18px; }
+  .head h1 { margin:4px 0 8px; font-size:29px; font-family:'MaruBuri','Batang',serif; }
+  .head p { margin:0; color:var(--muted); font-size:14px; }
+  .toolbar { display:flex; gap:10px; justify-content:flex-end; margin-bottom:14px; }
+  .btn { padding:8px 15px; border-radius:8px; border:2px solid var(--ink); background:var(--card); font-weight:700; cursor:pointer; font-size:14px; }
+  .ep-card { background:var(--card); border:2px solid var(--ink); border-radius:10px; overflow:hidden; box-shadow:4px 4px 0 rgba(26,26,29,0.10); }
+  .ep-card.v-good { border-color:#1b5e20; box-shadow:0 0 0 3px rgba(27,94,32,0.2); }
+  .ep-card.v-fix { border-color:#e65100; box-shadow:0 0 0 3px rgba(230,81,0,0.2); }
+  .ep-head { background:#efe8d8; padding:12px 18px; border-bottom:1.5px solid var(--ink); display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .ep-code { background:var(--red); color:#fff; font-weight:800; padding:3px 10px; border-radius:6px; font-size:14px; }
+  .ep-head h2 { margin:0; font-size:18px; flex:1; }
+  .ep-dur { font-size:13px; font-weight:700; color:var(--muted); }
+  .ep-grid { display:grid; grid-template-columns:340px 1fr; gap:18px; padding:16px; align-items:start; }
+  @media(max-width:860px){ .ep-grid{ grid-template-columns:1fr; } }
+  .vid-wrap { background:#111; padding:8px; border-radius:8px; text-align:center; }
+  .vid-wrap video { width:100%; max-height:580px; border-radius:4px; }
+  .style-pill { display:inline-block; background:#e8f0fe; border:1.5px solid #164a92; color:#164a92; font-weight:800; font-size:12.5px; padding:4px 10px; border-radius:999px; margin-bottom:8px; }
+  .check-box { background:#fff6e5; border:1.5px solid #d97706; border-radius:8px; padding:10px 12px; font-size:13px; margin-bottom:12px; line-height:1.55; }
+  .meta-line { font-size:13px; color:var(--muted); margin-bottom:10px; word-break:break-all; }
+  .thumbs { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:14px; }
+  .ct { border:1.5px solid var(--ink); border-radius:6px; overflow:hidden; text-align:center; font-size:11px; }
+  .ct img { width:100%; display:block; }
+  .ct span { display:block; padding:3px; font-weight:700; background:#f6f1e7; }
+  .vote-row { display:flex; gap:8px; margin-bottom:10px; }
+  .vbtn { flex:1; padding:10px; border-radius:8px; border:2px solid var(--ink); background:var(--card); font-weight:800; cursor:pointer; font-size:14px; }
+  .vbtn.on-좋아 { background:#1b5e20; color:#fff; border-color:#1b5e20; }
+  .vbtn.on-수정 { background:#e65100; color:#fff; border-color:#e65100; }
+  .vbtn.on-보류 { background:#555; color:#fff; border-color:#555; }
+  .ep-memo { width:100%; padding:8px 10px; border:1.5px solid #bbb; border-radius:6px; font-size:13px; }
+  .dock { position:fixed; left:0; right:0; bottom:0; background:#1a1a1d; color:#fff; padding:14px 24px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; box-shadow:0 -4px 18px rgba(0,0,0,0.3); z-index:99; }
+  .dock-l { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  #st { font-size:13.5px; color:#fde68a; font-weight:700; }
+  .send-btn { padding:10px 22px; border-radius:8px; border:none; background:var(--red); color:#fff; font-weight:800; font-size:15px; cursor:pointer; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div style="font-size:13px;color:var(--muted);font-weight:700;">정치-슈 (보수 채널) · 2026년 12월 30일 (수) 시사만평 완성</div>
+    <h1>시사만평 완성 확인 — 한준호 장관 임명 다음날 ‘가짜뉴스 단속’ 지시</h1>
+    <p>병맛 캐리커처 × M1 승재 · Wan 2.6 Flash 2D 모션 · 자연음/현장음만 · 실제 반응 카드 · 정중앙 도장 [고양이에게 생선가게] · 촌철살인 엔딩</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" onclick="setVote('좋아')">한꺼번에 모두 고르기</button>
+    <button class="btn" onclick="clearAll()">전체 해제</button>
+  </div>
+
+  <div class="ep-card" id="ep-JS26-01">
+    <div class="ep-head">
+      <span class="ep-code">JS26-01</span>
+      <h2>이력 논란 한준호, 장관 임명 다음날 ‘가짜뉴스 단속’ 지시?! 야권 “처음엔 가짜뉴스인 줄”ㅋㅋ</h2>
+      <span class="ep-dur">53.5초 · 6컷</span>
+    </div>
+    <div class="ep-grid">
+      <div class="vid-wrap">
+        <video src="../정치슈_20261230_JS26_01_가짜뉴스단속/output/%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9E%A5%EA%B4%80%20%EC%9E%84%EB%AA%85%20%EB%8B%A4%EC%9D%8C%EB%82%A0%20%EA%B0%80%EC%A7%9C%EB%89%B4%EC%8A%A4%20%EB%8B%A8%EC%86%8D%20%EC%A7%80%EC%8B%9C%20%EA%B3%A0%EC%96%91%EC%9D%B4%EC%97%90%EA%B2%8C%20%EC%83%9D%EC%84%A0%EA%B0%80%EA%B2%8C%20%5B%EC%A0%95%EC%B9%98-%EC%8A%88%20%EB%A7%8C%ED%8F%89%5D.mp4" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="ep-info">
+        <div class="style-pill">병맛 캐리커처 화풍 x M1 승재 (남성 정통 뉴스 아나운서)</div>
+        <div class="check-box">
+          <b>배포 전 확인</b><br>
+          · <b>대기</b> 폴더 미투입 (확인 후 별도 지시 시 배포)<br>
+          · 제목: 이력 논란 한준호, 장관 임명 다음날 ‘가짜뉴스 단속’ 지시?! 야권 “처음엔 가짜뉴스인 줄”ㅋㅋ<br>
+          · 설명: 자연스러운 요약 + 해시태그 (금지어·이모지 0건)
+        </div>
+        <div class="meta-line"><b>파일:</b> 한준호 장관 임명 다음날 가짜뉴스 단속 지시 고양이에게 생선가게 [정치-슈 만평].mp4 (77.0MB)</div>
+        <div class="thumbs"><div class="ct"><img src="./assets/img_01.jpg"><span>1. 1/6 장관 임명 강행</span></div><div class="ct"><img src="./assets/img_02.jpg"><span>2. 2/6 다음 날 국무회의</span></div><div class="ct"><img src="./assets/img_03.jpg"><span>3. 3/6 야권·한동훈 역공</span></div><div class="ct"><img src="./assets/img_04.jpg"><span>4. 4/6 온라인 반응 폭발</span></div><div class="ct"><img src="./assets/img_05.jpg"><span>5. 5/6 오늘의 한 줄 풍자</span></div><div class="ct"><img src="./assets/img_06.jpg"><span>6. 6/6 최종 엔딩</span></div></div>
+        <div class="vote-row">
+          <button class="vbtn" data-v="좋아" onclick="setVote('좋아')">좋아 (배포 승인)</button>
+          <button class="vbtn" data-v="수정" onclick="setVote('수정')">수정 요청</button>
+          <button class="vbtn" data-v="보류" onclick="setVote('보류')">보류</button>
+        </div>
+        <input type="text" id="memo-JS26-01" class="ep-memo" placeholder="JS26-01 개별 수정 메모 (선택)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="dock-l">
+    <span id="summary">선택: 0건</span>
+    <span id="st"></span>
+  </div>
+  <button class="send-btn" onclick="sendPick()">결과 전송</button>
+</div>
+
+<script>
+const EP = {"code": "JS26-01", "title": "한준호 장관 임명 다음날 가짜뉴스 단속 지시 고양이에게 생선가게 [정치-슈 만평]", "yt_title": "이력 논란 한준호, 장관 임명 다음날 ‘가짜뉴스 단속’ 지시?! 야권 “처음엔 가짜뉴스인 줄”ㅋㅋ", "mp4": "C:\\Users\\pcom\\agy-work\\정치슈_20261230_JS26_01_가짜뉴스단속\\output\\한준호 장관 임명 다음날 가짜뉴스 단속 지시 고양이에게 생선가게 [정치-슈 만평].mp4", "txt": "C:\\Users\\pcom\\agy-work\\정치슈_20261230_JS26_01_가짜뉴스단속\\output\\한준호 장관 임명 다음날 가짜뉴스 단속 지시 고양이에게 생선가게 [정치-슈 만평].txt"};
+const STORE_KEY = "jungchishu_js26_01_20261230_v1";
+let state = { vote: "", memo: "" };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state.vote = typeof parsed.vote === "string" ? parsed.vote : "";
+        state.memo = typeof parsed.memo === "string" ? parsed.memo : "";
+      }
+    }
+  } catch (e) {}
+  document.getElementById("memo-JS26-01").value = state.memo;
+  applyUI();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function applyUI() {
+  const card = document.getElementById("ep-JS26-01");
+  card.classList.remove("v-good", "v-fix");
+  if (state.vote === "좋아") card.classList.add("v-good");
+  if (state.vote === "수정") card.classList.add("v-fix");
+  document.querySelectorAll(".vbtn").forEach(btn => {
+    const v = btn.getAttribute("data-v");
+    btn.classList.remove("on-좋아", "on-수정", "on-보류");
+    if (v === state.vote) btn.classList.add("on-" + v);
+  });
+  document.getElementById("summary").textContent = state.vote ? ("선택: 1건 (" + state.vote + ")") : "선택: 0건";
+}
+
+function setVote(v) {
+  state.vote = (state.vote === v) ? "" : v;
+  saveState();
+  applyUI();
+  document.getElementById("st").textContent = "";
+}
+
+function clearAll() {
+  state.vote = "";
+  state.memo = "";
+  document.getElementById("memo-JS26-01").value = "";
+  saveState();
+  applyUI();
+  document.getElementById("st").textContent = "선택 해제됨";
+}
+
+document.getElementById("memo-JS26-01").addEventListener("input", e => {
+  state.memo = e.target.value;
+  saveState();
+});
+
+async function sendPick() {
+  const st = document.getElementById("st");
+  if (!state.vote) {
+    st.textContent = "항목을 먼저 선택해 주세요.";
+    return;
+  }
+  const memoPart = state.memo.trim() ? (" | 메모: " + state.memo.trim()) : "";
+  const lines = [
+    "채널: 정치-슈",
+    "- [" + EP.code + "] " + state.vote + " | " + EP.title + " | " + EP.mp4 + " | " + EP.txt + memoPart
+  ];
+  st.textContent = "전송 중...";
+  try {
+    const res = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: lines.join("\n") })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok) {
+      st.textContent = "전송 완료 (" + state.vote + ")";
+    } else {
+      st.textContent = "전송 주의(" + res.status + "): " + (body.message || body.error || "서버 응답 확인 필요");
+    }
+  } catch (err) {
+    st.textContent = "전송 서버 연결 실패: " + err.message;
+  }
+}
+
+loadState();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798619496 -->
