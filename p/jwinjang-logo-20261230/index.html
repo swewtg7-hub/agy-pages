@@ -13,7 +13,6 @@
     --line: #ebd8c8;
     --accent: #e07a5f;
     --accent-soft: #fff0e6;
-    --ok: #2d6a4f;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -75,7 +74,7 @@
     border-radius: 18px;
     padding: 14px;
     cursor: pointer;
-    transition: border-color .15s, transform .15s, box-shadow .15s;
+    transition: border-color .15s, box-shadow .15s;
     box-shadow: 0 3px 12px rgba(62,43,35,.06);
   }
   .card.selected {
@@ -99,11 +98,7 @@
     border-radius: 999px;
   }
   .card.selected .code { background: var(--accent); }
-  .check {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--muted);
-  }
+  .check { font-size: 13px; font-weight: 800; color: var(--muted); }
   .card.selected .check { color: var(--accent); }
   .card h2 { margin: 0 0 4px; font-size: 17px; }
   .desc { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.45; }
@@ -445,7 +440,88 @@
     <button type="button" class="tbtn" id="btnClear">전체 해제</button>
   </div>
 
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid">
+    <div class="card" data-id="L1" role="button" tabindex="0">
+      <div class="card-top">
+        <span class="code">L1</span>
+        <span class="check" data-check="L1">탭해서 선택</span>
+      </div>
+      <h2>마스코트 심볼형 (글자 없음)</h2>
+      <p class="desc">버터크림 배경 + 민트 나비넥타이·커피잔 든 동글곰. 작은 44px 프로필에서도 얼굴과 분위기가 바로 보입니다.</p>
+      <div class="preview-main">
+        <img src="./assets/img_01.png" alt="쥔장 로고 L1 원본">
+      </div>
+      <div class="circle-box">
+        <div class="circle-item">
+          <div class="circle-lg"><img src="./assets/img_01.png" alt="L1 원형 136px"></div>
+          <div class="cap">유튜브 채널 136px</div>
+        </div>
+        <div class="circle-item">
+          <div class="circle-sm-row">
+            <div class="circle-sm"><img src="./assets/img_01.png" alt="L1 원형 44px"></div>
+            <div>
+              <div class="sm-name">쥔장</div>
+              <div class="sm-sub">44px 미리보기</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-id="L2" role="button" tabindex="0">
+      <div class="card-top">
+        <span class="code">L2</span>
+        <span class="check" data-check="L2">탭해서 선택</span>
+      </div>
+      <h2>베레모 캐릭터 + 쥔장 손글씨</h2>
+      <p class="desc">연살구 배경 + 하늘색 베레모 둥근 캐릭터 + 둥근 코코아 브라운 손글씨 '쥔장'. 귀엽고 깔끔한 조합형입니다.</p>
+      <div class="preview-main">
+        <img src="./assets/img_02.png" alt="쥔장 로고 L2 원본">
+      </div>
+      <div class="circle-box">
+        <div class="circle-item">
+          <div class="circle-lg"><img src="./assets/img_02.png" alt="L2 원형 136px"></div>
+          <div class="cap">유튜브 채널 136px</div>
+        </div>
+        <div class="circle-item">
+          <div class="circle-sm-row">
+            <div class="circle-sm"><img src="./assets/img_02.png" alt="L2 원형 44px"></div>
+            <div>
+              <div class="sm-name">쥔장</div>
+              <div class="sm-sub">44px 미리보기</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-id="L3" role="button" tabindex="0">
+      <div class="card-top">
+        <span class="code">L3</span>
+        <span class="check" data-check="L3">탭해서 선택</span>
+      </div>
+      <h2>레몬 배지 + 왕관 손글씨형</h2>
+      <p class="desc">밝은 레몬옐로 원형 배지 + 민트 점선 테두리 + 미니 왕관·하트 + 굵은 손글씨 '쥔장'. 한눈에 채널명이 읽힙니다.</p>
+      <div class="preview-main">
+        <img src="./assets/img_03.png" alt="쥔장 로고 L3 원본">
+      </div>
+      <div class="circle-box">
+        <div class="circle-item">
+          <div class="circle-lg"><img src="./assets/img_03.png" alt="L3 원형 136px"></div>
+          <div class="cap">유튜브 채널 136px</div>
+        </div>
+        <div class="circle-item">
+          <div class="circle-sm-row">
+            <div class="circle-sm"><img src="./assets/img_03.png" alt="L3 원형 44px"></div>
+            <div>
+              <div class="sm-name">쥔장</div>
+              <div class="sm-sub">44px 미리보기</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="memo-box">
     <label for="memo">수정 메모 (선택)</label>
@@ -462,28 +538,14 @@
 </div>
 
 <script>
-const STORE_KEY = "jwinjang_logo_pick_20261230";
+const STORE_KEY = "jwinjang_logo_pick_20261230_v2";
 const CHANNEL = "쥔장";
-const ITEMS = [
-  {
-    id: "L1",
-    title: "마스코트 심볼형 (글자 없음)",
-    desc: "버터크림 배경 + 민트 나비넥타이·커피잔 든 동글곰. 작은 44px 프로필에서도 얼굴과 분위기가 바로 보입니다.",
-    img: "../제작/쥔장_브랜딩/logo_L1.png"
-  },
-  {
-    id: "L2",
-    title: "베레모 캐릭터 + 쥔장 손글씨",
-    desc: "연살구 배경 + 하늘색 베레모 둥근 캐릭터 + 둥근 코코아 브라운 손글씨 '쥔장'. 귀엽고 깔끔한 조합형입니다.",
-    img: "../제작/쥔장_브랜딩/logo_L2.png"
-  },
-  {
-    id: "L3",
-    title: "레몬 배지 + 왕관 손글씨형",
-    desc: "밝은 레몬옐로 원형 배지 + 민트 점선 테두리 + 미니 왕관·하트 + 굵은 손글씨 '쥔장'. 한눈에 채널명이 읽힙니다.",
-    img: "../제작/쥔장_브랜딩/logo_L3.png"
-  }
-];
+const TITLES = {
+  L1: "마스코트 심볼형 (글자 없음)",
+  L2: "베레모 캐릭터 + 쥔장 손글씨",
+  L3: "레몬 배지 + 왕관 손글씨형"
+};
+const IDS = ["L1", "L2", "L3"];
 
 let selected = [];
 let memo = "";
@@ -494,11 +556,11 @@ try {
   if (saved && typeof saved.memo === "string") memo = saved.memo;
 } catch (e) {}
 
-const gridEl = document.getElementById("grid");
 const memoEl = document.getElementById("memo");
 const summaryEl = document.getElementById("summary");
 const statusEl = document.getElementById("status");
 const btnSend = document.getElementById("btnSend");
+const cards = Array.from(document.querySelectorAll(".card[data-id]"));
 
 memoEl.value = memo;
 
@@ -508,80 +570,52 @@ function saveState() {
   } catch (e) {}
 }
 
-function updateSummary() {
+function updateUI() {
+  cards.forEach((card) => {
+    const id = card.getAttribute("data-id");
+    const isSel = selected.includes(id);
+    card.classList.toggle("selected", isSel);
+    const chk = card.querySelector("[data-check]");
+    if (chk) chk.textContent = isSel ? "선택됨" : "탭해서 선택";
+  });
   summaryEl.textContent = selected.length > 0
     ? `선택: ${selected.length}건 (${selected.join(", ")})`
     : "선택: 0건";
 }
 
-function render() {
-  gridEl.innerHTML = "";
-  ITEMS.forEach((item) => {
-    const isSel = selected.includes(item.id);
-    const card = document.createElement("div");
-    card.className = "card" + (isSel ? " selected" : "");
-    card.setAttribute("role", "button");
-    card.setAttribute("tabindex", "0");
-    card.innerHTML = `
-      <div class="card-top">
-        <span class="code">${item.id}</span>
-        <span class="check">${isSel ? "선택됨" : "탭해서 선택"}</span>
-      </div>
-      <h2>${item.title}</h2>
-      <p class="desc">${item.desc}</p>
-      <div class="preview-main">
-        <img src="${item.img}" alt="쥔장 로고 ${item.id} 원본">
-      </div>
-      <div class="circle-box">
-        <div class="circle-item">
-          <div class="circle-lg"><img src="${item.img}" alt="${item.id} 원형 136px"></div>
-          <div class="cap">유튜브 채널 136px</div>
-        </div>
-        <div class="circle-item">
-          <div class="circle-sm-row">
-            <div class="circle-sm"><img src="${item.img}" alt="${item.id} 원형 44px"></div>
-            <div>
-              <div class="sm-name">쥔장</div>
-              <div class="sm-sub">44px 미리보기</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-    const toggle = () => {
-      if (selected.includes(item.id)) {
-        selected = selected.filter((x) => x !== item.id);
-      } else {
-        selected.push(item.id);
-      }
-      saveState();
-      updateSummary();
-      render();
-    };
-    card.addEventListener("click", toggle);
-    card.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        toggle();
-      }
-    });
-    gridEl.appendChild(card);
+cards.forEach((card) => {
+  const id = card.getAttribute("data-id");
+  const toggle = () => {
+    if (selected.includes(id)) {
+      selected = selected.filter((x) => x !== id);
+    } else {
+      selected.push(id);
+    }
+    saveState();
+    statusEl.textContent = "";
+    updateUI();
+  };
+  card.addEventListener("click", toggle);
+  card.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      toggle();
+    }
   });
-  updateSummary();
-}
+});
 
 document.getElementById("btnAll").addEventListener("click", () => {
-  selected = ITEMS.map((x) => x.id);
+  selected = IDS.slice();
   saveState();
   statusEl.textContent = "";
-  render();
+  updateUI();
 });
 
 document.getElementById("btnClear").addEventListener("click", () => {
   selected = [];
   saveState();
   statusEl.textContent = "";
-  render();
+  updateUI();
 });
 
 memoEl.addEventListener("input", () => {
@@ -594,9 +628,9 @@ btnSend.addEventListener("click", async () => {
     statusEl.textContent = "먼저 L1·L2·L3 중 하나 이상 골라 주세요.";
     return;
   }
-  const pickedLines = ITEMS
-    .filter((x) => selected.includes(x.id))
-    .map((x) => `- ${x.id} [${x.title}] C:\\Users\\pcom\\agy-work\\제작\\쥔장_브랜딩\\logo_${x.id}.png`);
+  const pickedLines = IDS
+    .filter((id) => selected.includes(id))
+    .map((id) => `- ${id} [${TITLES[id]}] C:\\Users\\pcom\\agy-work\\제작\\쥔장_브랜딩\\logo_${id}.png`);
   const text = [
     "[쥔장 채널 로고 선택 · 2026-12-30]",
     `■ 고른 로고 (${selected.length})`,
@@ -622,9 +656,9 @@ btnSend.addEventListener("click", async () => {
   }
 });
 
-render();
+updateUI();
 </script>
 </body>
 </html>
 
-<!-- agy-pub-1798618902 -->
+<!-- agy-pub-1798618952 -->
