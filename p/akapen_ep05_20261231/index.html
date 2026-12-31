@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>『赤ペン経済ノート』 EP05 완성 확인 보드</title>
+<style>
+  :root {
+    --bg:#0a0c10; --panel:#12151d; --card:#171b26; --card-h:#1e2433;
+    --border:#282f42; --emerald:#3dd68c; --emerald-bg:rgba(61,214,140,0.12);
+    --gold:#e8bc66; --gold-bg:rgba(232,188,102,0.13);
+    --red:#ff665c; --blue:#70b0ff; --blue-bg:rgba(112,176,255,0.12);
+    --text:#eef1f7; --muted:#98a2b8;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    background:radial-gradient(circle at 18% 0%, #10201a 0%, var(--bg) 38%), var(--bg);
+    color:var(--text); font-family:"Pretendard","Malgun Gothic","Yu Gothic",sans-serif;
+    line-height:1.58; padding:24px 20px 140px;
+  }
+  .wrap { max-width:1280px; margin:0 auto; }
+  .hero {
+    background:linear-gradient(135deg, rgba(232,188,102,0.12), rgba(18,21,29,0.96) 62%);
+    border:1px solid rgba(232,188,102,0.34); border-radius:18px; padding:22px 26px; margin-bottom:18px;
+  }
+  .pills, .ep-meta-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .pill { font-size:11.8px; font-weight:800; padding:4px 11px; border-radius:999px; background:var(--emerald-bg); color:var(--emerald); border:1px solid rgba(61,214,140,0.35); }
+  .pill.gold { background:var(--gold-bg); color:var(--gold); border-color:rgba(232,188,102,0.35); }
+  .pill.blue { background:var(--blue-bg); color:var(--blue); border-color:rgba(112,176,255,0.35); }
+  .hero h1 { font-size:24px; font-weight:800; color:#fff; margin-bottom:6px; }
+  .hero p { font-size:13.5px; color:var(--muted); }
+  .top-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .sec { margin-bottom:28px; }
+  .sec-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:9px; margin-bottom:14px; }
+  .sec-head h2 { font-size:18px; font-weight:800; color:#fff; display:flex; align-items:center; gap:8px; }
+  .num { background:var(--emerald); color:#081811; font-size:12px; font-weight:900; padding:2px 9px; border-radius:6px; }
+  .sec-sub { font-size:12.5px; color:var(--muted); }
+  .video-box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; }
+  video { width:100%; max-height:600px; border-radius:12px; background:#000; display:block; }
+  .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  @media (max-width:1080px) { .grid-4,.grid-3 { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:720px) { .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:15px 17px; }
+  .panel h3 { font-size:14px; color:var(--gold); font-weight:800; margin-bottom:8px; }
+  pre.meta { background:#0b0e14; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:12.2px; color:#dce4f2; white-space:pre-wrap; font-family:inherit; }
+  .opt-card { background:var(--card); border:2px solid var(--border); border-radius:14px; padding:13px 14px; cursor:pointer; transition:all .15s; }
+  .opt-card:hover { background:var(--card-h); border-color:#465374; }
+  .opt-card.selected { border-color:var(--emerald); background:linear-gradient(180deg, rgba(61,214,140,0.11), var(--card)); }
+  .opt-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .code { font-size:11.5px; font-weight:900; padding:2px 8px; border-radius:6px; background:#0e1118; color:var(--gold); border:1px solid var(--border); }
+  .opt-card.selected .code { background:var(--emerald); color:#071910; border-color:var(--emerald); }
+  .chk-badge { font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(255,255,255,0.06); color:var(--muted); }
+  .opt-card.selected .chk-badge { background:var(--emerald-bg); color:var(--emerald); }
+  .img-wrap { border:1px solid var(--border); border-radius:9px; overflow:hidden; margin-bottom:8px; cursor:zoom-in; }
+  .img-wrap img { width:100%; display:block; }
+  .opt-title { font-size:14.2px; font-weight:800; color:#fff; margin-bottom:4px; }
+  .opt-desc { font-size:12.2px; color:var(--muted); }
+  .tbl-wrap { background:var(--panel); border:1px solid var(--border); border-radius:14px; max-height:520px; overflow-y:auto; position:relative; }
+  table { width:100%; border-collapse:collapse; font-size:12.4px; }
+  th,td { padding:8px 9px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { position:sticky; top:0; z-index:2; background:#141824; color:var(--gold); font-size:11.5px; }
+  tr.cue-row { cursor:pointer; }
+  tr.cue-row:hover { background:#1a2030; }
+  tr.cue-row.active { background:rgba(61,214,140,0.16); outline:1px solid rgba(61,214,140,0.5); }
+  .c-ts { color:var(--emerald); font-weight:800; white-space:nowrap; }
+  .ch-pill { font-size:11px; font-weight:800; padding:2px 7px; border-radius:5px; background:#0e1118; color:var(--gold); }
+  .mode-real { font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; background:rgba(112,176,255,0.14); color:#90c2ff; white-space:nowrap; }
+  .mode-note { font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; background:rgba(232,188,102,0.14); color:#e8bc66; white-space:nowrap; }
+  .spk { font-size:11px; font-weight:800; padding:2px 7px; border-radius:5px; white-space:nowrap; }
+  .spk.k { background:rgba(112,176,255,0.16); color:#82baff; }
+  .spk.n { background:rgba(255,140,170,0.16); color:#ff9ebe; }
+  .c-ja { color:#f1f5fc; font-weight:600; }
+  .c-ko { color:var(--muted); }
+  .memo-input { background:#171b26; border:1px solid var(--border); color:var(--text); padding:9px 12px; border-radius:10px; font-size:13px; width:100%; }
+  .sticky-bar { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(14,17,24,0.96); backdrop-filter:blur(10px); border-top:1px solid var(--border); padding:12px 20px; }
+  .sticky-inner { max-width:1280px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  .summary-text { font-size:13px; font-weight:700; }
+  .summary-text span { color:var(--emerald); }
+  .send-group { display:flex; flex-wrap:wrap; align-items:center; gap:10px; flex:1; justify-content:flex-end; }
+  .btn { border:1px solid var(--border); background:var(--card); color:var(--text); padding:9px 15px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn.primary { background:linear-gradient(135deg,#27b974,#3dd68c); color:#071910; border:none; font-weight:900; }
+  #st { font-size:13px; font-weight:800; min-width:170px; }
+  .lb { display:none; position:fixed; inset:0; z-index:100; background:rgba(0,0,0,0.88); align-items:center; justify-content:center; padding:24px; }
+  .lb.open { display:flex; }
+  .lb img { max-width:94vw; max-height:90vh; border-radius:12px; border:1px solid var(--border); }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="pills">
+      <span class="pill">채널: 赤ペン経済ノート</span>
+      <span class="pill gold">EP05 · [AK-C1] 1971년 수준 엔의 실력 빨간펜 검산</span>
+      <span class="pill blue">실사 46턴(67.6%) + 손그림 노트 22턴(32.4%) · -14.5 LUFS · 대기 미투입</span>
+    </div>
+    <h1>『赤ペン経済ノート』 EP05 완성 확인</h1>
+    <p>BIS·일본은행 실질실효환율(1995년 4월 194.05 → 70대), 이차원 금융완화·미일 금리차, 해외생산 36%·무역적자 22조 엔, 식료품 2년 연속 2만 품목 인상, iPhone 9.4만→15.9만 엔·빅맥 지수까지 객관 통계로 검산한 완성본입니다.</p>
+    <div class="top-actions">
+      <button type="button" class="btn primary" onclick="pickRecommended()">추천 조합 선택 (T1 + TH1 + 좋아)</button>
+      <button type="button" class="btn" onclick="clearAll()">전체 해제</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <h2><span class="num">1</span> EP05 완성 영상 (13분 18초 · 1920×1080 30fps)</h2>
+      <span class="sec-sub">재생하면 아래 68턴 표 내부만 자동 스크롤됩니다 (내부 scrollTop 추적)</span>
+    </div>
+    <div class="video-box">
+      <video id="vid" controls preload="metadata" poster="./assets/img_01.jpg">
+        <source src="../제작/JP_Econ_EP05_YenPower1971/out/赤ペン経済ノート_EP05_円の実力1971年水準と消えた購買力.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2><span class="num">2</span> 유튜브 제목 3안 (일본어 원문 + 한국어 완역)</h2></div>
+    <div class="grid-3">
+        <div class="opt-card" data-group="title" data-val="T1" onclick="pickSingle('title','T1',this)">
+          <div class="opt-head"><span class="code">T1 · 추천 1안</span><span class="chk-badge">미선택</span></div>
+          <div class="opt-title">円の実力が1971年水準に転落…実質実効為替レート194→70台の衝撃と消えた購買力を赤ペン検算</div>
+          <div class="opt-desc">🇰🇷 엔화의 실력이 1971년 수준으로 추락… 실질실효환율 194→70대의 충격과 사라진 구매력을 빨간펜 검산</div>
+        </div>
+        <div class="opt-card" data-group="title" data-val="T2" onclick="pickSingle('title','T2',this)">
+          <div class="opt-head"><span class="code">T2 · 후보 2안</span><span class="chk-badge">미선택</span></div>
+          <div class="opt-title">「意図された円安」なのか？iPhone 15.9万円・食料品2万品目値上げの正体を日銀とBIS統計で検算</div>
+          <div class="opt-desc">🇰🇷 ‘의도된 엔저’인가? 아이폰 15.9만 엔·식료품 2만 품목 인상의 정체를 일본은행과 BIS 통계로 검산</div>
+        </div>
+        <div class="opt-card" data-group="title" data-val="T3" onclick="pickSingle('title','T3',this)">
+          <div class="opt-head"><span class="code">T3 · 후보 3안</span><span class="chk-badge">미선택</span></div>
+          <div class="opt-title">1ドル150円より深刻な「安いニッポン」の構造…海外生産36%・貿易赤字22兆円と家計の計算表【赤ペン検算】</div>
+          <div class="opt-desc">🇰🇷 1달러 150엔보다 심각한 ‘싼 일본’의 구조… 해외생산 36%·무역적자 22조 엔과 가계 계산표【빨간펜 검산】</div>
+        </div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2><span class="num">3</span> 유튜브 설명 · 목차 · 태그 (일본어 ↔ 한국어)</h2></div>
+    <div class="grid-2">
+      <div class="panel"><h3>일본어 원문 (설명란)</h3><pre class="meta">1ドル150円台という数字の裏側で、円の総合的な購買力を示す「実質実効為替レート」が1971年の統計初期を下回る過去最低圏に張り付いています。
+日本銀行・BIS統計、貿易収支、帝国データバンク・厚生労働省データで赤ペン検算します。
+
+目次
+0:00 1. 「1ドル150円」より衝撃的な現実 — 円の実力は1971年水準へ
+1:24 2. 実質実効為替レートを赤ペン検算 — 1995年ピーク194から3分の1へ
+3:25 3. 意図された円安なのか？異次元緩和と日米金利差の真実
+5:17 4. なぜ「良い円安」が消えた？海外生産36%と22兆円貿易赤字の罠
+7:13 5. 食料品2年連続2万品目値上げ — スーパーと実質賃金の残酷な計算表
+9:07 6. iPhone 9.4万→15.9万円・ビッグマック半額 — 消えた海外購買力
+11:14 7. 円安時代を生き抜く赤ペン3大チェック＆まとめ
+
+#赤ペン経済ノート #円安 #実質実効為替レート #日本銀行 #BIS #購買力 #物価高 #実質賃金 #iPhone値上げ #ビッグマック指数 #貿易赤字</pre></div>
+      <div class="panel"><h3>한국어 완역</h3><pre class="meta">1달러 150엔대라는 숫자 뒤에서 엔화의 종합 구매력을 보여 주는 &#x27;실질실효환율&#x27;이 1971년 통계 초기 수준을 밑도는 사상 최저권에 머물러 있습니다.
+일본은행·BIS 통계, 무역수지, 제국데이터뱅크·후생노동성 데이터로 빨간펜 검산합니다.
+
+목차
+0:00 1. ‘1달러 150엔’보다 충격적인 현실 — 엔의 실력은 1971년 수준으로
+1:24 2. 실질실효환율을 빨간펜 검산 — 1995년 피크 194에서 3분의 1로
+3:25 3. 의도된 엔저인가? 이차원 완화와 미·일 금리차의 진실
+5:17 4. 왜 ‘좋은 엔저’가 사라졌나? 해외생산 36%와 22조 엔 무역적자의 함정
+7:13 5. 식료품 2년 연속 2만 품목 인상 — 슈퍼마켓과 실질임금의 잔혹한 계산표
+9:07 6. 아이폰 9.4만→15.9만 엔·빅맥 반값 — 사라진 해외 구매력
+11:14 7. 엔저 시대를 살아남는 빨간펜 3대 체크 &amp; 정리</pre></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2><span class="num">4</span> 썸네일 4안 선택 (0/N 글자 누락 실측 검증 통과)</h2><span class="sec-sub">이미지 클릭 시 확대 보기</span></div>
+    <div class="grid-4">
+        <div class="opt-card" data-group="thumb" data-val="TH1" onclick="pickSingle('thumb','TH1',this)">
+          <div class="opt-head"><span class="code">TH1 · 1안 · 194→70 + 차트 원형 인셋</span><span class="chk-badge">미선택</span></div>
+          <div class="img-wrap" onclick="event.stopPropagation();openLb('../제작/JP_Econ_EP05_YenPower1971/thumbs/TH1_redpen_clash.jpg')"><img src="./assets/img_01.jpg" alt="TH1"></div>
+          <div class="opt-desc">1995년 194 vs 현재 70대 · 1971년 수준 이하</div>
+        </div>
+        <div class="opt-card" data-group="thumb" data-val="TH2" onclick="pickSingle('thumb','TH2',this)">
+          <div class="opt-head"><span class="code">TH2 · 2안 · 슈퍼 vs iPhone 2분할</span><span class="chk-badge">미선택</span></div>
+          <div class="img-wrap" onclick="event.stopPropagation();openLb('../제작/JP_Econ_EP05_YenPower1971/thumbs/TH2_split_vs.jpg')"><img src="./assets/img_02.jpg" alt="TH2"></div>
+          <div class="opt-desc">식료품 2만 품목 vs iPhone 15.9만 엔</div>
+        </div>
+        <div class="opt-card" data-group="thumb" data-val="TH3" onclick="pickSingle('thumb','TH3',this)">
+          <div class="opt-head"><span class="code">TH3 · 3안 · 컨테이너 항만 + 빨간 원</span><span class="chk-badge">미선택</span></div>
+          <div class="img-wrap" onclick="event.stopPropagation();openLb('../제작/JP_Econ_EP05_YenPower1971/thumbs/TH3_ohiru_oval.jpg')"><img src="./assets/img_03.jpg" alt="TH3"></div>
+          <div class="opt-desc">해외생산 36% · 무역적자 최대 22조 엔</div>
+        </div>
+        <div class="opt-card" data-group="thumb" data-val="TH4" onclick="pickSingle('thumb','TH4',this)">
+          <div class="opt-head"><span class="code">TH4 · 4안 · 엔화 실사 + 빨간펜 노트</span><span class="chk-badge">미선택</span></div>
+          <div class="img-wrap" onclick="event.stopPropagation();openLb('../제작/JP_Econ_EP05_YenPower1971/thumbs/TH4_note_hybrid.jpg')"><img src="./assets/img_04.jpg" alt="TH4"></div>
+          <div class="opt-desc">1달러 150엔보다 심각한 숫자 · 1971년 수준</div>
+        </div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2><span class="num">5</span> 판정 선택 및 메모</h2></div>
+    <div class="grid-3">
+        <div class="opt-card" data-group="verdict" data-val="좋아" onclick="pickSingle('verdict','좋아',this)">
+          <div class="opt-head"><span class="code">좋아</span><span class="chk-badge">미선택</span></div>
+          <div class="opt-desc">대기 폴더 투입 승인</div>
+        </div>
+        <div class="opt-card" data-group="verdict" data-val="고쳐" onclick="pickSingle('verdict','고쳐',this)">
+          <div class="opt-head"><span class="code">고쳐</span><span class="chk-badge">미선택</span></div>
+          <div class="opt-desc">아래 메모 기준으로 수정</div>
+        </div>
+        <div class="opt-card" data-group="verdict" data-val="보류" onclick="pickSingle('verdict','보류',this)">
+          <div class="opt-head"><span class="code">보류</span><span class="chk-badge">미선택</span></div>
+          <div class="opt-desc">일단 보류</div>
+        </div></div>
+    <div style="margin-top:12px;"><input id="epMemo" class="memo-input" type="text" placeholder="수정 요청이나 메모 입력 (자동 저장)" oninput="saveState()"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2><span class="num">6</span> 68턴 대본 대조표 (일본어 원문 ↔ 한국어 완역)</h2><span class="sec-sub">행을 클릭하면 해당 시점으로 이동</span></div>
+    <div class="tbl-wrap" id="tblWrap">
+      <table>
+        <thead><tr><th>시점</th><th>장</th><th>화면</th><th>화자</th><th>일본어 원문</th><th>한국어 완역</th></tr></thead>
+        <tbody><tr class="cue-row" data-start="0.0" data-end="10.604" onclick="seekTo(0.0)"><td class="c-ts">0:00</td><td><span class="ch-pill">CH1</span></td><td><span class="mode-real">실사 · yen_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">ニュースで毎日のように聞く「1ドル150円台」という言葉。でも実は、もっと深刻な数字が静かに過去最低圏に張り付いているんです。</td><td class="c-ko">뉴스에서 매일처럼 듣는 ‘1달러 150엔대’라는 말. 하지만 실은 더 심각한 숫자가 조용히 사상 최저권에 머물러 있습니다.</td></tr><tr class="cue-row" data-start="10.924" data-end="17.832" onclick="seekTo(10.924)"><td class="c-ts">0:10</td><td><span class="ch-pill">CH1</span></td><td><span class="mode-real">실사 · chart_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">えっ、1ドル150円台でも十分びっくりなのに、それより深刻な数字があるんですか？</td><td class="c-ko">어, 1달러 150엔대도 충분히 놀라운데 그보다 더 심각한 숫자가 있다고요?</td></tr><tr class="cue-row" data-start="18.152" data-end="32.605" onclick="seekTo(18.152)"><td class="c-ts">0:18</td><td><span class="ch-pill">CH1</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">はい。それが通貨の総合的な購買力を測る「実質実効為替レート」です。赤ペンで長期グラフを辿ると、1971年の固定相場制時代を下回る水準にまで落ちています。</td><td class="c-ko">네. 바로 통화의 종합적인 구매력을 재는 ‘실질실효환율’입니다. 빨간펜으로 장기 그래프를 따라가 보면 1971년 고정환율제 시절을 밑도는 수준까지 떨어져 있습니다.</td></tr><tr class="cue-row" data-start="32.925" data-end="43.239" onclick="seekTo(32.925)"><td class="c-ts">0:32</td><td><span class="ch-pill">CH1</span></td><td><span class="mode-real">실사 · marunouchi_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">1971年って、1ドル360円だった時代ですよね？令和の今、そんなに円の実力が下がっているんですか？</td><td class="c-ko">1971년이면 1달러 360엔이었던 시대잖아요? 지금 엔화의 실력이 그렇게까지 떨어진 건가요?</td></tr><tr class="cue-row" data-start="43.559" data-end="53.739" onclick="seekTo(43.559)"><td class="c-ts">0:43</td><td><span class="ch-pill">CH1</span></td><td><span class="mode-real">실사 · calc_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">まさにそこが今日の赤ペン検算ポイントです。「対ドルの値段」だけ見ていると、私たちが本当に失った購買力の大きさが見えにくくなります。</td><td class="c-ko">바로 그 점이 오늘의 빨간펜 검산 포인트입니다. ‘대달러 가격’만 보고 있으면 우리가 진짜로 잃어버린 구매력의 크기가 보이지 않게 됩니다.</td></tr><tr class="cue-row" data-start="54.059" data-end="63.024" onclick="seekTo(54.059)"><td class="c-ts">0:54</td><td><span class="ch-pill">CH1</span></td><td><span class="mode-real">실사 · tokyo_night_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">よく「この円安は経済政策で意図されたものなの？」という疑問も聞きますけど、実際のデータはどうなっているんでしょう。</td><td class="c-ko">종종 ‘이 엔저는 경제 정책으로 의도된 것인가?’라는 의문도 듣는데, 실제 데이터는 어떤가요?</td></tr><tr class="cue-row" data-start="63.344" data-end="74.96" onclick="seekTo(63.344)"><td class="c-ts">1:03</td><td><span class="ch-pill">CH1</span></td><td><span class="mode-real">실사 · supermarket_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">陰謀論ではなく、日銀と国際決済銀行の公開統計、貿易収支、そしてスーパーのレシートという客観的な数字だけで因果関係を検算していきます。</td><td class="c-ko">음모론이 아니라 일본은행과 국제결제은행의 공개 통계, 무역수지, 그리고 슈퍼마켓 영수증이라는 객관적 숫자만으로 인과관계를 검산해 보겠습니다.</td></tr><tr class="cue-row" data-start="75.18" data-end="84.014" onclick="seekTo(75.18)"><td class="c-ts">1:15</td><td><span class="ch-pill">CH1</span></td><td><span class="mode-real">실사 · shinjuku_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">さあ、赤ペンを手にとって「1971年水準の円」と「私たちの財布のリアル」を順番に開いてみましょう。</td><td class="c-ko">자, 빨간펜을 들고 ‘1971년 수준의 엔화’와 ‘우리 지갑의 현실’을 차례대로 펼쳐 봅시다.</td></tr><tr class="cue-row" data-start="84.764" data-end="93.834" onclick="seekTo(84.764)"><td class="c-ts">1:24</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-real">실사 · usd_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">まず基本を30秒だけ整理します。名目為替レートは「1ドル何円か」という2国間の看板価格にすぎません。</td><td class="c-ko">먼저 기본 개념을 30초만 정리해 봅시다. 명목환율은 ‘1달러에 몇 엔인가’라는 두 나라 사이의 간판 가격일 뿐입니다.</td></tr><tr class="cue-row" data-start="94.154" data-end="99.045" onclick="seekTo(94.154)"><td class="c-ts">1:34</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-real">실사 · chart_2</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">それに対して「実質実効為替レート」は何が違うんですか？</td><td class="c-ko">그에 비해 ‘실질실효환율’은 무엇이 다른가요?</td></tr><tr class="cue-row" data-start="99.365" data-end="112.976" onclick="seekTo(99.365)"><td class="c-ts">1:39</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">ポイントが2つあります。1つ目は「実効」、ドルだけでなくユーロやアジア通貨など貿易相手国全体と比べること。2つ目は「実質」、各国の物価上昇率の差を差し引くことです。</td><td class="c-ko">포인트가 두 가지입니다. 첫째는 ‘실효’, 달러뿐 아니라 유로와 아시아 통화 등 무역 상대국 전체와 비교하는 것. 둘째는 ‘실질’, 각국의 물가상승률 차이를 반영하는 것입니다.</td></tr><tr class="cue-row" data-start="113.196" data-end="127.808" onclick="seekTo(113.196)"><td class="c-ts">1:53</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-real">실사 · yen_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">日本銀行が公表するデータ、2020年を100とした指数は1970年1月から始まります。その過去最高値は、1995年4月に記録した「194.05」でした。</td><td class="c-ko">일본은행이 공표하는 데이터에서 2020년을 100으로 둔 지수는 1970년 1월부터 시작됩니다. 그 사상 최고치는 1995년 4월에 기록한 ‘194.05’였습니다.</td></tr><tr class="cue-row" data-start="128.128" data-end="138.25" onclick="seekTo(128.128)"><td class="c-ts">2:08</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-real">실사 · marunouchi_2</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">194.05ですか！1995年というと、一時1ドル79円台になった超円高の時代ですね。</td><td class="c-ko">194.05라고요! 1995년이면 한때 1달러 79엔대를 찍었던 초엔고 시대네요.</td></tr><tr class="cue-row" data-start="138.57" data-end="152.826" onclick="seekTo(138.57)"><td class="c-ts">2:18</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">そうです。それが2024年には年間平均でおよそ71前後、2025年も72前後で推移し、2026年もBISの広範囲指数では過去最低圏に張り付いたままなんです。</td><td class="c-ko">맞습니다. 그것이 2024년 연간 평균 약 71 전후, 2025년에도 72 전후로 움직였고 2026년에도 BIS 광범위 지수 기준 사상 최저권에 머물러 있는 것입니다.</td></tr><tr class="cue-row" data-start="153.046" data-end="165.684" onclick="seekTo(153.046)"><td class="c-ts">2:33</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">赤ペンで割り算すると、194.05から70前後ですから、ピークの約3分の1。実に60パーセント以上も円の対外購買力が縮んだ計算になります。</td><td class="c-ko">빨간펜으로 나눗셈을 해 보면 194.05에서 70 전후이니 피크의 약 3분의 1. 무려 60% 이상이나 엔화의 대외 구매력이 줄어든 계산이 나옵니다.</td></tr><tr class="cue-row" data-start="166.004" data-end="179.727" onclick="seekTo(166.004)"><td class="c-ts">2:46</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-real">실사 · yen_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">わあ、ピークの3分の1以下…。しかも統計が始まった1970年から1971年の固定相場時代と比べても同じか低い水準ってことですよね。</td><td class="c-ko">와, 피크의 3분의 1 이하…. 게다가 통계가 시작된 1970~1971년 고정환율제 시대와 비교해도 비슷하거나 낮은 수준이라는 거네요.</td></tr><tr class="cue-row" data-start="180.047" data-end="193.027" onclick="seekTo(180.047)"><td class="c-ts">3:00</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-real">실사 · laptop_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">その通りです。しかも厄介なのは、為替が多少円高に戻しても「日本の物価が海外より低い状態」が30年続いたため、指数そのものが戻りにくくなっている点です。</td><td class="c-ko">그렇습니다. 게다가 까다로운 점은 환율이 조금 엔고로 돌아와도 ‘일본 물가가 해외보다 낮은 상태’가 30년간 이어졌기 때문에 지수 자체가 회복되기 어려워졌다는 겁니다.</td></tr><tr class="cue-row" data-start="193.347" data-end="204.786" onclick="seekTo(193.347)"><td class="c-ts">3:13</td><td><span class="ch-pill">CH2</span></td><td><span class="mode-real">실사 · shinjuku_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">つまり、1ドル何円かという一時的な動き以上に、30年分の物価差が効いているんですね。じゃあ、これって政策で意図的に起きたんですか？</td><td class="c-ko">즉 1달러에 몇 엔인가 하는 일시적 움직임 이상으로 30년치 물가 격차가 작용하고 있는 거네요. 그럼 이건 정책으로 의도적으로 일어난 건가요?</td></tr><tr class="cue-row" data-start="205.536" data-end="216.567" onclick="seekTo(205.536)"><td class="c-ts">3:25</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-real">실사 · marunouchi_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">ここ、いちばん誤解されやすいテーマです。赤ペンで冷静に分解すると、「狙った面」と「制御しきれなくなった面」の2階建て構造が見えてきます。</td><td class="c-ko">여기가 가장 오해받기 쉬운 주제입니다. 빨간펜으로 냉정하게 분해해 보면 ‘노린 측면’과 ‘통제하기 어려워진 측면’의 2층 구조가 보입니다.</td></tr><tr class="cue-row" data-start="216.787" data-end="231.783" onclick="seekTo(216.787)"><td class="c-ts">3:36</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">まず前半の2013年以降。アベノミクスと異次元金融緩和は、デフレ脱却と輸出企業の業績回復を狙い、実際に1ドル80円前後から100円〜120円台への円安是正を後押ししました。</td><td class="c-ko">먼저 전반부인 2013년 이후입니다. 아베노믹스와 이차원 금융완화는 디플레이션 탈출과 수출 기업 실적 회복을 노렸고, 실제로 1달러 80엔 전후에서 100~120엔대로의 엔저 조정을 뒷받침했습니다.</td></tr><tr class="cue-row" data-start="232.103" data-end="238.457" onclick="seekTo(232.103)"><td class="c-ts">3:52</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-real">실사 · chart_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">確かにあの頃、株が上がって「円安は景気にいい」って空気がありましたよね。</td><td class="c-ko">확실히 그 무렵엔 주가가 오르고 ‘엔저는 경기에 좋다’는 분위기가 있었죠.</td></tr><tr class="cue-row" data-start="238.777" data-end="252.706" onclick="seekTo(238.777)"><td class="c-ts">3:58</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">ところが2022年以降、局面が一変します。アメリカや欧州がインフレを抑えるために金利を一気に引き上げたのに、日本は賃金と物価の定着を見極めるため超低金利を続けたんです。</td><td class="c-ko">그런데 2022년 이후 국면이 완전히 바뀝니다. 미국과 유럽이 인플레를 잡기 위해 금리를 단번에 끌어올렸는데, 일본은 임금과 물가의 정착을 지켜보느라 초저금리를 유지한 겁니다.</td></tr><tr class="cue-row" data-start="253.026" data-end="259.065" onclick="seekTo(253.026)"><td class="c-ts">4:13</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-real">실사 · usd_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">金利が高いドルに資金が流れて、意図を超えて円安が止まらなくなったんですね。</td><td class="c-ko">금리가 높은 달러로 자금이 몰리면서 의도를 넘어 엔저가 멈추지 않게 된 거군요.</td></tr><tr class="cue-row" data-start="259.385" data-end="272.345" onclick="seekTo(259.385)"><td class="c-ts">4:19</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-real">실사 · tokyo_night_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">そうです。もし今の150円〜160円台が「100%望ましい意図通りの円安」なら、政府・日銀が巨額の為替介入で円を買い支える理由がなくなりますよね。</td><td class="c-ko">맞습니다. 만약 지금의 150~160엔대가 ‘100% 바람직하고 의도대로의 엔저’라면 정부와 일본은행이 거액의 외환시장 개입으로 엔화를 사서 떠받칠 이유가 없겠죠.</td></tr><tr class="cue-row" data-start="272.565" data-end="282.389" onclick="seekTo(272.565)"><td class="c-ts">4:32</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">ただ一方で、日本の国債残高が大きく金利を急に上げられないため、「急激な利上げができない構造」が円安を長引かせたのも事実です。</td><td class="c-ko">다만 한편으로 일본의 국채 잔액이 커서 금리를 급하게 올릴 수 없기 때문에 ‘급격한 금리 인상이 어려운 구조’가 엔저를 장기화시킨 것도 사실입니다.</td></tr><tr class="cue-row" data-start="282.709" data-end="292.658" onclick="seekTo(282.709)"><td class="c-ts">4:42</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-real">실사 · calc_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">なるほど。「誰かが黒幕で下げた」というより、過去の緩和政策の延長線と海外の急利上げが噛み合った結果なんですね。</td><td class="c-ko">그렇군요. ‘누군가 배후에서 내렸다’기보다 과거 완화 정책의 연장선과 해외의 급격한 금리 인상이 맞물린 결과네요.</td></tr><tr class="cue-row" data-start="292.978" data-end="306.818" onclick="seekTo(292.978)"><td class="c-ts">4:52</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-real">실사 · chart_2</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">赤ペンでの結論はこうです。「初期の円安是正は政策目標だったが、1971年水準までの転落は金利差と構造要因が重なった副作用」と見るのがデータに一番忠実です。</td><td class="c-ko">빨간펜의 결론은 이렇습니다. ‘초기 엔저 조정은 정책 목표였지만 1971년 수준까지의 추락은 금리차와 구조 요인이 겹친 부작용’으로 보는 것이 데이터에 가장 충실합니다.</td></tr><tr class="cue-row" data-start="307.138" data-end="316.727" onclick="seekTo(307.138)"><td class="c-ts">5:07</td><td><span class="ch-pill">CH3</span></td><td><span class="mode-real">실사 · port_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">でも、昔は円安になったら輸出がバカ売れして日本中が潤ったはずですよね？どうして今回はみんな苦しいんですか？</td><td class="c-ko">그런데 예전에는 엔저가 되면 수출이 불티나게 팔려서 일본 전체가 풍요로웠잖아요? 왜 이번에는 모두가 힘든 건가요?</td></tr><tr class="cue-row" data-start="317.477" data-end="327.55" onclick="seekTo(317.477)"><td class="c-ts">5:17</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-real">실사 · factory_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">ここが日本経済の構造変化で一番大事なポイントです。かつての「円安＝良い景気」の方程式が、実はもう壊れています。</td><td class="c-ko">여기가 일본 경제 구조 변화에서 가장 중요한 포인트입니다. 과거의 ‘엔저=좋은 경기’라는 방정식이 사실 이미 깨져 있습니다.</td></tr><tr class="cue-row" data-start="327.77" data-end="337.749" onclick="seekTo(327.77)"><td class="c-ts">5:27</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">国際協力銀行の調査によると、日本の製造業の「海外生産比率」は36パーセント前後という高い水準で定着しています。</td><td class="c-ko">국제협력은행 조사에 따르면 일본 제조업의 ‘해외생산비율’은 36% 전후라는 높은 수준으로 정착해 있습니다.</td></tr><tr class="cue-row" data-start="338.069" data-end="347.316" onclick="seekTo(338.069)"><td class="c-ts">5:38</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-real">실사 · factory_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">3割以上が海外で作られているんですか！それだと円安になっても、日本の工場の出荷量は増えにくいですよね。</td><td class="c-ko">3할 이상이 해외에서 만들어진다고요! 그러면 엔저가 되어도 일본 공장의 출하량은 늘기 어렵겠네요.</td></tr><tr class="cue-row" data-start="347.636" data-end="359.896" onclick="seekTo(347.636)"><td class="c-ts">5:47</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-real">실사 · port_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">しかも企業は現地でのブランドや競争を踏まえて、ドル建ての値段を無理に下げない傾向があります。その結果、円安になっても輸出「数量」が伸びにくくなりました。</td><td class="c-ko">게다가 기업들은 현지 브랜드와 경쟁을 고려해 달러 표시 가격을 무리하게 내리지 않는 경향이 있습니다. 그 결과 엔저가 되어도 수출 ‘수량’이 잘 늘지 않게 되었습니다.</td></tr><tr class="cue-row" data-start="360.116" data-end="373.054" onclick="seekTo(360.116)"><td class="c-ts">6:00</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">一方、輸入する原油・天然ガス・穀物・肥料の代金は容赦なく膨らみます。2022年度には日本の貿易赤字が過去最大の「約22兆円」に達しました。</td><td class="c-ko">반면 수입하는 원유·천연가스·곡물·비료 대금은 가차 없이 불어납니다. 2022년도에는 일본의 무역적자가 사상 최대인 ‘약 22조 엔’에 달했습니다.</td></tr><tr class="cue-row" data-start="373.374" data-end="381.952" onclick="seekTo(373.374)"><td class="c-ts">6:13</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-real">실사 · laptop_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">22兆円の赤字…。でも、ニュースでは「日本の経常収支は黒字」とも聞いたことがありますよ？</td><td class="c-ko">22조 엔 적자라니…. 하지만 뉴스에서는 ‘일본의 경상수지는 흑자’라는 말도 들은 적 있는데요?</td></tr><tr class="cue-row" data-start="382.272" data-end="398.33" onclick="seekTo(382.272)"><td class="c-ts">6:22</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-real">실사 · marunouchi_2</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">鋭い質問です！それが「第一次所得収支」、つまり過去に海外へ投資した企業から戻ってくる配当や利子の黒字です。問題は、そのお金がすぐ海外で再投資されやすく、日本の普通の給料に回りにくいこと。</td><td class="c-ko">예리한 질문입니다! 바로 ‘제1차 소득수지’, 즉 과거 해외에 투자한 기업에서 돌아오는 배당과 이자의 흑자입니다. 문제는 그 돈이 곧바로 해외에 재투자되기 쉬워 일본의 평범한 월급으로 돌기 어렵다는 겁니다.</td></tr><tr class="cue-row" data-start="398.55" data-end="409.002" onclick="seekTo(398.55)"><td class="c-ts">6:38</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-real">실사 · cafe_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">さらにクラウドサービスや動画配信などの「デジタル赤字」も膨らんでいます。私たちは毎日、ドル建てで支払い続けているのと同じなんです。</td><td class="c-ko">여기에 클라우드 서비스나 동영상 스트리밍 같은 ‘디지털 적자’도 불어나고 있습니다. 우리는 매일 달러 기준으로 계속 지불하고 있는 것과 마찬가지예요.</td></tr><tr class="cue-row" data-start="409.322" data-end="421.551" onclick="seekTo(409.322)"><td class="c-ts">6:49</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">なるほど。輸出の大企業は外貨で儲かっても、国内の貿易収支は赤字で、家計には輸入コスト高だけが直撃する「非対称な円安」なんですね。</td><td class="c-ko">그렇군요. 수출 대기업은 외화로 벌어도 국내 무역수지는 적자이고 가계에는 수입 비용 상승만 직격하는 ‘비대칭적 엔저’네요.</td></tr><tr class="cue-row" data-start="421.871" data-end="432.627" onclick="seekTo(421.871)"><td class="c-ts">7:01</td><td><span class="ch-pill">CH4</span></td><td><span class="mode-real">실사 · supermarket_2</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">まさにそれです。では次に、この「非対称な円安」が私たちのスーパーの買い物かごと給与明細をどう削っているか、赤ペンで計算しましょう。</td><td class="c-ko">바로 그겁니다. 그럼 다음으로 이 ‘비대칭적 엔저’가 우리의 슈퍼 장바구니와 급여 명세서를 어떻게 깎아먹고 있는지 빨간펜으로 계산해 봅시다.</td></tr><tr class="cue-row" data-start="433.377" data-end="442.736" onclick="seekTo(433.377)"><td class="c-ts">7:13</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-real">실사 · supermarket_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">スーパーに行くたび、卵や油、コーヒー、お菓子が少しずつ高くなったり中身が減ったりして、本当に実感します。</td><td class="c-ko">슈퍼에 갈 때마다 달걀이나 식용유, 커피, 과자가 조금씩 비싸지거나 양이 줄어들어서 정말 실감해요.</td></tr><tr class="cue-row" data-start="443.056" data-end="455.909" onclick="seekTo(443.056)"><td class="c-ts">7:23</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">感覚だけでなく、帝国データバンクの主要食品メーカー195社調査でもハッキリ出ています。値上げ品目数は2024年が「12,520品目」でした。</td><td class="c-ko">체감뿐 아니라 제국데이터뱅크의 주요 식품 제조사 195개사 조사에서도 분명하게 나옵니다. 가격 인상 품목 수는 2024년이 ‘12,520품목’이었습니다.</td></tr><tr class="cue-row" data-start="456.129" data-end="471.468" onclick="seekTo(456.129)"><td class="c-ts">7:36</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">それが2025年には「20,609品目」へと前年比およそ65パーセント急増。そして2026年も「20,368品目」と、2年連続で年間2万品目を突破しました。</td><td class="c-ko">그것이 2025년에는 ‘20,609품목’으로 전년 대비 약 65% 급증. 그리고 2026년에도 ‘20,368품목’으로 2년 연속 연간 2만 품목을 돌파했습니다.</td></tr><tr class="cue-row" data-start="471.788" data-end="481.114" onclick="seekTo(471.788)"><td class="c-ts">7:51</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-real">실사 · supermarket_2</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">2年連続で2万品目超え…。1年だけのブームじゃなくて、完全に「値上げが当たり前の世界」になったんですね。</td><td class="c-ko">2년 연속 2만 품목 초과…. 한 해만의 유행이 아니라 완전히 ‘인상이 당연한 세상’이 되었네요.</td></tr><tr class="cue-row" data-start="481.434" data-end="492.372" onclick="seekTo(481.434)"><td class="c-ts">8:01</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-real">실사 · cafe_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">しかも食料自給率が低い日本では、食用油・小麦・コーヒー豆だけでなく、家畜の飼料や包装用プラスチックの原料まで海外からドル建てで買っています。</td><td class="c-ko">게다가 식량자급률이 낮은 일본에서는 식용유·밀·커피 원두뿐 아니라 가축 사료와 포장용 플라스틱 원료까지 해외에서 달러로 사 옵니다.</td></tr><tr class="cue-row" data-start="492.592" data-end="507.434" onclick="seekTo(492.592)"><td class="c-ts">8:12</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-real">실사 · calc_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">仮に月の食費が5万円の家庭で、平均8パーセント上がれば月4,000円、年間で「48,000円」の出費増。100円ショップで商品数が減ったり、内容量が減る実質値上げも重なります。</td><td class="c-ko">가령 월 식비가 5만 엔인 가정에서 평균 8% 오르면 월 4,000엔, 연간 ‘48,000엔’ 지출 증가. 100엔샵에서 상품이 줄거나 내용량이 줄어드는 실질 인상도 겹칩니다.</td></tr><tr class="cue-row" data-start="507.754" data-end="512.899" onclick="seekTo(507.754)"><td class="c-ts">8:27</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-real">실사 · tokyo_night_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">年間約5万円も増えるのに、お給料はどうなっているんですか？</td><td class="c-ko">연간 약 5만 엔이나 늘어나는데 월급은 어떻게 되고 있나요?</td></tr><tr class="cue-row" data-start="513.219" data-end="522.907" onclick="seekTo(513.219)"><td class="c-ts">8:33</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">厚生労働省の統計で見ると、物価を差し引いた「実質賃金」は2025年まで実に「4年連続の年間マイナス」でした。</td><td class="c-ko">후생노동성 통계로 보면 물가를 차감한 ‘실질임금’은 2025년까지 무려 ‘4년 연속 연간 마이너스’였습니다.</td></tr><tr class="cue-row" data-start="523.127" data-end="533.937" onclick="seekTo(523.127)"><td class="c-ts">8:43</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">2026年に入ってからは歴史的な賃上げで月次ベースではプラスに転じる月も出てきましたが、ここ数年で積み上がった物価高の段差が消えたわけではありません。</td><td class="c-ko">2026년에 들어서는 역사적인 임금 인상으로 월간 기준 플러스로 돌아서는 달도 나오기 시작했지만, 최근 몇 년간 쌓여 온 물가 상승의 계단이 사라진 건 아닙니다.</td></tr><tr class="cue-row" data-start="534.257" data-end="546.372" onclick="seekTo(534.257)"><td class="c-ts">8:54</td><td><span class="ch-pill">CH5</span></td><td><span class="mode-real">실사 · airport_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">お給料の額面が増えても、買い物かごの中身が追いつかない感覚の正体が数字で分かりました。では海外製品や海外旅行の値段はどう変わったんですか？</td><td class="c-ko">월급 액면이 늘어도 장바구니 내용물이 따라가지 못하는 느낌의 정체를 숫자로 알겠어요. 그럼 해외 제품과 해외여행 가격은 어떻게 변했나요?</td></tr><tr class="cue-row" data-start="547.122" data-end="557.418" onclick="seekTo(547.122)"><td class="c-ts">9:07</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-real">실사 · iphone_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">「円の実力が1971年水準」という話を一番痛感するのが、世界中どこでもほぼ同じ物が買えるグローバル商品の価格です。</td><td class="c-ko">‘엔의 실력이 1971년 수준’이라는 말을 가장 뼈저리게 느끼는 것이 전 세계 어디서나 거의 같은 물건을 사는 글로벌 상품의 가격입니다.</td></tr><tr class="cue-row" data-start="557.638" data-end="576.32" onclick="seekTo(557.638)"><td class="c-ts">9:17</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">代表格はiPhone。日本公式ストアの標準モデルは、2020年のiPhone 12が「94,380円」でした。それが2022年のiPhone 14で「119,800円」、15と16は「124,800円」に。</td><td class="c-ko">대표 주자는 아이폰입니다. 일본 공식 스토어 기준 모델은 2020년 아이폰 12가 ‘94,380엔’이었습니다. 그것이 2022년 아이폰 14에서 ‘119,800엔’, 15와 16은 ‘124,800엔’으로 올랐죠.</td></tr><tr class="cue-row" data-start="576.54" data-end="592.626" onclick="seekTo(576.54)"><td class="c-ts">9:36</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">さらに2025年発売のiPhone 17は256ギガスタートで「129,800円」、そして2026年7月に「142,800円」、9月には「159,800円」へ段階的に値上げされました。</td><td class="c-ko">나아가 2025년 출시 아이폰 17은 256GB 기본으로 ‘129,800엔’, 그리고 2026년 7월에 ‘142,800엔’, 9월에는 ‘159,800엔’으로 단계적 인상되었습니다.</td></tr><tr class="cue-row" data-start="592.946" data-end="605.507" onclick="seekTo(592.946)"><td class="c-ts">9:52</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-real">실사 · iphone_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">たった6年ほどで9.4万円から15.9万円…。約6.5万円アップ、およそ1.7倍じゃないですか！もう気軽に買い替えられないです。</td><td class="c-ko">겨우 6년 남짓 만에 9.4만 엔에서 15.9만 엔…. 약 6.5만 엔 상승, 거의 1.7배잖아요! 이제 가볍게 바꿀 수가 없네요.</td></tr><tr class="cue-row" data-start="605.827" data-end="617.326" onclick="seekTo(605.827)"><td class="c-ts">10:05</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-real">실사 · burger_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">もう一つの有名な物差しが、英エコノミスト誌の「ビッグマック指数」。アメリカでは1個およそ6ドル前後、円換算すると約900円前後です。</td><td class="c-ko">또 하나의 유명한 잣대가 영국 이코노미스트지의 ‘빅맥 지수’입니다. 미국에서는 1개 약 6달러 전후, 엔화로 환산하면 약 900엔 전후입니다.</td></tr><tr class="cue-row" data-start="617.546" data-end="631.521" onclick="seekTo(617.546)"><td class="c-ts">10:17</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">これに対し日本は480円〜500円前後。同じハンバーガーなのに、ドル換算で見ると円はおよそ40〜50パーセントも割安、つまり「買える力が約半分」になっています。</td><td class="c-ko">이에 비해 일본은 480~500엔 전후. 똑같은 햄버거인데 달러로 환산하면 엔화는 약 40~50%나 저평가, 즉 ‘살 수 있는 힘이 약 절반’이 되어 있습니다.</td></tr><tr class="cue-row" data-start="631.841" data-end="639.159" onclick="seekTo(631.841)"><td class="c-ts">10:31</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-real">실사 · airport_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">だから海外旅行に行ってラーメン1杯食べたりホテルに泊まったりすると、すごく高く感じるんですね。</td><td class="c-ko">그래서 해외여행 가서 라멘 한 그릇 먹거나 호텔에 묵으면 엄청 비싸게 느껴지는 거네요.</td></tr><tr class="cue-row" data-start="639.479" data-end="653.801" onclick="seekTo(639.479)"><td class="c-ts">10:39</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-real">실사 · shinjuku_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">逆に海外の観光客にとっては、日本は「食事もホテルも半額近い天国」に見えます。インバウンドが過去最高レベルに賑わうのと、私たちの海外旅行離れは完全にコインの裏表なんです。</td><td class="c-ko">반대로 해외 관광객에게는 일본이 ‘식사도 호텔도 반값에 가까운 천국’처럼 보입니다. 인바운드가 사상 최고 수준으로 붐비는 것과 일본인의 해외여행 기피는 완전히 동전의 양면이에요.</td></tr><tr class="cue-row" data-start="654.121" data-end="662.78" onclick="seekTo(654.121)"><td class="c-ts">10:54</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-real">실사 · yen_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">円安のニュースが「安いニッポン」そのものになって、日本の外と内で同じ1万円の価値が全然違って見えます。</td><td class="c-ko">엔저 뉴스가 ‘싼 일본’ 그 자체가 되어 일본 안과 밖에서 똑같은 1만 엔의 가치가 전혀 다르게 보이네요.</td></tr><tr class="cue-row" data-start="663.1" data-end="673.435" onclick="seekTo(663.1)"><td class="c-ts">11:03</td><td><span class="ch-pill">CH6</span></td><td><span class="mode-real">실사 · marunouchi_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">でも悲観するだけでは資産も生活も守れません。最後に、個人が今すぐできる「円安時代の赤ペン3大チェック」を整理しましょう。</td><td class="c-ko">하지만 비관만 해서는 자산도 생활도 지킬 수 없습니다. 마지막으로 개인이 지금 당장 할 수 있는 ‘엔저 시대의 빨간펜 3대 체크’를 정리해 봅시다.</td></tr><tr class="cue-row" data-start="674.185" data-end="687.666" onclick="seekTo(674.185)"><td class="c-ts">11:14</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">赤ペンチェックの1つ目。「現金＝安全」の思い込みを外し、通貨を分散すること。円預金100%だと、インフレと円安のダブルで購買力が静かに削られます。</td><td class="c-ko">빨간펜 체크 첫 번째. ‘현금=안전’이라는 고정관념을 벗고 통화를 분산하는 것. 엔화 예금 100%면 인플레와 엔저 이중고로 구매력이 조용히 깎여 나갑니다.</td></tr><tr class="cue-row" data-start="687.886" data-end="698.365" onclick="seekTo(687.886)"><td class="c-ts">11:27</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-real">실사 · laptop_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">だからといって今すぐ慌ててドルを買うのではなく、新NISAの積立のように全世界株式や外貨建て資産へ時間を分散して少しずつ配分するのが王道です。</td><td class="c-ko">그렇다고 지금 당장 서둘러 달러를 사라는 게 아니라 신NISA 적립처럼 전 세계 주식이나 외화 자산에 시간을 분산해 조금씩 배분하는 것이 정석입니다.</td></tr><tr class="cue-row" data-start="698.585" data-end="713.381" onclick="seekTo(698.585)"><td class="c-ts">11:38</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">2つ目。「輸入コスト直撃の固定費」を点検すること。食料品2万品目値上げの時代、サブスクのドル建て請求やスマホの買い替えサイクル、PB商品の活用で年数万円単位の差が出ます。</td><td class="c-ko">두 번째. ‘수입 비용 직격 고정비’를 점검하는 것. 식료품 2만 품목 인상 시대에는 달러 결제 구독, 스마트폰 교체 주기, PB 상품 활용으로 연 수만 엔 단위 차이가 납니다.</td></tr><tr class="cue-row" data-start="713.701" data-end="720.935" onclick="seekTo(713.701)"><td class="c-ts">11:53</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-real">실사 · cafe_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">私もiPhoneを無理に毎年買い替えるのはやめて、外貨建てサブスクも一度棚卸ししてみます！</td><td class="c-ko">저도 아이폰을 무리해서 매년 바꾸는 건 그만두고 외화 결제 구독도 한 번 정리해 볼게요!</td></tr><tr class="cue-row" data-start="721.255" data-end="735.565" onclick="seekTo(721.255)"><td class="c-ts">12:01</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">そして3つ目。「自分の稼ぐ力」をインフレ連動型に近づけること。資格・専門スキル・海外向け需要など、円安でも単価が上がりやすい場所に自分の時間を少しずつ移していく視点です。</td><td class="c-ko">그리고 세 번째. ‘자신의 버는 힘’을 인플레 연동형에 가깝게 만드는 것. 자격·전문 스킬·해외 수요 등 엔저에도 단가가 오르기 쉬운 곳으로 내 시간을 조금씩 옮겨 가는 시각입니다.</td></tr><tr class="cue-row" data-start="735.785" data-end="750.524" onclick="seekTo(735.785)"><td class="c-ts">12:15</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-real">실사 · chart_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">今日の赤ペン検算をまとめます。1つ目、円の実質実効為替レートは1995年4月の194.05から70前後へ落ち、1971年統計初期を下回る水準に。</td><td class="c-ko">오늘의 빨간펜 검산을 정리합니다. 첫째, 엔의 실질실효환율은 1995년 4월 194.05에서 70 전후로 떨어져 1971년 통계 초기 수준을 밑돌았습니다.</td></tr><tr class="cue-row" data-start="750.744" data-end="764.496" onclick="seekTo(750.744)"><td class="c-ts">12:30</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-real">실사 · port_1</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">2つ目、政策だけで意図された陰謀ではなく、長期緩和の延長線と日米金利差、さらに海外生産36%と貿易赤字22兆円という構造変化が「悪い円安」を生みました。</td><td class="c-ko">둘째, 정책만으로 의도된 음모가 아니라 장기 완화의 연장선과 미·일 금리차, 그리고 해외생산 36%와 무역적자 22조 엔이라는 구조 변화가 ‘나쁜 엔저’를 낳았습니다.</td></tr><tr class="cue-row" data-start="764.716" data-end="776.639" onclick="seekTo(764.716)"><td class="c-ts">12:44</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">3つ目、食料品2年連続2万品目値上げとiPhone 15.9万円という現実を前に、「額面」ではなく「購買力」で生活と資産を守ることが大切です。</td><td class="c-ko">셋째, 식료품 2년 연속 2만 품목 인상과 아이폰 15.9만 엔이라는 현실 앞에서 ‘액면’이 아니라 ‘구매력’으로 생활과 자산을 지키는 것이 중요합니다.</td></tr><tr class="cue-row" data-start="776.959" data-end="784.685" onclick="seekTo(776.959)"><td class="c-ts">12:56</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-real">실사 · tokyo_night_1</span></td><td><span class="spk n">Nanami</span></td><td class="c-ja">数字でつなげて見てみると、ニュースの見え方がガラッと変わりますね。本当に分かりやすかったです！</td><td class="c-ko">숫자로 이어서 보니 뉴스가 보이는 시각이 확 바뀌네요. 정말 이해하기 쉬웠어요!</td></tr><tr class="cue-row" data-start="785.005" data-end="796.569" onclick="seekTo(785.005)"><td class="c-ts">13:05</td><td><span class="ch-pill">CH7</span></td><td><span class="mode-note">손그림 노트</span></td><td><span class="spk k">Keita</span></td><td class="c-ja">日常の値段と通貨の実力に赤ペンを入れる『赤ペン経済ノート』。次回の検算もお楽しみに。チャンネル登録・高評価もよろしくお願いします。</td><td class="c-ko">일상의 가격과 통화의 실력에 빨간펜을 긋는 ‘빨간펜 경제노트’. 다음 검산도 기대해 주세요. 구독과 좋아요도 부탁드립니다.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="summary-text" id="summary">선택됨: <span>없음</span></div>
+    <div class="send-group">
+      <button type="button" class="btn primary" onclick="sendChoice()">AGY 전송</button>
+      <span id="st"></span>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" src="" alt="확대"></div>
+
+<script>
+const CFG = {"ep": "EP05", "stem": "赤ペン経済ノート_EP05_円の実力1971年水準と消えた購買力", "mp4": "C:\\Users\\pcom\\agy-work\\제작\\JP_Econ_EP05_YenPower1971\\out\\赤ペン経済ノート_EP05_円の実力1971年水準と消えた購買力.mp4", "txt": "C:\\Users\\pcom\\agy-work\\제작\\JP_Econ_EP05_YenPower1971\\out\\赤ペン経済ノート_EP05_円の実力1971年水準と消えた購買力.txt", "titles": {"T1": "円の実力が1971年水準に転落…実質実効為替レート194→70台の衝撃と消えた購買力を赤ペン検算", "T2": "「意図された円安」なのか？iPhone 15.9万円・食料品2万品目値上げの正体を日銀とBIS統計で検算", "T3": "1ドル150円より深刻な「安いニッポン」の構造…海外生産36%・貿易赤字22兆円と家計の計算表【赤ペン検算】"}};
+const STORAGE_KEY = 'akapan_ep05_confirm_v1';
+const vid = document.getElementById('vid');
+const tblWrap = document.getElementById('tblWrap');
+const rows = Array.from(document.querySelectorAll('tr.cue-row'));
+
+function seekTo(sec) {
+  vid.currentTime = sec;
+  vid.play().catch(() => {});
+}
+
+vid.addEventListener('timeupdate', () => {
+  const t = vid.currentTime;
+  let active = null;
+  for (const r of rows) {
+    const s = parseFloat(r.dataset.start);
+    const e = parseFloat(r.dataset.end);
+    if (t >= s && t <= e + 0.15) { active = r; break; }
+  }
+  rows.forEach(r => r.classList.toggle('active', r === active));
+  if (active && tblWrap) {
+    const targetTop = active.offsetTop - tblWrap.clientHeight / 2 + active.clientHeight / 2;
+    tblWrap.scrollTop = Math.max(0, targetTop);
+  }
+});
+
+function pickSingle(group, val, el) {
+  document.querySelectorAll(`.opt-card[data-group="${group}"]`).forEach(c => {
+    c.classList.remove('selected');
+    const b = c.querySelector('.chk-badge');
+    if (b) b.textContent = '미선택';
+  });
+  el.classList.add('selected');
+  const badge = el.querySelector('.chk-badge');
+  if (badge) badge.textContent = '선택됨';
+  saveState();
+  updateSummary();
+}
+
+function pickRecommended() {
+  const t1 = document.querySelector('.opt-card[data-group="title"][data-val="T1"]');
+  const th1 = document.querySelector('.opt-card[data-group="thumb"][data-val="TH1"]');
+  const ok = document.querySelector('.opt-card[data-group="verdict"][data-val="좋아"]');
+  if (t1) pickSingle('title', 'T1', t1);
+  if (th1) pickSingle('thumb', 'TH1', th1);
+  if (ok) pickSingle('verdict', '좋아', ok);
+}
+
+function clearAll() {
+  document.querySelectorAll('.opt-card.selected').forEach(c => {
+    c.classList.remove('selected');
+    const b = c.querySelector('.chk-badge');
+    if (b) b.textContent = '미선택';
+  });
+  const m = document.getElementById('epMemo');
+  if (m) m.value = '';
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  updateSummary();
+}
+
+function getState() {
+  const g = grp => (document.querySelector(`.opt-card[data-group="${grp}"].selected`) || {dataset:{}}).dataset.val || '';
+  const m = document.getElementById('epMemo');
+  return { title: g('title'), thumb: g('thumb'), verdict: g('verdict'), memo: m ? m.value.trim() : '' };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getState())); } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    ['title', 'thumb', 'verdict'].forEach(grp => {
+      if (s[grp]) {
+        const el = document.querySelector(`.opt-card[data-group="${grp}"][data-val="${s[grp]}"]`);
+        if (el) {
+          el.classList.add('selected');
+          const b = el.querySelector('.chk-badge');
+          if (b) b.textContent = '선택됨';
+        }
+      }
+    });
+    const m = document.getElementById('epMemo');
+    if (m && s.memo) m.value = s.memo;
+  } catch (e) {}
+  updateSummary();
+}
+
+function updateSummary() {
+  const s = getState();
+  const parts = [];
+  if (s.title) parts.push('제목:' + s.title);
+  if (s.thumb) parts.push('썸네일:' + s.thumb);
+  if (s.verdict) parts.push('판정:' + s.verdict);
+  const el = document.getElementById('summary');
+  if (el) el.innerHTML = parts.length ? '선택됨: <span>' + parts.join(' / ') + '</span>' : '선택됨: <span>없음</span>';
+}
+
+function openLb(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lb').classList.add('open');
+}
+
+async function sendChoice() {
+  const st = document.getElementById('st');
+  const s = getState();
+  if (!s.title && !s.thumb && !s.verdict && !s.memo) {
+    st.style.color = '#ff665c';
+    st.textContent = '최소 1개 항목을 선택하거나 메모를 입력하세요';
+    return;
+  }
+  const pickedTitle = s.title ? (CFG.titles[s.title] || '') : '';
+  const text = [
+    '채널: 赤ペン経済ノート',
+    '[赤ペン経済ノート EP05 완성 확인]',
+    `- [EP05] ${s.verdict || '미정'} | 제목:${s.title || '미선택'} | 썸네일:${s.thumb || '미선택'} | ${pickedTitle || CFG.stem} | ${CFG.mp4} | ${CFG.txt}${s.memo ? ' | 메모:' + s.memo : ''}`
+  ].join('\n');
+  st.style.color = '#e8bc66';
+  st.textContent = '전송 중...';
+  try {
+    const res = await fetch('http://127.0.0.1:8788/send', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ text })
+    });
+    if (res.ok) {
+      st.style.color = '#3dd68c';
+      st.textContent = 'AGY 전송 완료';
+    } else {
+      st.style.color = '#ff665c';
+      st.textContent = '수신 창 미응답 (HTTP ' + res.status + ')';
+    }
+  } catch (e) {
+    st.style.color = '#ff665c';
+    st.textContent = '로컬 메모 저장됨 (전송 서버 미연결)';
+  }
+}
+
+loadState();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798703628 -->
