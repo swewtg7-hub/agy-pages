@@ -978,7 +978,7 @@
     a.inline-link { color: #60a5fa; text-decoration: underline; }
   </style>
 
-<!-- AGY Permanent Cloud Bridge (ntfy.sh — works even when PC is OFF) -->
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
 <meta name="robots" content="noindex, nofollow">
 <style>
   #agy-cloud-toast {
@@ -1000,8 +1000,11 @@
 (function() {
   if (window.__AGY_CLOUD_BRIDGE__) return;
   window.__AGY_CLOUD_BRIDGE__ = true;
-  const NTFY_URL = "https://ntfy.sh/agy_pcom_bridge_8812300988_v1";
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
   const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
 
   function showToast(msg, ok) {
     let el = document.getElementById("agy-cloud-toast");
@@ -1014,7 +1017,117 @@
     el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
     el.style.display = "block";
     clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
   }
 
   window.fetch = async function(input, init) {
@@ -1033,21 +1146,29 @@
         }
       } catch (_) {}
       if (payloadText) {
-        try {
-          const r = await origFetch(NTFY_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain; charset=utf-8", "Title": "AGY_CLOUD_PICK" },
-            body: payloadText
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
           });
-          if (r.ok) {
-            showToast("✅ 선택 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
-            return new Response(JSON.stringify({ ok: true, via: "ntfy_cloud" }), {
-              status: 200, headers: { "Content-Type": "application/json" }
-            });
-          }
-        } catch (e) {
-          showToast("❌ 전송 실패: 네트워크를 확인해 주세요", false);
         }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
       }
     }
     return origFetch(input, init);
@@ -1059,16 +1180,19 @@
     bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
     document.body.insertBefore(bar, document.body.firstChild);
 
-    // Replace dead local <video> sources pointing to 127.0.0.1 or /fs/ with friendly notice
-    document.querySelectorAll("video").forEach(function(v) {
-      const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || "";
-      if (/127\.0\.0\.1|localhost|^\/fs\/|\.trycloudflare\.com/i.test(src)) {
-        const note = document.createElement("div");
-        note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
-        note.innerHTML = "🎬 <b>영상은 텔레그램 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 텔레그램에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
-        v.replaceWith(note);
-      }
-    });
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
   });
 })();
 </script>
@@ -1373,9 +1497,11 @@
       ];
 
       const FALLBACK_COACH_MODELS = [
-        "models/gemini-2.5-flash",
+        "models/gemini-3.5-flash-lite",
+        "models/gemini-3.5-flash",
+        "models/gemini-3-flash-preview",
         "models/gemini-2.5-flash-lite",
-        "models/gemini-2.0-flash"
+        "models/gemini-2.5-flash"
       ];
 
       const FALLBACK_GROQ_MODELS = [
@@ -1435,7 +1561,7 @@
         apiKey: "",
         level: "intermediate",
         mode: "tap",
-        settingsVersion: 27,
+        settingsVersion: 28,
         voice: "Aoede",
         scenarioId: "free",
         customTopic: "",
@@ -1493,6 +1619,23 @@
           state.settings.engine = "gemini_lite";
         }
         state.settings.settingsVersion = 27;
+        try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings)); } catch (_) {}
+      }
+
+      // One-time v2.8 migration: upgrade retired Gemini 2.0/2.5 coach models to 3.5-flash-lite
+      if ((state.settings.settingsVersion || 0) < 28) {
+        const cm = String(state.settings.coachModel || "");
+        if (!cm || /gemini-(1\.|2\.0-|2\.5-)/i.test(cm)) {
+          state.settings.coachModel = FALLBACK_COACH_MODELS[0];
+        }
+        if (Array.isArray(state.settings.discoveredCoachModels)) {
+          const filtered = state.settings.discoveredCoachModels.filter((m) => {
+            const s = String(m || "");
+            return s && !/gemini-(1\.|2\.0-)/i.test(s) && s !== "models/gemini-2.5-flash" && s !== "models/gemini-2.5-flash-lite";
+          });
+          state.settings.discoveredCoachModels = filtered;
+        }
+        state.settings.settingsVersion = 28;
         try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings)); } catch (_) {}
       }
 
@@ -1877,13 +2020,30 @@
         return String(text || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
       }
 
+      function isRetiredGeminiModel(name) {
+        const n = ensureModelsPrefix(name || "");
+        return /gemini-(1\.|2\.0-)/i.test(n) || n === "models/gemini-2.5-flash" || n === "models/gemini-2.5-flash-lite";
+      }
+
+      function isModelUnavailableError(status, detail) {
+        if (status === 404) return true;
+        if (status === 400 || status === 403) {
+          return /no longer available|not found|deprecated|not supported/i.test(String(detail || ""));
+        }
+        return false;
+      }
+
       function pickLiteGeminiModel() {
-        const list = state.settings.discoveredCoachModels || [];
-        const lite = list.find((m) => m.includes("2.5-flash-lite"));
-        if (lite) return ensureModelsPrefix(lite);
+        const list = (state.settings.discoveredCoachModels || [])
+          .map((m) => ensureModelsPrefix(m))
+          .filter((m) => m && !isRetiredGeminiModel(m));
+        const preferred = list.find((m) => m.includes("3.5-flash-lite"))
+          || list.find((m) => m.includes("flash-lite"))
+          || list[0];
+        if (preferred) return preferred;
         const coach = state.settings.coachModel || "";
-        if (coach.includes("flash-lite")) return ensureModelsPrefix(coach);
-        return "models/gemini-2.5-flash-lite";
+        if (coach && !isRetiredGeminiModel(coach)) return ensureModelsPrefix(coach);
+        return "models/gemini-3.5-flash-lite";
       }
 
       async function callGeminiLiteChat(messages, opts = {}) {
@@ -1905,11 +2065,14 @@
         if (!contents.length) contents.push({ role: "user", parts: [{ text: "Hello" }] });
 
         const primaryModel = pickLiteGeminiModel();
-        const fallbackModel = ensureModelsPrefix(state.settings.coachModel || "models/gemini-2.5-flash");
-        const candidates = Array.from(new Set([primaryModel, fallbackModel, "models/gemini-2.5-flash"]));
+        const coachModel = state.settings.coachModel ? ensureModelsPrefix(state.settings.coachModel) : "";
+        const initialCandidates = Array.from(new Set([
+          primaryModel,
+          ...(coachModel && !isRetiredGeminiModel(coachModel) ? [coachModel] : []),
+          ...FALLBACK_COACH_MODELS
+        ]));
 
-        let lastErr = "Gemini 응답 오류";
-        for (const model of candidates) {
+        const tryModel = async (model) => {
           const url = `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
           const genCfg = {
             temperature: opts.temperature ?? 0.65,
@@ -1928,14 +2091,76 @@
           if (!res.ok) {
             let detail = "";
             try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
-            lastErr = detail || `HTTP ${res.status}`;
-            if (res.status === 404) continue;
-            throw new Error(lastErr);
+            return { ok: false, status: res.status, detail: detail || `HTTP ${res.status}` };
           }
           const data = await res.json();
           const txt = stripThinkTags(data?.candidates?.[0]?.content?.parts?.[0]?.text || "");
-          if (txt) return txt;
+          return { ok: true, text: txt };
+        };
+
+        const tried = new Set();
+        let lastErr = "Gemini 응답 오류";
+        for (const model of initialCandidates) {
+          tried.add(model);
+          const result = await tryModel(model);
+          if (result.ok) {
+            if (!coachModel || isRetiredGeminiModel(coachModel)) {
+              state.settings.coachModel = model;
+              saveSettings();
+            }
+            if (result.text) return result.text;
+            continue;
+          }
+          lastErr = result.detail;
+          if (isModelUnavailableError(result.status, result.detail)) continue;
+          throw new Error(lastErr);
         }
+
+        // Self-heal once: discover currently available models from Gemini API
+        try {
+          const { live, coach } = await discoverModels(apiKey);
+          let changed = false;
+          if (live.length) {
+            state.settings.discoveredLiveModels = live;
+            if (!state.settings.liveModel || isRetiredGeminiModel(state.settings.liveModel)) {
+              state.settings.liveModel = live[0];
+            }
+            changed = true;
+          }
+          if (coach.length) {
+            state.settings.discoveredCoachModels = coach;
+            state.settings.coachModel = coach[0];
+            changed = true;
+          }
+          if (changed) {
+            saveSettings();
+            if (typeof populateModelSelects === "function") populateModelSelects();
+          }
+
+          const retryList = coach
+            .map((m) => ensureModelsPrefix(m))
+            .filter((m) => m && !isRetiredGeminiModel(m) && !tried.has(m))
+            .slice(0, 4);
+          for (const model of retryList) {
+            tried.add(model);
+            const result = await tryModel(model);
+            if (result.ok) {
+              state.settings.coachModel = model;
+              saveSettings();
+              if (typeof populateModelSelects === "function") populateModelSelects();
+              if (result.text) return result.text;
+              continue;
+            }
+            lastErr = result.detail;
+            if (isModelUnavailableError(result.status, result.detail)) continue;
+            throw new Error(lastErr);
+          }
+        } catch (discErr) {
+          if (discErr && discErr.message && !isModelUnavailableError(0, discErr.message)) {
+            throw discErr;
+          }
+        }
+
         throw new Error(lastErr);
       }
 
@@ -2081,7 +2306,10 @@
           const score = (n) => {
             let s = 0;
             if (n.includes("native-audio")) s += 100;
-            if (n.includes("2.5")) s += 30;
+            if (/gemini-4/i.test(n)) s += 55;
+            else if (/gemini-3[.-]/i.test(n)) s += 45;
+            else if (n.includes("2.5")) s += 30;
+            else if (n.includes("2.0")) s += 10;
             if (n.includes("latest")) s += 20;
             if (n.includes("live")) s += 10;
             return s;
@@ -2096,12 +2324,20 @@
 
         coach.sort((a, b) => {
           const rank = (n) => {
-            if (n === "models/gemini-2.5-flash") return 100;
-            if (n === "models/gemini-2.5-flash-lite") return 90;
-            if (n === "models/gemini-2.0-flash") return 80;
-            if (n.includes("2.5-flash")) return 70;
-            if (n.includes("flash")) return 50;
-            return 10;
+            let s = 0;
+            if (n === "models/gemini-3.5-flash-lite") s = 220;
+            else if (n === "models/gemini-3.5-flash") s = 210;
+            else if (/gemini-4/i.test(n) && n.includes("flash")) s = 240;
+            else if (/gemini-3[.-]/i.test(n) && n.includes("flash-lite")) s = 200;
+            else if (/gemini-3[.-]/i.test(n) && n.includes("flash")) s = 190;
+            else if (/gemini-3[.-]/i.test(n)) s = 150;
+            else if (n === "models/gemini-2.5-flash-lite") s = 60;
+            else if (n === "models/gemini-2.5-flash") s = 55;
+            else if (n.includes("2.0")) s = 20;
+            else if (n.includes("flash")) s = 80;
+            else s = 10;
+            if (!/preview|exp/i.test(n)) s += 5;
+            return s;
           };
           return rank(b) - rank(a);
         });
@@ -4400,3 +4636,5 @@
   </script>
 </body>
 </html>
+
+<!-- agy-pub-1798779322 -->
