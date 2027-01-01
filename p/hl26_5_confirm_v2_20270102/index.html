@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한장체크_롱폼 HL26-5 완성 확인</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 20px 104px;
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f4f5f7; color: #16191f;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .status-banner {
+    background: #0f766e; color: #fff; border-radius: 14px;
+    padding: 14px 20px; margin-bottom: 14px; font-weight: 800; font-size: 14.5px; line-height: 1.5;
+  }
+  header {
+    background: #14213d; color: #fff; border-radius: 16px;
+    padding: 22px 26px; margin-bottom: 16px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 22px; }
+  header p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: #fff; border: 1px solid #dfe3e8; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #16191f;
+    border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+  }
+  button:hover { background: #f1f5f9; }
+  button.primary { background: #0f766e; color: #fff; border-color: #0f766e; }
+  button.primary:hover { background: #115e59; }
+  .card {
+    background: #fff; border: 2px solid #dfe3e8; border-radius: 16px; padding: 20px; margin-bottom: 18px;
+  }
+  .card.selected { border-color: #0f766e; box-shadow: 0 8px 22px rgba(15,118,110,0.14); }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0;
+  }
+  .badge { background: #0f766e; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+  .audit-box {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #16a34a;
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .audit-title { font-size: 12px; font-weight: 800; color: #166534; margin-bottom: 4px; }
+  .audit-main { font-size: 15.5px; font-weight: 900; color: #14532d; margin-bottom: 4px; }
+  .audit-sub { font-size: 12.5px; color: #374151; line-height: 1.45; }
+  .media-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 12px; }
+  @media (max-width: 860px) { .media-grid { grid-template-columns: 1fr; } }
+  video, .thumb { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; background: #000; display: block; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill { background: #eef2f6; border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 700; color: #1e293b; }
+  .note-line { margin: 0 0 12px; font-size: 12.5px; color: #475569; line-height: 1.5; word-break: break-all; }
+  .verdict-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .verdict-btn {
+    border: 2px solid #cbd5e1; border-radius: 10px; padding: 9px 16px; font-weight: 800; font-size: 13.5px;
+    cursor: pointer; background: #fff;
+  }
+  .verdict-btn.active-ok { background: #0f766e; color: #fff; border-color: #0f766e; }
+  .verdict-btn.active-fix { background: #b45309; color: #fff; border-color: #b45309; }
+  .verdict-btn.active-hold { background: #475569; color: #fff; border-color: #475569; }
+  pre {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 12px; white-space: pre-wrap; font-size: 13px; line-height: 1.55; max-height: 280px; overflow-y: auto;
+  }
+  textarea {
+    width: 100%; min-height: 58px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; font-family: inherit; font-size: 13px;
+  }
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.96); border-top: 1px solid #dfe3e8;
+    padding: 12px 20px; backdrop-filter: blur(8px);
+  }
+  .bottom-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  #statusMsg { font-size: 13px; font-weight: 700; color: #475569; }
+  #statusMsg.ok { color: #0f766e; }
+  #statusMsg.err { color: #b91c1c; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="status-banner">완성본 확인 대기 — 한장체크_롱폼 HL26-5 (귀농 트랙터 보조함정 · 30년 구형의 역습) · 대기 폴더 미투입 보관본</div>
+  <header>
+    <h1>한장체크_롱폼 HL26-5 완성 확인</h1>
+    <p>채널: 한장체크_롱폼 · 확정 전에는 대기 폴더에 넣지 않습니다. 좋아를 선택해 전송하면 승인 결과가 전달됩니다.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button type="button" id="btnAllTop">한꺼번에 고르기</button>
+      <button type="button" id="btnNoneTop">전체 해제</button>
+    </div>
+    <span class="pill" id="selCount">선택됨: 0개</span>
+  </div>
+
+  <section class="card" id="card_HL26_5">
+    <div class="card-head">
+      <div><span class="badge">HL26-5</span> <strong>귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O·X 한장체크</strong></div>
+      <span class="pill">24분 15.23초 · 1217.98 MB</span>
+    </div>
+
+    <div class="audit-box">
+      <div class="audit-title">앞단 0오차 팩트 · 호칭 · 예고 게이트 통과</div>
+      <div class="audit-main">금지 호칭 0건 · 엔딩 예고 0건 · 팩트 환각 0건</div>
+      <div class="audit-sub">허용 호칭 사용: 시청자 11 · 여러분 14 · 오늘 영상 4 · Speechmatics 받아쓰기 42건 교정 반영(770/770 자막) · 사진 144장 승인 · 클린 클립 86개 확보</div>
+    </div>
+
+    <div class="meta-pills">
+      <span class="pill">1920x1080 · 30fps · h264</span>
+      <span class="pill">-14.0 LUFS / -1.5 dBFS</span>
+      <span class="pill">00:00 01 보조·융자 함정</span><span class="pill">05:40 02 DPF·존디어·대동</span><span class="pill">14:57 03 구형 기계식 역습</span><span class="pill">18:07 04 임대 496·5종 O/X</span>
+    </div>
+
+    <div class="media-grid">
+      <video controls preload="metadata" poster="./assets/img_01.jpg" src="file:///C:/Users/pcom/agy-work/기획/hanjang_HL26_5_귀농트랙터함정/out/귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O·X 한장체크.mp4"></video>
+      <img class="thumb" src="./assets/img_01.jpg" alt="HL26-5 썸네일">
+    </div>
+
+    <p class="note-line">영상 경로: C:\Users\pcom\agy-work\기획\hanjang_HL26_5_귀농트랙터함정\out\귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O·X 한장체크.mp4<br>썸네일 경로: C:\Users\pcom\agy-work\기획\hanjang_HL26_5_귀농트랙터함정\out\귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O·X 한장체크.jpg<br>설명란 경로: C:\Users\pcom\agy-work\기획\hanjang_HL26_5_귀농트랙터함정\out\귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O·X 한장체크.txt</p>
+
+    <div class="verdict-row">
+      <button type="button" class="verdict-btn" data-code="HL26-5" data-verdict="좋아">좋아</button>
+      <button type="button" class="verdict-btn" data-code="HL26-5" data-verdict="수정">수정</button>
+      <button type="button" class="verdict-btn" data-code="HL26-5" data-verdict="보류">보류</button>
+    </div>
+
+    <textarea id="memo_HL26_5" data-code="HL26-5" placeholder="수정 또는 보류 메모(선택)"></textarea>
+
+    <pre>[유튜브 제목]
+귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O/X 한장체크
+
+[설명]
+정부 보조금과 연 2.0% 융자만 믿고 1억 원대 신형 전자제어 트랙터를 구입했다가 할부 원리금과 감가상각, DPF·요소수 센서 수리비에 발목 잡히는 사례가 이어지고 있습니다.
+농림축산식품부 융자·임대 기준부터 20~30년 된 단순 기계식 구형 중고 트랙터 시세, 전국 148개 시·군 496개 농기계 임대사업소 활용법, 미국 존디어 수리권 합의와 국내 농기계 1위 대동의 최근 재무 지표까지 5종 O/X로 한 장에 정리했습니다.
+
+#한장체크 #귀농트랙터 #농기계보조금 #농기계임대사업소 #구형트랙터 #DPF수리비 #존디어수리권 #귀농준비 #시니어귀농 #농업정보
+
+[핵심 체크포인트]
+- 농림축산식품부 농기계 구입자금 융자: 연 2.0% 금리, 통상 1년 거치 4~8년 균분상환 (보조가 아닌 상환 대상 부채)
+- Tier 4 신형 전자제어 수리비: DPF 클리닝 20만~50만 원(교체 부품 수백만~1,000만 원 이상), NOx·품질 센서 50만~150만 원 이상
+- 글로벌·국내 현실: 미국 존디어 농민 집단소송 9,900만 달러 합의 및 FTC 향후 10년 진단 도구 개방 합의 / 대동 총차입금 약 1조 660억 원(부채비율 244.3%)
+- 구형 기계식 중고 시세: 50~60마력 1,000만~2,000만 원대, 70~80마력 1,500만~2,500만 원대 (구매 전 유압·미션·부품 단종 점검 필수)
+- 전국 시·군 농기계 임대사업소: 148개 시·군 496개소, 구입가별 법정 1일 임대료 65,000원~210,000원(조례 ±15% 가감)
+
+[챕터]
+00:00 01 보조·융자 함정
+05:40 02 DPF·존디어·대동
+14:57 03 구형 기계식 역습
+18:07 04 임대 496·5종 O/X
+</pre>
+  </section>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="btn-group">
+      <button type="button" id="btnAllBot">한꺼번에 고르기</button>
+      <button type="button" id="btnNoneBot">전체 해제</button>
+      <button type="button" class="primary" id="btnSend">선택 결과 보내기</button>
+    </div>
+    <span id="statusMsg">초기 선택 0개 · 판정 후 보내기 버튼을 누르세요.</span>
+  </div>
+</div>
+
+<script>
+const CHANNEL = "한장체크_롱폼";
+const STORE_KEY = "hanjang_hl26_5_confirm_20270101";
+const ENDPOINT = "http://127.0.0.1:8788/send";
+const ITEMS = [
+  {
+    code: "HL26-5",
+    title: "귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O·X 한장체크",
+    mp4_path: "C:\\Users\\pcom\\agy-work\\기획\\hanjang_HL26_5_귀농트랙터함정\\out\\귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O·X 한장체크.mp4",
+    txt_path: "C:\\Users\\pcom\\agy-work\\기획\\hanjang_HL26_5_귀농트랙터함정\\out\\귀농 트랙터 보조금만 믿고 1억 신형 샀다가 은퇴 통장 묶입니다 — 30년 구형 기계식의 역습과 농기계 임대 5종 O·X 한장체크.txt"
+  }
+];
+
+let state = { "HL26-5": { verdict: "", memo: "" } };
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      ITEMS.forEach((it) => {
+        if (parsed[it.code]) {
+          state[it.code] = {
+            verdict: parsed[it.code].verdict || "",
+            memo: parsed[it.code].memo || ""
+          };
+        }
+      });
+    }
+  }
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function syncUI() {
+  let cnt = 0;
+  ITEMS.forEach((it) => {
+    const st = state[it.code];
+    const id = it.code.replace("-", "_");
+    const card = document.getElementById("card_" + id);
+    if (card) {
+      if (st.verdict) { card.classList.add("selected"); cnt += 1; }
+      else card.classList.remove("selected");
+    }
+    document.querySelectorAll('.verdict-btn[data-code="' + it.code + '"]').forEach((b) => {
+      b.classList.remove("active-ok", "active-fix", "active-hold");
+      if (b.dataset.verdict === st.verdict) {
+        if (st.verdict === "좋아") b.classList.add("active-ok");
+        else if (st.verdict === "수정") b.classList.add("active-fix");
+        else if (st.verdict === "보류") b.classList.add("active-hold");
+      }
+    });
+    const ta = document.getElementById("memo_" + id);
+    if (ta && ta.value !== st.memo) ta.value = st.memo || "";
+  });
+  document.getElementById("selCount").textContent = "선택됨: " + cnt + "개";
+  saveState();
+}
+
+function setStatus(txt, cls) {
+  const el = document.getElementById("statusMsg");
+  el.textContent = txt;
+  el.className = cls || "";
+}
+
+document.querySelectorAll(".verdict-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    const code = b.dataset.code;
+    state[code].verdict = (state[code].verdict === b.dataset.verdict) ? "" : b.dataset.verdict;
+    syncUI();
+  });
+});
+
+document.querySelectorAll("textarea[data-code]").forEach((ta) => {
+  ta.addEventListener("input", (ev) => {
+    state[ta.dataset.code].memo = ev.target.value;
+    saveState();
+  });
+});
+
+function selectAll() {
+  ITEMS.forEach((it) => { state[it.code].verdict = "좋아"; });
+  syncUI();
+}
+function clearAll() {
+  ITEMS.forEach((it) => { state[it.code].verdict = ""; });
+  syncUI();
+}
+
+document.getElementById("btnAllTop").addEventListener("click", selectAll);
+document.getElementById("btnAllBot").addEventListener("click", selectAll);
+document.getElementById("btnNoneTop").addEventListener("click", clearAll);
+document.getElementById("btnNoneBot").addEventListener("click", clearAll);
+
+document.getElementById("btnSend").addEventListener("click", async () => {
+  const lines = ["채널: " + CHANNEL];
+  let anyPick = false;
+  ITEMS.forEach((it) => {
+    const st = state[it.code];
+    if (st.verdict || st.memo.trim()) {
+      anyPick = true;
+      if (st.verdict === "좋아") {
+        lines.push("- [" + it.code + "] 좋아 | " + it.title + " | " + it.mp4_path + " | " + it.txt_path);
+      } else {
+        lines.push("- [" + it.code + "] " + (st.verdict || "메모") + " | " + it.title);
+      }
+      if (st.memo.trim()) lines.push("  메모: " + st.memo.trim());
+    }
+  });
+  if (!anyPick) {
+    setStatus("판정(좋아/수정/보류)을 선택해 주세요.", "err");
+    return;
+  }
+  const text = lines.join("\n");
+  setStatus("전송 중...", "");
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ channel: CHANNEL, title: "HL26-5 완성 확인", text: text })
+    });
+    if (res.ok) {
+      setStatus("전송 완료!", "ok");
+    } else {
+      setStatus("전송 오류 (HTTP " + res.status + ")", "err");
+    }
+  } catch (err) {
+    setStatus("로컬 전송 서버(8788) 연결 실패 — 채팅으로 알려 주세요.", "err");
+  }
+});
+
+syncUI();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798826168 -->
