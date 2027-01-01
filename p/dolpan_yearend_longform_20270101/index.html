@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>돌판집 연말 합동무대 롱폼 완성확인 · 2027-01-01</title><style>:root{--bg:#0e0e13;--card:#17171f;--line:#2a2a36;--txt:#ececf1;--sub:#a0a0b0;--neon:#F7FF3C;--ok:#5be39a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:'Pretendard','Malgun Gothic',sans-serif;line-height:1.55}
+header{max-width:1200px;margin:0 auto;padding:22px 14px 6px}h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 8px}.lead,.sub{color:var(--sub);font-size:13.5px}
+main{max-width:1200px;margin:0 auto;padding:8px 14px 130px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chip{background:#23233a;border-radius:999px;padding:2px 10px;font-size:12px}
+.ths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.th{display:block;border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.th.on{border-color:var(--neon)}.th img{width:100%;border-radius:8px;display:block}.th input{margin-right:6px}.thl{font-size:13px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}th{color:var(--sub);font-weight:600}
+pre{white-space:pre-wrap;background:#101016;padding:10px;border-radius:8px;font-size:13px}ul{margin:4px 0 0 18px;padding:0;font-size:13px}
+.path{font-family:Consolas,monospace;font-size:12px;color:#c9c9ff;word-break:break-all;margin-top:4px}.okc{color:var(--ok);font-weight:700}.no{color:#ff7a7a;font-weight:700}
+label.ck{display:inline-flex;gap:8px;align-items:center;font-weight:800;background:#20302a;padding:8px 12px;border-radius:10px;cursor:pointer}
+textarea{width:100%;min-height:60px;background:#101016;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#15151dF2;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.bar button{padding:10px 18px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:var(--neon);color:#111}
+#st{font-size:13px;color:var(--sub)}#out{display:none;width:100%;min-height:90px}
+@media(max-width:760px){.ths{grid-template-columns:1fr}}</style>
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head><body>
+<header><h1>돌판집 롱폼 · 선배 곡을 받은 후배들 · 2026 연말 무대 총정리</h1><div class="lead">Harin normal · tempo 1.45 · 문장 사이 0.28초 · 0:00부터 무대 원음 · 원음 비중 33.6% · 반응 카드 12장. 업로드 대기 폴더에는 넣지 않았어요. 영상을 보고 썸네일 한 안을 고른 뒤 «클로드로 보내기»를 누르세요.</div></header>
+<main id="main"></main>
+<div class="bar"><span id="cnt"></span><button id="btnSend">클로드로 보내기</button><span id="st"></span><textarea id="out" readonly></textarea></div>
+<script>
+(function(){
+  const D = {"mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\돌판집롱폼\\20270101_yearend_collab6\\out\\[돌판집] 선배 곡을 받은 후배들 · 2026 연말 무대 총정리.mp4", "mp4u": "file:///C:/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EB%8F%8C%ED%8C%90%EC%A7%91%EB%A1%B1%ED%8F%BC/20270101_yearend_collab6/out/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%84%A0%EB%B0%B0%20%EA%B3%A1%EC%9D%84%20%EB%B0%9B%EC%9D%80%20%ED%9B%84%EB%B0%B0%EB%93%A4%20%C2%B7%202026%20%EC%97%B0%EB%A7%90%20%EB%AC%B4%EB%8C%80%20%EC%B4%9D%EC%A0%95%EB%A6%AC.mp4", "sec": 540.7, "mb": 1085, "thA": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\돌판집롱폼\\20270101_yearend_collab6\\out\\[돌판집] 선배 곡을 받은 후배들 · 2026 연말 무대 총정리_A안.jpg", "thAu": "file:///C:/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EB%8F%8C%ED%8C%90%EC%A7%91%EB%A1%B1%ED%8F%BC/20270101_yearend_collab6/out/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%84%A0%EB%B0%B0%20%EA%B3%A1%EC%9D%84%20%EB%B0%9B%EC%9D%80%20%ED%9B%84%EB%B0%B0%EB%93%A4%20%C2%B7%202026%20%EC%97%B0%EB%A7%90%20%EB%AC%B4%EB%8C%80%20%EC%B4%9D%EC%A0%95%EB%A6%AC_A%EC%95%88.jpg?v=1798792910", "thB": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\돌판집롱폼\\20270101_yearend_collab6\\out\\[돌판집] 선배 곡을 받은 후배들 · 2026 연말 무대 총정리.jpg", "thBu": "file:///C:/Users/pcom/Desktop/%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8%EC%9E%91%EC%97%85/%EB%8F%8C%ED%8C%90%EC%A7%91%EB%A1%B1%ED%8F%BC/20270101_yearend_collab6/out/%5B%EB%8F%8C%ED%8C%90%EC%A7%91%5D%20%EC%84%A0%EB%B0%B0%20%EA%B3%A1%EC%9D%84%20%EB%B0%9B%EC%9D%80%20%ED%9B%84%EB%B0%B0%EB%93%A4%20%C2%B7%202026%20%EC%97%B0%EB%A7%90%20%EB%AC%B4%EB%8C%80%20%EC%B4%9D%EC%A0%95%EB%A6%AC.jpg?v=1798792912", "txtp": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\돌판집롱폼\\20270101_yearend_collab6\\out\\[돌판집] 선배 곡을 받은 후배들 · 2026 연말 무대 총정리.txt", "txt": "[제목]\n선배 곡을 받은 후배들 · 2026 연말 무대 총정리\n\n[제목 후보 5개]\n- 2026 연말 합동무대 선후배 조합 정리\n- 어색함 0%였던 2026 연말 합동무대 6\n- 선배 곡을 받은 후배들 · 2026 연말 무대 총정리\n- 우영×베일리부터 으르렁까지 올해 연말 조합 무대 6\n- 요즘 합동무대 어색하다는 말이 쏙 들어간 연말 무대들\n\n[설명]\n요즘 합동무대는 어색하다는 말, 2026 연말 무대 앞에선 쏙 들어갔어요.\n선배 곡을 받은 후배들, 연말 가요제에서 나온 조합 여섯 개를 한 번에 모았습니다.\n\n0:00 오프닝\n0:28 우영 X 베일리 · I Need A Girl\n1:55 안유진 X 우찬 · Only One\n3:24 보아 X 미연·민니 X 앤팀 · No.1\n4:45 하츠투하츠 · 으르렁\n6:15 음중보이즈 · 셜록\n7:41 미야오 X 이즈나 · HANDS UP + SIGN\n8:34 마무리\n\n우영 X 베일리 무대는 쇼츠로도 따로 만들어 뒀어요.\n도훈이 인이어를 빼고 끝까지 간 이야기도 쇼츠로 정리해 뒀어요.\n\n여러분이 꼽은 올해 최고 조합은 어떤 무대였나요?\n\n[해시태그]\n#돌판집 #연말무대 #합동무대 #가요대제전 #가요대전 #보아 #우영 #베일리 #안유진 #하츠투하츠\n", "langsp": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\돌판집롱폼\\20270101_yearend_collab6\\out\\[돌판집] 선배 곡을 받은 후배들 · 2026 연말 무대 총정리.langs.json", "srt": [["ko", "한국어", true, 151, "선배 곡을 받은 후배들 · 2026 연말 무대 총정리"], ["en", "영어", true, 151, "Juniors Who Took On Their Seniors' Songs · 2026 Year-End Stage Recap"], ["ja", "일본어", true, 151, "先輩の曲を受け継いだ後輩たち・2026年末ステージ総まとめ"], ["zh-Hans", "중국어 간체", true, 151, "接过前辈歌曲的后辈们 · 2026年末舞台总整理"], ["zh-Hant", "중국어 번체", true, 151, "接過前輩歌曲的後輩們 · 2026年末舞台總整理"], ["es", "스페인어", true, 151, "Menores que recibieron canciones de sus mayores · Resumen de fin de año 2026"], ["pt-BR", "포르투갈어(브라질)", true, 151, "Os mais novos que receberam músicas dos veteranos · Resumo de fim de ano 2026"], ["fr", "프랑스어", true, 151, "Des cadets qui reprennent les chansons de leurs aînés · Bilan des scènes de fin 2026"], ["de", "독일어", true, 151, "Junge Idols mit den Songs ihrer Vorgänger · Jahresend-Bühnen 2026 im Überblick"], ["vi", "베트남어", true, 151, "Hậu bối nhận bài hát của tiền bối · Tổng hợp sân khấu cuối năm 2026"], ["th", "태국어", true, 151, "รุ่นน้องที่รับเพลงรุ่นพี่ · สรุปเวทีปลายปี 2026"], ["id", "인도네시아어", true, 151, "Junior yang membawakan lagu senior · Rangkuman panggung akhir tahun 2026"], ["ru", "러시아어", true, 151, "Младшие исполняют песни старших · Итоги сцен конца 2026 года"], ["hi", "힌디어", true, 151, "सीनियर्स के गाने अपनाने वाले जूनियर्स · 2026 साल के आख़िरी स्टेज का सार"], ["ar", "아랍어", true, 151, "جيل جديد يؤدي أغاني من سبقوه · ملخص مسارح نهاية 2026"]], "diff": [["3장 보아 첫 소절 시각", "기획서 «0:00~0:06 보아 첫 소절»", "원본 1:12~ 부터 씀", "원본을 보니 0:00~0:06은 앤팀 My Name 구간 · 보아는 1:10부터 나옴 (기획서 시각 바로잡음)"], ["전체 길이", "약 9분 30초", "9분 0.7초", "기준 8분 30초~9분 40초 안 · 나레이션 속도(1.45) 실측 반영"], ["장마다 원본 컷", "조합마다 원본 3컷", "장마다 6~8컷 (컷당 3.0~5.0초)", "지시서 «원음 클립 컷당 3~5초» 규칙에 맞춤"], ["히트맵", "제작 직전 1회 다시 재기", "MBC 4개 아직 없음 → 기획서 반응 시각 그대로 · SBS 2개는 다시 잰 1위 구간 확인", "4장 «1분 10초 언저리» 나레이션 = SBS 4zV5sVNJVfw 다시 잰 1위(73초)"], ["1장 끝 쇼츠 연결", "자막 «이 무대 쇼츠 버전은 채널에 따로 있어요»", "나레이션 «이 무대는 쇼츠로도 따로 만들어 뒀어요.»", "자막·말 둘 다 같은 뜻으로 들어감 · 5장 끝 도훈 쇼츠 연결도 같은 방식"], ["받아쓰기 교정 1문장", "«…하고 겨루는 느낌»", "«…하면서 맞붙는 느낌»", "Whisper 대조에서 «결혼은»으로 들려 낱말만 바꿈"], ["곡 제목 띠 2곳", "-", "1장 0:10 · 6장 0:08 장면 시작을 띠가 사라진 뒤로 미룸", "렌더 전 점검판에서 «I Need A Girl» · «HANDS UP + SIGN» 띠 발견"]], "kept": ["3장 보아 No.1 히트맵 1위(1:51~1:56) 안무 실수 장면은 뺀 채 유지", "5장 «립싱크» 겨냥 반응은 카드·나레이션 모두 뺌", "«보아가 라이브 하기 가장 힘든 곡» · «앤팀 하루 만에 연습»은 «~이야기도 있는데요/나왔는데요»로 단정 안 함", "베일리 안무 제작설은 넣지 않음", "나레이션·설명란 금지어 0건 · 설명란에 원본 링크·원본 항목·조회수 표기·번호 목록 없음", "로고·이름 띠 0px — 확대 1.30~1.48배 + 위쪽 165px 아래만 보이게 창 하한 · 왼쪽 위는 정보 태그로 덮음", "반응 카드 자리: 확대 적용한 최종 화면에서 YuNet 얼굴을 재서 4자리 중 얼굴을 가장 적게 가리는 곳"]};
+  const KEY = "dolpan_longform_yearend_done_20270101_v1";
+  const SEND_URL = "http://127.0.0.1:8788/send";
+  let state = {ok:false, thumb:"", memo:""};
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && typeof s === "object") state = Object.assign(state, s); } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function mmss(s){ return Math.floor(s / 60) + "분 " + (s % 60).toFixed(1) + "초"; }
+  function render(){
+    const th = function(k, lab, p, u, note){ return '<label class="th' + (state.thumb === k ? ' on' : '') + '"><input type="radio" name="thumb" value="' + k + '"' + (state.thumb === k ? ' checked' : '') + '><img src="' + esc(u) + '" alt="' + esc(lab) + '"><div class="thl"><b>' + esc(lab) + '</b> · ' + esc(note) + '</div><div class="path">' + esc(p) + '</div></label>'; };
+    const srt = D.srt.map(function(r){ return '<tr><td>' + esc(r[1]) + ' <span class="sub">' + esc(r[0]) + '</span></td><td>' + (r[2] ? '<span class="okc">있음</span>' : '<span class="no">없음</span>') + '</td><td>' + r[3] + '줄</td><td>' + esc(r[4]) + '</td></tr>'; }).join("");
+    const diff = D.diff.map(function(r){ return '<tr>' + r.map(function(x){ return '<td>' + esc(x) + '</td>'; }).join("") + '</tr>'; }).join("");
+    document.getElementById("main").innerHTML =
+      '<section class="card"><h2>본편 영상</h2><div class="chips"><span class="chip">' + mmss(D.sec) + '</span><span class="chip">' + D.mb + 'MB</span><span class="chip">1920x1080 · 24fps</span><span class="chip">GPU 1회 렌더</span><span class="chip">대기 폴더 안 넣음</span></div>' +
+      '<video controls preload="metadata" poster="' + esc(D.thBu) + '" src="' + esc(D.mp4u) + '"></video><div class="path">' + esc(D.mp4) + '</div></section>' +
+      '<section class="card"><h2>썸네일 A안 / B안</h2><div class="sub">쓸 안을 하나 고르세요 (처음엔 아무것도 안 골라져 있어요)</div><div class="ths">' +
+        th("A", "A안 · 두 컷 맞대기", D.thA, D.thAu, "우영×베일리 합 | 안유진×우찬 눈빛 · «어색함 0%» / «연말 선후배 조합 6»") +
+        th("B", "B안 · 여섯 칸 얼굴판", D.thB, D.thBu, "2x3 칸 + 가운데 띠 · «선배 곡 받은 후배들» / «2026 연말 총정리»") + '</div></section>' +
+      '<section class="card"><h2>처음 고른 것과 달라진 점</h2><table><tr><th>항목</th><th>처음(기획·지시)</th><th>완성본</th><th>까닭</th></tr>' + diff + '</table>' +
+        '<div class="sub" style="margin-top:8px">그대로 지킨 것</div><ul>' + D.kept.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></section>' +
+      '<section class="card"><h2>업로드 글 (.txt)</h2><pre>' + esc(D.txt) + '</pre><div class="path">' + esc(D.txtp) + '</div></section>' +
+      '<section class="card"><h2>14개국어 자막 + 한국어</h2><table><tr><th>언어</th><th>.srt</th><th>줄 수</th><th>언어별 제목 (.langs.json)</th></tr>' + srt + '</table><div class="path">' + esc(D.langsp) + '</div></section>' +
+      '<section class="card"><h2>확인</h2><label class="ck"><input type="checkbox" id="ok"' + (state.ok ? ' checked' : '') + '> 본편 통과</label>' +
+        '<textarea id="memo" placeholder="고칠 점 (선택)">' + esc(state.memo) + '</textarea></section>';
+    document.getElementById("cnt").textContent = (state.ok ? "통과" : "미통과") + " · 썸네일 " + (state.thumb ? state.thumb + "안" : "안 고름");
+  }
+  function payload(){
+    return ["채널: 돌판집", "유형: 연말 합동무대 롱폼 본편 완성확인",
+      "- 본편: " + (state.ok ? "통과" : "미통과") + " | " + mmss(D.sec) + " | " + D.mp4,
+      "- 썸네일: " + (state.thumb === "A" ? "A안 (두 컷 맞대기) " + D.thA : state.thumb === "B" ? "B안 (여섯 칸 얼굴판) " + D.thB : "안 고름"),
+      state.memo ? "- 고칠 점: " + state.memo : "- 고칠 점: 없음",
+      "자료: C:\\Users\\pcom\\agy-work\\기획\\돌판집_연말합동무대_롱폼_완성확인_20270101.html"].join("\n");
+  }
+  const main = document.getElementById("main");
+  main.addEventListener("change", function(ev){
+    const t = ev.target;
+    if (t.name === "thumb") { state.thumb = t.value; save(); render(); }
+    else if (t.id === "ok") { state.ok = t.checked; save(); render(); }
+  });
+  main.addEventListener("input", function(ev){ if (ev.target.id === "memo") { state.memo = ev.target.value; save(); } });
+  document.getElementById("btnSend").addEventListener("click", async function(){
+    const st = document.getElementById("st"), out = document.getElementById("out");
+    const text = payload();
+    try { await navigator.clipboard.writeText(text); } catch (e) {}
+    st.textContent = "보내는 중...";
+    try {
+      const r = await fetch(SEND_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text: text})});
+      st.textContent = r.ok ? "클로드로 보냈어요 (복사도 해 둠)" : ("받는 쪽 응답 오류 (" + r.status + ") · 아래 글을 복사해 붙여 넣어 주세요");
+      if (!r.ok) { out.style.display = "block"; out.value = text; }
+    } catch (err) { st.textContent = "보내기 실패 · 아래 글을 복사해 붙여 넣어 주세요"; out.style.display = "block"; out.value = text; }
+  });
+  render();
+})();
+</script></body></html>
+
+<!-- agy-pub-1798797868 -->
