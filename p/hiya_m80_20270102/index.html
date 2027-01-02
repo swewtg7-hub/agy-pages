@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>히야 M80 완성 확인 - 영하 50도 야쿠츠크 버스 탄 강아지 리치</title>
+<style>
+  :root{
+    --bg:#0e1117;
+    --panel:#171c26;
+    --panel2:#1f2634;
+    --line:#2f3a4f;
+    --txt:#edf2f9;
+    --muted:#9aa7bd;
+    --accent:#f5b942;
+    --accent2:#4fb3ff;
+    --ok:#35c47f;
+    --warn:#ff8566;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    background:var(--bg);
+    color:var(--txt);
+    line-height:1.55;
+    padding-bottom:96px;
+  }
+  header{
+    background:linear-gradient(135deg,#172030 0%,#10141c 100%);
+    border-bottom:1px solid var(--line);
+    padding:22px 18px 18px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  h1{margin:0 0 6px;font-size:21px;letter-spacing:-0.3px}
+  .sub{margin:0;color:var(--muted);font-size:13px}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .badge{
+    display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;
+    background:#243044;color:#d6e4ff;border:1px solid #3a4c6a;
+  }
+  .badge.ok{background:rgba(53,196,127,0.16);color:#65e4a6;border-color:rgba(53,196,127,0.45)}
+  .badge.gold{background:rgba(245,185,66,0.16);color:var(--accent);border-color:rgba(245,185,66,0.45)}
+  .notice{
+    margin-top:12px;
+    background:rgba(79,179,255,0.12);
+    border:1px solid rgba(79,179,255,0.45);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:13px;
+    color:#b8e1ff;
+  }
+  main{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+  }
+  .card h2{margin:0 0 10px;font-size:15.5px;color:var(--accent)}
+  .title-preview{
+    background:#fff;color:#1e1e1e;border-radius:10px;padding:12px 14px;text-align:center;
+    font-weight:900;font-size:20px;line-height:1.25;margin-bottom:12px;
+  }
+  .title-preview .l2{color:#007353}
+  .metrics{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:8px;
+  }
+  .m{
+    background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;
+  }
+  .m .k{font-size:11.5px;color:var(--muted)}
+  .m .v{font-size:15px;font-weight:800;margin-top:2px}
+  ul.clean{margin:0;padding-left:18px;font-size:13px;color:#dce5f3}
+  ul.clean li{margin-bottom:4px}
+  pre{
+    margin:6px 0 0;white-space:pre-wrap;word-break:break-word;
+    background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+    font-family:"Malgun Gothic",monospace;font-size:12.5px;color:#dde6f4;line-height:1.48;
+  }
+  .path-box{font-size:12px;color:var(--muted);word-break:break-all;margin-top:8px}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  textarea{
+    width:100%;min-height:76px;background:var(--panel2);color:var(--txt);
+    border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;resize:vertical;
+    font-family:inherit;
+  }
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button{
+    background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:9px;padding:10px 16px;font-size:13.5px;font-weight:700;cursor:pointer;
+  }
+  button:hover{border-color:var(--accent)}
+  button.ok{background:var(--ok);color:#092116;border-color:var(--ok)}
+  button.warn{background:rgba(255,133,102,0.16);color:#ffaa95;border-color:rgba(255,133,102,0.5)}
+  button.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;
+    background:rgba(14,17,23,0.96);
+    border-top:1px solid var(--line);
+    padding:10px 16px;backdrop-filter:blur(8px);
+  }
+  .bar-in{
+    max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  #st{font-size:13px;color:var(--muted);font-weight:600}
+  #st.ok{color:#65e4a6}
+  #st.err{color:#ff9b8a}
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>히야 M80 완성 확인 — 영하 50도 야쿠츠크 17번 버스 탄 강아지 리치</h1>
+    <p class="sub">채널: 히야 · 클로드 218번 앞단 검수(필수 3 + 권장 R1~R5) 반영 · GPU 1회 원샷 렌더 · 대기 폴더 미투입</p>
+    <div class="badges" id="badges"></div>
+    <div class="notice">모바일 안내: 영상 미리보기 파일은 디스코드 #기본 방에 별도로 전송했습니다. 영상과 메타데이터를 확인하신 뒤 아래 '좋아 (대기 투입)' 또는 '수정 요청'을 눌러 주세요. (원격/모바일에서 PC 로컬 수신이 안 될 때는 '요약 복사'로 붙여 보내 주세요.)</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <section class="card">
+      <h2>상단 2줄 제목 &amp; 렌더 지표</h2>
+      <div class="title-preview" id="titleBox"></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="path-box" id="infoBox"></div>
+    </section>
+
+    <section class="card">
+      <h2>클로드 218번 앞단 검수 반영 내역</h2>
+      <ul class="clean" id="reviewList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>업로드 메타데이터 미리보기 (.txt)</h2>
+      <pre id="txtBox"></pre>
+    </section>
+
+    <section class="card">
+      <h2>제작자 고정 댓글 (_고정댓글.txt · 별도 파일)</h2>
+      <pre id="pinBox"></pre>
+    </section>
+
+    <section class="card">
+      <h2>승인 / 수정 요청 보내기</h2>
+      <textarea id="revNote" placeholder="수정이 필요한 부분이 있으면 여기에 적어 '수정 요청'을 눌러 주세요."></textarea>
+      <div class="btn-row">
+        <button type="button" class="ok" id="btnApprove">좋아 (대기 투입)</button>
+        <button type="button" class="warn" id="btnRevise">수정 요청</button>
+        <button type="button" id="btnCopy">요약 복사</button>
+      </div>
+      <div class="path-box" id="payloadPreview"></div>
+    </section>
+  </main>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div id="st">채널: 히야 · 확인 대기 중</div>
+    <div class="btn-row" style="margin-top:0">
+      <button type="button" class="primary" id="btnApproveBar">좋아 (대기 투입)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const D = {"code": "M80", "channel": "히야", "file_title": "영하 50도 야쿠츠크 17번 버스 탄 강아지 리치 반전 정체", "title1": "영하50도 버스탄 개", "title2": "내쫓기는커녕 ㄷㄷ", "dur": 36.867, "audio_dur": 36.867, "diff": 0.0, "size_mb": 38.99, "lufs": -14.0, "layout": "white_bar", "url": "https://www.instagram.com/reel/DhNF5RSRVf2/", "mp4": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\히야한편_M80_야쿠츠크버스강아지\\out\\final_hiya.mp4", "txt": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\히야한편_M80_야쿠츠크버스강아지\\out\\[히야] 영하 50도 야쿠츠크 17번 버스 탄 강아지 리치 반전 정체.txt", "thumb": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\히야한편_M80_야쿠츠크버스강아지\\out\\[히야] 영하 50도 야쿠츠크 17번 버스 탄 강아지 리치 반전 정체.jpg", "pinned_comment_path": "C:\\Users\\pcom\\Desktop\\볼케이노작업\\히야한편_M80_야쿠츠크버스강아지\\out\\[히야] 영하 50도 야쿠츠크 17번 버스 탄 강아지 리치 반전 정체_고정댓글.txt", "txt_content": "[제목]\n영하 50도 야쿠츠크 17번 버스에 올라탄 강아지에게 승객들이 보인 따뜻한 반응 #강아지 #야쿠츠크 #러시아 #라이카 #yakutsk #busdog\n\n[설명]\n영하 50도의 혹한과 짙은 얼음 안개가 몰아친 러시아 야쿠츠크에서 강아지 한 마리가 17번 시내버스에 올라탔습니다.\n승객들은 내쫓기는커녕 자리를 내어 주고 창밖에서 손까지 흔들며 인사를 건넸는데요.\n유기견인 줄 알고 입양 문의가 쏟아졌지만, 금세 밝혀진 강아지의 정체는 뜻밖이었습니다.\n\n[해시태그]\n#강아지 #야쿠츠크 #러시아 #버스강아지 #라이카 #히야 #shorts\n\n[원본]\nhttps://www.instagram.com/reel/DhNF5RSRVf2/\n", "pin_content": "주인공 강아지 이름은 '리차드(애칭 리치)'로, 야쿠츠크에 사는 1살 사냥개(라이카)였어요.\n영상이 퍼지자 곧 주인 블라디미르가 알아봤고, 일주일 만에 한 식료품점에서 무사히 찾았습니다.\n현지 인터뷰에 따르면 이번이 네 번째 가출이었는데, 여자친구를 따라 나갔다가 추위를 피해 버스에 올라 몸을 녹였다고 해요.\n화제가 된 덕분에 이후 야쿠츠크 신형 버스 전달식에도 주인과 함께 특별 손님으로 초청돼 야쿠티야 수장도 직접 만났어요.\n", "approve_body": "채널: 히야\n- [M80] 좋아 | 영하 50도 야쿠츠크 17번 버스 탄 강아지 리치 반전 정체 | C:\\Users\\pcom\\Desktop\\볼케이노작업\\히야한편_M80_야쿠츠크버스강아지\\out\\final_hiya.mp4 | C:\\Users\\pcom\\Desktop\\볼케이노작업\\히야한편_M80_야쿠츠크버스강아지\\out\\[히야] 영하 50도 야쿠츠크 17번 버스 탄 강아지 리치 반전 정체.txt", "endpoint": "http://127.0.0.1:8788/send", "bgm": "BGM06 The Beauty of Love (emo_beauty_of_love.mp3 · CID 0% 무보컬 · bgm_db -20.0)", "variant": "hflip: true · speed: 1.05x · color_grade: subtle · orig_mute: false (현장음 보존) · 12컷(정지프레임 3회)", "reviews": ["필수 1 · clip 9: 창밖 승객도 쫓아내기는커녕 -> 창밖 사람들도 반가운 듯", "필수 2 · clip 12: 친구 만나러 나와 -> 친구 만나러 나왔다가 (인과 교정)", "필수 3 · 고정댓글 3: 근거 없는 '길을 잃어' 삭제 -> 여자친구 따라 나갔다가 추위 피해 버스 탑승", "권장 R1 · clip 3: 창가 자리 두 칸 -> 창가 자리", "권장 R2 · clip 11·설명란·고정댓글 2: 하루 만에 -> 금세 / 영상이 퍼지자 곧", "권장 R3 · clip 7: 쏙 녹아든 순하고 얌전한 -> 스며든 순하고 편안한", "권장 R4 · yt_title: 강아지 승객들이 -> 강아지에게 승객들이", "권장 R5 · 고정댓글 4: 야쿠티야 수장도 직접 만났어요 추가", "clip 8(1.95s 영하 50도 얼음 안개 창밖 컷): 1안 그대로 유지 확정"]};
+
+function setMsg(msg, cls){
+  const el = document.getElementById("st");
+  el.textContent = msg;
+  el.className = cls || "";
+}
+
+function init(){
+  document.getElementById("badges").innerHTML = [
+    ["badge ok", "채널: " + D.channel],
+    ["badge gold", D.layout],
+    ["badge", D.dur + "초 / " + D.size_mb + "MB"],
+    ["badge ok", D.lufs + " LUFS"],
+    ["badge", "대기 미투입"]
+  ].map(([c, t]) => '<span class="' + c + '">' + esc(t) + '</span>').join("");
+
+  document.getElementById("titleBox").innerHTML =
+    '<div>' + esc(D.title1) + '</div><div class="l2">' + esc(D.title2) + '</div>';
+
+  document.getElementById("metrics").innerHTML = [
+    ["영상 길이", D.dur + "초"],
+    ["오디오 길이", D.audio_dur + "초"],
+    ["싱크 오차", D.diff + "초"],
+    ["파일 용량", D.size_mb + " MB"],
+    ["최종 음량", D.lufs + " LUFS"]
+  ].map(([k, v]) => '<div class="m"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>').join("");
+
+  document.getElementById("infoBox").innerHTML =
+    '<b>클린 원본:</b> <a href="' + esc(D.url) + '" target="_blank" rel="noopener">' + esc(D.url) + '</a> (@baranov_vasily · Instagram Reels)<br>' +
+    '<b>BGM:</b> ' + esc(D.bgm) + '<br>' +
+    '<b>변형 옵션:</b> ' + esc(D.variant) + '<br>' +
+    '<b>완성 MP4:</b> ' + esc(D.mp4) + '<br>' +
+    '<b>메타 TXT:</b> ' + esc(D.txt);
+
+  document.getElementById("reviewList").innerHTML = D.reviews.map(r => '<li>' + esc(r) + '</li>').join("");
+  document.getElementById("txtBox").textContent = D.txt_content;
+  document.getElementById("pinBox").textContent = D.pin_content;
+  document.getElementById("payloadPreview").textContent = "좋아 전송 원문: " + D.approve_body.replace(/\n/g, " / ");
+}
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+async function sendBody(body, label){
+  setMsg(label + " 전송 중...", "");
+  try{
+    const r = await fetch(D.endpoint, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: body
+    });
+    if(r.ok){
+      setMsg(label + " 전송 완료 (HTTP " + r.status + ")", "ok");
+    }else{
+      setMsg("응답 오류 (HTTP " + r.status + ") - 요약 복사를 이용해 주세요.", "err");
+    }
+  }catch(e){
+    setMsg("PC 수신 서버 연결 불가 - 요약 복사로 보내 주세요.", "err");
+  }
+}
+
+async function copyText(text, label){
+  try{
+    await navigator.clipboard.writeText(text);
+    setMsg(label + " 클립보드 복사 완료", "ok");
+  }catch(e){
+    setMsg("복사 실패 - 아래 원문을 직접 선택해 주세요.", "err");
+  }
+}
+
+document.getElementById("btnApprove").addEventListener("click", () => sendBody(D.approve_body, "좋아(대기 투입)"));
+document.getElementById("btnApproveBar").addEventListener("click", () => sendBody(D.approve_body, "좋아(대기 투입)"));
+document.getElementById("btnRevise").addEventListener("click", () => {
+  const note = document.getElementById("revNote").value.trim() || "(내용 미입력)";
+  const body = "채널: 히야\n- [M80] 수정 | " + D.file_title + " | " + note;
+  sendBody(body, "수정 요청");
+});
+document.getElementById("btnCopy").addEventListener("click", () => copyText(D.approve_body, "좋아 요약"));
+
+init();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798892163 -->
