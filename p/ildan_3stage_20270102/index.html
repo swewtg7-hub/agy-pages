@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일단드루와 롱폼 3단 소재 발굴 (2027-01-02)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 20px 108px;
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f3f5f8; color: #161b22;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .notice-top {
+    background: #1e293b; color: #f8fafc; border-radius: 12px;
+    padding: 13px 18px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.55;
+  }
+  .notice-sub {
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    border-radius: 10px; padding: 10px 16px; margin-bottom: 16px; font-size: 13px; line-height: 1.5;
+  }
+  .notice-sub a { color: #1d4ed8; font-weight: 700; text-decoration: none; }
+  .notice-sub a:hover { text-decoration: underline; }
+  header {
+    background: #0f172a; color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 16px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.3px; }
+  header p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: #fff; border: 1px solid #dce2ea; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+    border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+  }
+  button:hover { background: #f1f5f9; }
+  button.primary { background: #0f766e; color: #fff; border-color: #0f766e; }
+  button.primary:hover { background: #115e59; }
+  .pill {
+    display: inline-block; background: #e2e8f0; color: #1e293b; border-radius: 999px;
+    padding: 4px 10px; font-size: 12px; font-weight: 700;
+  }
+  .pill.score { background: #0f766e; color: #fff; }
+  .pill.cat { background: #1d4ed8; color: #fff; }
+  .pill.badge { background: #fef3c7; color: #92400e; }
+  .card {
+    background: #fff; border: 2px solid #dce2ea; border-radius: 16px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s ease;
+  }
+  .card.selected { border-color: #0f766e; box-shadow: 0 8px 20px rgba(15,118,110,0.12); }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+    border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .head-left { flex: 1; min-width: 260px; }
+  .pills-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .card-title { margin: 0; font-size: 18px; line-height: 1.4; color: #0f172a; }
+  .thumb-box {
+    min-width: 190px; background: #0f172a; color: #fde047; border-radius: 10px;
+    padding: 10px 14px; font-weight: 900; font-size: 14px; line-height: 1.35; text-align: center;
+    white-space: pre-line;
+  }
+  .angle-box {
+    background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0f766e;
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13.5px; line-height: 1.55;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .sec {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 14px;
+  }
+  .sec h3 { margin: 0 0 7px; font-size: 13px; color: #334155; }
+  .sec ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; color: #1e293b; }
+  .sec li { margin-bottom: 3px; }
+  .url-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .url-chip {
+    display: inline-block; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8;
+    border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; text-decoration: none;
+  }
+  .url-chip:hover { background: #dbeafe; }
+  .empty-line {
+    font-size: 13px; font-weight: 700; color: #065f46; background: #ecfdf5;
+    border: 1px solid #a7f3d0; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  .pick-btn {
+    padding: 9px 18px; font-size: 13.5px; font-weight: 800; border: 2px solid #cbd5e1; border-radius: 10px;
+  }
+  .pick-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+  .memo {
+    flex: 1; min-width: 220px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px;
+    font-family: inherit; font-size: 13px;
+  }
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.97); border-top: 1px solid #dce2ea;
+    padding: 12px 20px; backdrop-filter: blur(8px);
+  }
+  .bottom-inner {
+    max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+  }
+  #statusMsg { font-size: 13px; font-weight: 700; color: #475569; }
+  #statusMsg.ok { color: #0f766e; }
+  #statusMsg.err { color: #b91c1c; }
+</style>
+
+<!-- AGY Permanent Cloud Bridge (ppng.io HTTPS + HiveMQ WSS MQTT QoS1 Retain) -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  #agy-cloud-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 999999; display: none;
+    max-width: 92vw; text-align: center;
+  }
+  #agy-cloud-bar {
+    background: linear-gradient(90deg, #0c2340, #1e1b4b);
+    color: #e0f2fe; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    border-bottom: 1px solid #334155; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+<div id="agy-cloud-toast"></div>
+<script>
+(function() {
+  if (window.__AGY_CLOUD_BRIDGE__) return;
+  window.__AGY_CLOUD_BRIDGE__ = true;
+  const PPNG_URL = "https://ppng.io/agy_pcom_pipe_8812300988_v3";
+  const MQTT_WSS_URL = "wss://broker.hivemq.com:8884/mqtt";
+  const MQTT_TOPIC_PREFIX = "agy/pcom/8812300988_v3";
+  const origFetch = window.fetch.bind(window);
+  const enc = new TextEncoder();
+
+  function showToast(msg, ok) {
+    let el = document.getElementById("agy-cloud-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "agy-cloud-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.borderColor = ok === false ? "#ef4444" : "#10b981";
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 5200);
+  }
+
+  function encodeRemLen(n) {
+    const out = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      out.push(d);
+    } while (n > 0);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    let total = 0;
+    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], off);
+      off += parts[i].length;
+    }
+    return out;
+  }
+
+  function u16(n) {
+    return new Uint8Array([(n >> 8) & 0xff, n & 0xff]);
+  }
+
+  function buildMqttConnect(cid) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1e]);
+    const cb = enc.encode(cid);
+    const rem = concatBytes([vh, u16(cb.length), cb]);
+    return concatBytes([new Uint8Array([0x10].concat(encodeRemLen(rem.length))), rem]);
+  }
+
+  function buildMqttPublish(topic, text, packetId) {
+    const tb = enc.encode(topic);
+    const pb = enc.encode(text);
+    const rem = concatBytes([u16(tb.length), tb, u16(packetId), pb]);
+    return concatBytes([new Uint8Array([0x33].concat(encodeRemLen(rem.length))), rem]); // QoS 1 + Retain 1
+  }
+
+  async function sendViaPpng(payloadText) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const r = await origFetch(PPNG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: payloadText,
+        signal: ctrl.signal
+      });
+      if (!r.ok) return { ok: false, error: "ppng HTTP " + r.status };
+      await r.text();
+      return { ok: true, via: "ppng_live" };
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "ppng timeout" : String(e) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function sendViaMqtt(payloadText) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let ws = null;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { if (ws) ws.close(); } catch (_) {}
+        resolve(res);
+      };
+      const timer = setTimeout(() => done({ ok: false, error: "mqtt timeout" }), 7000);
+      try {
+        ws = new WebSocket(MQTT_WSS_URL, "mqtt");
+        ws.binaryType = "arraybuffer";
+      } catch (e) {
+        done({ ok: false, error: "ws init failed" });
+        return;
+      }
+      const cid = "agy_web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const topic = MQTT_TOPIC_PREFIX + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const packetId = 1;
+
+      ws.onopen = () => {
+        try {
+          ws.send(buildMqttConnect(cid));
+        } catch (e) {
+          done({ ok: false, error: "mqtt connect send failed" });
+        }
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const u8 = new Uint8Array(ev.data);
+          if (u8.length >= 4 && u8[0] === 0x20 && u8[3] === 0x00) {
+            ws.send(buildMqttPublish(topic, payloadText, packetId));
+          } else if (u8.length >= 4 && u8[0] === 0x40 && u8[2] === 0x00 && u8[3] === 0x01) {
+            done({ ok: true, via: "mqtt_queue" });
+          } else if (u8.length >= 4 && u8[0] === 0x20 && u8[3] !== 0x00) {
+            done({ ok: false, error: "mqtt connack " + u8[3] });
+          }
+        } catch (e) {
+          done({ ok: false, error: "mqtt parse failed" });
+        }
+      };
+      ws.onerror = () => done({ ok: false, error: "mqtt error" });
+      ws.onclose = () => done({ ok: false, error: "mqtt closed" });
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocalPick = /127\.0\.0\.1:8788|localhost:8788|^\/pick|^\/send/i.test(url);
+    if (isLocalPick) {
+      let payloadText = "";
+      try {
+        if (init && typeof init.body === "string") {
+          try {
+            const j = JSON.parse(init.body);
+            payloadText = j.text || j.message || j.content || init.body;
+          } catch (_) {
+            payloadText = init.body;
+          }
+        }
+      } catch (_) {}
+      if (payloadText) {
+        const pRes = await sendViaPpng(payloadText);
+        if (pRes.ok) {
+          showToast("✅ 선택 즉시 전송 완료! (PC agy 바로 전달됨)", true);
+          return new Response(JSON.stringify({ ok: true, via: "ppng_live" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        const mRes = await sendViaMqtt(payloadText);
+        if (mRes.ok) {
+          showToast("✅ 선택 예약 전송 완료! (PC 켜져 있으면 즉시, 꺼져 있으면 켜질 때 자동 처리)", true);
+          return new Response(JSON.stringify({ ok: true, via: "mqtt_queue" }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          });
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payloadText);
+          }
+        } catch (_) {}
+        showToast("❌ 전송 실패 (선택 내용을 클립보드에 복사했습니다 — 채팅창에 붙여넣어 주세요)", false);
+        return new Response(JSON.stringify({ ok: false, error: pRes.error + " / " + mRes.error }), {
+          status: 503, headers: { "Content-Type": "application/json" }
+        });
+      }
+    }
+    return origFetch(input, init);
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    const bar = document.createElement("div");
+    bar.id = "agy-cloud-bar";
+    bar.innerHTML = '<span>☁️ <b>AGY 영구 클라우드 페이지</b> · PC 꺼져도 언제든 열람 &amp; 버튼 전송 가능</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    function replaceLocalVideos() {
+      document.querySelectorAll("video").forEach(function(v) {
+        const src = v.getAttribute("src") || (v.querySelector("source") && v.querySelector("source").getAttribute("src")) || v.currentSrc || "";
+        if (/^(?:file:|https?:\/\/(?:127\.0\.0\.1|localhost)|\/fs\/|https?:\/\/[^/]*trycloudflare\.com)/i.test(src)) {
+          const note = document.createElement("div");
+          note.style.cssText = "padding:18px;border-radius:12px;background:#0f172a;border:1px solid #38bdf8;color:#e0f2fe;font-size:14px;text-align:center;margin:8px 0;";
+          note.innerHTML = "🎬 <b>영상은 디스코드 채팅방에서 바로 재생하세요!</b><br><span style='color:#94a3b8;font-size:12.5px'>(PC가 꺼져 있어도 디스코드에 올라간 영상은 끊김 없이 재생되며, 아래 👍 좋아 버튼은 여기서 바로 누르셔도 됩니다.)</span>";
+          v.replaceWith(note);
+        }
+      });
+    }
+    replaceLocalVideos();
+    setTimeout(replaceLocalVideos, 300);
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="notice-top">
+    <strong>오늘 아침자동소재 0건 원인:</strong> 오늘 아침자동소재(아침자동소재_20270102.json)는 기존 캐시(2026-12-31) 기준 스캔·Jev 게이트 통과 건이 0건으로 비었습니다. 이번에 볼케이노맵 4권역 실시간 재수집 + 최근 60일 팩트 뉴스 + 자동완성 43개 + 빈집검증.py 6건 + 인기 댓글 추출로 5선을 새로 채웠습니다.
+  </div>
+  <div class="notice-sub">
+    <strong>참고 (기존 미투입 완성본):</strong> 롱폼 BB3(소니·TCL vs 삼성·LG TV) · BB2(히다 오리에 PBA 역전) 확인 보드가 대기 중입니다.
+    <a href="file:///C:/Users/pcom/agy-work/기획/일단드루와_BB3_BB2_롱폼_완성확인_20270101.html" target="_blank">BB3 · BB2 완성 확인 열기</a>
+  </div>
+  <header>
+    <h1>일단드루와 롱폼 3단 블루오션 소재 발굴 (2027-01-02 · 5선)</h1>
+    <p>채널 규격: 개편안 A(3국 충돌 · 태세전환 · 핵심 숫자 3~5개 · 외국인/현장 원음 25~35%) · 기제작 중복 0건 · K-POP 제외 · 롱폼 본편 전용</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button type="button" id="btnAllTop">한꺼번에 모두 고르기</button>
+      <button type="button" id="btnNoneTop">전체 해제</button>
+    </div>
+    <span class="pill" id="selCount">선택됨: 0개</span>
+  </div>
+
+  <div id="cards"></div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="btn-group">
+      <button type="button" id="btnAllBot">한꺼번에 모두 고르기</button>
+      <button type="button" id="btnNoneBot">전체 해제</button>
+    </div>
+    <span id="statusMsg">원하는 소재를 고른 뒤 전송 버튼을 누르세요 (초기 선택 0개)</span>
+    <button type="button" class="primary" id="btnSend">선택 전송</button>
+  </div>
+</div>
+
+<script>
+const PAYLOAD = {"channel": "일단드루와", "date": "2027-01-02", "format": "롱폼 (개편안 A · 3국 충돌 · 태세전환)", "morning_zero_reason": "오늘 아침자동소재(아침자동소재_20270102.json)는 기존 캐시(2026-12-31) 기준 스캔·Jev 게이트 통과 건이 0건으로 비었습니다. 이번에 볼케이노맵 4권역 실시간 재수집 + 최근 60일 팩트 뉴스 + 자동완성 43개 + 빈집검증.py 6건 + 인기 댓글 추출로 5선을 새로 채웠습니다.", "existing_ready_note": "기존 미투입 완성본 BB3(소니·TCL vs 삼성·LG TV)·BB2(히다 오리에 PBA) 확인 보드: C:\\Users\\pcom\\agy-work\\기획\\일단드루와_BB3_BB2_롱폼_완성확인_20270101.html", "items": [{"code": "ID01", "score": 96, "score_detail": "시의성 20 · 수요 24 · 빈집 24 · 3국충돌 19 · 원음·팩트 9", "category": "한일 인식 역전", "badge": "빈집 최상 · 4일 전 보도", "title": "싫어한다 66%였던 일본이 7년 만에 뒤집혔다 — 닛케이 한국 호감도 첫 역전, 일본 댓글창이 갈라진 진짜 이유", "thumb_copy": "66% → 36%\n7년 만의 첫 역전", "angle": "단순 한류 찬양 대신 2019년(호감 14% · 비호감 66%)과 2026년 12월 말(호감 39% · 비호감 36%) 숫자 대비 → 중국 호감도 급락·20대 50% 지지·야후재팬 냉소 vs 호평 충돌(개편안 A 3국 대조)", "facts": ["2026년 12월 말 일본 니혼게이자이신문(닛케이) 여론조사: 한국 호감 39% vs 비호감 36%", "2018년 조사 시작 이후 첫 역전 (2019년 한일 갈등 정점: 호감 14% / 비호감 66%)", "일본 20대 응답자의 50%가 한국 호감 응답 — 세대별 온도 차 뚜렷", "적극 호감 폭증보다 기존 비호감층 감소와 교류(관광·콘텐츠) 누적이 핵심 요인"], "demand": ["채널A 뉴스 동일 이슈 영상(kDGnMGA3jUs) 업로드 4일 만에 47.7만 회", "유튜브 자동완성 8개 실측: '일본인 한국 호감도', '일본 한국 역전', '일본인 한국 생각' 등", "연관 쇼츠 최고 537만·299만·235만 회 수요 검증"], "comments": ["[좋아요 3,000] 중국애들보다 우리가 낫지? 우리도 그래, 사이좋게 지내자", "[좋아요 2,500] 한일 젊은 세대들은 서로 좋아함", "[좋아요 1,500] 정치적으로 서로 이용만 하지 않는다면 정말 잘 지낼 수 있는 나라인듯"], "empty_house": "중복제거 56편 · 최근 1년 5만+ 유튜버 2편 (특급 빈집)", "urls": [{"label": "채널A 뉴스 (47.7만 회 · 핵심 참고)", "url": "https://youtu.be/kDGnMGA3jUs"}, {"label": "MBCNEWS 일본어판 (6,392회 · 2026.12.29)", "url": "https://youtu.be/wtLn_sIFyoA"}, {"label": "이슈한바퀴 일본어 분석 (509초 · 참고)", "url": "https://youtu.be/Wp5OZHJ-r14"}]}, {"code": "ID02", "score": 93, "score_detail": "시의성 18 · 수요 23 · 빈집 23 · 3국충돌 20 · 원음·팩트 9", "category": "조선 · 방산 역전", "badge": "빈집 최상 · 3국 충돌", "title": "외국선 못 짓던 미국 군함을 한국 조선사가 직접 따냈다 — 필리조선소 3,600억 계약 뒤 미국·중국·일본이 동시에 긴장한 이유", "thumb_copy": "미 해군 빗장 해제\n첫 수주 3,600억", "angle": "미국의 해군 함정 건조 병목·번스-톨레프슨법 장벽을 '현지 조선소 인수'로 우회 돌파한 역전극. 댓글 최대 반박('기술 유출·숙련공 유출')까지 정면 검증하며 미·중·일 삼각 구도 해부", "facts": ["2026년 10월 말 한화디펜스USA, 미 해군 중형상륙함(LSM) 1척 확정 + 3척 옵션 계약", "계약 금액 약 2억 6,900만 달러(한화 약 3,575억~3,600억 원)", "한화 필리조선소 인수(2024.12) 후 한국 조선사가 미 군함 신조를 직접 수주한 첫 사례", "2027년 4분기 건조 착수, 2030년 인도 목표 · HD현대-키윗 합작 신설 조선소도 추진"], "demand": ["국경 브리핑 한화오션 영상(2TCswekn7cE) 2주 만에 22.6만 회 · SBS 뉴스 36.6만 회", "유튜브 자동완성 7개 실측: '한화 필리조선소', '미해군 한국조선소', '미국 조선업'", "연관 쇼츠 최고 81만·35만 회 수요 검증"], "comments": ["[좋아요 96] 절대 기술을 넘겨주면 안 된다. 국내에서 만들어 팔아야 한다", "[좋아요 80] 거제·울산·목포에서 일해봤는데 종합예술이라 쉽게 따라올 수 없다", "[좋아요 75] 한국 조선소도 숙련공 급여·처우 때문에 유출이 심각하다 (결핍 질문)"], "empty_house": "중복제거 110편 · 최근 1년 5만+ 유튜버 3편 (특급 빈집)", "urls": [{"label": "KOREA NOW (3.3만 회 · 186초 · MASGA)", "url": "https://youtu.be/mHvojeABO5k"}, {"label": "Arirang News (4,841회 · 166초 · 영문 원음)", "url": "https://youtu.be/QMCGr2kfvfE"}, {"label": "국경 브리핑 (22.6만 회 · 댓글 참고)", "url": "https://youtu.be/2TCswekn7cE"}]}, {"code": "ID03", "score": 92, "score_detail": "시의성 19 · 수요 25 · 빈집 19 · 3국충돌 20 · 원음·팩트 9", "category": "로봇 · 제조 역전", "badge": "초대형 수요 · 12월 실증", "title": "쇼맨십 장난감이라 비웃던 현대차 아틀라스 — 미국 조지아 공장 98% 실증 끝나자 테슬라·도요타가 바빠진 이유", "thumb_copy": "장난감이라더니\n공장 실증 98%", "angle": "포화된 CES 2026 영상 복제 대신, 2026년 12월 조지아 HMGMA RMAC 일주일 실증 데이터(완료율 98% vs 속도 절반·20분 개입 한계)를 정직하게 까고 테슬라 옵티머스·도요타로보틱스 신설 맞불과 대조", "facts": ["2026년 12월 현대차 조지아 HMGMA 내 RMAC에서 일주일간 부품 서열(시퀀싱) 실증", "작업 완료율 98% 기록, 떨어진 부품 스스로 인지 후 회수 성공", "남은 한계도 명확: 사람 절반 속도(시간당 약 30개), 약 20분마다 1회 교정 개입(9.5%)", "2028년 조지아 본라인 투입 목표 vs 도요타로보틱스 신설·테슬라 옵티머스 2027 말 목표"], "demand": ["Boston Dynamics 공식 영상 531만·1,009만 회 · Cybernews 63.3만 회", "유튜브 자동완성 10개 실측: '현대차 아틀라스 공장', '아틀라스 vs 옵티머스', '도요타 로봇'", "연관 쇼츠 최고 972만·269만·261만 회"], "comments": ["[좋아요 21,000] 완벽하게 성공하는 것보다 흔들렸다가 스스로 회복한 게 더 인상적이다", "[좋아요 12,000] 동작 중 부품이 튀는 모습, 나이 든 내 관절 같아서 공감된다", "[좋아요 4,600] 삐끗한 뒤 바로 자세 고치는 게 진짜 기술력 증명이었다"], "empty_house": "전체 139편(CES 쇼츠 포화) · '조지아 98% + 도요타 맞불' 롱폼 각도 공백", "urls": [{"label": "Boston Dynamics 공식 (1,009만 회 · 68초)", "url": "https://youtu.be/I44_zbEwz_w"}, {"label": "Boston Dynamics CES2026 (531만 회 · 공식)", "url": "https://youtu.be/83SQmj5bF9A"}, {"label": "Cybernews 현장 (63.3만 회 · 269초)", "url": "https://youtu.be/YIhzUnvi7Fw"}]}, {"code": "ID04", "score": 88, "score_detail": "시의성 20 · 수요 24 · 빈집 16 · 3국충돌 19 · 원음·팩트 9", "category": "수출 · 경제 역전", "badge": "어제(1/1) 공식 발표", "title": "연간 수출 1조 1,931억 달러 돌파, 사상 첫 세계 4위 — 반도체 빼면 어떨까? 독일·일본이 놀란 진짜 내막", "thumb_copy": "1년 만에 1조 돌파\n반도체 빼면?", "angle": "1월 1일 발표된 사상 첫 1조 달러·세계 4위 숫자 축하에만 그치지 않고, 시청자 댓글 결핍('반도체 빼면 정말 괜찮나?')을 핵심 축으로 세워 일본·독일·중국 구조와 대비(단, 숫자 3~5개 절제)", "facts": ["2027년 1월 1일 산업통상자원부 발표: 2026년 연간 수출 1조 1,931억 달러 (+68.2%)", "2025년 7,000억 달러 돌파 1년 만에 사상 첫 1조 달러 진입 · 세계 4위 전망(중·미·독 다음)", "12월 단일 품목 반도체 수출 744억 5,000만 달러 (사상 첫 월 700억 달러 돌파)", "연간 반도체 수출 5,342억 달러(+208.1%)가 전체의 약 45% 견인 · 5대 유망소비재도 500억 달러 돌파"], "demand": ["JTBC 뉴스룸(diI7JdEeZYk) 11일 전 46.4만 회 · 옳게된나라 36.3만 회", "유튜브 자동완성 8개 실측: '한국 수출 1조 달러 해외 반응', '일본반응', '중국반응'", "연관 쇼츠 최고 262만·29만·17만 회"], "comments": ["[좋아요 219] 반도체 빼고도 다른 제품(소비재·기계)도 잘 팔렸어요", "[좋아요 204] 우리나라가 세계적으로 웅비하게 해주셔서 감사", "[좋아요 160] 대한민국 기업들 대단하다, 주식시장도 같이 살아나길"], "empty_house": "중복제거 107편 · 최근 1년 5만+ 유튜버 11편 ('반도체 착시 검증' 각도로 차별화 필수)", "urls": [{"label": "Arirang News 영문 (5,148회 · 146초)", "url": "https://youtu.be/2s1P2HlKTBg"}, {"label": "Arirang News 예비보도 (1,576회 · 47초)", "url": "https://youtu.be/iJyvVqiELY4"}, {"label": "JTBC 뉴스룸 (46.4만 회 · 댓글 참고)", "url": "https://youtu.be/diI7JdEeZYk"}]}, {"code": "ID05", "score": 86, "score_detail": "시의성 18 · 수요 20 · 빈집 22 · 3국충돌 18 · 원음·팩트 8", "category": "원전 · 에너지 충돌", "badge": "빈집 최상 · 한·프·미", "title": "체코 시공 진통 뚫고 보조기기 200품목 발주 시작 — 프랑스가 원전 20기 맞불 놓은 진짜 이유", "thumb_copy": "보조기기 첫 발주\n프랑스 20기 맞불", "angle": "체코 수주=단순 대박 서사가 아니라 댓글이 가장 의심하는 '웨스팅하우스 로열티·시공 진통'까지 팩트로 짚은 뒤, 12월 보조기기 입찰 개시와 마크롱 EPR2 최대 20기 맞불·미국 SMR 공급망으로 확장", "facts": ["2026년 12월 중순 한수원, 체코 두코바니 5·6호기 보조기기(BOP) 첫 입찰 사전공고(200여 개 품목)", "EU 집행위원회 국가보조금 승인 이후 유럽 원전 공급망 실제 진입 단계 돌입", "2026년 12월 초 프랑스 마크롱 대통령, EPR2 등 신규 원자로 최대 20기 건설 공식화 맞불", "미국·영국 AI 데이터센터 전력난 속 두산에너빌리티 SMR 주기기 파운드리 수요 병행"], "demand": ["언더스탠딩 30.7만 회 · YTN 29.5만 회 · 연합뉴스TV(2개월 전) 9.9만 회", "유튜브 자동완성 6개 실측: '체코 두코바니 원전', '프랑스원전', '두산에너빌리티 smr'", "연관 쇼츠 최고 139만·6.1만 회"], "comments": ["[좋아요 35] 웨스팅하우스 로열티 계약 논란, 공기업이 민간에 떠넘기는 것 아니냐", "[좋아요 21] 두산에너빌리티 주가 걱정 (-13%)", "[좋아요 7] 손해 보면서 공사할 수는 없지 (현실적 반론)"], "empty_house": "중복제거 115편 · 최근 1년 5만+ 유튜버 4편 (특급 빈집)", "urls": [{"label": "AP Archive 체코 원전 (284회 · 55초 · 외신)", "url": "https://youtu.be/RypqDDAVa4c"}, {"label": "KBS News 영문 (586회 · 145초)", "url": "https://youtu.be/Es2JdOY5drs"}, {"label": "한국경제TV 두산에너빌리티 SMR (1.0만 회)", "url": "https://youtu.be/E0PBlMzBOjE"}]}]};
+const STORE_KEY = "ildan_duruwa_picks_20270102";
+
+let state = { selected: {}, memos: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") {
+    state.selected = saved.selected || {};
+    state.memos = saved.memos || {};
+  }
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function esc(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function countSelected() {
+  return PAYLOAD.items.filter(it => !!state.selected[it.code]).length;
+}
+
+function updateUI() {
+  const n = countSelected();
+  document.getElementById("selCount").textContent = "선택됨: " + n + "개";
+  PAYLOAD.items.forEach(it => {
+    const card = document.getElementById("card_" + it.code);
+    const btn = document.getElementById("btn_" + it.code);
+    const on = !!state.selected[it.code];
+    if (card) card.classList.toggle("selected", on);
+    if (btn) {
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "선택됨" : "이 소재 고르기";
+    }
+  });
+}
+
+function setAll(val) {
+  PAYLOAD.items.forEach(it => {
+    if (val) state.selected[it.code] = true;
+    else delete state.selected[it.code];
+  });
+  saveState();
+  updateUI();
+}
+
+function render() {
+  const box = document.getElementById("cards");
+  box.innerHTML = PAYLOAD.items.map(it => {
+    const facts = it.facts.map(x => "<li>" + esc(x) + "</li>").join("");
+    const demand = it.demand.map(x => "<li>" + esc(x) + "</li>").join("");
+    const cmts = it.comments.map(x => "<li>" + esc(x) + "</li>").join("");
+    const urls = it.urls.map(u => '<a class="url-chip" href="' + esc(u.url) + '" target="_blank" rel="noopener">' + esc(u.label) + "</a>").join("");
+    const memoVal = esc(state.memos[it.code] || "");
+    return '<section class="card" id="card_' + esc(it.code) + '">' +
+      '<div class="card-head">' +
+        '<div class="head-left">' +
+          '<div class="pills-row">' +
+            '<span class="pill score">' + esc(it.code) + " · " + esc(it.score) + "점</span>" +
+            '<span class="pill cat">' + esc(it.category) + "</span>" +
+            '<span class="pill badge">' + esc(it.badge) + "</span>" +
+            '<span class="pill">' + esc(it.score_detail) + "</span>" +
+          "</div>" +
+          '<h2 class="card-title">' + esc(it.title) + "</h2>" +
+        "</div>" +
+        '<div class="thumb-box">' + esc(it.thumb_copy) + "</div>" +
+      "</div>" +
+      '<div class="angle-box"><strong>차별화 각도 (개편안 A):</strong> ' + esc(it.angle) + "</div>" +
+      '<div class="empty-line">빈집검증.py 실측: ' + esc(it.empty_house) + "</div>" +
+      '<div class="grid">' +
+        '<div class="sec"><h3>검증된 최신 팩트 (핵심 숫자 3~5개)</h3><ul>' + facts + "</ul></div>" +
+        '<div class="sec"><h3>수요 · 자동완성 신호</h3><ul>' + demand + "</ul></div>" +
+      "</div>" +
+      '<div class="sec" style="margin-bottom:10px"><h3>실제 시청자 인기 댓글 (결핍 · 반박 포인트)</h3><ul>' + cmts + "</ul></div>" +
+      '<div class="sec"><h3>확보된 클린 원음 · 참고 영상 URL</h3><div class="url-list">' + urls + "</div></div>" +
+      '<div class="actions">' +
+        '<button type="button" class="pick-btn" id="btn_' + esc(it.code) + '" data-code="' + esc(it.code) + '">이 소재 고르기</button>' +
+        '<input type="text" class="memo" id="memo_' + esc(it.code) + '" data-code="' + esc(it.code) + '" value="' + memoVal + '" placeholder="추가 메모 (각도 수정·우선순위 등, 선택)">' +
+      "</div>" +
+    "</section>";
+  }).join("");
+
+  box.querySelectorAll(".pick-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const code = btn.getAttribute("data-code");
+      if (state.selected[code]) delete state.selected[code];
+      else state.selected[code] = true;
+      saveState();
+      updateUI();
+    });
+  });
+
+  box.querySelectorAll(".memo").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const code = inp.getAttribute("data-code");
+      state.memos[code] = inp.value;
+      saveState();
+    });
+  });
+
+  updateUI();
+}
+
+async function sendSelection() {
+  const status = document.getElementById("statusMsg");
+  const picked = PAYLOAD.items.filter(it => !!state.selected[it.code]);
+  if (picked.length === 0) {
+    status.className = "err";
+    status.textContent = "선택된 소재가 없습니다. 1개 이상 선택해 주세요.";
+    return;
+  }
+  const lines = [
+    "채널: 일단드루와",
+    "유형: 일단드루와 롱폼 3단 소재 발굴 (2027-01-02)"
+  ];
+  picked.forEach(it => {
+    const urlStr = it.urls.map(u => u.url).join(" , ");
+    const memo = (state.memos[it.code] || "").trim();
+    lines.push("- [" + it.code + "] " + it.title + " | 점수: " + it.score + "점 | 각도: " + it.angle + " | URL: " + urlStr + (memo ? " | 메모: " + memo : ""));
+  });
+  const bodyText = lines.join("\n");
+  status.className = "";
+  status.textContent = "전송 중...";
+  try {
+    const resp = await fetch("http://127.0.0.1:8788/send", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: bodyText
+    });
+    if (resp.ok) {
+      status.className = "ok";
+      status.textContent = "전송 완료 (" + picked.length + "개) — 총괄 창으로 전달되었습니다.";
+    } else {
+      status.className = "err";
+      status.textContent = "전송 오류 (HTTP " + resp.status + ") — 서버 상태를 확인해 주세요.";
+    }
+  } catch (e) {
+    status.className = "err";
+    status.textContent = "전송 서버(127.0.0.1:8788) 연결 실패 — agy 창에서 대기를 확인해 주세요.";
+  }
+}
+
+document.getElementById("btnAllTop").addEventListener("click", () => setAll(true));
+document.getElementById("btnNoneTop").addEventListener("click", () => setAll(false));
+document.getElementById("btnAllBot").addEventListener("click", () => setAll(true));
+document.getElementById("btnNoneBot").addEventListener("click", () => setAll(false));
+document.getElementById("btnSend").addEventListener("click", sendSelection);
+
+render();
+</script>
+</body>
+</html>
+
+<!-- agy-pub-1798871386 -->
